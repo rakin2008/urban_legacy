@@ -99,6 +99,7 @@ var device_media_v:=preload("res://scripts/device_media_v.gd").new()
 var car_radio_v:=preload("res://scripts/car_radio_v.gd").new()
 var bounty_system_v:=preload("res://scripts/bounty_system_v.gd").new()
 var ambient_dialogue_v:=preload("res://scripts/ambient_dialogue_v.gd").new()
+var sports_pack:=preload("res://scripts/ul_sports/sports_pack_adapter.gd").new()
 var graphics_env_v:=preload("res://scripts/graphics_env_v.gd").new()
 var last_sector_id:=""
 var sector_banner_text:=""
@@ -234,6 +235,9 @@ func _ready():
 	car_radio_v.bind(self,device_media_v)
 	bounty_system_v.bind(self)
 	ambient_dialogue_v.bind(self)
+	sports_pack.attach_to_world(self,hud)
+	sports_pack.load_from_services(services11)
+	if stadium_sports_t!=null:stadium_sports_t.sports_pack=sports_pack
 	plus.init(self)
 	save_enabled=not OS.get_cmdline_user_args().has("--test")
 	prefs=session11.restore(STORE if save_enabled else "")
@@ -1538,6 +1542,8 @@ func _physics_process(dt:float):
 	if bounty_system_v!=null:bounty_system_v.tick(dt)
 	if arsenal_w!=null:arsenal_w.tick(dt)
 	if ambient_dialogue_v!=null:ambient_dialogue_v.tick(dt)
+	if sports_pack!=null and not sports_pack.active_sport.is_empty():
+		sports_pack.tick(dt,hud.move if hud!=null else Vector2.ZERO,player.sprint if player!=null else false)
 	if sector_banner_timer>0.0:sector_banner_timer=maxf(0.0,sector_banner_timer-dt)
 	if mode=="play" and hud!=null and hud.get("map_overlay_h")!=null:
 		var zinfo:Dictionary=hud.map_overlay_h.zone_at(Vector2(player.position.x,player.position.z))
@@ -1946,6 +1952,35 @@ func visit_stadium(stadium_id:String)->bool:
 	if stadium_view_t!=null:stadium_view_t.sync()
 	toast("স্টেডিয়ামে পৌঁছেছ: "+str(st.get("name_bn",stadium_id)))
 	return true
+
+func _spawn_ul_sports_character(team_dict:Dictionary={}, slot_idx:int=0, pos:Vector3=Vector3.ZERO)->Node3D:
+	# Reuses URBAN LEGACY's upgraded articulated 17-bone Human rig without overwriting any character meshes.
+	var actor:Node3D=preload("res://scripts/human.gd").new()
+	actor.name="ULSportsActor_%d"%slot_idx
+	actor.position=pos
+	actor.set_meta("team_id",str(team_dict.get("id","")))
+	return actor
+
+func launch_ul_football(home_id="mirpur_royals", away_id="dhaka_mariners", half_sec:float=180.0, is_night:bool=false, stadium_id:String="gulistan_national_football")->bool:
+	if sports_pack==null:return false
+	var spawn_cb:=Callable(self,"_spawn_ul_sports_character")
+	sports_pack.launch_football_match(home_id,away_id,half_sec,is_night,spawn_cb,stadium_id)
+	if sports_pack.stadium!=null and sports_pack.stadium.has_method("configure_broadcast_environment"):
+		sports_pack.stadium.configure_broadcast_environment(env,sun,is_night)
+	return true
+
+func launch_ul_cricket(home_id="mirpur_kings_xi", away_id="dhaka_thunder_xi", overs:int=2, is_night:bool=false, stadium_id:String="mirpur_shere_bangla")->bool:
+	if sports_pack==null:return false
+	var spawn_cb:=Callable(self,"_spawn_ul_sports_character")
+	sports_pack.launch_cricket_match(home_id,away_id,overs,is_night,spawn_cb,stadium_id)
+	if sports_pack.stadium!=null and sports_pack.stadium.has_method("configure_broadcast_environment"):
+		sports_pack.stadium.configure_broadcast_environment(env,sun,is_night)
+	return true
+
+func close_ul_sports_match()->void:
+	if sports_pack==null:return
+	sports_pack.close_match()
+	sports_pack.save_to_services(services11)
 
 func enter_stadium_ground(stadium_id:String)->bool:
 	if stadium_sports_t==null or player==null:return false

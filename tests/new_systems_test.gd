@@ -644,6 +644,16 @@ func _ready() -> void:
 	ctv2.spawn_fan_request(4, "autograph")
 	var acc_r: Dictionary = ctv2.fulfill_fan_request()
 	check(bool(acc_r.get("ok", false)) and str(acc_r.get("clip", "")).begins_with("fan_"), "44-pack: accepting fan request plays dynamic location/type fan clip")
+	# Sports Stadium Pack v4 (Duck-Typed Adapter, Broadcast Env, Career & Tournament Sync, spawn_player_cb)
+	check(g.sports_pack != null and g.sports_pack.stadium != null and g.sports_pack.hud != null, "Sports Pack v4 attached to world and HUD cleanly")
+	check(g.launch_ul_football("mirpur_royals", "dhaka_mariners", 180.0, true, "gulistan_national_football"), "Sports Pack v4 launches Gulistan National Football night match")
+	check(g.sports_pack.stadium.stadium_id == "gulistan_national_football" and g.sports_pack.stadium.spawn_player_cb.is_valid(), "Sports Pack v4 binds Gulistan stadium and articulated spawn_player_cb")
+	check(g.env.tonemap_mode == Environment.TONE_MAPPER_ACES, "Sports Pack v4 configure_broadcast_environment applies ACES Filmic")
+	check(g.launch_ul_cricket("mirpur_kings_xi", "dhaka_thunder_xi", 2, false, "mirpur_shere_bangla"), "Sports Pack v4 launches Mirpur Sher-e-Bangla Cricket match")
+	check(g.sports_pack.stadium.stadium_id == "mirpur_shere_bangla", "Sports Pack v4 binds Mirpur Sher-e-Bangla stadium preset")
+	g.sports_pack.tournament.start_tournament("fb_dhaka_cup", "mirpur_royals")
+	g.close_ul_sports_match()
+	check(g.sports_pack.active_sport == "" and g.services11.read_flag("ul_sports_pack_v1", {}) is Dictionary and g.services11.read_flag("ul_sports_career_v1", {}) is Dictionary, "Sports Pack v4 closes cleanly and saves ul_sports_pack_v1 + ul_sports_career_v1")
 
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")

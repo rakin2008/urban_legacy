@@ -111,6 +111,7 @@ const VISITORS_FOOTBALL := [
 
 var services
 var economy
+var sports_pack = null
 var social_feed
 var state: Dictionary = {}
 var spectator: Dictionary = {} # Transient live match watching session
@@ -599,8 +600,26 @@ func join_club(sport: String, club_id: String, day: int) -> Dictionary:
 	if economy != null:
 		economy.award_lb(3, "joined_" + sport + "_club", "sports")
 	save_state()
+	_sync_ul_sports_pack("join", sport, club_id)
 	var join_slot := "club_cricket_join" if sport == "cricket" else "club_football_join"
 	return {"ok": true, "sport": sport, "club": club, "tier": str(rec.tier), "clip_slot": join_slot}
+
+func _sync_ul_sports_pack(action: String, sport: String, arg1 = "", _arg2 = false) -> void:
+	if sports_pack == null:
+		return
+	var sp = sports_pack
+	if sp.career == null:
+		return
+	match action:
+		"join":
+			sp.career.join_club(sport, str(arg1))
+		"train":
+			sp.career.do_training(sport, str(arg1), 0.90)
+		"club_match":
+			sp.career.record_match_performance(sport, bool(arg1), 2 if bool(arg1) else 1, 1, false)
+		"national_match":
+			sp.career.record_match_performance(sport, bool(arg1), 3 if bool(arg1) else 1, 1, true)
+	sp.save_to_services(services)
 
 func train(sport: String, drill_id: String, day: int) -> Dictionary:
 	if sport not in ["cricket", "football"]:
@@ -635,6 +654,7 @@ func train(sport: String, drill_id: String, day: int) -> Dictionary:
 	var promo := _evaluate_promotion(sport, rec)
 	state[sport] = rec
 	save_state()
+	_sync_ul_sports_pack("train", sport, drill_id)
 	var train_slot := "national_team_callup" if promo == "NATIONAL_SQUAD" else ("club_cricket_train" if sport == "cricket" else "club_football_train")
 	return {
 		"ok": true,
@@ -721,6 +741,7 @@ func play_club_match(sport: String, day: int) -> Dictionary:
 	var promo := _evaluate_promotion(sport, rec)
 	state[sport] = rec
 	save_state()
+	_sync_ul_sports_pack("club_match", sport, won)
 	var club_slot := "national_team_callup" if promo == "NATIONAL_SQUAD" else ("club_cricket_match" if sport == "cricket" else "club_football_match")
 	return {
 		"ok": true,
@@ -757,6 +778,7 @@ func play_national_match(sport: String, day: int) -> Dictionary:
 		economy.award_lb(15, "national_debut_" + sport, "sports_milestone")
 	state[sport] = rec
 	save_state()
+	_sync_ul_sports_pack("national_match", sport, won)
 	var nat_slot := "national_match_debut" if int(rec["national_caps"]) == 1 else ("cricket_national_intro" if sport == "cricket" else "football_national_intro")
 	return {
 		"ok": true,
