@@ -19,8 +19,12 @@ const TEX_LEATHER_NORMAL := preload("res://assets/cast/leather_normal.png")
 const TEX_LEATHER_ORM := preload("res://assets/cast/leather_orm.png")
 const TEX_HAIR_STRAND := preload("res://assets/cast/hair_strand.png")
 const RiderIK := preload("res://scripts/rider_ik_v.gd")
+const ModularMeshes := preload("res://scripts/modular_mesh_builder_v.gd")
 
 var body:=MeshInstance3D.new()
+var garment_shirt:=MeshInstance3D.new()
+var garment_pants:=MeshInstance3D.new()
+var garment_shoes:=MeshInstance3D.new()
 var mat:=ShaderMaterial.new()
 var profile:=0
 var family:=0
@@ -38,6 +42,9 @@ var look_yaw_smooth:=0.
 var look_pitch_smooth:=0.
 var next_update:=0.
 var wrist:=BoneAttachment3D.new()
+var head_attach:=BoneAttachment3D.new()
+var _cap_node:Node3D=null
+var _glasses_node:Node3D=null
 static var meshes:Dictionary={}
 static var near_cache:Array[String]=[]
 const NEAR_CACHE_LIMIT:=4
@@ -84,9 +91,76 @@ func configure(id:int,environment):
 	if id<12:
 		add_child(wrist)
 		wrist.bone_idx=13
+		add_child(head_attach)
+		head_attach.name="HeadAttachment3D"
+		head_attach.bone_idx=4
+		for g_node in [garment_shirt,garment_pants,garment_shoes]:
+			add_child(g_node)
+			g_node.skeleton=NodePath("..")
+			g_node.skin=binding
+			g_node.custom_aabb=body.custom_aabb
+			g_node.visible=false
+		garment_shirt.name="SkinnedShirtMesh"
+		garment_pants.name="SkinnedPantsMesh"
+		garment_shoes.name="SkinnedShoesMesh"
 	else:
 		wrist.free()
+		head_attach.free()
+		garment_shirt.free()
+		garment_pants.free()
+		garment_shoes.free()
 	clock=fmod(id*.07,.28)
+
+func set_modular_garment(slot_name:String, style_tag:String, col:Color)->void:
+	if profile>=12:return
+	var target:MeshInstance3D=null
+	var m:Mesh=null
+	var is_leather:=false
+	match slot_name:
+		"BODY":
+			target=garment_shirt
+			m=ModularMeshes.get_shirt_mesh(style_tag)
+			is_leather=(style_tag=="coat")
+		"PANTS":
+			target=garment_pants
+			m=ModularMeshes.get_pants_mesh(style_tag)
+		"SHOES":
+			target=garment_shoes
+			m=ModularMeshes.get_shoes_mesh(style_tag)
+			is_leather=true
+	if target==null or not is_instance_valid(target):return
+	if style_tag=="none" or col.a<=0.01 or m==null:
+		target.visible=false
+		return
+	target.mesh=m
+	var gm:=StandardMaterial3D.new()
+	gm.albedo_color=col
+	gm.albedo_texture=TEX_FABRIC
+	gm.normal_enabled=true
+	gm.normal_texture=TEX_LEATHER_NORMAL if is_leather else TEX_CLOTH_NORMAL
+	gm.normal_scale=0.65
+	gm.roughness=0.52 if is_leather else 0.84
+	gm.metallic=0.08 if is_leather else 0.02
+	gm.uv1_scale=Vector3(3.0,3.0,1.0)
+	target.material_override=gm
+	target.visible=true
+
+func set_modular_head_prop(slot_name:String, style_tag:String, col:Color)->void:
+	if profile>=12 or not is_instance_valid(head_attach):return
+	if slot_name=="CAP":
+		if is_instance_valid(_cap_node):
+			_cap_node.queue_free()
+			_cap_node=null
+		if style_tag=="none" or col.a<=0.01:return
+		_cap_node=ModularMeshes.build_cap_node(style_tag,col)
+		head_attach.add_child(_cap_node)
+	elif slot_name=="GLASSES":
+		if is_instance_valid(_glasses_node):
+			_glasses_node.queue_free()
+			_glasses_node=null
+		if style_tag=="none" or col.a<=0.01:return
+		_glasses_node=ModularMeshes.build_glasses_node(style_tag,col)
+		head_attach.add_child(_glasses_node)
 
 func set_detail(k:int):
 	if detail==k:return

@@ -89,8 +89,16 @@ static func _build_catalog() -> Array:
 					elif slot == "SHOES": mult *= 0.85
 					price = roundi(float(_TIER_BASE_TK[tier]) * mult)
 			var style_tag := "none"
-			if slot == "CAP": style_tag = "helmet" if ti >= 5 else ("hat" if zone in ["VILLAGE", "FOREST"] else "cap")
-			elif slot == "GLASSES": style_tag = "visor" if ti >= 6 else ("goggles" if zone == "OFFROAD" else "shades")
+			if slot == "CAP":
+				style_tag = "helmet" if (ti >= 5 or noun == "Sport Helm") else ("hat" if (zone in ["VILLAGE", "FOREST"] or noun in ["Sun Hat", "Trek Hat"]) else "cap")
+			elif slot == "GLASSES":
+				style_tag = "visor" if (ti >= 6 or noun == "AR Visor") else ("goggles" if (zone == "OFFROAD" or noun in ["Dust Goggles", "Sport Lens"]) else "shades")
+			elif slot == "BODY":
+				style_tag = "panjabi" if noun == "Khadi Panjabi" else ("coat" if (noun == "Tactical Coat" or ti >= 5) else ("jacket" if noun in ["Denim Jacket", "Windbreaker", "Field Shirt"] else "tee"))
+			elif slot == "PANTS":
+				style_tag = "cargo" if noun in ["Cargo Pant", "Kevlar Pant"] else ("joggers" if noun in ["Joggers", "Dry-Fit Pant"] else "jeans")
+			elif slot == "SHOES":
+				style_tag = "sandal" if noun == "Leather Sandal" else ("boot" if noun in ["Mud Boot", "Climb Boot"] else "sneaker")
 			ITEMS.append({
 				"id": item_id,
 				"slot": slot,
@@ -236,47 +244,35 @@ func buy_part(item_id: String) -> Dictionary:
 		world.toast("Unlocked %s [%s]: %s" % [str(it.slot), str(it.tier), str(it.name)])
 	return {"ok": true, "item_id": item_id}
 
-# Apply ONLY the single changed slot onto the 3D hero rig!
+# Apply ONLY the single changed slot onto the 3D hero rig using real skinned garment meshes & Head BoneAttachment3D!
 func apply_slot_to_hero(slot_name: String, it: Dictionary) -> void:
 	if world == null or world.get("player") == null or world.player.get("hero") == null: return
 	var hero = world.player.hero
 	if hero.get("rig") == null: return
 	var col := Color(str(it.get("color", "ffffff"))) if str(it.get("color", "000000")) != "000000" else Color.TRANSPARENT
+	var style_tag := str(it.get("style", "none"))
 	match slot_name:
 		"BODY":
 			if hero.rig.get("mat") != null: hero.rig.mat.set_shader_parameter("shirt", col)
+			if hero.rig.has_method("set_modular_garment"):
+				hero.rig.set_modular_garment("BODY", style_tag, col)
 		"PANTS":
 			if hero.rig.get("mat") != null: hero.rig.mat.set_shader_parameter("denim", col)
+			if hero.rig.has_method("set_modular_garment"):
+				hero.rig.set_modular_garment("PANTS", style_tag, col)
 		"SHOES":
 			if hero.rig.get("mat") != null: hero.rig.mat.set_shader_parameter("trim", col)
+			if hero.rig.has_method("set_modular_garment"):
+				hero.rig.set_modular_garment("SHOES", style_tag, col)
 		"CAP":
-			_attach_head_prop(hero, "ModularCapNode", str(it.get("style", "none")), col, Vector3(0, 1.69, 0.01), Vector3(0.24, 0.11, 0.27))
+			if hero.rig.has_method("set_modular_head_prop"):
+				hero.rig.set_modular_head_prop("CAP", style_tag, col)
 		"GLASSES":
-			_attach_head_prop(hero, "ModularGlassesNode", str(it.get("style", "none")), col, Vector3(0, 1.56, 0.11), Vector3(0.18, 0.048, 0.05))
+			if hero.rig.has_method("set_modular_head_prop"):
+				hero.rig.set_modular_head_prop("GLASSES", style_tag, col)
 
 func apply_all_to_hero() -> void:
 	var eq: Dictionary = _state().get("equipped", {})
 	for slot_name in SLOTS:
 		var it := spec(str(eq.get(slot_name, "")))
 		if not it.is_empty(): apply_slot_to_hero(slot_name, it)
-
-func _attach_head_prop(hero, node_name: String, style_name: String, col: Color, local_pos: Vector3, box_sz: Vector3) -> void:
-	if not is_instance_valid(hero): return
-	var existing = hero.get_node_or_null(node_name)
-	if style_name == "none" or col.a <= 0.01:
-		if existing != null: existing.visible = false
-		return
-	if existing == null:
-		existing = MeshInstance3D.new()
-		existing.name = node_name
-		var mesh := BoxMesh.new()
-		mesh.size = box_sz
-		existing.mesh = mesh
-		existing.position = local_pos
-		hero.add_child(existing)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = col
-	mat.roughness = 0.25 if node_name == "ModularGlassesNode" else 0.55
-	mat.metallic = 0.65 if node_name == "ModularGlassesNode" else 0.15
-	existing.material_override = mat
-	existing.visible = true

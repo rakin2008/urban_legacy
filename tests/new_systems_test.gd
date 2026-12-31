@@ -654,6 +654,19 @@ func _ready() -> void:
 	g.sports_pack.tournament.start_tournament("fb_dhaka_cup", "mirpur_royals")
 	g.close_ul_sports_match()
 	check(g.sports_pack.active_sport == "" and g.services11.read_flag("ul_sports_pack_v1", {}) is Dictionary and g.services11.read_flag("ul_sports_career_v1", {}) is Dictionary, "Sports Pack v4 closes cleanly and saves ul_sports_pack_v1 + ul_sports_career_v1")
+	# Graphics Step 1: Separate Skinned Garment Meshes & Head BoneAttachment3D (No BoxMesh cap/glasses)
+	var hrig = g.player.hero.rig
+	check(hrig.get_bone_count() == 17 and is_instance_valid(hrig.head_attach) and hrig.head_attach.bone_idx == 4, "Step 1: Head BoneAttachment3D mounted on bone_idx=4 (Head) with 17 bones intact")
+	g.modular_rig_v.apply_all_to_hero()
+	check(hrig.garment_shirt.visible and hrig.garment_shirt.skin == hrig.binding and hrig.garment_pants.visible and hrig.garment_shoes.visible, "Step 1: Shirt, pants & shoes are separate skinned MeshInstance3D nodes bound to skeleton")
+	var m_tee = hrig.ModularMeshes.get_shirt_mesh("tee")
+	var m_panjabi = hrig.ModularMeshes.get_shirt_mesh("panjabi")
+	var m_jeans = hrig.ModularMeshes.get_pants_mesh("jeans")
+	var m_cargo = hrig.ModularMeshes.get_pants_mesh("cargo")
+	var m_sneak = hrig.ModularMeshes.get_shoes_mesh("sneaker")
+	var m_boot = hrig.ModularMeshes.get_shoes_mesh("boot")
+	check(m_tee != m_panjabi and m_jeans != m_cargo and m_sneak != m_boot, "Step 1: Distinct 3D skinned meshes for tee/panjabi, jeans/cargo, sneaker/boot")
+	check(hrig.head_attach.get_child_count() >= 2 and not (hrig._cap_node is MeshInstance3D and hrig._cap_node.mesh is BoxMesh), "Step 1: Proper multi-part cap & glasses mounted on Head BoneAttachment3D (no BoxMesh)")
 
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")
