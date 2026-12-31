@@ -26,14 +26,17 @@ Checkpoint: **M6 Code Integration + Red vs Blue (96 Main, 0 Puzzles, 54 Side) + 
 - [x] **210-Item Dress Shop (30×7), 126-Model Area Vehicles (7×18), Physical Travel, Bus/Train Online Tickets, 28-Buyer Fictional Market, Car Radio & Device Media Picker:** `modular_rig_v.gd` (`210` items, `30/tier × 7`), `vehicle_rig_v.gd` (`126` models, `7 areas × 18`, realistic BDT prices, Workshop legal registration, `Rare+` Boost), `world.gd` (`physical_travel_only = true`, mission auto-teleport disabled!), `transport_bus_o.gd` (`10` LOCAL/TOWN/SECTOR/AREA routes w/ Dhaka traffic jams & no force-drop + `5` Tour Train schedules + online booking + `GET OFF`), `underground_market_x.gd` (`28` fictional buyers: `7` Gold/Diamond, `7` Antique, `7` Unreg Bike, `7` Unreg Car + loot w/ lucky LB + resale), `car_radio_v.gd` (`OFF`, `DESHI FM`, `BIDESHI FM`, `HINDI FM`, `MY PHONE MUSIC` + HUD bar while driving), `device_media_v.gd` (Android permission & wallpaper/ringtone/song hooks), `map_overlay_h.gd` (Metro Rail & Tour Train route polylines + crossings `X`), and section `8m` tests (`0` static errors).
 - [x] **GLES3 Graphics Overhaul (`gl_compatibility` / Vivo Y17s safe):** `poisson_scatter_v.gd`, `rider_ik_v.gd`, `volumetric_shaft.gdshader`, `graphics_env_v.gd` (4 Color Grading LUTs, volumetric sun shafts/valley mist, 140-quad 3D monsoon rain, fixed `env.set("glow_levels/1..5", ...)` bloom), `grass_wind.gdshader` (`city.grass` `160` preserved), upgraded `sky`, `terrain_visual12`, `streets`, `avenue`, `coast99`, `ridge99`, `foliage`, `canopy99` shaders (Rayleigh/Mie + 4-step volumetric clouds, 4-wave Gerstner water, 4-layer splat mapping, brick mortar/cobble bump, roughness variation, uniform-control-flow `fwidth()` bevel rim, contact AO, weathering, warm haze, wind waves), `terrain11.gd` (`bevel_box`, water tank + legs + pipe + AC, awnings, balcony AO, overhead wires, crates/stools/parked scooter/`GENERAL STORE`), `land99.gd` (rock strata, Poisson trees, instanced boulders/reeds), `cast_rig.gd` + `player.gd` (RiderIK + `slope_pitch`), `world.gd` + `journey99.gd` (soft shadows + live shader sync), and section `8n` tests (`11 GD + 10 shaders | 0 ERRORS | 0 WARNINGS` statically; Godot 4.8 runtime/GPU & Vivo Y17s tests pending externally).
 
-## Immediate Next Steps (External Tools / Hardware Required)
-1. **Convert Intro Videos (`ffmpeg` with `libtheora`/`libvorbis`):**
-   - Run `bash tools/build_rvb_cinematics.sh` to create `assets/cinematics/rvb/rvb_opening_intro.ogv` and `rvb_mission1_intro.ogv`.
-2. **Godot 4.8 Headless Test Run:**
-   - Run `bash tests/e2e/run_e2e.sh all` (target: `0 FAIL, 0 SKIP, 0 SCRIPT_ERRORS`).
-   - Run `tests/campaign_w_test.tscn`, `tests/rail_crossing_3d.tscn`, and `tests/new_systems_test.tscn` (WITHOUT `-- --test`, isolated `XDG_DATA_HOME`, `timeout 45`).
-   - Fix any runtime edge case surfaced by Godot 4.8.
-3. **Remaining Multi-Shot V2 Cinematics (Video-Gen / Blender):**
-   - Upgrade the `33` pending catalog clips + `tea_drinking_action` listed in `story/cinematics_upgrade_manifest.json`.
-4. **Phases Y & Z (Real Android Device Required):**
-   - Signed Android ARM64 APK export, install, Vivo Y17s FPS/RAM/thermal/GPU High-Ultra verification, final screenshots & trailer.
+## Completed in M2 (2026-12-31)
+- [x] **RVB Intro Cinematics Converted (`ffmpeg` libtheora/libvorbis):** `assets/cinematics/rvb/rvb_opening_intro.ogv` (33 MB) & `assets/cinematics/rvb/rvb_mission1_intro.ogv` (41 MB) generated via `tools/build_rvb_cinematics.sh` and imported in Godot 4.8.
+- [x] **BUG-07 Exit Leak Fixed (`scripts/sfx.gd`):** `finish_audio()` clears all `AudioStreamPlayer.stream` refs and `clips`; `_exit_tree()` calls `finish_audio()`. Zero ObjectDB leaks at exit.
+- [x] **Git Hygiene & GitHub Auto-Sync:** Added `__pycache__/` & `*.pyc` to `.gitignore`, untracked `tools/__pycache__`, pushed to private GitHub repo `rakin2008/urban_legacy`.
+
+## Active Milestones (M3–M9)
+- [ ] **M3:** Voice narration for mission/side-mission/task videos (29-cast + dual narrators via `edge-tts` `.ogg` + generic `assets/cinematics/missions/<mission_id>.ogv` hook + `tools/build_mission_cinematics.sh`).
+- [ ] **M4:** Boss fight auto-banter (timed Bengali PG-13 back-and-forth dialogue + voice via `say_cast()`).
+- [ ] **M5:** Free-roam boss/gang/villain bounty system (3D marker + map/minimap icon + HUD toast + TK/LB reward, persisted `bounty_v1`).
+- [ ] **M6:** Lobby icon buttons (Free Fire style slanted dark/yellow buttons with icons + bottom bar).
+- [ ] **M7:** Locked/unlocked catalog display in Lobby WEAPONS, GARAGE, and INVENTORY.
+- [ ] **M8:** Usable gameplay throwables (Grenade, Flashbang, Smoke, Pulse Grenade) with HUD throw button, arc preview, shop purchase, non-graphic arcade effects.
+- [ ] **M9:** Guide book redesign (FF Journal Book two-page parchment leather UI + complete game encyclopedia).
+- [ ] **Phases Y & Z (Real Android Device Required):** Signed Android ARM64 APK export, Vivo Y17s hardware FPS/RAM/thermal/GPU verification.

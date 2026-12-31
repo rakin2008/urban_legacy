@@ -11,6 +11,10 @@ handoff/
 *.tmp
 *.log
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # OS junk
 .DS_Store
 Thumbs.db

@@ -423,7 +423,14 @@ func stop_talk():
 func finish_audio():
 	stop_talk()
 	stop_ringtone()
-	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb]:node.stop()
+	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb]:
+		if is_instance_valid(node):
+			node.stop()
+			node.stream=null
+	clips.clear()
+
+func _exit_tree():
+	finish_audio()
 	
 func stop_motors():
 	engine.stop()
