@@ -28,9 +28,11 @@ var player: AudioStreamPlayer = null
 var device_media = null
 var world = null
 var _dir_cache: Dictionary = {}
+var _synth_cache: Dictionary = {}
 
 func clear_cache() -> void:
 	_dir_cache.clear()
+	_synth_cache.clear()
 
 func bind(w, dm = null) -> void:
 	world = w
@@ -38,8 +40,65 @@ func bind(w, dm = null) -> void:
 	if player == null and w is Node:
 		player = AudioStreamPlayer.new()
 		player.name = "CarRadioPlayer"
-		player.volume_db = -10.0
+		player.volume_db = -8.0
 		w.add_child(player)
+
+func _build_channel_stream(ch: String, idx: int) -> AudioStreamWAV:
+	var key := "%s_%d" % [ch, idx % 3]
+	if _synth_cache.has(key):
+		return _synth_cache[key]
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	var rate := 8000
+	w.mix_rate = rate
+	var seconds := 2.0
+	var n := int(seconds * rate)
+	var arr := PackedByteArray()
+	arr.resize(n * 2)
+	var shift := float((idx % 3) * 2)
+	var transpose := pow(2.0, shift / 12.0)
+	# Distinct musical scales & grooves per station
+	var melody: Array = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66]
+	var bass: Array = [130.81, 130.81, 110.00, 110.00, 87.31, 87.31, 98.00, 98.00]
+	var tempo := 4.0
+	if ch == "BIDESHI FM":
+		melody = [329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 440.00, 329.63]
+		bass = [82.41, 82.41, 98.00, 98.00, 110.00, 110.00, 98.00, 82.41]
+		tempo = 8.0
+	elif ch == "HINDI FM":
+		melody = [293.66, 329.63, 369.99, 440.00, 493.88, 440.00, 369.99, 329.63]
+		bass = [146.83, 146.83, 110.00, 110.00, 123.47, 123.47, 110.00, 146.83]
+		tempo = 6.0
+	for i in n:
+		var t := float(i) / float(rate)
+		var beat := fmod(t * tempo, 1.0)
+		var step := int(t * 2.0) % melody.size()
+		var mf := float(melody[step]) * transpose
+		var bf := float(bass[step]) * transpose
+		var note_env := sin(PI * clampf(fmod(t * 2.0, 1.0), 0.0, 1.0)) * exp(-1.6 * fmod(t * 2.0, 1.0))
+		var kick := sin(TAU * (120.0 - 80.0 * beat) * t) * exp(-16.0 * beat) * 0.42
+		var lead := (sin(TAU * mf * t) * 0.42 + sin(TAU * mf * 2.0 * t) * 0.14) * note_env
+		var pad := (sin(TAU * bf * t) * 0.30 + sin(TAU * bf * 1.5 * t) * 0.16) * 0.55
+		var groove := 0.0
+		if ch == "DESHI FM":
+			# Warm tabla-like accent + bansuri vibrato
+			var vib := 1.0 + 0.012 * sin(TAU * 5.5 * t)
+			lead = (sin(TAU * mf * vib * t) * 0.46 + sin(TAU * mf * 2.0 * t) * 0.10) * note_env
+			groove = sin(TAU * 220.0 * t) * exp(-22.0 * fmod(t * 4.0, 1.0)) * 0.25
+		elif ch == "BIDESHI FM":
+			# Punchy synth-pop / EDM arp shimmer
+			var arp := sin(TAU * mf * (1.5 if fmod(t * 8.0, 1.0) < 0.5 else 2.0) * t) * 0.16
+			groove = arp * exp(-6.0 * beat)
+		else:
+			# Melodic monsoon Bollywood rhythm
+			groove = sin(TAU * 185.0 * t) * exp(-18.0 * fmod(t * 3.0, 1.0)) * 0.24
+		var s := clampf((lead + pad + kick + groove) * 0.72, -1.0, 1.0)
+		arr.encode_s16(i * 2, int(s * 28000.0))
+	w.data = arr
+	w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	w.loop_end = n
+	_synth_cache[key] = w
+	return w
 
 func current_channel() -> String:
 	return CHANNELS[clampi(channel_idx, 0, CHANNELS.size() - 1)]
@@ -83,7 +142,7 @@ func _tracks_for_channel(ch: String) -> Array:
 	if ch == "MY PHONE MUSIC" and device_media != null:
 		var custom: Array = device_media.custom_songs()
 		if not custom.is_empty(): return custom
-		return ["No phone songs picked yet"]
+		return ["Phone Chill Mix (Pick songs in Phone)"]
 	if CHANNEL_DIRS.has(ch):
 		if _dir_cache.has(ch):
 			var cached: Array = _dir_cache[ch]
@@ -105,7 +164,7 @@ func current_track_name() -> String:
 	if ch == "OFF": return "Off"
 	var list := _tracks_for_channel(ch)
 	if list.is_empty(): return "No track"
-	return str(list[track_idx % list.size()]).get_file()
+	return str(list[track_idx % list.size()]).get_file().replace(" (Drop-in Slot)", "")
 
 func play_current() -> void:
 	var ch := current_channel()
@@ -115,19 +174,33 @@ func play_current() -> void:
 	if list.is_empty(): return
 	var path_or_name := str(list[track_idx % list.size()])
 	is_playing = true
-	if player != null and (path_or_name.ends_with(".ogg") or path_or_name.ends_with(".mp3") or path_or_name.ends_with(".wav")):
-		if ResourceLoader.exists(path_or_name):
-			var st = load(path_or_name)
-			if st is AudioStream:
-				player.stream = st
-				player.play()
+	if player != null and is_instance_valid(player):
+		var loaded_stream: AudioStream = null
+		if path_or_name.ends_with(".ogg") or path_or_name.ends_with(".mp3") or path_or_name.ends_with(".wav"):
+			if ResourceLoader.exists(path_or_name):
+				var st = load(path_or_name)
+				if st is AudioStream:
+					loaded_stream = st
+		if loaded_stream == null:
+			loaded_stream = _build_channel_stream(ch, track_idx)
+		player.stream = loaded_stream
+		if DisplayServer.get_name() != "headless":
+			player.play()
 	if world != null and world.has_method("toast"):
 		world.toast("📻 %s • %s" % [ch, current_track_name()])
 
 func stop() -> void:
 	is_playing = false
-	if player != null and player.is_playing():
-		player.stop()
+	if player != null and is_instance_valid(player):
+		if player.is_playing():
+			player.stop()
+
+func cleanup() -> void:
+	stop()
+	if player != null and is_instance_valid(player):
+		player.stream = null
+	_synth_cache.clear()
+	_dir_cache.clear()
 
 func tick_vehicle(in_vehicle: bool) -> void:
 	if in_vehicle and not was_in_vehicle:
@@ -136,3 +209,4 @@ func tick_vehicle(in_vehicle: bool) -> void:
 	elif not in_vehicle and was_in_vehicle:
 		was_in_vehicle = false
 		stop()
+

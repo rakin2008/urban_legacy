@@ -6,7 +6,7 @@ extends RefCounted
 ## player-owned MY HOME / MY BIZ badges, and live Sector/Town crossing banner helper.
 ## Preserves SPOT_CATEGORIES (0..27 = 28 landmarks) untouched.
 
-const MIN_ZOOM := 0.45
+const MIN_ZOOM := 0.80
 const MAX_ZOOM := 6.0
 
 # 15x15 km² Hierarchical Region Definitions (real names across 5 zoom tiers)
@@ -28,46 +28,46 @@ const ZONE_REGIONS := [
 # Fictional Red Team Gang / Boss Territories with full dossier data
 const TERRITORIES := [
 	{
-		"id":"red_arch","name":"Red Arch (Old Dhaka)","boss":"Fuad & Mahmud (ULC_01)","power":96,
+		"id":"red_arch","name":"Red Arch (Old Dhaka)","boss":"Fuad & Mahmud (ULC_01)","power":96,"portrait_id":12,
 		"henchmen":38,"properties":6,"factories":"2 Textile Mills • 1 Spice Plant",
 		"story":"Heritage lane control & dockyard contracts.","center":Vector2(1800.0, 1900.0),"radius":760.0,
-		"color":Color(0.88, 0.20, 0.22, 0.22),"border":Color(0.96, 0.34, 0.34, 0.80),"glyph":"R"
+		"color":Color(0.92, 0.12, 0.16, 0.34),"border":Color(1.0, 0.24, 0.26, 0.92),"glyph":"R"
 	},
 	{
-		"id":"northline","name":"Northline (Gazipur)","boss":"Mahfuj & Maruf (ULC_08)","power":96,
+		"id":"northline","name":"Northline (Gazipur)","boss":"Mahfuj & Maruf (ULC_08)","power":96,"portrait_id":15,
 		"henchmen":44,"properties":8,"factories":"3 Garment Factories • 2 Depots",
 		"story":"Industrial highway routes & cargo depots.","center":Vector2(-1500.0, -3400.0),"radius":820.0,
-		"color":Color(0.88, 0.20, 0.22, 0.22),"border":Color(0.96, 0.34, 0.34, 0.80),"glyph":"N"
+		"color":Color(0.92, 0.12, 0.16, 0.34),"border":Color(1.0, 0.24, 0.26, 0.92),"glyph":"N"
 	},
 	{
-		"id":"glass_crown","name":"Glass Crown HQ","boss":"Muntasir & Elfan (ULC_09)","power":96,
+		"id":"glass_crown","name":"Glass Crown HQ","boss":"Muntasir & Elfan (ULC_09)","power":96,"portrait_id":16,
 		"henchmen":52,"properties":11,"factories":"2 Tech Towers • 2 Holdings • 1 Mall",
 		"story":"Skyline headquarters — top-tier fictional rivals.","center":Vector2(2800.0, -3800.0),"radius":840.0,
-		"color":Color(0.90, 0.16, 0.20, 0.26),"border":Color(1.0, 0.30, 0.30, 0.90),"glyph":"👑"
+		"color":Color(0.95, 0.10, 0.15, 0.38),"border":Color(1.0, 0.22, 0.24, 0.95),"glyph":"👑"
 	},
 	{
-		"id":"copper_thread","name":"Copper Thread Yard","boss":"Akash (Madhabdi)","power":88,
+		"id":"copper_thread","name":"Copper Thread Yard","boss":"Akash (Madhabdi)","power":88,"portrait_id":17,
 		"henchmen":26,"properties":5,"factories":"3 Weaving Sheds • 1 Freight Yard",
 		"story":"Regional textile hub & supply contracts.","center":Vector2(5000.0, 3600.0),"radius":760.0,
-		"color":Color(0.88, 0.36, 0.22, 0.22),"border":Color(0.98, 0.50, 0.32, 0.82),"glyph":"C"
+		"color":Color(0.92, 0.14, 0.16, 0.34),"border":Color(1.0, 0.28, 0.26, 0.92),"glyph":"C"
 	},
 	{
-		"id":"delta_riders","name":"Delta Riders","boss":"Jihad & Tanjil (Noakhali)","power":90,
+		"id":"delta_riders","name":"Delta Riders","boss":"Jihad & Tanjil (Noakhali)","power":90,"portrait_id":18,
 		"henchmen":31,"properties":4,"factories":"2 Bike Garages • 1 Fuel Depot",
 		"story":"Fast highway rider crew & night sprints.","center":Vector2(4600.0, -2400.0),"radius":740.0,
-		"color":Color(0.86, 0.24, 0.32, 0.22),"border":Color(0.96, 0.42, 0.46, 0.80),"glyph":"D"
+		"color":Color(0.92, 0.12, 0.18, 0.34),"border":Color(1.0, 0.26, 0.28, 0.92),"glyph":"D"
 	},
 	{
-		"id":"twin_field","name":"Twin Field Crew","boss":"Talha, Rakib, Tanvir, Abid","power":92,
+		"id":"twin_field","name":"Twin Field Crew","boss":"Talha, Rakib, Tanvir, Abid","power":92,"portrait_id":19,
 		"henchmen":36,"properties":7,"factories":"1 Agro Plant • 2 Warehouses",
 		"story":"Spans Bogura corridor & Mirpur outskirts.","center":Vector2(-3900.0, 1200.0),"radius":780.0,
-		"color":Color(0.84, 0.22, 0.26, 0.22),"border":Color(0.95, 0.40, 0.42, 0.80),"glyph":"T"
+		"color":Color(0.92, 0.12, 0.16, 0.34),"border":Color(1.0, 0.26, 0.28, 0.92),"glyph":"T"
 	},
 	{
-		"id":"restricted_sector","name":"Restricted Sector 04","boss":"City Security Perimeter","power":98,
+		"id":"restricted_sector","name":"Restricted Sector 04","boss":"City Security Perimeter","power":98,"portrait_id":20,
 		"henchmen":40,"properties":2,"factories":"High-Security Command Base",
 		"story":"Unauthorized entry escalates wanted alert level.","center":Vector2(-4200.0, -4200.0),"radius":360.0,
-		"color":Color(0.55, 0.58, 0.62, 0.28),"border":Color(0.96, 0.32, 0.26, 0.88),"glyph":"!"
+		"color":Color(0.86, 0.14, 0.14, 0.36),"border":Color(1.0, 0.28, 0.22, 0.94),"glyph":"!"
 	},
 ]
 
@@ -197,14 +197,52 @@ func select_at(world_pos: Vector2, spot_positions: Array, threshold: float = 65.
 			selected_spot = i
 	if selected_spot >= 0:
 		return {"type": "spot", "index": selected_spot}
+	# Check extra civic POIs (Fire, Fuel, Showroom, Workshop, Factory)
+	for ex in EXTRA_CIVIC_POIS:
+		if world_pos.distance_to(ex.pos) <= maxf(threshold, 160.0):
+			var est: Dictionary = POI_STYLES.get(str(ex.cat), POI_STYLES["tourism"])
+			selected_info = {
+				"type": "poi",
+				"name": str(ex.name),
+				"category": str(est.label),
+				"story": "Tap NAVIGATE to set GPS route here.",
+				"color": est.color,
+				"glyph": str(est.glyph),
+			}
+			return {"type": "poi", "data": ex}
+	# Check Metro & Tour Train stations
+	for st in METRO_STATIONS:
+		if world_pos.distance_to(st.pos) <= maxf(threshold, 170.0):
+			selected_info = {
+				"type": "station",
+				"name": str(st.name),
+				"category": "URBAN METRO RAIL • LINE M1",
+				"story": "Uttara North ↔ Mirpur ↔ Farmgate ↔ Motijheel",
+				"color": Color("06b6d4"),
+				"glyph": "M",
+			}
+			return {"type": "station", "data": st}
+	for st in TRAIN_STATIONS:
+		if world_pos.distance_to(st.pos) <= maxf(threshold, 200.0):
+			selected_info = {
+				"type": "station",
+				"name": str(st.name),
+				"category": "INTERCITY TOUR TRAIN",
+				"story": "Noakhali ↔ Gazipur ↔ Bogura ↔ Dhaka ↔ Madhabdi ↔ Mawa ↔ Cox's Bazar",
+				"color": Color("f59e0b"),
+				"glyph": "T",
+			}
+			return {"type": "station", "data": st}
 	var terr := find_territory_at(world_pos)
 	if not terr.is_empty():
 		selected_territory = terr
 		selected_info = {
 			"type": "territory",
 			"name": str(terr.name),
-			"category": "%s • PWR %d" % [str(terr.boss), int(terr.get("power", 90))],
-			"story": "Members: %d • Props: %d • %s" % [int(terr.get("henchmen", 20)), int(terr.get("properties", 4)), str(terr.get("factories", ""))],
+			"boss": str(terr.boss),
+			"portrait_id": int(terr.get("portrait_id", 12)),
+			"category": "BOSS: %s • PWR %d" % [str(terr.boss), int(terr.get("power", 90))],
+			"story": "Gang: %d • Props: %d • %s" % [int(terr.get("henchmen", 20)), int(terr.get("properties", 4)), str(terr.get("factories", ""))],
 			"color": terr.border,
 			"glyph": str(terr.get("glyph", "★")),
 		}
@@ -228,7 +266,7 @@ func draw_territories(h, focus: Vector2, center: Vector2, scale_factor: float, a
 		if area.has_point(rpt):
 			var lbl := label_for_zoom(reg)
 			h.txt(lbl, rpt.x, rpt.y - 26.0, 12 if zoom_factor < 2.2 else 14, Color(0.95, 0.96, 1.0, 0.72), h.FONT, 1, 180)
-	# 2. Draw Red Team Gang & Boss territories (highlight bright crimson when selected!)
+	# 2. Draw Red Team Gang & Boss territories (always visible crimson red zone!)
 	for row in TERRITORIES:
 		var pt: Vector2 = center + (Vector2(row.center.x, row.center.y) - focus) * scale_factor
 		var rad: float = float(row.radius) * scale_factor
@@ -237,12 +275,13 @@ func draw_territories(h, focus: Vector2, center: Vector2, scale_factor: float, a
 		var clipped_r: float = minf(rad, minf(area.size.x, area.size.y) * 0.48)
 		if area.has_point(pt):
 			var is_sel: bool = str(selected_territory.get("id", "")) == str(row.id)
-			var fill_col: Color = Color(0.92, 0.12, 0.16, 0.36) if is_sel else row.color
+			var fill_col: Color = Color(0.96, 0.10, 0.14, 0.46) if is_sel else row.color
 			h.draw_circle(pt, clipped_r, fill_col)
-			h.draw_arc(pt, clipped_r, 0.0, TAU, 48, Color("ff3b30") if is_sel else row.border, 3.5 if is_sel else 2.0, true)
-			h.draw_circle(pt, 11.0, Color("7f1d1d"))
+			h.draw_arc(pt, clipped_r, 0.0, TAU, 48, Color("ff3b30") if is_sel else row.border, 3.8 if is_sel else 2.2, true)
+			h.draw_circle(pt, 12.0, Color("991b1b"))
+			h.draw_arc(pt, 12.5, 0.0, TAU, 24, Color("fbbf24"), 1.6, true)
 			h.txt(str(row.get("glyph", "R")), pt.x, pt.y, 11, h.SUN, h.FONT, 1)
-			h.txt(str(row.name), pt.x, pt.y + 18.0, 11, h.PAPER, h.FONT, 1, 160)
+			h.txt(str(row.name), pt.x, pt.y + 19.0, 11, Color("fecaca"), h.FONT, 1, 165)
 	# 3. Extra named civic icons (Fire Stations, Fuel Pumps, Showrooms, Workshops, Factories)
 	for ex in EXTRA_CIVIC_POIS:
 		var ept: Vector2 = center + (Vector2(ex.pos.x, ex.pos.y) - focus) * scale_factor
@@ -266,23 +305,27 @@ func draw_owned_properties(h, world, focus: Vector2, center: Vector2, scale_fact
 		h.txt("MY HOME", hpt.x, hpt.y + 20.0, 10, Color("6ee7b7"), h.FONT, 1)
 
 func draw_popup_card(h, px: float, py: float, pw: float, ph: float, fallback_text: String):
-	h.panel(px, py, pw, ph, Color("0d1c28"), 9, Color("ef444480") if str(selected_info.get("type", "")) == "territory" else Color("ffffff38"))
+	var is_terr: bool = str(selected_info.get("type", "")) == "territory"
+	h.panel(px, py, pw, ph, Color("1a0b0ee8") if is_terr else Color("0d1c28e8"), 9, Color("ef4444cc") if is_terr else Color("38bdf866"))
 	if not selected_info.is_empty():
 		var col: Color = selected_info.get("color", h.SUN)
-		h.draw_circle(Vector2(px + 24.0, py + ph * 0.5), 15.0, col)
-		if selected_info.has("glyph"):
-			h.txt(str(selected_info.glyph), px + 24.0, py + ph * 0.5, 13, Color("ffffff"), h.FONT, 1)
+		var tx_x: float = px + 54.0
+		if is_terr and h.has_method("portrait"):
+			var pid: int = int(selected_info.get("portrait_id", 12))
+			h.portrait(pid % 12, Rect2(px + 8.0, py + ph * 0.5 - 20.0, 40.0, 40.0))
+			tx_x = px + 56.0
 		else:
-			h.txt("★", px + 24.0, py + ph * 0.5, 13, Color("ffffff"), h.FONT, 1)
+			h.draw_circle(Vector2(px + 26.0, py + ph * 0.5), 16.0, col)
+			h.txt(str(selected_info.get("glyph", "★")), px + 26.0, py + ph * 0.5, 13, Color("ffffff"), h.FONT, 1)
 		var sub: String = str(selected_info.get("category", ""))
 		if selected_info.has("distance_m"):
 			sub += "  •  %d m" % int(selected_info.distance_m)
 		elif selected_info.has("story"):
 			sub += "  •  " + str(selected_info.story)
-		h.txt(str(selected_info.get("name", "")), px + 48.0, py + 20.0, 16, h.SUN, h.FONT, 0, pw - 62.0)
-		h.txt(sub, px + 48.0, py + 43.0, 12, h.PAPER, h.FONT, 0, pw - 62.0)
+		h.txt(str(selected_info.get("name", "")), tx_x, py + 19.0, 15, Color("fca5a5") if is_terr else h.SUN, h.FONT, 0, pw - (tx_x - px) - 10.0)
+		h.txt(sub, tx_x, py + 41.0, 11, h.PAPER, h.FONT, 0, pw - (tx_x - px) - 10.0)
 	else:
-		h.txt(fallback_text, px + pw * 0.5, py + ph * 0.5, 15, h.SKY, h.FONT, 1, pw - 20.0)
+		h.txt(fallback_text, px + pw * 0.5, py + ph * 0.5, 14, h.SKY, h.FONT, 1, pw - 20.0)
 
 func side_missions_for_spot(world, spot_id: int) -> Array:
 	if world == null or world.get("red_vs_blue_w") == null:
@@ -338,11 +381,11 @@ const METRO_STATIONS := [
 	{"name":"Motijheel Metro",  "pos":Vector2(2150, 3200)},
 ]
 const TRAIN_STATIONS := [
-	{"name":"Bogura Rail",      "pos":Vector2(-3900, 1200)},
+	{"name":"Noakhali Rail",    "pos":Vector2(4600, -2400)},
 	{"name":"Gazipur Junction", "pos":Vector2(-1500, -3400)},
+	{"name":"Bogura Rail",      "pos":Vector2(-3900, 1200)},
 	{"name":"Dhaka Central",    "pos":Vector2(1800, 1900)},
 	{"name":"Madhabdi Rail",    "pos":Vector2(5000, 3600)},
-	{"name":"Noakhali Rail",    "pos":Vector2(4600, -2400)},
 	{"name":"Mawa River Rail",  "pos":Vector2(2400, 5800)},
 	{"name":"Cox's Bazar Pier", "pos":Vector2(-2300, 6200)},
 ]
@@ -371,36 +414,64 @@ func draw_bounty_icons(h, world, focus: Vector2, center: Vector2, scale_factor: 
 		h.txt(lbl, pt.x, pt.y - 17.0, 10, Color("fde047"), h.FONT, 1, 78)
 
 func draw_transit_routes(h, focus: Vector2, center: Vector2, scale_factor: float, area: Rect2):
-	# 1. Urban Metro Rail Line (emerald/teal)
+	# 1. Urban Metro Rail Line (bright cyan solid double-track)
 	var mpts := PackedVector2Array()
 	for st in METRO_STATIONS:
 		mpts.append(center + (st.pos - focus) * scale_factor)
 	if mpts.size() > 1:
-		h.draw_polyline(mpts, Color("10b981"), 3.2, true)
+		h.draw_polyline(mpts, Color("083344"), 6.2, true)
+		h.draw_polyline(mpts, Color("06b6d4"), 3.4, true)
 	for st in METRO_STATIONS:
 		var pt: Vector2 = center + (st.pos - focus) * scale_factor
 		if area.has_point(pt):
-			h.draw_circle(pt, 6.5, Color("064e3b"))
-			h.draw_circle(pt, 4.8, Color("34d399"))
-			if zoom_factor >= 1.3:
-				h.txt(str(st.name), pt.x, pt.y - 10.0, 9, Color("a7f3d0"), h.FONT, 1)
-	# 2. Tour Train Intercity Rail Line (amber/gold)
+			h.draw_circle(pt, 7.5, Color("083344"))
+			h.draw_circle(pt, 5.5, Color("22d3ee"))
+			h.txt("M", pt.x, pt.y, 8, Color("083344"), h.FONT, 1)
+			if zoom_factor >= 0.90:
+				h.txt(str(st.name), pt.x, pt.y - 12.0, 9, Color("a5f3fc"), h.FONT, 1, 110)
+	# 2. Tour Train Intercity Rail Line (amber/gold dashed railway)
 	var tpts := PackedVector2Array()
 	for st in TRAIN_STATIONS:
 		tpts.append(center + (st.pos - focus) * scale_factor)
 	if tpts.size() > 1:
-		h.draw_polyline(tpts, Color("f59e0b"), 2.6, true)
+		h.draw_polyline(tpts, Color("451a03aa"), 5.0, true)
+		for i in tpts.size() - 1:
+			var a: Vector2 = tpts[i]
+			var b: Vector2 = tpts[i + 1]
+			var seg_len: float = a.distance_to(b)
+			if seg_len < 2.0: continue
+			var dir: Vector2 = (b - a) / seg_len
+			var d := 0.0
+			while d < seg_len:
+				var p1 := a + dir * d
+				var p2 := a + dir * minf(d + 10.0, seg_len)
+				if area.grow(20).has_point(p1) or area.grow(20).has_point(p2):
+					h.draw_line(p1, p2, Color("fbbf24"), 2.6, true)
+				d += 17.0
 	for st in TRAIN_STATIONS:
 		var pt: Vector2 = center + (st.pos - focus) * scale_factor
 		if area.has_point(pt):
-			h.draw_circle(pt, 7.0, Color("451a03"))
-			h.draw_circle(pt, 5.0, Color("fbbf24"))
-			if zoom_factor >= 1.1:
-				h.txt(str(st.name), pt.x, pt.y + 13.0, 9, Color("fde68a"), h.FONT, 1)
+			h.draw_circle(pt, 8.0, Color("451a03"))
+			h.draw_circle(pt, 5.8, Color("f59e0b"))
+			h.txt("T", pt.x, pt.y, 8, Color("1c1917"), h.FONT, 1)
+			if zoom_factor >= 0.85:
+				h.txt(str(st.name), pt.x, pt.y + 14.0, 9, Color("fde68a"), h.FONT, 1, 115)
 	# 3. Rail Crossing markers (🚸)
 	for cp in RAIL_CROSSINGS:
 		var pt: Vector2 = center + (cp - focus) * scale_factor
 		if area.has_point(pt):
-			h.draw_circle(pt, 6.0, Color("fbbf24"))
+			h.draw_circle(pt, 6.2, Color("fbbf24"))
 			h.txt("X", pt.x, pt.y, 9, Color("0f172a"), h.FONT, 1)
+	# 4. Compact Transit & Boss Zone Legend (top-right of full map)
+	if area.size.x >= 340.0 and area.size.y >= 200.0:
+		var lw := 252.0
+		var lx := area.position.x + area.size.x - lw - 10.0
+		var ly := area.position.y + 8.0
+		h.panel(lx, ly, lw, 24.0, Color("08121cd8"), 6, Color("334155aa"))
+		h.draw_line(Vector2(lx + 10.0, ly + 12.0), Vector2(lx + 26.0, ly + 12.0), Color("22d3ee"), 3.0)
+		h.txt("METRO", lx + 30.0, ly + 12.0, 9, Color("a5f3fc"), h.FONT, 0)
+		h.draw_line(Vector2(lx + 82.0, ly + 12.0), Vector2(lx + 98.0, ly + 12.0), Color("fbbf24"), 2.5)
+		h.txt("TOUR RAIL", lx + 102.0, ly + 12.0, 9, Color("fde68a"), h.FONT, 0)
+		h.draw_circle(Vector2(lx + 178.0, ly + 12.0), 4.5, Color("ef4444"))
+		h.txt("BOSS ZONE", lx + 186.0, ly + 12.0, 9, Color("fca5a5"), h.FONT, 0)
 

@@ -105,3 +105,13 @@ func draw_player_marker(screen_pos: Vector2, is_primary: bool) -> void:
 			screen_pos + Vector2(0, -4),
 		])
 		draw_colored_polygon(pts, Color("3ddc84"))
+
+func draw_cricket_timing_ring(screen_pos: Vector2, timing_error: float, is_bowling: bool = false) -> void:
+	var err := absf(timing_error)
+	var col := Color("22c55e") if err < 0.11 else (accent_gold if err < 0.22 else Color("38bdf8"))
+	var rad := clampf(14.0 + err * 54.0, 14.0, 44.0)
+	draw_arc(screen_pos, 18.0, 0.0, TAU, 32, Color(0.96, 0.77, 0.26, 0.75), 2.5, true)
+	draw_arc(screen_pos, rad, 0.0, TAU, 32, col, 3.2, true)
+	if is_bowling:
+		draw_line(screen_pos + Vector2(0, -42), screen_pos, Color(0.98, 0.85, 0.24, 0.80), 2.6, true)
+

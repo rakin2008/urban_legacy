@@ -14,6 +14,8 @@ var ringtone:=AudioStreamPlayer.new()
 var notif:=AudioStreamPlayer.new()
 var factory_amb:=AudioStreamPlayer.new()
 var stadium_amb:=AudioStreamPlayer.new()
+var bgm:=AudioStreamPlayer.new()
+var bgm_active:=false
 var factory_level:=0.0
 var stadium_level:=0.0
 var ringtone_active:=false
@@ -34,6 +36,11 @@ const CUSTOM_NOTIF_PATHS:=[
 	"res://assets/audio/custom/notif_funny.ogg",
 	"res://assets/audio/custom/notif_funny.wav",
 	"res://assets/audio/custom/notif_funny.mp3",
+]
+const CUSTOM_BGM_PATHS:=[
+	"res://assets/audio/custom/lobby_bgm.ogg",
+	"res://assets/audio/custom/lobby_bgm.mp3",
+	"res://assets/audio/custom/lobby_bgm.wav",
 ]
 
 func _load_custom_audio(paths:Array,loop_it:bool)->Dictionary:
@@ -173,6 +180,21 @@ func wave(kind:String,seconds:float,loop:bool)->AudioStreamWAV:
 			"cup":sample=exp(-13*absf(z-.23))*(.52*sin(9032*x)+.26*sin(11877*x))+exp(-12*absf(z-.66))*last*.62
 			"tune":sample=(last+sin(2014*x)*.28)*pow(sin(26*x),8.)*exp(-1.5*z)
 			"goal":sample=sin(TAU*(513+269*z)*x)*exp(-4*z)*0.72
+			"lobby_bgm":
+				# Warm cinematic urban lo-fi / South Asian lounge melody (4s seamless loop)
+				var ch_roots:=[261.63,220.00,174.61,196.00]
+				var lead_n:=[523.25,659.25,587.33,523.25,440.00,523.25,659.25,587.33]
+				var ci:=clampi(int(x),0,3)
+				var li:=clampi(int(x*2.0),0,7)
+				var rf:=float(ch_roots[ci])
+				var lf2:=float(lead_n[li])
+				var pad_s:=(sin(TAU*rf*x)*0.30+sin(TAU*rf*1.25*x)*0.18+sin(TAU*rf*1.5*x)*0.15)*0.55
+				var lt2:=fmod(x*2.0,1.0)
+				var l_env:=sin(PI*clampf(lt2,0.0,1.0))*exp(-1.5*lt2)
+				var lead_s:=(sin(TAU*lf2*x)*0.34+sin(TAU*lf2*2.0*x)*0.08)*l_env
+				var beat_t:=fmod(x*2.0,1.0)
+				var soft_kick:=sin(TAU*(105.0-65.0*beat_t)*x)*exp(-14.0*beat_t)*0.22
+				sample=clampf(pad_s+lead_s+soft_kick,-1.0,1.0)*0.72
 		if not loop:sample*=clampf(minf(x,seconds-x)*160,0,1)
 		arr.encode_s16(i*2,int(clampf(sample,-1,1)*30000))
 	w.data=arr
@@ -183,7 +205,7 @@ func wave(kind:String,seconds:float,loop:bool)->AudioStreamWAV:
 
 func _ready():
 	seed_source.seed=728
-	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb]:add_child(node)
+	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb,bgm]:add_child(node)
 	var street:AudioStreamWAV=preload("res://assets/fx/avenue.wav")
 	street.loop_mode=AudioStreamWAV.LOOP_FORWARD
 	street.loop_end=roundi(street.get_length()*street.mix_rate)
@@ -238,7 +260,44 @@ func _ready():
 		notif_src="builtin:funny_synth"
 	skid.stream=wave("skid",1,true)
 	skid.volume_db=-21
+	bgm.volume_db=-11.0
 	effects.max_polyphony=5
+	call_deferred("set_lobby_bgm",true)
+
+func _ensure_lobby_bgm()->void:
+	if bgm.stream!=null:return
+	var custom_bgm:=_load_custom_audio(CUSTOM_BGM_PATHS,true)
+	if not custom_bgm.is_empty():
+		bgm.stream=custom_bgm.stream
+		return
+	# Fast 8kHz 2.0s seamless loop (~40ms even on mobile Helio G85 — never triggers Android ANR!)
+	var w:=AudioStreamWAV.new()
+	w.format=AudioStreamWAV.FORMAT_16_BITS
+	var rate:=8000
+	w.mix_rate=rate
+	var seconds:=2.0
+	var n:=int(seconds*rate)
+	var arr:=PackedByteArray()
+	arr.resize(n*2)
+	var ch_roots:=[261.63,220.00,174.61,196.00]
+	var lead_n:=[523.25,659.25,587.33,523.25,440.00,523.25,659.25,587.33]
+	for i in n:
+		var x:=float(i)/float(rate)
+		var ci:=clampi(int(x*2.0),0,3)
+		var li:=clampi(int(x*4.0),0,7)
+		var rf:=float(ch_roots[ci])
+		var lf2:=float(lead_n[li])
+		var pad_s:=(sin(TAU*rf*x)*0.30+sin(TAU*rf*1.5*x)*0.16)*0.55
+		var lt2:=fmod(x*4.0,1.0)
+		var l_env:=sin(PI*clampf(lt2,0.0,1.0))*exp(-1.5*lt2)
+		var lead_s:=(sin(TAU*lf2*x)*0.34+sin(TAU*lf2*2.0*x)*0.08)*l_env
+		var soft_kick:=sin(TAU*(105.0-65.0*lt2)*x)*exp(-14.0*lt2)*0.22
+		arr.encode_s16(i*2,int(clampf((pad_s+lead_s+soft_kick)*0.72,-1.0,1.0)*28000.0))
+	w.data=arr
+	w.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	w.loop_end=n
+	clips["lobby_bgm"]=w
+	bgm.stream=w
 
 func ringtone_source()->String:
 	return ringtone_src
@@ -441,10 +500,22 @@ func stop_talk():
 		DisplayServer.tts_stop()
 		voice_over=false
 
+func set_lobby_bgm(active:bool):
+	bgm_active=active
+	if not is_instance_valid(bgm):return
+	if active and sound_on and fx_level>0 and DisplayServer.get_name()!="headless":
+		_ensure_lobby_bgm()
+		if not bgm.playing and bgm.stream!=null:
+			bgm.play()
+	else:
+		if bgm.playing:
+			bgm.stop()
+
 func finish_audio():
 	stop_talk()
 	stop_ringtone()
-	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb]:
+	bgm_active=false
+	for node in [speech,skid,ambience,engine,effects,steps,rain,ringtone,notif,factory_amb,stadium_amb,bgm]:
 		if is_instance_valid(node):
 			node.stop()
 			node.stream=null
@@ -476,7 +547,13 @@ func _process(dt):
 	notif_cooldown=maxf(0.0,notif_cooldown-dt)
 	var duck:float=9.0 if (speech.playing or ringtone_active) else 0.0
 	var fx_atten:float=float([72,8,0][fx_level])
-	ambience.volume_db=(-20 if get_parent().indoor>=0 or speech.playing or ringtone_active else -7)-fx_atten
+	ambience.volume_db=(-20 if get_parent().indoor>=0 or speech.playing or ringtone_active or bgm_active else -7)-fx_atten
+	if is_instance_valid(bgm):
+		bgm.volume_db=(-11.0-duck-fx_atten)
+		if bgm_active and fx_level>0 and sound_on and DisplayServer.get_name()!="headless":
+			if not bgm.playing and bgm.stream!=null:bgm.play()
+		elif bgm.playing:
+			bgm.stop()
 	if fx_level>0 and sound_on and DisplayServer.get_name()!="headless":
 		if factory_level>0.02:
 			if not factory_amb.playing:factory_amb.play()
@@ -517,4 +594,7 @@ func volume(enabled:bool):
 	if not enabled:
 		stop_talk()
 		stop_ringtone()
+		if is_instance_valid(bgm) and bgm.playing:bgm.stop()
+	elif bgm_active:
+		set_lobby_bgm(true)
 	AudioServer.set_bus_mute(0,not enabled)

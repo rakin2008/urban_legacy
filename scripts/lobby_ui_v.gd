@@ -25,13 +25,27 @@ const TIPS_BN := [
 	"টিপ: VEHICLES থেকে গাড়ি/বাইক/নৌকা কিনে Workshop-এ Body, Tire, Engine রিপেয়ার করো!"
 ]
 
+const PROFILE_SAVE_KEY := "player_profile_v1"
+const PROFILE_BANNERS := [
+	{"name":"Sunset Dhaka",   "bg":Color("7c2d12"), "edge":Color("fbbf24")},
+	{"name":"Neon Mirpur",    "bg":Color("0c4a6e"), "edge":Color("38bdf8")},
+	{"name":"Gold Legacy",    "bg":Color("422006"), "edge":Color("f59e0b")},
+	{"name":"Crimson Boss",   "bg":Color("450a0a"), "edge":Color("ef4444")},
+	{"name":"Emerald Bengal", "bg":Color("064e3b"), "edge":Color("34d399")},
+	{"name":"Royal Navy",     "bg":Color("1e1b4b"), "edge":Color("818cf8")},
+	{"name":"Cyber Storm",    "bg":Color("3b0764"), "edge":Color("e879f9")},
+	{"name":"Classic Leather","bg":Color("291d16"), "edge":Color("d4a373")},
+]
+const NAME_PRESETS := ["RAN", "MIRPUR KING", "DHAKA BOSS", "LEGACY PRO", "SHADOW BD", "HYPER X", "TIGER 01", "RED SLAYER"]
+
 var bg_mode := "3d"
-var drawer := "" # "", "dress", "inventory", "weapons", "vehicles", "replay", "guide"
+var drawer := "" # "", "dress", "inventory", "weapons", "vehicles", "replay", "guide", "profile"
 var dress_page := 0
 var weapon_page := 0
 var vehicle_page := 0
 var vehicle_mode := "list" # "list" or "workshop"
 var hero_yaw_offset := 0.0
+var preview_yaw := 0.0
 var return_to_title := false
 var guide = GameGuideV.new()
 var video_player: VideoStreamPlayer = null
@@ -40,6 +54,20 @@ var has_loading_ogv := false
 var has_lobby_ogv := false
 var _checked_ogv := false
 var _spark_seeds: Array = []
+
+func _profile_data(g) -> Dictionary:
+	var fallback := {"name": "", "avatar": -1, "banner": 0, "renames": 0}
+	if g == null or g.get("services11") == null: return fallback
+	var raw = g.services11.read_flag(PROFILE_SAVE_KEY, {})
+	if not (raw is Dictionary) or raw.is_empty(): return fallback
+	var out := fallback.duplicate()
+	for k in raw.keys(): out[k] = raw[k]
+	return out
+
+func _save_profile(g, data: Dictionary) -> void:
+	if g == null or g.get("services11") == null: return
+	g.services11.set_flag(PROFILE_SAVE_KEY, data)
+	g.save()
 
 func _init():
 	for i in 28:
@@ -229,12 +257,23 @@ func draw_title(h):
 	h.txt("v0.10.0  •  3D LOBBY", 28, 55, 11, h.SEA, h.FONT)
 
 	var pid: int = clampi(int(g.player.identity), 0, 11)
+	var prof: Dictionary = _profile_data(g)
+	var disp_name: String = str(prof.get("name", ""))
+	if disp_name.is_empty(): disp_name = g.CP.NAMES[pid]
+	var av_idx: int = int(prof.get("avatar", -1))
+	var face_i: int = pid if av_idx < 0 else (av_idx % 12)
+	var ban_i: int = clampi(int(prof.get("banner", 0)), 0, PROFILE_BANNERS.size() - 1)
+	var ban: Dictionary = PROFILE_BANNERS[ban_i]
 	var lv: int = int(g.character_f.skills.level(pid)) if (g.character_f != null and g.character_f.skills != null) else 1
 	var lb_bal: int = int(g.economy_j.lb_balance()) if g.get("economy_j") != null else 0
-	h.panel(256, 12, 276, 54, Color(0.03, 0.07, 0.13, 0.88), 11, Color(1.0, 0.73, 0.26, 0.45))
-	h.portrait(pid, Rect2(264, 18, 42, 42))
-	h.txt("%s  •  LV %d" % [g.CP.NAMES[pid], lv], 314, 30, 15, h.PAPER, h.FONT)
-	h.txt("%d TK   •   %d LB" % [int(g.coins), lb_bal], 314, 50, 13, h.SUN, h.FONT)
+	h.panel(256, 12, 286, 54, ban.bg, 11, ban.edge)
+	h.portrait(face_i, Rect2(264, 18, 42, 42))
+	if av_idx >= 12:
+		h.panel(264, 48, 42, 12, Color("b91c1ce6"), 2)
+		h.txt("BOSS", 285, 55, 8, Color("ffffff"), h.FONT, 1)
+	h.txt("%s  •  LV %d  ✎" % [disp_name, lv], 314, 30, 15, h.PAPER, h.FONT, 0, 220)
+	h.txt("৳ %d TK   •   ♛ %d LB" % [int(g.coins), lb_bal], 314, 50, 13, h.SUN, h.FONT, 0, 220)
+	h.pieces["lobby_profile"] = Rect2(256, 12, 286, 54)
 
 	if g.get("events_login_v") != null and bool(g.events_login_v.can_claim_new_year()):
 		var pulse := 0.78 + 0.22 * sin(t * 5.0)
@@ -312,12 +351,11 @@ func draw_title(h):
 			int(prog.get("main_cleared", 0)), int(prog.get("main_total", 96)),
 			int(prog.get("side_cleared", 0)), int(prog.get("side_total", 54))
 		]
-	# Free Fire style Bottom Quick Bar (VAULT / WEAPON / GARAGE / GUIDE with icons)
+	# Free Fire style Bottom Quick Bar (VAULT / WEAPON / GARAGE with icons — Guide stays on left rail only)
 	var qb_items := [
 		["lobby_inv", "VAULT", "inventory", drawer == "inventory"],
 		["lobby_weapons", "WEAPON", "weapons", drawer == "weapons"],
 		["lobby_vehicles", "GARAGE", "vehicles", drawer == "vehicles"],
-		["lobby_guide", "GUIDE", "guide", drawer == "guide"],
 	]
 	var qbx := 20.0
 	var qby := H - 72.0
@@ -404,42 +442,125 @@ func _draw_drawer(h):
 		"vehicles": _draw_vehicles_drawer(h, dx, dy, dw, dh)
 		"replay": _draw_replay_drawer(h, dx, dy, dw, dh)
 		"guide": guide.draw(h, dx, dy, dw, dh)
+		"profile": _draw_profile_drawer(h, dx, dy, dw, dh)
+
+func _draw_profile_drawer(h, dx: float, dy: float, dw: float, _dh: float):
+	var g = h.g
+	var prof: Dictionary = _profile_data(g)
+	var pid: int = clampi(int(g.player.identity), 0, 11)
+	var cur_name: String = str(prof.get("name", ""))
+	if cur_name.is_empty(): cur_name = g.CP.NAMES[pid]
+	var av: int = int(prof.get("avatar", pid))
+	var ban_i: int = clampi(int(prof.get("banner", 0)), 0, PROFILE_BANNERS.size() - 1)
+	var ban: Dictionary = PROFILE_BANNERS[ban_i]
+	var renames: int = int(prof.get("renames", 0))
+	var fee_txt := "1ST RENAME FREE!" if renames == 0 else "RENAME FEE: 50 LB"
+
+	h.txt("PLAYER PROFILE  /  DP, BANNER & NAME", dx + 18, dy + 26, 17, h.SUN, h.ITALIC)
+	# Live Profile Banner Preview
+	h.panel(dx + 18, dy + 46, dw - 36, 74, ban.bg, 10, ban.edge)
+	h.portrait(posmod(av, 12), Rect2(dx + 28, dy + 54, 58, 58))
+	if av >= 12:
+		h.panel(dx + 28, dy + 96, 58, 16, Color("b91c1ce6"), 3)
+		h.txt("BOSS #%02d" % (av - 11), dx + 57, dy + 105, 9, Color("ffffff"), h.FONT, 1)
+	h.txt(cur_name, dx + 98, dy + 72, 20, h.PAPER, h.ITALIC)
+	h.txt("BANNER: %s  •  %s" % [str(ban.name), fee_txt], dx + 98, dy + 98, 11, h.SUN, h.FONT)
+
+	# Name Presets (1st free, then 50 LB)
+	h.txt("CHANGE NAME (%s)" % fee_txt, dx + 18, dy + 140, 12, h.SEA, h.FONT)
+	var nw := (dw - 54.0) / 4.0
+	for i in NAME_PRESETS.size():
+		var col := i % 4
+		var row := int(i / 4)
+		var nm: String = NAME_PRESETS[i]
+		h.btn("lobby_prof_name_" + str(i), nm, dx + 18.0 + float(col) * (nw + 6.0), dy + 154.0 + float(row) * 38.0, nw, 32, nm == cur_name, 10)
+
+	# Avatar / DP Selector (29 total: 12 Blue Heroes + 17 Red Villains/Bosses/Gangs)
+	h.txt("AVATAR / DP  (12 HEROES + 17 VILLAINS/BOSSES = 29)", dx + 18, dy + 246, 12, h.SEA, h.FONT)
+	var av_lbl: String = ("HERO: " + str(g.CP.NAMES[av])) if av < 12 else ("VILLAIN/BOSS #%02d (ULC_%02d)" % [av - 11, av - 11])
+	h.btn("lobby_prof_av_prev", "‹ PREV DP", dx + 18, dy + 262, 116, 38, false, 12)
+	h.panel(dx + 142, dy + 262, dw - 284, 38, Color("0d1c28"), 8, Color("38bdf866"))
+	h.txt("%d / 29  •  %s" % [posmod(av, 29) + 1, av_lbl], dx + dw * 0.5, dy + 282, 12, h.PAPER, h.FONT, 1)
+	h.btn("lobby_prof_av_next", "NEXT DP ›", dx + dw - 134, dy + 262, 116, 38, false, 12)
+
+	# Banner Selector (8 stylish banners)
+	h.txt("PROFILE BANNER (8 STYLES)", dx + 18, dy + 322, 12, h.SEA, h.FONT)
+	var bw := (dw - 54.0) / 4.0
+	for bi in PROFILE_BANNERS.size():
+		var col := bi % 4
+		var row := int(bi / 4)
+		var bspec: Dictionary = PROFILE_BANNERS[bi]
+		var bx := dx + 18.0 + float(col) * (bw + 6.0)
+		var by := dy + 338.0 + float(row) * 44.0
+		h.panel(bx, by, bw, 38, bspec.bg, 7, Color("fef08a") if bi == ban_i else bspec.edge)
+		h.txt(str(bspec.name), bx + bw * 0.5, by + 20, 10, h.PAPER, h.FONT, 1)
+		h.pieces["lobby_prof_ban_" + str(bi)] = Rect2(bx, by, bw, 38)
 
 func _draw_dress_drawer(h, dx: float, dy: float, dw: float, dh: float):
 	var g = h.g
 	var mr = g.get("modular_rig_v")
-	h.txt("DRESS UP  /  210 ITEMS (30/TIER × 7 TIERS)", dx + 18, dy + 25, 17, h.SUN, h.ITALIC)
+	# Subtle "Drag to turn" hint below the live 3D character on the left
+	h.txt("⟲ Drag to turn character", 36, h.H - 118, 12, Color(0.92, 0.96, 1.0, 0.78), h.FONT)
+	h.txt("OUTFITS & WARDROBE  /  210 ITEMS", dx + 18, dy + 25, 17, h.SUN, h.ITALIC)
 	var buffs: Dictionary = mr.total_buffs() if mr != null else {"hp_bonus":0,"speed_bonus":0,"auras":[]}
-	h.txt("BUFF: +%d HP • +%d SPD • AURA: %d" % [int(buffs.hp_bonus), int(buffs.speed_bonus), (buffs.auras as Array).size()], dx + 18, dy + 46, 12, h.SEA, h.FONT)
+	h.txt("BUFF: +%d HP • +%d SPD • AURA: %d" % [int(buffs.hp_bonus), int(buffs.speed_bonus), (buffs.auras as Array).size()], dx + 18, dy + 46, 11, h.SEA, h.FONT)
 	if mr == null: return
 
-	# Independent Part Tabs: CAP, GLASSES, BODY, PANTS, SHOES (+ HAIR from salon_j)
-	var slots := ["CAP", "GLASSES", "BODY", "PANTS", "SHOES", "HAIR"]
-	var sw := (dw - 36.0 - 25.0) / 6.0
+	# Vertical Category Icon Rail (Outfits/Body, Cap, Glasses, Pants, Shoes, Hair — matches reference screenshot)
+	var rail_x := dx + 14.0
+	var rail_y := dy + 64.0
+	var rail_w := 56.0
+	var rail_h := dh - 84.0
+	h.panel(rail_x, rail_y, rail_w, rail_h, Color("121629e8"), 24, Color("a855f788"))
+	var slots := [
+		["BODY", "👕", "Tops"],
+		["PANTS", "👖", "Pants"],
+		["SHOES", "👟", "Shoes"],
+		["CAP", "🧢", "Cap"],
+		["GLASSES", "🕶", "Glass"],
+		["HAIR", "💈", "Hair"],
+	]
+	var slot_h := minf(56.0, (rail_h - 16.0) / float(slots.size()))
 	for i in slots.size():
-		var sl := str(slots[i])
-		h.btn("lobby_dslot_" + sl, sl, dx + 18.0 + float(i) * (sw + 5.0), dy + 60, sw, 32, mr.active_slot == sl, 11)
+		var sl: Array = slots[i]
+		var sid := str(sl[0])
+		var sy := rail_y + 8.0 + float(i) * slot_h
+		var active: bool = (mr.active_slot == sid)
+		if active:
+			h.panel(rail_x + 5.0, sy + 2.0, rail_w - 10.0, slot_h - 6.0, Color("7c3aed"), 16, Color("e9d5ff"))
+		h.txt(str(sl[1]), rail_x + rail_w * 0.5, sy + slot_h * 0.36, 16, Color("ffffff"), h.FONT, 1)
+		h.txt(str(sl[2]), rail_x + rail_w * 0.5, sy + slot_h * 0.72, 9, Color("ffffff") if active else Color("cbd5e1"), h.FONT, 1)
+		h.pieces["lobby_dslot_" + sid] = Rect2(rail_x + 4.0, sy, rail_w - 8.0, slot_h - 4.0)
 
+	# Right Side: 3-Column Visual Outfit Card Grid
+	var gx := dx + 82.0
+	var gw := dw - 98.0
+	var gy := dy + 64.0
 	if mr.active_slot == "HAIR":
 		var pid: int = clampi(int(g.player.identity), 0, 11)
 		var cur_style: String = str(g.salon_j.hair_style(pid)) if g.get("salon_j") != null else "classic"
 		var styles: Array = g.salon_j.STYLES if g.get("salon_j") != null else []
-		var hw := (dw - 44.0) * 0.5
+		var cw := (gw - 16.0) / 3.0
+		var ch := 118.0
 		for i in mini(styles.size(), 6):
 			var st: Dictionary = styles[i]
-			var sx := dx + 18.0 + float(i % 2) * (hw + 8.0)
-			var sy := dy + 106.0 + float(int(i / 2)) * 58.0
+			var sx := gx + float(i % 3) * (cw + 8.0)
+			var sy := gy + float(int(i / 3)) * (ch + 10.0)
 			var active := str(st.id) == cur_style
-			h.panel(sx, sy, hw, 48, Color("ffbb43") if active else Color("142838"), 9, h.PAPER if active else Color("ffffff30"))
-			h.txt(str(st.name), sx + 12, sy + 18, 14, h.NIGHT if active else h.PAPER, h.FONT)
-			h.txt("ACTIVE" if active else ("APPLY • TK %d" % int(st.price)), sx + 12, sy + 35, 11, h.NIGHT if active else h.SEA, h.FONT)
-			h.pieces["lobby_hair_" + str(st.id)] = Rect2(sx, sy, hw, 48)
+			h.panel(sx, sy, cw, ch, Color("1e1b4b") if active else Color("111b2a"), 11, Color("c084fc") if active else Color("334155aa"))
+			h.draw_circle(Vector2(sx + cw * 0.5, sy + 36.0), 20.0, Color("d8a47f"))
+			h.draw_arc(Vector2(sx + cw * 0.5, sy + 30.0), 20.0, PI, TAU, 20, Color("1e293b"), 7.0, true)
+			h.txt(str(st.name), sx + cw * 0.5, sy + 72.0, 12, h.PAPER, h.FONT, 1, cw - 12.0)
+			h.txt("ACTIVE" if active else ("TK %d" % int(st.price)), sx + cw * 0.5, sy + 96.0, 11, Color("a855f7") if active else h.SUN, h.FONT, 1)
+			h.pieces["lobby_hair_" + str(st.id)] = Rect2(sx, sy, cw, ch)
 	else:
 		var list: Array = mr.by_slot(mr.active_slot)
-		var per_page := 4
+		var per_page := 6
 		var pages := maxi(1, int(ceil(float(list.size()) / float(per_page))))
 		dress_page = posmod(dress_page, pages)
 		var eq_id: String = mr.equipped_id(mr.active_slot)
+		var cw := (gw - 16.0) / 3.0
+		var ch := minf(152.0, (dh - 134.0) * 0.5)
 		for row_i in per_page:
 			var idx := dress_page * per_page + row_i
 			if idx >= list.size(): break
@@ -448,21 +569,39 @@ func _draw_dress_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var owned: bool = mr.is_owned(iid)
 			var eq := (eq_id == iid)
 			var tc := _tier_color(str(it.tier))
-			var cy := dy + 104.0 + float(row_i) * 74.0
-			h.panel(dx + 18, cy, dw - 36, 66, Color("102436") if eq else Color("0a1826"), 9, tc)
-			h.draw_circle(Vector2(dx + 44, cy + 33), 15.0, Color(str(it.color)) if str(it.color) != "000000" else Color("334155"))
-			h.txt("%s  [%s • %s]" % [str(it.name), str(it.tier), str(it.zone)], dx + 68, cy + 22, 14, tc, h.FONT, 0, dw - 240)
-			var aura_s := " • ✨" + str(it.aura) if not str(it.aura).is_empty() else ""
-			h.txt("+%d HP  +%d SPD%s" % [int(it.buff_hp), int(it.buff_spd), aura_s], dx + 68, cy + 44, 11, h.PAPER, h.FONT, 0, dw - 240)
-			var ax := dx + dw - 158.0
+			var col_i := row_i % 3
+			var r_i := int(row_i / 3)
+			var cx := gx + float(col_i) * (cw + 8.0)
+			var cy := gy + float(r_i) * (ch + 8.0)
+			var item_col: Color = Color(str(it.color)) if str(it.color) != "000000" else Color("475569")
+			h.panel(cx, cy, cw, ch, Color("1a2438") if eq else Color("0d1624"), 11, Color("a855f7") if eq else tc)
+			# Mini Full-Body Outfit Preview Silhouette inside each card
+			var mx := cx + cw * 0.5
+			var my := cy + 16.0
+			h.draw_circle(Vector2(mx, my + 12.0), 8.5, Color("d8a47f"))
+			if mr.active_slot == "CAP":
+				h.draw_rect(Rect2(mx - 10.0, my + 2.0, 20.0, 6.0), item_col, true)
+			elif mr.active_slot == "GLASSES":
+				h.draw_rect(Rect2(mx - 8.0, my + 10.0, 16.0, 4.0), item_col, true)
+			var top_c: Color = item_col if mr.active_slot == "BODY" else Color("334155")
+			var pant_c: Color = item_col if mr.active_slot == "PANTS" else Color("1e293b")
+			var shoe_c: Color = item_col if mr.active_slot == "SHOES" else Color("e2e8f0")
+			h.draw_rect(Rect2(mx - 12.0, my + 22.0, 24.0, 26.0), top_c, true)
+			h.draw_rect(Rect2(mx - 10.0, my + 49.0, 8.5, 24.0), pant_c, true)
+			h.draw_rect(Rect2(mx + 1.5, my + 49.0, 8.5, 24.0), pant_c, true)
+			h.draw_rect(Rect2(mx - 11.0, my + 74.0, 9.5, 5.0), shoe_c, true)
+			h.draw_rect(Rect2(mx + 1.5, my + 74.0, 9.5, 5.0), shoe_c, true)
+			if not owned:
+				_draw_lock_icon(h, cx + cw - 16.0, cy + 16.0, Color("94a3b8"))
+			h.txt(str(it.name), mx, cy + ch - 42.0, 11, tc if owned else h.PAPER, h.FONT, 1, cw - 10.0)
 			if owned:
-				h.btn("lobby_deq_" + iid, "EQUIPPED" if eq else "EQUIP", ax, cy + 16, 128, 34, eq, 12)
+				h.btn("lobby_deq_" + iid, "EQUIPPED" if eq else "EQUIP", cx + 8.0, cy + ch - 30.0, cw - 16.0, 24.0, eq, 10)
 			else:
-				h.btn("lobby_dbuy_" + iid, "BUY %s %d" % [str(it.curr), int(it.price)], ax, cy + 16, 128, 34, true, 11)
-		var py := dy + dh - 52.0
-		h.btn("lobby_dp_prev", "‹ PREV", dx + 18, py, 86, 34, false, 12)
-		h.txt("PAGE %d / %d" % [dress_page + 1, pages], dx + dw * 0.5, py + 17, 12, h.SEA, h.FONT, 1)
-		h.btn("lobby_dp_next", "NEXT ›", dx + dw - 104, py, 86, 34, false, 12)
+				h.btn("lobby_dbuy_" + iid, "%s %d" % [str(it.curr), int(it.price)], cx + 8.0, cy + ch - 30.0, cw - 16.0, 24.0, true, 10)
+		var py := dy + dh - 44.0
+		h.btn("lobby_dp_prev", "‹ PREV", gx, py, 86, 30, false, 11)
+		h.txt("PAGE %d / %d" % [dress_page + 1, pages], gx + gw * 0.5, py + 15, 11, h.SEA, h.FONT, 1)
+		h.btn("lobby_dp_next", "NEXT ›", gx + gw - 86, py, 86, 30, false, 11)
 
 func _draw_inventory_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 	var g = h.g
@@ -545,10 +684,14 @@ func _draw_weapons_drawer(h, dx: float, dy: float, dw: float, dh: float):
 		h.btn("lobby_wcat_" + c, c, dx + 18.0 + float(i) * (cw + gap), dy + 50, cw, 30, c == active_cat, 10)
 
 	var list: Array = aw.by_category(active_cat)
-	var per_page := 3
+	var per_page := 2
 	var pages := maxi(1, int(ceil(float(list.size()) / float(per_page))))
 	weapon_page = posmod(weapon_page, pages)
 	var eq_id: String = aw.equipped_id(active_cat)
+	# 360-degree interactive weapon preview stage
+	guide._draw_weapon_preview(h, dx + 18, dy + 86, dw - 140, 74.0, active_cat, h.ui_t * 0.75 + preview_yaw)
+	h.btn("lobby_prev_rot_l", "⟲ 360°", dx + dw - 114, dy + 86, 96, 34, false, 11)
+	h.btn("lobby_prev_rot_r", "360° ⟳", dx + dw - 114, dy + 126, 96, 34, false, 11)
 	for row_i in per_page:
 		var idx := weapon_page * per_page + row_i
 		if idx >= list.size(): break
@@ -557,7 +700,7 @@ func _draw_weapons_drawer(h, dx: float, dy: float, dw: float, dh: float):
 		var owned: bool = aw.is_owned(wid)
 		var eq := (eq_id == wid)
 		var tc := _tier_color(str(wp.get("tier", "COMMON")))
-		var cy := dy + 92.0 + float(row_i) * 116.0
+		var cy := dy + 170.0 + float(row_i) * 116.0
 		var unlocked_card: bool = owned or (active_cat == "TACTICAL" and aw.throwable_count(wid) > 0)
 		var card_bg: Color = Color("102436") if eq else (Color("091724") if unlocked_card else Color("060d14"))
 		var card_edge: Color = tc if eq else (Color(tc.r, tc.g, tc.b, 0.55) if unlocked_card else Color("47556988"))
@@ -611,9 +754,13 @@ func _draw_vehicles_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var tp := str(types[i])
 			h.btn("lobby_vtype_" + tp, tp, dx + 18.0 + float(i) * (tw + 5.0), dy + 86, tw, 28, vr.active_type == tp, 11)
 		var list: Array = vr.by_type(vr.active_type)
-		var per_page := 4
+		var per_page := 3
 		var pages := maxi(1, int(ceil(float(list.size()) / float(per_page))))
 		vehicle_page = posmod(vehicle_page, pages)
+		# Showroom 360-degree interactive vehicle stage (sleek spotlight + blue Get in Car pill)
+		guide._draw_vehicle_preview(h, dx + 18, dy + 120, dw - 140, 82.0, vr.active_type, h.ui_t * 0.7 + preview_yaw, Color("38bdf8"))
+		h.btn("lobby_prev_rot_l", "⟲ 360°", dx + dw - 114, dy + 120, 96, 36, false, 11)
+		h.btn("lobby_prev_rot_r", "360° ⟳", dx + dw - 114, dy + 162, 96, 36, false, 11)
 		for row_i in per_page:
 			var idx := vehicle_page * per_page + row_i
 			if idx >= list.size(): break
@@ -622,23 +769,26 @@ func _draw_vehicles_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var owned: bool = vr.is_owned(vid)
 			var sel: bool = (str(vr.selected_vehicle_id) == vid)
 			var tc := _tier_color(str(v.tier))
-			var cy := dy + 124.0 + float(row_i) * 72.0
+			var cy := dy + 210.0 + float(row_i) * 70.0
 			var vbg: Color = Color("102436") if sel else (Color("0a1826") if owned else Color("060d14"))
-			var vedge: Color = tc if owned else Color("47556988")
-			h.panel(dx + 18, cy, dw - 36, 64, vbg, 9, vedge)
+			var vedge: Color = Color("3b82f6") if sel else (tc if owned else Color("47556988"))
+			h.panel(dx + 18, cy, dw - 36, 62, vbg, 10, vedge)
 			var vx_txt := dx + 30.0
 			if not owned:
-				_draw_lock_icon(h, dx + 34.0, cy + 24.0, Color("94a3b8"))
+				_draw_lock_icon(h, dx + 34.0, cy + 23.0, Color("94a3b8"))
 				vx_txt = dx + 50.0
 			var vstat := " [UNLOCKED]" if owned else " [LOCKED]"
-			h.txt("%s [%s • %s]%s" % [str(v.name), str(v.tier), str(v.zone), vstat], vx_txt, cy + 20, 13, tc if owned else Color("94a3b8"), h.FONT, 0, dw - 220)
+			h.txt("%s [%s • %s]%s" % [str(v.name), str(v.tier), str(v.zone), vstat], vx_txt, cy + 19, 13, tc if owned else Color("94a3b8"), h.FONT, 0, dw - 220)
 			var aura := " • ✨" + str(v.aura) if not str(v.aura).is_empty() else ""
-			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], vx_txt, cy + 43, 11, h.PAPER if owned else Color("64748b"), h.FONT, 0, dw - 220)
-			var ax := dx + dw - 158.0
+			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], vx_txt, cy + 41, 11, h.PAPER if owned else Color("64748b"), h.FONT, 0, dw - 220)
+			var ax := dx + dw - 160.0
 			if owned:
-				h.btn("lobby_vsel_" + vid, "SELECTED" if sel else "SELECT", ax, cy + 15, 128, 34, sel, 12)
+				# Sleek blue "Get in / Selected" pill button matching showroom screenshot
+				h.panel(ax, cy + 14, 132, 34, Color("2563eb") if not sel else Color("0ea5e9"), 16, Color("93c5fd"))
+				h.txt("🚗 READY" if sel else "🚗 GET IN", ax + 66, cy + 31, 12, Color("ffffff"), h.FONT, 1)
+				h.pieces["lobby_vsel_" + vid] = Rect2(ax, cy + 14, 132, 34)
 			else:
-				h.btn("lobby_vbuy_" + vid, "UNLOCK %s %d" % [str(v.curr), int(v.price)], ax, cy + 15, 128, 34, false, 10)
+				h.btn("lobby_vbuy_" + vid, "BUY %s %d" % [str(v.curr), int(v.price)], ax, cy + 14, 132, 34, false, 11)
 		var py := dy + dh - 48.0
 		h.btn("lobby_vp_prev", "‹ PREV", dx + 18, py, 86, 32, false, 12)
 		h.txt("PAGE %d / %d" % [vehicle_page + 1, pages], dx + dw * 0.5, py + 16, 12, h.SEA, h.FONT, 1)
@@ -693,12 +843,14 @@ func draw_sniper_scope(h):
 	var W: float = h.W; var H: float = h.H; var C: Vector2 = h.C
 	var rad := minf(W, H) * 0.41
 	var zoom_v := float(g.arsenal_w.scope_zoom_level)
-	h.rect(0, 0, W, C.y - rad, Color(0, 0, 0, 0.94))
-	h.rect(0, C.y + rad, W, H - (C.y + rad), Color(0, 0, 0, 0.94))
-	h.rect(0, C.y - rad, C.x - rad, rad * 2.0, Color(0, 0, 0, 0.94))
-	h.rect(C.x + rad, C.y - rad, W - (C.x + rad), rad * 2.0, Color(0, 0, 0, 0.94))
-	h.draw_arc(C, rad, 0, TAU, 72, Color("061018"), 28.0, true)
-	h.draw_arc(C, rad - 10.0, 0, TAU, 72, Color("38bdf8"), 2.4, true)
+	h.rect(0, 0, W, C.y - rad, Color(0, 0, 0, 0.96))
+	h.rect(0, C.y + rad, W, H - (C.y + rad), Color(0, 0, 0, 0.96))
+	h.rect(0, C.y - rad, C.x - rad, rad * 2.0, Color(0, 0, 0, 0.96))
+	h.rect(C.x + rad, C.y - rad, W - (C.x + rad), rad * 2.0, Color(0, 0, 0, 0.96))
+	# Thick outer matte ring fills the 4 square corners outside the circular lens cleanly!
+	h.draw_arc(C, rad + 95.0, 0, TAU, 80, Color(0, 0, 0, 0.96), 192.0, true)
+	h.draw_arc(C, rad, 0, TAU, 72, Color("061018"), 20.0, true)
+	h.draw_arc(C, rad - 8.0, 0, TAU, 72, Color("38bdf8"), 2.2, true)
 	h.draw_line(Vector2(C.x - rad + 16, C.y), Vector2(C.x + rad - 16, C.y), Color(0.25, 0.95, 0.85, 0.85), 1.5)
 	h.draw_line(Vector2(C.x, C.y - rad + 16), Vector2(C.x, C.y + rad - 16), Color(0.25, 0.95, 0.85, 0.85), 1.5)
 	for i in range(-4, 5):
@@ -719,6 +871,37 @@ func handle_command(h, k: String) -> bool:
 	var g = h.g
 	if k == "lobby_bg": cycle_bg_mode(h); return true
 	if k == "lobby_drawer_close": drawer = ""; return true
+	if k == "lobby_prev_rot_l": preview_yaw -= 0.65; return true
+	if k == "lobby_prev_rot_r": preview_yaw += 0.65; return true
+	if k == "lobby_profile":
+		drawer = "" if drawer == "profile" else "profile"
+		return true
+	if k == "lobby_prof_av_prev" or k == "lobby_prof_av_next":
+		var prof := _profile_data(g)
+		var cur_av: int = int(prof.get("avatar", clampi(int(g.player.identity), 0, 11)))
+		prof["avatar"] = posmod(cur_av + (1 if k == "lobby_prof_av_next" else -1), 29)
+		_save_profile(g, prof)
+		return true
+	if k.begins_with("lobby_prof_ban_"):
+		var bi := int(k.substr(15))
+		var prof := _profile_data(g)
+		prof["banner"] = clampi(bi, 0, PROFILE_BANNERS.size() - 1)
+		_save_profile(g, prof)
+		return true
+	if k.begins_with("lobby_prof_name_"):
+		var ni := int(k.substr(16))
+		if ni >= 0 and ni < NAME_PRESETS.size():
+			var prof := _profile_data(g)
+			var renames := int(prof.get("renames", 0))
+			if renames > 0 and g.get("economy_j") != null:
+				if not g.economy_j.spend_lb(50, "profile_rename"):
+					g.toast("নাম বদলাতে ৫০ LB লাগবে!")
+					return true
+			prof["name"] = NAME_PRESETS[ni]
+			prof["renames"] = renames + 1
+			_save_profile(g, prof)
+			g.toast("প্রোফাইল নাম আপডেট হয়েছে: " + NAME_PRESETS[ni])
+		return true
 	if k in ["lobby_dress", "lobby_inv", "lobby_weapons", "lobby_vehicles", "lobby_replay", "lobby_guide"]:
 		var map := {"lobby_dress":"dress","lobby_inv":"inventory","lobby_weapons":"weapons","lobby_vehicles":"vehicles","lobby_replay":"replay","lobby_guide":"guide"}
 		var target := str(map[k])
@@ -799,16 +982,16 @@ func handle_command(h, k: String) -> bool:
 		g.events_login_v.use_item("medicine", g.player); return true
 	if k == "lobby_use_vac" and g.get("events_login_v") != null:
 		g.events_login_v.use_item("vaccine", g.player); return true
-	if k in ["lobby_events", "lobby_social", "lobby_missions", "lobby_open_armor", "lobby_open_lb"]:
+	if k == "lobby_social":
+		drawer = ""; return_to_title = true
+		g.open_phone(); return true
+	if k in ["lobby_events", "lobby_missions", "lobby_open_armor", "lobby_open_lb"]:
 		drawer = ""; return_to_title = true
 		var page := "events"
 		match k:
-			"lobby_social": page = "social"
 			"lobby_missions": page = "missions"
 			"lobby_open_armor": page = "armor"
 			"lobby_open_lb": page = "lb_store"
-		if page == "social" and g.get("social_feed_v") != null:
-			g.social_feed_v.seed_ambient_feed(); g.social_feed_v.seed_football_reels()
 		g.plus.open(page); return true
 	if k == "lobby_crew":
 		drawer = ""; return_to_title = true

@@ -15,9 +15,9 @@ const STORE_PER_PAGE := 5
 const DOWNLOAD_DURATION := 0.95
 
 # Pre-installed core apps so legacy flows and core utilities work immediately.
-const DEFAULT_INSTALLED := ["fb", "ig", "contacts", "camera", "gallery", "store", "settings", "map"]
+const DEFAULT_INSTALLED := ["fb", "ig", "contacts", "camera", "gallery", "store", "settings", "map", "events_app", "jobs_app", "travel_app", "cases_app", "skills_app"]
 
-# 27 total apps organized across 3 clean 3x3 pages.
+# 32 total apps organized across 4 clean 3x3 pages.
 const APPS := [
 	# --- Page 1: Social, Finance & Core (mirrors reference phone layout) ---
 	{"id": "fb",        "name": "Facebook",  "glyph": "f",  "cat": "SOCIAL",    "mb": 42, "bg": Color("1877f2"), "fg": Color("ffffff"), "core": false, "cmd": "fb"},
@@ -51,6 +51,13 @@ const APPS := [
 	{"id": "lb_store",  "name": "LB Store",  "glyph": "♛",  "cat": "FINANCE",   "mb": 17, "bg": Color("78350f"), "fg": Color("fde68a"), "core": false, "city10": "lb_store"},
 	{"id": "map",       "name": "GPS Map",   "glyph": "⌖",  "cat": "CORE",      "mb": 11, "bg": Color("0891b2"), "fg": Color("ffffff"), "core": true,  "cmd": "map"},
 	{"id": "settings",  "name": "Settings",  "glyph": "⚙",  "cat": "CORE",      "mb": 7,  "bg": Color("64748b"), "fg": Color("ffffff"), "core": true,  "cmd": "settings"},
+
+	# --- Page 4: Events, Jobs, Travel, Cases & Skills (moved off main HUD) ---
+	{"id": "events_app","name": "Events",    "glyph": "🎁", "cat": "EVENTS",    "mb": 12, "bg": Color("f59e0b"), "fg": Color("0f172a"), "core": true,  "city10": "events"},
+	{"id": "jobs_app",  "name": "Jobs",      "glyph": "⚡", "cat": "CITY",      "mb": 14, "bg": Color("eab308"), "fg": Color("0f172a"), "core": true,  "cmd": "jobs"},
+	{"id": "travel_app","name": "Travel",    "glyph": "🚌", "cat": "CITY",      "mb": 16, "bg": Color("0ea5e9"), "fg": Color("ffffff"), "core": true,  "cmd": "tour99"},
+	{"id": "cases_app", "name": "Cases",     "glyph": "📁", "cat": "STORY",     "mb": 15, "bg": Color("475569"), "fg": Color("ffffff"), "core": true,  "cmd": "files98"},
+	{"id": "skills_app","name": "Skills",    "glyph": "▲",  "cat": "CORE",      "mb": 13, "bg": Color("10b981"), "fg": Color("ffffff"), "core": true,  "cmd": "characters_f"},
 ]
 
 var screen := "home"          # "home", "store", "reminders", "contacts"

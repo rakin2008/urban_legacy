@@ -450,8 +450,9 @@ func quality_mode(value:int):
 	city.high=quality>=2
 	city.lite=quality==1
 	city.apply_graphics(quality)
+	var on_android:=OS.get_name()=="Android"
 	env.ssao_enabled=quality>=2 and forward_effects
-	env.glow_enabled=quality!=1
+	env.glow_enabled=(quality>=2) if on_android else (quality!=1)
 	env.glow_intensity=[.18,.0,.24,.28][quality]
 	env.ssr_max_steps=48 if quality==3 else 32
 	env.volumetric_fog_length=105. if quality==3 else 90.
@@ -460,12 +461,12 @@ func quality_mode(value:int):
 	env.fog_sun_scatter=.38 if quality!=1 else .08
 	probe.visible=quality>=2
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if quality==3 else (DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if quality==2 else DirectionalLight3D.SHADOW_ORTHOGONAL)
-	sun.directional_shadow_max_distance=[88.,45.,132.,150.][quality]
+	sun.directional_shadow_max_distance=([72.,42.,115.,138.][quality] if on_android else [88.,45.,132.,150.][quality])
 	sun.shadow_blur=[1.25,.85,1.45,1.65][quality]
 	graphics_env_v.apply_quality(quality)
 	blur_rect.visible=false
-	get_viewport().scaling_3d_scale=[0.84,0.68,1.0,1.0][quality]
-	Engine.max_fps=60 if quality>=2 else 30
+	get_viewport().scaling_3d_scale=[0.72,0.62,0.85,0.95][quality] if on_android else [0.84,0.68,1.0,1.0][quality]
+	Engine.max_fps=60 if (quality!=1) else 45
 	lighting()
 	if indoor<0:city.stream(player.position if player.is_inside_tree() else SPAWN,true)
 
@@ -552,24 +553,28 @@ func make_marker():
 	marker.add_child(ring)
 	marker.visible=false
 
+const LOBBY_SPOT:=Vector3(-12.4,0.0,21.2)
+
 func title_camera():
 	var dress_open:bool=hud!=null and hud.get("lobby_ui_v")!=null and hud.lobby_ui_v.drawer=="dress"
 	var yaw_off:float=float(hud.lobby_ui_v.hero_yaw_offset) if (hud!=null and hud.get("lobby_ui_v")!=null) else 0.0
-	if player!=null and player.hero!=null:
-		player.hero.rotation.y=PI+0.15+yaw_off
+	if player!=null:
+		player.position=LOBBY_SPOT
+		if player.hero!=null:
+			player.hero.rotation.y=PI+0.18+yaw_off
 	if dress_open:
-		var focus:=player.position+Vector3(0.45,1.02,0.0) if player!=null else Vector3(-7.0,1.02,22.8)
-		var cam_pos:=player.position+Vector3(0.9+sin(elapsed*0.28)*0.12,1.38,3.25) if player!=null else Vector3(-7.2,1.45,26.2)
+		var focus:=LOBBY_SPOT+Vector3(0.45,1.02,0.0)
+		var cam_pos:=LOBBY_SPOT+Vector3(0.85+sin(elapsed*0.28)*0.10,1.38,3.25)
 		player.camera.position=player.camera.position.lerp(cam_pos,0.12)
 		player.camera.fov=lerpf(player.camera.fov,42.0,0.12)
 		player.camera.look_at(focus,Vector3.UP)
 	else:
-		var orbit_x:float=-8.0+sin(elapsed*0.22)*1.05
-		var orbit_y:float=1.88+sin(elapsed*0.31)*0.14
-		var orbit_z:float=29.2+cos(elapsed*0.18)*0.55
+		var orbit_x:float=LOBBY_SPOT.x-0.6+sin(elapsed*0.22)*0.85
+		var orbit_y:float=1.82+sin(elapsed*0.31)*0.12
+		var orbit_z:float=LOBBY_SPOT.z+4.4+cos(elapsed*0.18)*0.45
 		player.camera.position=Vector3(orbit_x,orbit_y,orbit_z)
-		player.camera.fov=49.0+sin(elapsed*0.24)*1.5
-		player.camera.look_at(Vector3(-7.05,1.12,22.6),Vector3.UP)
+		player.camera.fov=46.0+sin(elapsed*0.24)*1.2
+		player.camera.look_at(LOBBY_SPOT+Vector3(0.1,1.12,0.0),Vector3.UP)
 
 func toast(txt:String):
 	hint=txt
@@ -614,6 +619,8 @@ func switch(value:String):
 	mode=value
 	if mode!="play":
 		sound.stop_motors()
+	if sound!=null and sound.has_method("set_lobby_bgm"):
+		sound.set_lobby_bgm(mode in ["splash","loading","title"])
 	if mode not in ["phone","profiles","call","camera","gallery","dialogue","finish"]:sound.stop_talk()
 	marker.visible=mode=="play" and (story or indoor>=0 or jobs.active() or tracking() or cases.active())
 	refresh_marker()
@@ -625,6 +632,7 @@ func begin(with_story:bool):
 	jobs.cancel()
 	friend=-1
 	set_player_identity(0)
+	if arsenal_w!=null:arsenal_w.sync_hand_weapon()
 	story=with_story
 	film.pending=story and phase==0
 	if not story:film.last=-1
@@ -1508,7 +1516,8 @@ func _physics_process(dt:float):
 	hint_left-=dt
 	life.advance(dt*.009)
 	lighting_tick+=dt
-	if lighting_tick>.28:
+	var slow_tick:bool=lighting_tick>.28
+	if slow_tick:
 		lighting_tick=0
 		lighting()
 	player.step(dt,hud)
@@ -1519,20 +1528,31 @@ func _physics_process(dt:float):
 		for car in vehicles:
 			if car!=player.ride:car.integrate(dt)
 	companion(dt)
-	var f_lvl:=0.0
-	var s_lvl:=0.0
-	if indoor<0:
-		if stadium_sports_t!=null:
-			for st in stadium_sports_t.all_stadiums():
-				var d_s:float=player.position.distance_to(st.pos)
-				if d_s<220.0:s_lvl=maxf(s_lvl,1.0-d_s/220.0)
-		if empire_venues_view!=null:
-			for ev in empire_venues_view.entries:
-				var vt:=str(ev.get("type",""))
-				if vt in ["garment_factory","manufacturing_factory","food_factory","logistics","company_hq"]:
-					var d_f:float=player.position.distance_to(ev.pos)
-					if d_f<110.0:f_lvl=maxf(f_lvl,1.0-d_f/110.0)
-	sound.set_ambient_zone(f_lvl,s_lvl)
+	if slow_tick:
+		var f_lvl:=0.0
+		var s_lvl:=0.0
+		if indoor<0:
+			if stadium_sports_t!=null:
+				for st in stadium_sports_t.all_stadiums():
+					var d_s:float=player.position.distance_to(st.pos)
+					if d_s<220.0:s_lvl=maxf(s_lvl,1.0-d_s/220.0)
+			if empire_venues_view!=null:
+				for ev in empire_venues_view.entries:
+					var vt:=str(ev.get("type",""))
+					if vt in ["garment_factory","manufacturing_factory","food_factory","logistics","company_hq"]:
+						var d_f:float=player.position.distance_to(ev.pos)
+						if d_f<110.0:f_lvl=maxf(f_lvl,1.0-d_f/110.0)
+		sound.set_ambient_zone(f_lvl,s_lvl)
+		if mode=="play" and hud!=null and hud.get("map_overlay_h")!=null:
+			var zinfo:Dictionary=hud.map_overlay_h.zone_at(Vector2(player.position.x,player.position.z))
+			var zid:String=str(zinfo.get("id",""))
+			if not zid.is_empty() and zid!=last_sector_id:
+				var first_boot:bool=last_sector_id.is_empty()
+				last_sector_id=zid
+				if not first_boot:
+					sector_banner_text=str(zinfo.get("sector",zinfo.get("town","")))
+					sector_banner_sub=str(zinfo.get("town",""))+"  •  "+str(zinfo.get("gang",""))
+					sector_banner_timer=3.6
 	sound.update(player,dt,weather==2 and indoor<0,player.ride!=null)
 	if civic_tv_v!=null:civic_tv_v.tick(dt,int(life.state.day))
 	if arsenal_w!=null:arsenal_w.tick(dt)
@@ -1540,21 +1560,10 @@ func _physics_process(dt:float):
 	if transport_bus_o!=null:transport_bus_o.tick(dt)
 	if car_radio_v!=null:car_radio_v.tick_vehicle(player.ride!=null)
 	if bounty_system_v!=null:bounty_system_v.tick(dt)
-	if arsenal_w!=null:arsenal_w.tick(dt)
 	if ambient_dialogue_v!=null:ambient_dialogue_v.tick(dt)
 	if sports_pack!=null and not sports_pack.active_sport.is_empty():
 		sports_pack.tick(dt,hud.move if hud!=null else Vector2.ZERO,player.sprint if player!=null else false)
 	if sector_banner_timer>0.0:sector_banner_timer=maxf(0.0,sector_banner_timer-dt)
-	if mode=="play" and hud!=null and hud.get("map_overlay_h")!=null:
-		var zinfo:Dictionary=hud.map_overlay_h.zone_at(Vector2(player.position.x,player.position.z))
-		var zid:String=str(zinfo.get("id",""))
-		if not zid.is_empty() and zid!=last_sector_id:
-			var first_boot:bool=last_sector_id.is_empty()
-			last_sector_id=zid
-			if not first_boot:
-				sector_banner_text=str(zinfo.get("sector",zinfo.get("town","")))
-				sector_banner_sub=str(zinfo.get("town",""))+"  •  "+str(zinfo.get("gang",""))
-				sector_banner_timer=3.6
 	if jobs.active():jobs.tick(dt)
 	if story and phase==2:race_time+=dt
 	if player.health<=0:
@@ -2262,4 +2271,6 @@ func _exit_tree():
 		civic_tv_v._clear_fan_node()
 	if film!=null:
 		film.cleanup()
+	if car_radio_v!=null:
+		car_radio_v.cleanup()
 

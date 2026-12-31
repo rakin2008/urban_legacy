@@ -19,8 +19,8 @@ const HEAL_ITEMS := {
 		"name": "Medicine Pack",
 		"name_bn": "মেডিসিন",
 		"price": 120,
-		"hp": 45.0,
-		"stamina": 20.0,
+		"hp": 50.0,
+		"stamina": 25.0,
 		"armor": 0.0,
 		"cures_sick": false,
 	},
@@ -28,9 +28,18 @@ const HEAL_ITEMS := {
 		"name": "Recovery Vaccine",
 		"name_bn": "ভ্যাকসিন",
 		"price": 320,
+		"hp": 75.0,
+		"stamina": 60.0,
+		"armor": 50.0,
+		"cures_sick": true,
+	},
+	"injection": {
+		"name": "Bio Injection",
+		"name_bn": "ইনজেকশন",
+		"price": 550,
 		"hp": 100.0,
 		"stamina": 100.0,
-		"armor": 25.0,
+		"armor": 70.0,
 		"cures_sick": true,
 	},
 }
@@ -187,7 +196,7 @@ func summary() -> Dictionary:
 # --- HEALING SYSTEM (MEDICINE & VACCINE) ---
 func _heal_bag() -> Dictionary:
 	if not ready():
-		return {"medicine": 2, "vaccine": 1}
+		return {"medicine": 2, "vaccine": 2, "injection": 1}
 	var raw = services.read_flag(SAVE_HEAL_KEY, {})
 	if not (raw is Dictionary) or raw.is_empty():
 		return {}
@@ -198,7 +207,11 @@ func _ensure_heal_starter() -> void:
 		return
 	var raw = services.read_flag(SAVE_HEAL_KEY, {})
 	if not (raw is Dictionary) or raw.is_empty():
-		services.set_flag(SAVE_HEAL_KEY, {"medicine": 2, "vaccine": 1})
+		services.set_flag(SAVE_HEAL_KEY, {"medicine": 2, "vaccine": 2, "injection": 1})
+	elif not raw.has("injection"):
+		var bag: Dictionary = raw.duplicate(true)
+		bag["injection"] = 1
+		services.set_flag(SAVE_HEAL_KEY, bag)
 
 func item_count(item_id: String) -> int:
 	_ensure_heal_starter()

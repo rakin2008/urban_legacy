@@ -34,10 +34,10 @@ const _ZONE_NAMES := {
 	"SEA":     ["Cox's", "Marine", "Ocean", "Coral", "Saint", "Bay"],
 }
 const _TYPE_NOUNS := {
-	"CAR":     ["Sedan", "Coupe", "Hatch", "Executive", "GT-R", "Hypercar"],
-	"BIKE":    ["150R", "Classic 350", "Cruiser", "Dirt-X", "Superbike", "Cyber-Bike"],
-	"OFFROAD": ["Pickup", "4x4 SUV", "Buggy", "Crawler", "Rally Rig", "Mammoth 6x6"],
-	"BOAT":    ["Nouka", "Trawler", "JetSki", "Speedboat", "River Yacht", "Catamaran"],
+	"CAR":     ["BM-X Sport Sedan", "Luxury SUV", "GT Supercar", "Executive M5", "Coupe Turbo", "Hypercar V12"],
+	"BIKE":    ["Mountain Cycle", "150R Street", "Classic 350", "Dirt-X Cross", "Superbike R1", "Cyber-Bike"],
+	"OFFROAD": ["4x4 Jeep", "Boss 6x6 Range", "Heavy Cargo Truck", "Mud Crawler", "Rally SUV", "Titan 6x6"],
+	"BOAT":    ["Speedboat", "JetSki Turbo", "River Launch", "Sea Cruiser", "Coastal Yacht", "Hydro Catamaran"],
 }
 const _ZONE_TYPES := {
 	"CITY":    ["CAR","CAR","CAR","CAR","CAR","CAR","CAR","CAR","BIKE","BIKE","BIKE","BIKE","BIKE","BIKE","OFFROAD","OFFROAD","OFFROAD","OFFROAD"],
