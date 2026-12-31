@@ -1202,8 +1202,31 @@ func draw_rvb_and_boss_hud():
 		var st:int=int(prog.get("side_total",54))
 		panel(W-254,122,226,34,Color("0a1826cc"),7,Color("38bdf866"))
 		txt("MAIN %d/%d  •  SIDE %d/%d"%[mc,mt,sc,st],W-141,139,12,Color("e8f4ff"),FONT,1,214)
+	var bsys=g.get("bounty_system_v")
 	var enc=g.get("encounter_w")
-	if enc!=null and bool(enc.get("active")):
+	var enc_active:bool=(enc!=null and bool(enc.get("active")))
+	if not enc_active and bsys!=null and not bsys.active_bounty.is_empty() and not bool(bsys.active_bounty.get("engaged",false)):
+		var binfo:Dictionary=bsys.active_bounty
+		var bpos:Vector3=binfo.get("pos",Vector3.ZERO)
+		var bdist:int=roundi(g.player.position.distance_to(bpos)) if g.get("player")!=null else 0
+		var bw0:float=minf(430.0,W*0.40)
+		var bx0:float=C.x-bw0*0.5
+		panel(bx0,22,bw0,48,Color("1c0a0ae6"),8,Color("f59e0b"))
+		txt("🎯 %s (%s) • %dm"%[str(binfo.get("name_bn","বস")),str(binfo.get("vehicle","")),bdist],bx0+12,41,13,Color("fef08a"),bn,0,bw0-112)
+		txt("+%d TK  +%d LB"%[int(binfo.get("tk",0)),int(binfo.get("lb",0))],bx0+12,59,11,Color("fbbf24"),FONT,0,bw0-112)
+		if bdist<=45:
+			button("bounty_engage_h",bx0+bw0-96,28,88,36,"FIGHT",Color("dc2626"),13)
+	if not enc_active and g.get("ambient_dialogue_v")!=null:
+		var amb:Dictionary=g.ambient_dialogue_v.get_hud_state()
+		if bool(amb.get("active",false)):
+			var aw0:float=minf(450.0,W*0.42)
+			var ax0:float=C.x-aw0*0.5
+			var ay0:float=78.0 if (bsys!=null and not bsys.active_bounty.is_empty()) else 24.0
+			var aenemy:bool=bool(amb.get("is_enemy",false))
+			var acol:Color=Color("ef4444") if aenemy else Color("38bdf8")
+			panel(ax0,ay0,aw0,44,Color("09111ce6"),8,acol)
+			txt("%s: %s"%[str(amb.get("speaker","")),str(amb.get("text",""))],ax0+12,ay0+25,13,Color("f8fafc"),bn,0,aw0-24)
+	if enc_active:
 		var snap:Dictionary=enc.get_hud_state() if enc.has_method("get_hud_state") else {}
 		if not snap.is_empty():
 			var bname:String=str(snap.get("boss_name_bn","বস"))

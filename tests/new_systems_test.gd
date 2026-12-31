@@ -614,6 +614,15 @@ func _ready() -> void:
 	check(aw2.smoke_cloud_timer < 6.0, "M8 arsenal_w.tick decays throwable timers")
 	# M9 FF Journal Book Guide
 	check(lui2.guide.TABS.size() == 10 and lui2.guide.count_for("empire", g) >= 13, "M9 Journal Guide Book preserves 10 tabs and expands SYSTEMS to >= 13 entries")
+	# Ambient Free-Roam Spontaneous Character / Villain / Boss / Gang Dialogue
+	var amb_sys = g.ambient_dialogue_v
+	check(amb_sys != null and amb_sys.HERO_LINES.size() == 12 and amb_sys.VILLAIN_CHATTER.size() >= 8, "Ambient dialogue covers all 12 heroes and >= 8 villain/boss/gang voices")
+	var amb_h: Dictionary = amb_sys.trigger_next(0)
+	check(not bool(amb_h.get("is_enemy", true)) and not str(amb_h.get("text", "")).is_empty(), "Ambient dialogue emits spontaneous hero line")
+	var amb_v: Dictionary = amb_sys.trigger_next(1)
+	check(bool(amb_v.get("is_enemy", false)) and bool(amb_sys.get_hud_state().get("active", false)), "Ambient dialogue emits spontaneous villain/boss/gang line")
+	amb_sys.tick(3.8)
+	check(not amb_sys.is_enemy and amb_sys.history.size() >= 3, "Ambient dialogue auto-replies from hero after villain chatter")
 
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")
