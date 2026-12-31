@@ -8,7 +8,7 @@
 ---
 
 ## 1. Live Measured Repository Snapshot (Verified on Disk)
-- **GDScript files (`scripts/`):** `111` (including `scripts/ul_sports/` 9 scripts + `INTEGRATION_README.md`)
+- **GDScript files (`scripts/`):** `112` (including `scripts/ul_sports/` 9 scripts + `modular_mesh_builder_v.gd`)
 - **GLES3 Shaders (`scripts/*.gdshader`):** `15`
 - **Test Scenes (`tests/*.tscn`):** `78`
 - **Story Data (`story/`):** `14` JSON catalogs + `4` legacy TXT files
@@ -90,15 +90,19 @@
 | 21 | **Sports Stadium Pack v4 (Gulistan National Football + Mirpur Sher-e-Bangla Cricket, Broadcast Env ACES, Career & Tournaments, `spawn_player_cb`)** | **DONE** | `scripts/ul_sports/*`, `scripts/world.gd`, `scripts/stadium_sports_t.gd` |
 | 22 | **BUG-07 Exit ObjectDB Leak Fix** | **DONE** | `scripts/sfx.gd` (`_exit_tree()` + stream nulling) |
 | 23 | **GitHub Auto-Sync** | **DONE** | `https://github.com/rakin2008/urban_legacy` (`main`) |
+| 24 | **Separate Skinned Garment Meshes (`BODY`/`PANTS`/`SHOES`) + `Head` `BoneAttachment3D` Cap/Glasses + Base-Body Clipping Guard (`cast.gdshader`) + `.glb` Drop-In (`assets/cast/modular/`)** | **DONE** | `scripts/modular_mesh_builder_v.gd`, `scripts/cast_rig.gd`, `scripts/cast.gdshader` (`9265a81`, `bc93408`) |
+| 25 | **BUG-05 Source Fix + ACES Sky/Lighting/Color Tuning + Wet Road Shader (No Volumetric Fog/SSR in `gl_compatibility`)** | **DONE (Source; GPU pending)** | `scripts/world.gd`, `scripts/graphics_env_v.gd`, `scripts/avenue.gdshader` (`2ac9fe9`) |
+| 26 | **Android APK Export Preset Cleanup (All `assets/**/*.json` manifests included, `app_icon_v2.png` launcher icon, `handoff/*` excluded)** | **DONE** | `export_presets.cfg` |
 
 ---
 
 ## 4. Honest List of Remaining / External Items (Nothing Hidden)
-1. **Phases Y & Z — Real Android ARM64 / Vivo Y17s Testing & APK Export (`BUG-09`):** Requires Android SDK/export templates and a physical Android phone to verify FPS (30+ target), RAM, thermal throttling, touch feel, signed APK install, real screenshots, and trailer.
-2. **High / Ultra GPU Visual Inspection (`BUG-05`):** Shader compilation and headless runtime pass cleanly, but real GPU visual inspection of High/Ultra preset lighting/shadows on device is pending.
-3. **33 Legacy Catalog V2 Cinematic Upgrades + `tea_drinking_action`:** Tracked in `story/cinematics_upgrade_manifest.json` (all 40 V1 clips work now; upgrading remaining 33 to multi-shot V2 requires external AI video-gen or Blender).
-4. **Optional Guide Book Video Slots (`assets/guide_videos/*.ogv`):** 71 plug-and-play slots defined in `story/guide_video_slots.json` (graceful fallback until optional clips are dropped in).
-5. **User Car Radio Audio (`assets/audio/radio/{deshi,bideshi,hindi}/`):** Drop-in folders ready for user's own authorized songs (zero copyrighted audio bundled).
+1. **Phases Y & Z — Real Android ARM64 / Vivo Y17s Testing & APK Export (`BUG-09`):** Requires Godot Android export templates + physical Android phone to verify FPS (30+ target), RAM, thermal throttling, touch feel, signed APK install, real screenshots, and trailer.
+2. **High / Ultra GPU Visual Inspection (`BUG-05`):** Fixed in source (`2ac9fe9`: clamped bloom/shadow blur, no volumetric fog/SSR in `gl_compatibility`); real Vivo Y17s GPU visual verification pending physical device.
+3. **Optional External `.glb` 3D Clothing / Graphics Polish:** Code supports drop-in `.glb` models under `assets/cast/modular/` (and procedural skinned meshes work out-of-the-box meanwhile).
+4. **33 Legacy Catalog V2 Cinematic Upgrades + `tea_drinking_action`:** Tracked in `story/cinematics_upgrade_manifest.json` (all 40 V1 clips work now; upgrading remaining 33 to multi-shot V2 requires external AI video-gen or Blender).
+5. **Optional Guide Book Video Slots (`assets/guide_videos/*.ogv`):** 71 plug-and-play slots defined in `story/guide_video_slots.json` (graceful fallback until optional clips are dropped in).
+6. **User Car Radio Audio (`assets/audio/radio/{deshi,bideshi,hindi}/`):** Drop-in folders ready for user's own authorized songs (zero copyrighted audio bundled).
 
 ---
 
