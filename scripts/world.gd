@@ -1534,6 +1534,7 @@ func _physics_process(dt:float):
 	if transport_bus_o!=null:transport_bus_o.tick(dt)
 	if car_radio_v!=null:car_radio_v.tick_vehicle(player.ride!=null)
 	if bounty_system_v!=null:bounty_system_v.tick(dt)
+	if arsenal_w!=null:arsenal_w.tick(dt)
 	if sector_banner_timer>0.0:sector_banner_timer=maxf(0.0,sector_banner_timer-dt)
 	if mode=="play" and hud!=null and hud.get("map_overlay_h")!=null:
 		var zinfo:Dictionary=hud.map_overlay_h.zone_at(Vector2(player.position.x,player.position.z))

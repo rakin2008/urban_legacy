@@ -607,9 +607,27 @@ func controls(driving:bool,edit:bool):
 		orb("jump",Vector2(W-91,H-207),44,"JUMP")
 		orb("low",Vector2(W-95,H-87),36,"DUCK",g.player.crouch)
 		orb("sprint",Vector2(W-302,H-75),39,"RUN",g.player.sprint)
-		# On-foot quick buttons: SCOPE and SKILL (BOOST is strictly driving-only for Rare+ cars/bikes)
+		# On-foot quick buttons: SCOPE, SKILL, and THROWABLES (Grenade / Flashbang / Smoke)
 		orb("scope_toggle_h",Vector2(W-302,H-296),33,"SCOPE",g.arsenal_w!=null and g.arsenal_w.scope_active,SEA)
 		orb("skill_quick_h",Vector2(W-402,H-188),33,"SKILL",false,SUN)
+		if g.get("arsenal_w")!=null:
+			var tid:String=g.arsenal_w.selected_throwable_id()
+			var tcnt:int=int(g.arsenal_w.throwable_count(tid))
+			var tlbl:String=("GREN" if tid=="grenade_arc" else ("FLASH" if tid=="flashbang_arc" else "SMOKE"))+"×"+str(tcnt)
+			orb("throw_use_h",Vector2(W-402,H-276),34,tlbl,tcnt>0,Color("f97316"))
+			orb("throw_cyc_h",Vector2(W-468,H-276),22,"↻",false,SEA)
+	if g.get("arsenal_w")!=null:
+		if float(g.arsenal_w.flash_stun_timer)>0.0:
+			var fa:float=clampf(float(g.arsenal_w.flash_stun_timer)/1.6,0.0,0.85)
+			rect(0,0,W,H,Color(1.0,1.0,0.96,fa))
+		if float(g.arsenal_w.smoke_cloud_timer)>0.0:
+			var sa:float=clampf(float(g.arsenal_w.smoke_cloud_timer)/6.0,0.12,0.42)
+			rect(0,0,W,H,Color(0.74,0.80,0.86,sa))
+			panel(C.x-105,H-128,210,30,Color("0f172ad9"),8,Color("94a3b8"))
+			txt("💨 SMOKE COVER  %.1fs"%float(g.arsenal_w.smoke_cloud_timer),C.x,H-109,12,Color("e2e8f0"),FONT,1)
+		if float(g.arsenal_w.grenade_blast_timer)>0.0:
+			var ga:float=clampf(float(g.arsenal_w.grenade_blast_timer)/0.55,0.0,1.0)
+			draw_arc(C,minf(W,H)*(0.52-ga*0.38),0,TAU,48,Color(1.0,0.62,0.15,ga),6.0,true)
 	if edit:
 		for key in button_places:
 			var bc:Vector2=button_places[key]
@@ -701,6 +719,8 @@ func command(k:String):
 	if k=="scope_zoom_h" and g.get("arsenal_w")!=null:g.arsenal_w.cycle_scope_zoom();return
 	if k=="scope_exit_h" and g.get("arsenal_w")!=null:g.arsenal_w.toggle_scope(false);return
 	if k=="scope_toggle_h" and g.get("arsenal_w")!=null:g.arsenal_w.toggle_scope(false);return
+	if k=="throw_use_h" and g.get("arsenal_w")!=null:g.arsenal_w.use_throwable(g.arsenal_w.selected_throwable_id());return
+	if k=="throw_cyc_h" and g.get("arsenal_w")!=null:g.arsenal_w.cycle_throwable();return
 	if k=="boost_h" and g.get("vehicle_rig_v")!=null:g.vehicle_rig_v.trigger_boost();return
 	if k=="radio_pwr_h" and g.get("car_radio_v")!=null:g.car_radio_v.toggle_power();return
 	if k=="radio_ch_h" and g.get("car_radio_v")!=null:g.car_radio_v.next_channel();return

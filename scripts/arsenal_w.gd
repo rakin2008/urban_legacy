@@ -57,12 +57,27 @@ const WEAPONS := [
 	{"id":"smoke_decoy","name":"Aero Smoke Decoy","cat":"TACTICAL","tier":"RARE","damage":0,"fire_rate":40,"range_m":38,"mag":3,"accuracy":85,"reload_s":1.0,"scope_zoom":1.0,"price_tk":280,"starter":true,"video_slot":"guide_weapon_flashbang_arc","desc_bn":"স্মোক কভার পড — কৌশলী পজিশন বদল ও নিরাপদ রিট্রিটের জন্য!"}
 ]
 
+const THROWABLE_ORDER := ["grenade_arc", "flashbang_arc", "smoke_decoy"]
 var world = null
 var services = null
 var scope_active := false
 var scope_zoom_level := 1.0
 var scope_preview_only := false
 var flash_stun_timer := 0.0
+var smoke_cloud_timer := 0.0
+var grenade_blast_timer := 0.0
+var selected_throwable_idx := 0
+
+func selected_throwable_id() -> String:
+	return THROWABLE_ORDER[posmod(selected_throwable_idx, THROWABLE_ORDER.size())]
+
+func cycle_throwable() -> String:
+	selected_throwable_idx = (selected_throwable_idx + 1) % THROWABLE_ORDER.size()
+	var tid := selected_throwable_id()
+	var wp := spec(tid)
+	if world != null and world.has_method("toast"):
+		world.toast("থ্রোয়েবল: %s (×%d)" % [str(wp.get("name", tid)), throwable_count(tid)])
+	return tid
 
 func bind(w, svc) -> void:
 	world = w
@@ -250,14 +265,37 @@ func use_throwable(item_id: String) -> Dictionary:
 	ammo[item_id] = cnt - 1
 	st["ammo"] = ammo
 	if ready(): services.set_flag(SAVE_KEY, st)
-	if item_id == "flashbang_arc": flash_stun_timer = 0.65
+	if item_id == "flashbang_arc":
+		flash_stun_timer = 1.6
+	elif item_id == "smoke_decoy":
+		smoke_cloud_timer = 6.0
+	elif item_id == "grenade_arc":
+		grenade_blast_timer = 0.55
 	if world != null:
 		if world.get("sound") != null:
 			world.sound.play("pulse" if item_id == "grenade_arc" else "camera_shutter")
+		var enc = world.get("encounter_w")
+		if enc != null and bool(enc.get("active")):
+			if item_id == "grenade_arc":
+				if enc.has_method("_damage_boss"):
+					enc._damage_boss(55.0, true, false)
+				enc.boss_stun_s = maxf(float(enc.boss_stun_s), 1.2)
+			elif item_id == "flashbang_arc":
+				enc.boss_stun_s = maxf(float(enc.boss_stun_s), 3.0)
+				enc.telegraph_active = false
+			elif item_id == "smoke_decoy":
+				enc.attack_tokens_held.clear()
 		if world.has_method("toast"):
-			world.toast(str(wp.name) + " deployed! (Arcade Pulse)")
+			var msg := "💥 Pulse Grenade! শকওয়েভ শিল্ড ড্যামেজ!" if item_id == "grenade_arc" else ("⚡ Flashbang! শত্রুরা ৩ সেকেন্ডের জন্য স্তব্ধ!" if item_id == "flashbang_arc" else "💨 Smoke Cover! শত্রুদের দৃষ্টি আড়াল হয়েছে!")
+			world.toast(msg)
 	return {"ok": true, "remaining": cnt - 1, "id": item_id}
 
 func tick(dt: float) -> void:
+	if not is_finite(dt) or dt <= 0.0:
+		return
 	if flash_stun_timer > 0.0:
 		flash_stun_timer = maxf(0.0, flash_stun_timer - dt)
+	if smoke_cloud_timer > 0.0:
+		smoke_cloud_timer = maxf(0.0, smoke_cloud_timer - dt)
+	if grenade_blast_timer > 0.0:
+		grenade_blast_timer = maxf(0.0, grenade_blast_timer - dt)
