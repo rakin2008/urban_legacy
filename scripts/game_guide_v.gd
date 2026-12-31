@@ -284,7 +284,7 @@ func _draw_red_spread(h, _g, lx: float, rx: float, y: float, w: float, ph: float
 	var badge_col := Color("0284c7") if str(c.get("id", "")) == "ULC_12" else (Color("b45309") if str(c.get("id", "")) == "ULC_17" else Color("b91c1c"))
 	_page_title(h, lx, y, w, str(c.get("name", "")))
 	h.panel(lx + w * 0.5 - 48, y + 32, 96, 96, Color("1e1114"), 8, badge_col)
-	h.portrait((idx + 5) % 12, Rect2(lx + w * 0.5 - 44, y + 36, 88, 88))
+	h.portrait(11 + clampi(int(str(c.id).trim_prefix("ULC_")),1,17), Rect2(lx + w * 0.5 - 44, y + 36, 88, 88))
 	h.panel(lx + w * 0.5 - 44, y + 104, 88, 20, Color(badge_col.r, badge_col.g, badge_col.b, 0.88), 3)
 	h.txt("BOSS " + str(c.get("id", "")).replace("ULC_", "#"), lx + w * 0.5, y + 115, 9, Color("ffffff"), h.FONT, 1)
 	h.txt("%s • %s" % [str(c.get("faction", "")).to_upper(), str(c.get("area", ""))], lx + w * 0.5, y + 144, 10, INK_ACCENT, h.FONT, 1, w)

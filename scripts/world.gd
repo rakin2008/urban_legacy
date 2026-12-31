@@ -153,7 +153,11 @@ func clear_contact():
 	save()
 func go_contact():
 	if not tracking():return
-	travel(social_target)
+	switch("play")
+	if not nearby_task():
+		hud.nav_h.set_waypoint(hud.coord(SPOTS[social_target]),DB.BN[social_target])
+		toast("GPS দেখে গন্তব্যে গিয়ে USE চাপো")
+		return
 	friend=call_task
 	arrange()
 	if social_task=="camera":open_camera(false)
@@ -168,6 +172,8 @@ var record_tick:=0.
 var frame_busy:=false
 var replay_id:=0
 var replay_frame:=0
+var dance_yaw:=0.
+var dance_origin:=Vector3.ZERO
 var camera_subject:Node3D
 var tea_origin:=Vector3.ZERO
 var stage:Node3D
@@ -217,7 +223,6 @@ func _ready():
 	tourism_p.bind(services11)
 	weather_recovery_q.bind(self,services11)
 	red_vs_blue_w.load_data()
-	red_vs_blue_w.bind(services11,economy_j)
 	campaign_w_manager.load_data()
 	campaign_w_manager.bind(services11,economy_j)
 	commerce_empire_m.bind(services11,economy_j,hr_payroll_m)
@@ -230,6 +235,7 @@ func _ready():
 	modular_rig_v.bind(self,services11,economy_j)
 	vehicle_rig_v.bind(self,services11,economy_j)
 	transport_bus_o.bind(self,services11)
+	transport_bus_o.setup_stops()
 	underground_market_x.bind(self,services11,economy_j,vehicle_rig_v)
 	device_media_v.bind(self,services11)
 	car_radio_v.bind(self,device_media_v)
@@ -256,8 +262,11 @@ func _ready():
 	wardrobes=pref("wardrobes",{})
 	choices=pref("choices9",{})
 	inventory=pref("inventory9",{})
+	# read_flag uses inventory, which is only available after restore.
+	red_vs_blue_w.bind(services11,economy_j)
 	services11.activate(player.identity)
 	call_task=int(pref("contact96",-1))
+	if call_task==player.identity:call_task=-1
 	if call_task>0 and call_task<12:
 		social_target=int(inventory.get("contact_place98",STOPS[call_task]))
 		social_task="camera" if call_task==4 else "delivery"
@@ -293,6 +302,7 @@ func _ready():
 	add_child(rail_crossing_view_o)
 	rail_crossing_view_o.setup(self)
 	encounter_w.bind(self,campaign_w_manager,services11)
+	encounter_w.encounter_ended.connect(_mission_result)
 	add_child(rvb_cast_view)
 	rvb_cast_view.setup(self)
 	add_child(empire_venues_view)
@@ -640,7 +650,9 @@ func begin(with_story:bool):
 	if story and phase==2:phase=0
 	if story and phase==1:set_player_identity(episode.owner)
 	destination=episode.start if phase==0 else episode.dest
-	if physical_travel_only and hud!=null and hud.get("nav_h")!=null and destination>=0 and destination<SPOTS.size():
+	if not queued_mission.is_empty() or not story:
+		transition(-2)
+	elif physical_travel_only and hud!=null and hud.get("nav_h")!=null and destination>=0 and destination<SPOTS.size():
 		hud.nav_h.set_waypoint(Vector2(SPOTS[destination].x,SPOTS[destination].z),StoryManager.PLACES[destination])
 		transition(-2)
 	else:
@@ -660,6 +672,11 @@ func complete_load():
 		if mode=="cinema98":return
 	else:
 		travel(landing)
+		if not queued_mission.is_empty():
+			var request:=queued_mission
+			queued_mission={}
+			launch_campaign(str(request.id),bool(request.side),false)
+			return
 		if story:toast("হলুদ চিহ্নের কাছে যাও  •  ম্যাপে GOAL চাপলেও পৌঁছাবে")
 		else:toast("ম্যাপ থেকে ঘুরে দেখো • FLEET থেকে গাড়ি বেছে নাও")
 	switch("play")
@@ -792,7 +809,7 @@ func travel_or_waypoint(i:int)->bool:
 	# instead of teleporting; legacy callers/tests calling travel(i) remain unaffected.
 	if physical_travel_only and i>=0 and i<SPOTS.size():
 		if hud!=null and hud.get("nav_h")!=null:
-			hud.nav_h.set_target(SPOTS[i],DB.PLACES[i])
+			hud.nav_h.set_waypoint(Vector2(SPOTS[i].x,SPOTS[i].z),DB.PLACES[i])
 			toast("GPS সেট করা হয়েছে: "+DB.PLACES[i])
 		return false
 	travel(i)
@@ -917,6 +934,7 @@ func board_parked(car):
 	hud.reset_touches()
 
 func can_talk()->bool:
+	if transport_bus_o.at_stop():return true
 	if not physical_access().is_empty():return true
 	if not shop200.nearby(self).is_empty():return true
 	if player.ride or phase==2:return false
@@ -924,6 +942,9 @@ func can_talk()->bool:
 	return traffic.residents.near()!="" or cases.near() or player.hero.seated or nearby_task() or life.bench(false) or (story and gap()<3.65) or closest()!=-1
 
 func action_label()->String:
+	if transport_bus_o.at_stop():return "BUS"
+	if hud.side_near():return "SIDE"
+	if local98.can_meet():return "TALK"
 	if player.ride:return "EXIT"
 	var access:=physical_access()
 	match access.get("kind",""):
@@ -1000,6 +1021,16 @@ func get_in():
 
 func interact():
 	if mode!="play" or campus.travelling:return
+	if transport_bus_o.at_stop():
+		transport_bus_o.open_menu("play",transport_bus_o.nearest_name)
+		return
+	if hud.side_near():
+		hud.start_marked_side()
+		return
+	if local98.can_meet():
+		hud.contact=local98.previous
+		switch("meet_friend")
+		return
 	if indoor==shop200.ROOM_ID:
 		shop200.interact();return
 	if player.ride:
@@ -1463,11 +1494,13 @@ func _physics_process(dt:float):
 		player.hero.pose(dt,0)
 		return
 	if mode=="camera":
-		player.hero.pose(dt,0)
+		if camera_subject!=player.hero:player.hero.pose(dt,0)
 		if camera_subject:
+			var beat:=elapsed*TAU
+			camera_subject.position=dance_origin+Basis(Vector3.UP,player.yaw).x*(.37*sin(beat))+Vector3.UP*.075*absf(sin(beat*2.))
+			camera_subject.rotation.y=player.yaw+PI+.42*sin(beat+.4)
+			camera_subject.dance_beat=beat
 			camera_subject.pose(dt,0)
-			camera_subject.arms[0].rotation.x=1.36+.59*sin(elapsed*2.3)
-			camera_subject.rotation.y=player.yaw+PI+.15*sin(elapsed*1.6)
 		if camera_recording:
 			record_tick+=dt
 			if record_tick>=.18 and record_frames.size()<70 and not frame_busy:
@@ -1488,16 +1521,31 @@ func _physics_process(dt:float):
 		player.hero.pose(dt,0)
 		return
 	if mode!="play":return
+	if not transport_bus_o.riding_bus.is_empty():
+		life.advance(dt*.009)
+		hint_left-=dt
+		lighting_tick+=dt
+		if lighting_tick>.28:
+			lighting_tick=0.0
+			lighting()
+		transport_bus_o.tick(dt)
+		city.stream(player.position)
+		traffic.step(dt,player.position,vehicles)
+		return
+	transport_bus_o.tick(dt)
+	if not transport_bus_o.riding_bus.is_empty():return
 	if campus.travelling:
 		campus.tick(dt)
 		return
 	campus.activity_ai.background_tick(self,dt)
 	campus.tick_routine(dt)
-	if not local98.danger() and not cases.active() and not story and not jobs.active() and social_task=="" and indoor<0 and not player.ride:
+	if transport_bus_o.waiting.is_empty() and not local98.danger() and not cases.active() and not story and not jobs.active() and social_task=="" and indoor<0 and not player.ride:
 		event_timer-=dt
 		if event_timer<=0.0 and caller<0:
 			var turns:int=inventory.get("incoming98",0)
-			caller=[4,2,9,6,1,11,3,5,8,7,10][turns%11]
+			var contacts:=[4,2,9,6,1,11,3,5,8,7,10]
+			contacts.erase(player.identity)
+			caller=contacts[posmod(turns,contacts.size())]
 			services11.store("incoming98",turns+1)
 			call_tick=0.
 			call_state="incoming"
@@ -1557,7 +1605,6 @@ func _physics_process(dt:float):
 	if civic_tv_v!=null:civic_tv_v.tick(dt,int(life.state.day))
 	if arsenal_w!=null:arsenal_w.tick(dt)
 	if vehicle_rig_v!=null:vehicle_rig_v.tick(dt)
-	if transport_bus_o!=null:transport_bus_o.tick(dt)
 	if car_radio_v!=null:car_radio_v.tick_vehicle(player.ride!=null)
 	if bounty_system_v!=null:bounty_system_v.tick(dt)
 	if ambient_dialogue_v!=null:ambient_dialogue_v.tick(dt)
@@ -1586,6 +1633,17 @@ func set_player_identity(id:int):
 	if player.identity==id:return
 	if id<0 or id>=12:return
 	character_f.abilities.active_id=-1
+	if caller==id:
+		sound.stop_ringtone()
+		caller=-1
+		call_state=""
+		call_tick=0.
+	if friend==id:friend=-1
+	if call_task==id:
+		call_task=-1
+		social_task=""
+		social_target=-1
+		services11.remove_key("contact_place98")
 	player.change_character(id)
 	services11.activate(id)
 	kit=int(wardrobes.get(id,0))
@@ -1704,15 +1762,15 @@ func end_call():
 	switch("play")
 	if joined:toast(CP.NAMES[friend]+" সঙ্গে আছে • গন্তব্যে যেতে GO চাপো")
 
-func open_camera(mission:bool=false):
-	camera_return="mission" if mission else "play"
+func open_camera(mission:bool=false,feed:bool=false):
+	camera_return="feed" if feed else ("mission" if mission else "play")
 	camera_progress=0.
 	camera_recording=false
 	record_frames.clear()
 	record_tick=0.
 	player.sprint=false
 	player.hero.phone_mode=1
-	if mission or (tracking() and social_task=="camera"):
+	if (feed and player.identity!=4) or mission or (tracking() and social_task=="camera"):
 		var sid:=4
 		if not friends.has(sid):
 			var subject:=Human.new()
@@ -1723,13 +1781,43 @@ func open_camera(mission:bool=false):
 		camera_subject=friends[sid]
 		camera_subject.visible=true
 		camera_subject.position=player.position-Basis(Vector3.UP,player.yaw).z*3.2
+		dance_origin=camera_subject.position
 		camera_subject.rotation.y=player.yaw+PI
 	else:camera_subject=null
 	switch("camera")
 	player.hero.phone_mode=1
+	if feed:
+		if player.identity==4:toggle_self_reel()
+		camera_recording=true
+	if camera_subject:
+		player.pitch=-.15
 	update_phone_camera()
 
+func toggle_self_reel():
+	if mode!="camera" or camera_recording or camera_return=="mission" or player.ride or player.identity!=4:return
+	if camera_subject==null:
+		camera_subject=player.hero
+		dance_origin=player.hero.position
+		dance_yaw=player.hero.rotation.y
+		player.hero.phone_mode=0
+		player.hero.visible=true
+	elif camera_subject==player.hero:
+		reset_self_reel()
+		player.hero.phone_mode=1
+	update_phone_camera()
+
+func reset_self_reel():
+	player.hero.position=dance_origin
+	player.hero.rotation.y=dance_yaw
+	player.hero.dance_beat=-1.
+	camera_subject=null
+
 func update_phone_camera():
+	if camera_subject==player.hero:
+		player.camera.position=player.position+Vector3.UP*1.32+Basis(Vector3.UP,player.yaw).z*3.2
+		player.camera.look_at(player.position+Vector3.UP*1.02)
+		player.camera.fov=52.
+		return
 	var base:Vector3=player.position+Vector3.UP*1.52
 	var basis:=Basis.from_euler(Vector3(player.pitch,player.yaw,0))
 	player.camera.position=base-basis.z*.25
@@ -1758,8 +1846,17 @@ func capture_photo():
 
 func finish_recording():
 	camera_recording=false
+	if camera_return=="feed" and record_frames.is_empty():
+		toast("একটু সময় নিয়ে রেকর্ড করো")
+		return
 	store_video()
 	var mission:=camera_return=="mission"
+	if camera_return=="feed":
+		camera_return="play"
+		close_camera()
+		plus.open("social")
+		plus.note="Clip saved • Tap Post to Feed"
+		return
 	close_camera()
 	if mission:switch("handoff")
 	elif nearby_task() and social_task=="camera" and camera_progress>=5.99:
@@ -1770,6 +1867,12 @@ func finish_recording():
 		save()
 
 func close_camera():
+	camera_recording=false
+	if camera_return=="feed":social_feed_v.cancel_recording()
+	if camera_subject==player.hero:reset_self_reel()
+	if camera_subject:
+		camera_subject.dance_beat=-1.
+		camera_subject.position=dance_origin
 	if camera_subject and not story and friend!=4:
 		camera_subject.queue_free()
 		friends.erase(4)
@@ -1902,11 +2005,45 @@ func trigger_storm_event()->bool:
 
 const _RVB_BOSS_MAP:={1:"boss_mahir",2:"boss_mahir",3:"boss_rifat",4:"boss_nabil",5:"boss_tanvir",6:"boss_nabil",7:"boss_sayem",8:"boss_nil"}
 
+var queued_mission:Dictionary={}
+var encounter_owner:Dictionary={}
+
+func launch_campaign(id:String,is_side:bool,from_title:bool)->void:
+	if encounter_w.active or not queued_mission.is_empty():
+		toast("Finish the current encounter first")
+		return
+	if from_title:
+		queued_mission={"id":id,"side":is_side}
+		begin(false)
+		return
+	var result:Dictionary=start_side_mission(id) if is_side else start_rvb_mission(id)
+	if not result.get("ok",false):
+		toast("Mission unavailable")
+		return
+	story=false
+	film.pending=false
+	if hud.nav_h!=null:hud.nav_h.clear_waypoint()
+	hud.lobby_ui_v.return_to_title=false
+	switch("play")
+	save()
+
+func _mission_result(result:Dictionary)->void:
+	if encounter_owner.is_empty():return
+	var owner_data:=encounter_owner
+	encounter_owner={}
+	if not result.get("victory",false):return
+	if owner_data.side:
+		red_vs_blue_w.complete_side_mission(str(owner_data.id))
+	elif red_vs_blue_w.active_mission_id==str(owner_data.id):
+		_record_rvb_clear(str(owner_data.id))
+		return
+	save()
+
 func start_rvb_mission(mission_id:String)->Dictionary:
 	if red_vs_blue_w==null:return {"ok":false,"reason":"missing_rvb"}
-	var res:Dictionary=red_vs_blue_w.start_mission(mission_id)
-	if not bool(res.get("ok",false)):return res
-	var m:Dictionary=res.get("mission",{})
+	if encounter_w.active:return {"ok":false,"reason":"busy"}
+	var m:Dictionary=red_vs_blue_w.get_mission(mission_id)
+	if m.is_empty() or red_vs_blue_w.cleared_missions.get(mission_id,false):return {"ok":false,"reason":"unavailable"}
 	var ch:int=clampi(int(m.get("chapter",1)),1,8)
 	var waves_n:int=clampi(int(m.get("enemy_waves",2)),1,6)
 	var wave_defs:Array=[]
@@ -1915,6 +2052,9 @@ func start_rvb_mission(mission_id:String)->Dictionary:
 	var boss_key:String=str(_RVB_BOSS_MAP.get(ch,"boss_mahir"))
 	var party:Array=m.get("support",[]).slice(0,3)
 	var enc_ok:bool=encounter_w.start_encounter(boss_key,party,player.position,wave_defs)
+	if not enc_ok:return {"ok":false,"reason":"encounter_failed"}
+	red_vs_blue_w.start_mission(mission_id)
+	encounter_owner={"id":mission_id,"side":false}
 	var boss_ulc:String=["ULC_01","ULC_02","ULC_03","ULC_05","ULC_06","ULC_08","ULC_13","ULC_09"][clampi(ch-1,0,7)]
 	if film!=null:
 		film.play_mission_clip(mission_id,str(m.get("title_bn",mission_id)),"mission")
@@ -1926,11 +2066,14 @@ func start_rvb_mission(mission_id:String)->Dictionary:
 
 func start_side_mission(side_id:String)->Dictionary:
 	if red_vs_blue_w==null:return {"ok":false,"reason":"missing_rvb"}
+	if encounter_w.active:return {"ok":false,"reason":"busy"}
 	for sm in red_vs_blue_w.side_missions():
 		if str(sm.get("id",""))==side_id:
 			var ch:int=clampi(int(sm.get("original_chapter",1)),1,6)
 			var boss_key:String=str(_RVB_BOSS_MAP.get(ch,"boss_mahir"))
 			var enc_ok:bool=encounter_w.start_encounter(boss_key,sm.get("support",[]).slice(0,3),player.position,[["rival_striker","echo_support"]])
+			if not enc_ok:return {"ok":false,"reason":"encounter_failed"}
+			encounter_owner={"id":side_id,"side":true}
 			if film!=null:
 				film.play_mission_clip(side_id,str(sm.get("title_bn",side_id)),"side")
 			toast("সাইড মিশন: "+str(sm.get("title_bn",side_id)))
@@ -1942,8 +2085,17 @@ func complete_active_rvb_mission()->Dictionary:
 	var mid:String=str(red_vs_blue_w.active_mission_id)
 	if mid.is_empty():return {"ok":false,"reason":"no_active_mission"}
 	if encounter_w!=null and encounter_w.active:
+		if encounter_owner.get("id","")!=mid or encounter_owner.get("side",false):
+			return {"ok":false,"reason":"different_encounter"}
+		encounter_owner={}
 		encounter_w.end_encounter(true)
+	else:
+		return {"ok":false,"reason":"no_live_encounter"}
+	return _record_rvb_clear(mid)
+
+func _record_rvb_clear(mid:String)->Dictionary:
 	var res:Dictionary=red_vs_blue_w.complete_mission(mid)
+	save()
 	if bool(res.get("ok",false)):
 		if film!=null and mid.ends_with("_12") and mid.begins_with("rvb"):
 			var ch_tag:String="rvb_ch"+mid.substr(3,2)+"_outro"
@@ -2105,7 +2257,8 @@ func capture_video_frame():
 	var image:=vp.get_texture().get_image()
 	if is_instance_valid(hud):hud.visible=true
 	if camera_recording and image and not image.is_empty():
-		image.resize(320,180,Image.INTERPOLATE_BILINEAR)
+		var new_height:=maxi(1,roundi(320.*image.get_height()/image.get_width()))
+		image.resize(320,new_height,Image.INTERPOLATE_BILINEAR)
 		record_frames.append(image)
 	frame_busy=false
 

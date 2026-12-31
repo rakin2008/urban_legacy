@@ -60,6 +60,8 @@ func load_state() -> void:
 		if sclr is Dictionary:
 			cleared_side_missions = sclr.duplicate(true)
 		active_mission_id = str(raw.get("active", ""))
+		if bool(cleared_missions.get(active_mission_id, false)) or (not campaign.is_empty() and get_mission(active_mission_id).is_empty()):
+			active_mission_id = ""
 
 func save_state() -> void:
 	if services == null:
@@ -106,10 +108,26 @@ func get_mission(mission_id: String) -> Dictionary:
 				return m.duplicate(true)
 	return {}
 
+# Resume an unfinished selection, otherwise use the first gap in catalog order.
+func current_main_mission() -> Dictionary:
+	var first: Dictionary = {}
+	for chapter in campaign.get("chapters", []):
+		for m in chapter.get("missions", []):
+			var key := str(m.get("id", ""))
+			if key.is_empty() or bool(cleared_missions.get(key, false)):
+				continue
+			if key == active_mission_id:
+				return m.duplicate(true)
+			if first.is_empty():
+				first = m
+	return first.duplicate(true)
+
 func start_mission(mission_id: String) -> Dictionary:
 	var m := get_mission(mission_id)
 	if m.is_empty():
 		return {"ok": false, "reason": "not_found"}
+	if bool(cleared_missions.get(mission_id, false)):
+		return {"ok": false, "reason": "already_cleared"}
 	active_mission_id = mission_id
 	save_state()
 	return {"ok": true, "mission": m}
@@ -140,6 +158,16 @@ func complete_mission(mission_id: String) -> Dictionary:
 		"tk_awarded": paid_tk,
 		"lb_awarded": paid_lb,
 	}
+
+func side_point(sm:Dictionary)->Vector2:
+	# Shared entrances for the pier/island stages, including the off-map finale.
+	# The rail concourse sits apart from venue 20 at the same station.
+	match str(sm.get("venue_id","")):
+		"teknaf_pier":return Vector2(-2300,6900)
+		"saint_martin_island":return Vector2(-2460,7410)
+		"dhaka_central":return Vector2(-350,-250)
+	var pos:Array=sm["spawn_pos"]
+	return Vector2(pos[0],pos[2])
 
 func side_missions() -> Array:
 	return side_data.get("missions", []).duplicate(true)

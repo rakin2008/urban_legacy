@@ -170,6 +170,7 @@ func defend():
 		g.toast("ছিনতাইকারী পালিয়েছে")
 func tick(dt:float):
 	night(dt)
+	if g.mode=="meet_friend":return
 	if g.mode!="play":
 		greeting.visible=false
 		return
@@ -190,6 +191,7 @@ func tick(dt:float):
 	greeting.visible=false
 	if danger() or g.cases.active() or g.indoor>=0 or g.story or g.friend>=0 or g.tracking() or g.player.ride:return
 	for item in [[1,6],[4,4],[2,5],[9,3],[3,12],[10,23]]:
+		if item[0]==g.player.identity:continue
 		var pos:Vector3=g.SPOTS[item[1]]+Vector3(2.,0.,1.)
 		var delta:Vector3=g.player.position-pos
 		if delta.length()>29.:continue
@@ -208,6 +210,9 @@ func tick(dt:float):
 			greeting_cd=48.
 			goodbye=g.elapsed+2.4
 		return
+func can_meet()->bool:
+	return is_instance_valid(greeting) and greeting.visible and previous>=1 and previous!=g.player.identity and g.indoor<0 and not g.player.ride and not g.story and not g.jobs.active() and not g.tracking() and g.caller<0 and not danger() and not g.cases.active() and g.player.position.distance_to(greeting.position)<4.0
+
 func cup(parent,pos:Vector3,rad:float,ht:float,col:String):
 	var m:=CylinderMesh.new()
 	m.top_radius=rad

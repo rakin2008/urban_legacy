@@ -6,7 +6,7 @@ extends RefCounted
 ## player-owned MY HOME / MY BIZ badges, and live Sector/Town crossing banner helper.
 ## Preserves SPOT_CATEGORIES (0..27 = 28 landmarks) untouched.
 
-const MIN_ZOOM := 0.80
+const MIN_ZOOM := 0.20
 const MAX_ZOOM := 6.0
 
 # 15x15 km² Hierarchical Region Definitions (real names across 5 zoom tiers)
@@ -336,17 +336,15 @@ func draw_side_mission_badges(h, world, spots: Array, focus: Vector2, center: Ve
 	if world == null or world.get("red_vs_blue_w") == null:
 		return
 	var rvb = world.red_vs_blue_w
-	for i in spots.size():
-		var sms: Array = rvb.side_missions_at_venue(i)
-		if sms.is_empty(): continue
-		var pending := 0
-		for sm in sms:
-			if not bool(rvb.cleared_side_missions.get(str(sm.get("id", "")), false)):
-				pending += 1
-		if pending <= 0: continue
-		var p: Vector3 = spots[i]
-		var pt: Vector2 = center + (Vector2(p.x, p.z) - focus) * scale_factor + Vector2(12.0, -12.0)
-		if not area.has_point(pt): continue
+	var counts:Dictionary={}
+	for sm in rvb.side_missions():
+		if rvb.cleared_side_missions.get(str(sm.id),false):continue
+		var location:Vector2=rvb.side_point(sm)
+		counts[location]=int(counts.get(location,0))+1
+	for point in counts:
+		var pending:int=counts[point]
+		var pt:Vector2=center+(point-focus)*scale_factor+Vector2(12,-12)
+		if not area.grow(-8).has_point(pt):continue
 		h.draw_circle(pt, 7.5, Color("0a131c"))
 		h.draw_circle(pt, 6.0, Color("38bdf8"))
 		h.txt(str(pending), pt.x, pt.y, 9, Color("06131c"), h.FONT, 1)
@@ -413,31 +411,51 @@ func draw_bounty_icons(h, world, focus: Vector2, center: Vector2, scale_factor: 
 		h.panel(pt.x - 42.0, pt.y - 30.0, 84.0, 18.0, Color("1a0a0ae0"), 5, Color("ef4444"))
 		h.txt(lbl, pt.x, pt.y - 17.0, 10, Color("fde047"), h.FONT, 1, 78)
 
+# Clip before computing dashes. Both endpoints may be off screen.
+func clipped(a:Vector2,b:Vector2,bounds:Rect2)->PackedVector2Array:
+	var lo:=0.0
+	var hi:=1.0
+	var delta:=b-a
+	for axis in 2:
+		if is_zero_approx(delta[axis]):
+			if a[axis]<bounds.position[axis] or a[axis]>bounds.end[axis]:return []
+			continue
+		var t0:float=(bounds.position[axis]-a[axis])/delta[axis]
+		var t1:float=(bounds.end[axis]-a[axis])/delta[axis]
+		lo=maxf(lo,minf(t0,t1))
+		hi=minf(hi,maxf(t0,t1))
+		if hi<=lo:return []
+	return PackedVector2Array([a+lo*delta,a+hi*delta])
+
 func draw_transit_routes(h, focus: Vector2, center: Vector2, scale_factor: float, area: Rect2):
 	# 1. Urban Metro Rail Line (bright cyan solid double-track)
 	var mpts := PackedVector2Array()
 	for st in METRO_STATIONS:
 		mpts.append(center + (st.pos - focus) * scale_factor)
-	if mpts.size() > 1:
-		h.draw_polyline(mpts, Color("083344"), 6.2, true)
-		h.draw_polyline(mpts, Color("06b6d4"), 3.4, true)
+	for i in range(1,mpts.size()):
+		var line:=clipped(mpts[i-1],mpts[i],area.grow(-4))
+		if line.is_empty():continue
+		h.draw_polyline(line, Color("083344"), 6.2, true)
+		h.draw_polyline(line, Color("06b6d4"), 3.4, true)
 	for st in METRO_STATIONS:
 		var pt: Vector2 = center + (st.pos - focus) * scale_factor
-		if area.has_point(pt):
+		if area.grow(-9).has_point(pt):
 			h.draw_circle(pt, 7.5, Color("083344"))
 			h.draw_circle(pt, 5.5, Color("22d3ee"))
 			h.txt("M", pt.x, pt.y, 8, Color("083344"), h.FONT, 1)
-			if zoom_factor >= 0.90:
+			if area.grow_individual(-58,-26,-58,-10).has_point(pt) and zoom_factor >= 0.90:
 				h.txt(str(st.name), pt.x, pt.y - 12.0, 9, Color("a5f3fc"), h.FONT, 1, 110)
 	# 2. Tour Train Intercity Rail Line (amber/gold dashed railway)
 	var tpts := PackedVector2Array()
 	for st in TRAIN_STATIONS:
 		tpts.append(center + (st.pos - focus) * scale_factor)
 	if tpts.size() > 1:
-		h.draw_polyline(tpts, Color("451a03aa"), 5.0, true)
 		for i in tpts.size() - 1:
-			var a: Vector2 = tpts[i]
-			var b: Vector2 = tpts[i + 1]
+			var line:=clipped(tpts[i],tpts[i+1],area.grow(-4))
+			if line.is_empty():continue
+			h.draw_polyline(line,Color("451a03aa"),5.0,true)
+			var a:Vector2=line[0]
+			var b:Vector2=line[1]
 			var seg_len: float = a.distance_to(b)
 			if seg_len < 2.0: continue
 			var dir: Vector2 = (b - a) / seg_len
@@ -450,16 +468,16 @@ func draw_transit_routes(h, focus: Vector2, center: Vector2, scale_factor: float
 				d += 17.0
 	for st in TRAIN_STATIONS:
 		var pt: Vector2 = center + (st.pos - focus) * scale_factor
-		if area.has_point(pt):
+		if area.grow(-9).has_point(pt):
 			h.draw_circle(pt, 8.0, Color("451a03"))
 			h.draw_circle(pt, 5.8, Color("f59e0b"))
 			h.txt("T", pt.x, pt.y, 8, Color("1c1917"), h.FONT, 1)
-			if zoom_factor >= 0.85:
+			if area.grow_individual(-58,-26,-58,-10).has_point(pt) and zoom_factor >= 0.85:
 				h.txt(str(st.name), pt.x, pt.y + 14.0, 9, Color("fde68a"), h.FONT, 1, 115)
 	# 3. Rail Crossing markers (🚸)
 	for cp in RAIL_CROSSINGS:
 		var pt: Vector2 = center + (cp - focus) * scale_factor
-		if area.has_point(pt):
+		if area.grow(-9).has_point(pt):
 			h.draw_circle(pt, 6.2, Color("fbbf24"))
 			h.txt("X", pt.x, pt.y, 9, Color("0f172a"), h.FONT, 1)
 	# 4. Compact Transit & Boss Zone Legend (top-right of full map)

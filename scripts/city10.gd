@@ -232,10 +232,23 @@ func show_car():
 	cam.look_at(preview.position+Vector3.UP*.77)
 	angle=.61
 	car.rotation.y=angle
+func focus_campaign()->void:
+	var target:Dictionary=g.red_vs_blue_w.current_main_mission()
+	var chs:Array=g.red_vs_blue_w.chapters()
+	for ci in chs.size():
+		var ms:Array=chs[ci].get("missions",[])
+		for mi in ms.size():
+			if not target.is_empty() and ms[mi].id==target.id:
+				rvb_ch_idx=ci
+				rvb_m_idx=mi
+				return
+	note="All main missions complete" if not chs.is_empty() else "Campaign data unavailable"
+
 func open(p:String="home"):
 	stop_preview()
 	page=p
 	note=""
+	if p=="missions":focus_campaign()
 	if p=="hostel":refresh_hostel_due()
 	if p=="office":refresh_college_due()
 	g.switch("city10")
@@ -338,28 +351,19 @@ func command(k:String):
 					note=""
 		"rvb_start":
 			var chs:Array=g.red_vs_blue_w.chapters()
-			var started:=false
-			if not chs.is_empty():
-				var ms:Array=chs[rvb_ch_idx % chs.size()].get("missions",[])
-				if not ms.is_empty():
-					var m:Dictionary=ms[rvb_m_idx % ms.size()]
-					var sr:Dictionary=g.start_rvb_mission(str(m.id))
-					if bool(sr.get("ok",false)):
-						note="Started "+str(m.title_bn)
-						started=true
-			if not started:
-				var cur_m:Dictionary=g.red_vs_blue_w.current_main_mission() if g.red_vs_blue_w.has_method("current_main_mission") else {}
-				if not cur_m.is_empty():
-					var sr2:Dictionary=g.start_rvb_mission(str(cur_m.id))
-					if bool(sr2.get("ok",false)):
-						note="Started "+str(cur_m.get("title_bn",cur_m.id))
-						started=true
-			if started:
-				leave();return
-			note="আগে বর্তমান অধ্যায়ের মিশন শেষ করো!"
+			if chs.is_empty():return
+			var ms:Array=chs[rvb_ch_idx % chs.size()].get("missions",[])
+			if ms.is_empty():return
+			var mid:String=str(ms[rvb_m_idx % ms.size()].id)
+			if g.red_vs_blue_w.cleared_missions.get(mid,false):
+				note="Already finished. Next available mission selected."
+				focus_campaign()
+				return
+			g.launch_campaign(mid,false,g.hud.lobby_ui_v.return_to_title)
 		"rvb_complete":
 			var cr:Dictionary=g.complete_active_rvb_mission()
-			note=("Completed! +%d TK / +%d LB"%[int(cr.get("tk_awarded",0)),int(cr.get("lb_awarded",0))]) if bool(cr.get("ok",false)) else "No active mission"
+			note=("Completed! +%d TK / +%d LB"%[int(cr.get("tk_awarded",0)),int(cr.get("lb_awarded",0))]) if bool(cr.get("ok",false)) else "No active main encounter"
+			if cr.get("ok",false):focus_campaign()
 		"rvb_intro":
 			if g.film!=null and g.film.play_scenic_clip("rvb_opening_intro","Red vs Blue — Opening Intro"):
 				leave();return
@@ -377,9 +381,12 @@ func command(k:String):
 			var sm_all:Array=g.red_vs_blue_w.side_missions()
 			if not sm_all.is_empty():
 				var sm:Dictionary=sm_all[side_idx % sm_all.size()]
-				var sr:Dictionary=g.start_side_mission(str(sm.id))
-				if bool(sr.get("ok",false)):leave();return
-				note="Side mission unavailable."
+				if g.hud.lobby_ui_v.return_to_title:
+					note="Enter Free Roam to track a side mission"
+					return
+				if g.hud.mark_side(sm):
+					g.switch("play")
+					if g.hud.side_near():g.hud.start_marked_side()
 		"stu_esports_start":
 			var lg=g.esports_league
 			if lg.teams.is_empty():
@@ -408,23 +415,11 @@ func command(k:String):
 		"stu_runner_right":
 			g.arcade_runner.move_lane(1)
 			note="Runner lane: %d/3"%(g.arcade_runner.lane+1)
-		"stu_cricket":
-			if g.cricket_match.totals.is_empty() or g.cricket_match.finished:
-				g.cricket_match.start(2,0)
-				note="Cricket started! 2 overs per side."
-			else:
-				g.cricket_match.delivery(4,"legal")
-				note="FOUR! Score: %d/%d (%s)"%[int(g.cricket_match.totals[g.cricket_match.batting].runs),int(g.cricket_match.totals[g.cricket_match.batting].wickets),g.cricket_match.over_label(g.cricket_match.batting)]
-		"stu_football":
-			if g.football_match.phase in ["idle","finished"]:
-				g.football_match.start(60.0)
-				note="Football kickoff! 60s halves."
-			elif g.football_match.phase=="half_time":
-				g.football_match.resume_second_half()
-				note="Second half started!"
-			else:
-				g.football_match.goal(0,"ui_goal_%d"%Time.get_ticks_msec())
-				note="GOAL! Score %d – %d"%[int(g.football_match.score[0]),int(g.football_match.score[1])]
+		"stu_cricket","stu_football":
+			if g.hud.lobby_ui_v.return_to_title or g.story or g.player.ride or g.jobs.active() or g.cases.active() or g.encounter_w.active or g.tracking():
+				note="Open Sports on foot in Free Roam between missions"
+				return
+			g.launch("goal" if a=="stu_football" else "bat",true)
 		"st_switch":
 			stadium_idx=(stadium_idx+1)%2
 			support_side_idx=0
@@ -865,7 +860,11 @@ func command(k:String):
 			g.social_feed_v.start_framing(pr)
 			note="Sohan framing ready ("+pr+")."
 		"sohan_rec":
-			note="Recording Sohan video..." if g.social_feed_v.start_recording() else "Tap FRAME first."
+			if g.player.ride or g.story or g.tracking() or g.jobs.active() or g.encounter_w.active or g.hud.lobby_ui_v.return_to_title:
+				note="Record on foot between activities in Free Roam"
+			elif g.social_feed_v.start_recording():
+				g.open_camera(false,true)
+			else:note="Tap FRAME first."
 		"sohan_post":
 			var presets:Array=g.social_feed_v.ANIM_PRESETS
 			var pr:=str(presets[social_preset_idx % presets.size()])
@@ -1087,12 +1086,12 @@ func draw(h):
 			rows=[
 				["rvb_ch_next","Chapter %d/%d"%[rvb_ch_idx+1,maxi(1,chs.size())]],
 				["rvb_m_next","Next Mission (%d/%d)"%[rvb_m_idx+1,maxi(1,ms.size())]],
-				["rvb_start","START MAIN FIGHT"],
+				["rvb_start","CLEARED" if g.red_vs_blue_w.cleared_missions.get(str(m.get("id","")),false) else "START MAIN FIGHT"],
 				["rvb_complete","Complete Active Mission"],
 				["rvb_intro","Play Opening Intro"],
 				["rvb_m1_intro","Play Mission 1 Video"],
 				["side_next","Next Side (%d/%d)"%[side_idx+1,maxi(1,sm_all.size())]],
-				["side_start","Start Side Mission"],
+				["side_start","Side GPS / Start Nearby"],
 			]
 			h.txt("%s  •  %s"%[str(ch.get("title_bn","")),str(m.get("title_bn",""))],x,y+96,19,h.SUN,h.bn,1,780)
 			h.txt("TYPE: %s  •  WAVES %d  •  SIDE: %s"%[str(m.get("mission_type","")).replace("_"," ").to_upper(),int(m.get("enemy_waves",1)),str(sm.get("id",""))],x,y+130,17,h.SEA,h.FONT,1,780)
@@ -1107,11 +1106,10 @@ func draw(h):
 				["clubs","Clubs & National Career"],
 				["stu_esports_start","Esports League / Match"],
 				["stu_runner","Arcade Runner (Start)"],
-				["stu_cricket","Cricket (Start / Hit 4)"],
-				["stu_football","Football (Kick / Goal)"],
+				["stu_cricket","3D Cricket • Bat & Bowl"],
+				["stu_football","3D Football • Play"],
 			]
-			var cr_sc:String=("Cric: %d/%d (%s)"%[int(cr.totals[cr.batting].runs),int(cr.totals[cr.batting].wickets),cr.over_label(cr.batting)]) if cr.totals.size()==2 else "Cric: Idle"
-			h.txt("ESPORTS TEAMS: %d  •  %s  •  FB: %d-%d (%d')"%[lg.teams.size(),cr_sc,int(fb.score[0]),int(fb.score[1]),fb.displayed_minute()],x,y+96,18,h.SUN,h.FONT,1,780)
+			h.txt("ESPORTS TEAMS: %d  •  FOOTBALL 50s  •  CRICKET 1 OVER EACH"%lg.teams.size(),x,y+96,18,h.SUN,h.FONT,1,780)
 			h.txt("CRICKET OVR %d (%s)  •  FOOTBALL OVR %d (%s)"%[g.stadium_sports_t.overall_rating("cricket"),str(g.stadium_sports_t.career("cricket").tier),g.stadium_sports_t.overall_rating("football"),str(g.stadium_sports_t.career("football").tier)],x,y+130,17,h.SEA,h.FONT,1,780)
 			hint="SBNCS MIRPUR • GULISTAN NATIONAL STADIUM • RUNNER %d PTS"%rn.points
 		"stadiums":
@@ -1544,8 +1542,9 @@ func draw(h):
 		"ward":
 			hint="4 HOURS   /   REDUCED FEE IF NEEDED"
 			rows=[["care","Treatment   35"]]
+	var row_step:=minf(69.,(268. if page=="social" else 331.)/maxi(1,ceili(rows.size()*.5)))
 	for j in rows.size():
-		h.btn("u_"+rows[j][0],rows[j][1],x-396+402*(j%2),y-129+69*floori(j*.5),388,58,j==0,23)
+		h.btn("u_"+rows[j][0],rows[j][1],x-396+402*(j%2),y-129+row_step*floori(j*.5),388,row_step-7,j==0,21)
 	h.txt(note if note else hint,x,y+232,20,h.SUN,h.bn if note else h.FONT,1,796)
 var barriers:=[]
 func roadworks():

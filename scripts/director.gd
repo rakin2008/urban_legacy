@@ -178,7 +178,12 @@ func _play_verified_ogv(key:String, path:String, subtitle:String="", node_name:S
 	video.show_behind_parent=true
 	video.volume_db=(-80.0 if video_muted else 0.0)
 	g.hud.add_child(video)
-	video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if key.begins_with("fsocial:"):
+		video.show_behind_parent=false
+		video.hide()
+		video.finished.connect(stop_video)
+	else:
+		video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	video.play()
 	video_key=key
 	if not subtitle.is_empty() and g!=null:g.toast(subtitle)

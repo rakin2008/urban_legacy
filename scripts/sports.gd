@@ -36,7 +36,29 @@ var note:=""
 var goal_delay:=0.
 var cooldown:=0.
 
+var action_delay:=0.
+var burst:=0.
+var alternative:=false
+
+func skill_move():
+	if hud.timed_out or goal_delay>0 or action_delay>0:return
+	if owned:
+		burst=.65
+		action_delay=2.4
+		note="SPRINT"
+	else:
+		action_delay=.85
+		if player_pos.distance_to(ball)<.10:
+			owned=true
+			cooldown=.45
+			ball_v=Vector2.ZERO
+			note="TACKLE WON"
+		else:note="TOO FAR"
+
 func start(h):
+	burst=0.
+	action_delay=0.
+	alternative=false
 	hud=h
 	cast_age=0.
 	catch_name=""
@@ -75,8 +97,10 @@ func tick(dt:float,kind:String):
 			goal_delay-=dt
 			return
 		clock=maxf(0,clock-dt)
+		action_delay=maxf(0.,action_delay-dt)
+		burst=maxf(0.,burst-dt)
 		var input:Vector2=hud.axis()
-		player_pos=(player_pos+Vector2(input.x*.26,input.y*.43)*dt).clamp(Vector2(.04,.09),Vector2(.96,.91))
+		player_pos=(player_pos+Vector2(input.x*.26,input.y*.43)*dt*(1.65 if burst>0. else 1.)).clamp(Vector2(.04,.09),Vector2(.96,.91))
 		if owned or note!="PASS":mate=mate.move_toward(Vector2(clampf(player_pos.x+.13,.1,.86),clampf(player_pos.y-.28,.13,.87)),dt*.16)
 		if owned or note!="PASS":wing=wing.move_toward(Vector2(clampf(player_pos.x+.18,.1,.89),clampf(player_pos.y+.27,.16,.86)),dt*.18)
 		marker98=marker98.move_toward(Vector2(maxf(.56,ball.x+.04),clampf(ball.y,.14,.86)),dt*.115)
@@ -191,18 +215,21 @@ func cricket_hit():
 		var accuracy:=absf(delivery-.85)
 		var gap:=minf(absf(aim-.28),absf(aim-.75))
 		var gain:int=0
-		if accuracy<(.108 if hud.g.inventory.has("bat") else .08):gain=6 if gap>.13 else 2
+		if alternative:
+			if accuracy<.22:gain=2 if gap>.12 else 1
+			elif accuracy>.34:wickets+=1
+		elif accuracy<(.108 if hud.g.inventory.has("bat") else .08):gain=6 if gap>.13 else 2
 		elif accuracy<.18:gain=4 if gap>.09 else 1
 		elif accuracy<.29:gain=1
 		else:wickets+=1
 		last_hit=gain
 		flight97=gain
 		runs+=gain
-		note=("+%d RUNS"%gain) if gain>0 else "WICKET"
+		note=("+%d RUNS"%gain) if gain>0 else ("DOT BALL" if alternative and accuracy<=.34 else "WICKET")
 	else:
 		var accuracy:=absf(delivery-.76)
 		var wicket:float=[.5,.4,.61,.46,.53,.38][balls%6]
-		if accuracy<.11 and absf(aim-wicket)<.14:
+		if accuracy<(.16 if alternative else .11) and absf(aim-wicket)<(.08 if alternative else .14):
 			opponent+=1
 			note="WICKET • WELL BOWLED"
 		else:note="BATTER SCORES"
@@ -218,6 +245,7 @@ func end_ball():
 			note="NEED 8 RUNS • TRY AGAIN"
 			return
 		phase=1
+		alternative=false
 		balls=0
 		note="NOW BOWL • TAKE TWO WICKETS"
 	elif phase==1:
@@ -238,6 +266,7 @@ func draw(kind:String):
 		h.txt("FOOTBALL   %d : %d  •  %02ds"%[goals,opponent,ceili(clock)],h.C.x,53,36,h.SUN,h.ITALIC,1)
 		h.txt(("AIM   /   TOP" if shot_to<.5 else "AIM   /   BOTTOM") if owned else note,h.C.x,111,21,h.PAPER,h.FONT,1)
 		h.txt("PASS   /   "+("LOWER WING" if hud.axis().y>.12 else "UPPER WING"),h.C.x,h.H-35,18,h.SEA,h.FONT,1)
+		h.btn("sport_move",("SPRINT" if owned else "TACKLE") if action_delay<=0 else "%.1fs"%action_delay,h.W-318,h.H-118,132,54,action_delay<=0,19)
 		h.orb("pass_ball",Vector2(h.W-108,h.H-202),47,"PASS")
 		h.orb("shoot_ball",Vector2(h.W-108,h.H-91),52,"SHOOT",false,h.SUN)
 		var base:Vector2=h.place("stick",Vector2(100,h.H-105),67)
@@ -263,6 +292,7 @@ func draw(kind:String):
 		if phase==1:
 			var lane:float=[.5,.4,.61,.46,.53,.38][balls%6]
 			h.draw_arc(Vector2(x+w*(.08+.84*lane),y+ht*.83+4),18,0,TAU,24,Color("facc15"),3.5)
+		h.btn("sport_style",("GROUND" if alternative else "LOFT") if phase==0 else ("YORKER" if alternative else "PACE"),h.W-322,h.H-159,132,52,alternative,18)
 		h.orb("bat_hit",Vector2(h.W-110,h.H-133),52,"BAT" if phase==0 else "BOWL",false,h.SUN)
 		var base:Vector2=h.place("stick",Vector2(100,h.H-105),66)
 		h.draw_circle(base,66,h.SHADE)

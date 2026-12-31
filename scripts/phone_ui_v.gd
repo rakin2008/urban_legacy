@@ -15,10 +15,11 @@ const STORE_PER_PAGE := 5
 const DOWNLOAD_DURATION := 0.95
 
 # Pre-installed core apps so legacy flows and core utilities work immediately.
-const DEFAULT_INSTALLED := ["fb", "ig", "contacts", "camera", "gallery", "store", "settings", "map", "events_app", "jobs_app", "travel_app", "cases_app", "skills_app"]
+const DEFAULT_INSTALLED := ["bus_app", "fb", "ig", "contacts", "camera", "gallery", "store", "settings", "map", "events_app", "jobs_app", "travel_app", "cases_app", "skills_app"]
 
 # 32 total apps organized across 4 clean 3x3 pages.
 const APPS := [
+	{"id":"bus_app","name":"Bus","glyph":"B","cat":"CITY","mb":0,"bg":Color("057888"),"fg":Color("ffffff"),"core":true,"cmd":"bus_open"},
 	# --- Page 1: Social, Finance & Core (mirrors reference phone layout) ---
 	{"id": "fb",        "name": "Facebook",  "glyph": "f",  "cat": "SOCIAL",    "mb": 42, "bg": Color("1877f2"), "fg": Color("ffffff"), "core": false, "cmd": "fb"},
 	{"id": "ig",        "name": "Instagram", "glyph": "◎",  "cat": "SOCIAL",    "mb": 48, "bg": Color("d62976"), "fg": Color("ffffff"), "core": false, "cmd": "ig"},

@@ -39,6 +39,7 @@ const PROFILE_BANNERS := [
 const NAME_PRESETS := ["RAN", "MIRPUR KING", "DHAKA BOSS", "LEGACY PRO", "SHADOW BD", "HYPER X", "TIGER 01", "RED SLAYER"]
 
 var bg_mode := "3d"
+var name_edit:LineEdit
 var drawer := "" # "", "dress", "inventory", "weapons", "vehicles", "replay", "guide", "profile"
 var dress_page := 0
 var weapon_page := 0
@@ -231,7 +232,7 @@ func draw_title(h):
 	var g = h.g
 	var t: float = h.ui_t
 	var W: float = h.W; var H: float = h.H
-	var resume: bool = g.index > 0 or g.phase > 0 or not g.cleared.is_empty()
+	var resume: bool = not g.red_vs_blue_w.active_mission_id.is_empty() or not g.red_vs_blue_w.cleared_missions.is_empty()
 	ensure_video_caps(h)
 
 	if bg_mode == "video" and has_lobby_ogv:
@@ -261,7 +262,7 @@ func draw_title(h):
 	var disp_name: String = str(prof.get("name", ""))
 	if disp_name.is_empty(): disp_name = g.CP.NAMES[pid]
 	var av_idx: int = int(prof.get("avatar", -1))
-	var face_i: int = pid if av_idx < 0 else (av_idx % 12)
+	var face_i: int = pid if av_idx < 0 else clampi(av_idx,0,28)
 	var ban_i: int = clampi(int(prof.get("banner", 0)), 0, PROFILE_BANNERS.size() - 1)
 	var ban: Dictionary = PROFILE_BANNERS[ban_i]
 	var lv: int = int(g.character_f.skills.level(pid)) if (g.character_f != null and g.character_f.skills != null) else 1
@@ -271,7 +272,7 @@ func draw_title(h):
 	if av_idx >= 12:
 		h.panel(264, 48, 42, 12, Color("b91c1ce6"), 2)
 		h.txt("BOSS", 285, 55, 8, Color("ffffff"), h.FONT, 1)
-	h.txt("%s  •  LV %d  ✎" % [disp_name, lv], 314, 30, 15, h.PAPER, h.FONT, 0, 220)
+	h.txt("%s  •  LV %d  ✎" % [disp_name, lv], 314, 30, 15, h.PAPER, h.bn, 0, 220)
 	h.txt("৳ %d TK   •   ♛ %d LB" % [int(g.coins), lb_bal], 314, 50, 13, h.SUN, h.FONT, 0, 220)
 	h.pieces["lobby_profile"] = Rect2(256, 12, 286, 54)
 
@@ -451,6 +452,7 @@ func _draw_profile_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 	var cur_name: String = str(prof.get("name", ""))
 	if cur_name.is_empty(): cur_name = g.CP.NAMES[pid]
 	var av: int = int(prof.get("avatar", pid))
+	if av<0:av=pid
 	var ban_i: int = clampi(int(prof.get("banner", 0)), 0, PROFILE_BANNERS.size() - 1)
 	var ban: Dictionary = PROFILE_BANNERS[ban_i]
 	var renames: int = int(prof.get("renames", 0))
@@ -459,25 +461,23 @@ func _draw_profile_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 	h.txt("PLAYER PROFILE  /  DP, BANNER & NAME", dx + 18, dy + 26, 17, h.SUN, h.ITALIC)
 	# Live Profile Banner Preview
 	h.panel(dx + 18, dy + 46, dw - 36, 74, ban.bg, 10, ban.edge)
-	h.portrait(posmod(av, 12), Rect2(dx + 28, dy + 54, 58, 58))
+	h.portrait(pid if av < 0 else av, Rect2(dx + 28, dy + 54, 58, 58))
 	if av >= 12:
 		h.panel(dx + 28, dy + 96, 58, 16, Color("b91c1ce6"), 3)
 		h.txt("BOSS #%02d" % (av - 11), dx + 57, dy + 105, 9, Color("ffffff"), h.FONT, 1)
-	h.txt(cur_name, dx + 98, dy + 72, 20, h.PAPER, h.ITALIC)
+	h.txt(cur_name, dx + 98, dy + 72, 20, h.PAPER, h.bn, 0, dw-124)
 	h.txt("BANNER: %s  •  %s" % [str(ban.name), fee_txt], dx + 98, dy + 98, 11, h.SUN, h.FONT)
 
-	# Name Presets (1st free, then 50 LB)
-	h.txt("CHANGE NAME (%s)" % fee_txt, dx + 18, dy + 140, 12, h.SEA, h.FONT)
-	var nw := (dw - 54.0) / 4.0
-	for i in NAME_PRESETS.size():
-		var col := i % 4
-		var row := int(i / 4)
-		var nm: String = NAME_PRESETS[i]
-		h.btn("lobby_prof_name_" + str(i), nm, dx + 18.0 + float(col) * (nw + 6.0), dy + 154.0 + float(row) * 38.0, nw, 32, nm == cur_name, 10)
+	h.txt("CHANGE NAME  •  "+fee_txt,dx+18,dy+140,12,h.SEA,h.FONT)
+	if is_instance_valid(name_edit):
+		name_edit.position=Vector2(dx+18,dy+159)
+		name_edit.size=Vector2(dw-170,48)
+	h.btn("lobby_prof_save","SAVE NAME",dx+dw-142,dy+159,124,48,true,16)
 
+	if av>=12:h.btn("lobby_prof_photo","CHOOSE LOCAL PHOTO  •  ULC_%02d"%(av-11),dx+18,dy+211,dw-36,26,false,13)
 	# Avatar / DP Selector (29 total: 12 Blue Heroes + 17 Red Villains/Bosses/Gangs)
 	h.txt("AVATAR / DP  (12 HEROES + 17 VILLAINS/BOSSES = 29)", dx + 18, dy + 246, 12, h.SEA, h.FONT)
-	var av_lbl: String = ("HERO: " + str(g.CP.NAMES[av])) if av < 12 else ("VILLAIN/BOSS #%02d (ULC_%02d)" % [av - 11, av - 11])
+	var av_lbl: String = ("HERO: " + str(g.CP.NAMES[pid if av<0 else av])) if av < 12 else ("VILLAIN/BOSS #%02d (ULC_%02d)" % [av - 11, av - 11])
 	h.btn("lobby_prof_av_prev", "‹ PREV DP", dx + 18, dy + 262, 116, 38, false, 12)
 	h.panel(dx + 142, dy + 262, dw - 284, 38, Color("0d1c28"), 8, Color("38bdf866"))
 	h.txt("%d / 29  •  %s" % [posmod(av, 29) + 1, av_lbl], dx + dw * 0.5, dy + 282, 12, h.PAPER, h.FONT, 1)
@@ -875,10 +875,22 @@ func handle_command(h, k: String) -> bool:
 	if k == "lobby_prev_rot_r": preview_yaw += 0.65; return true
 	if k == "lobby_profile":
 		drawer = "" if drawer == "profile" else "profile"
+		if drawer=="profile":
+			if not is_instance_valid(name_edit):
+				name_edit=LineEdit.new()
+				name_edit.max_length=20
+				name_edit.placeholder_text="Type your name"
+				name_edit.virtual_keyboard_enabled=true
+				name_edit.add_theme_font_override("font",h.bn)
+				name_edit.add_theme_font_size_override("font_size",20)
+				h.add_child(name_edit)
+			name_edit.text=str(_profile_data(g).get("name",""))
+			name_edit.show()
 		return true
 	if k == "lobby_prof_av_prev" or k == "lobby_prof_av_next":
 		var prof := _profile_data(g)
 		var cur_av: int = int(prof.get("avatar", clampi(int(g.player.identity), 0, 11)))
+		if cur_av<0:cur_av=int(g.player.identity)
 		prof["avatar"] = posmod(cur_av + (1 if k == "lobby_prof_av_next" else -1), 29)
 		_save_profile(g, prof)
 		return true
@@ -888,19 +900,22 @@ func handle_command(h, k: String) -> bool:
 		prof["banner"] = clampi(bi, 0, PROFILE_BANNERS.size() - 1)
 		_save_profile(g, prof)
 		return true
-	if k.begins_with("lobby_prof_name_"):
-		var ni := int(k.substr(16))
-		if ni >= 0 and ni < NAME_PRESETS.size():
-			var prof := _profile_data(g)
-			var renames := int(prof.get("renames", 0))
-			if renames > 0 and g.get("economy_j") != null:
-				if not g.economy_j.spend_lb(50, "profile_rename"):
-					g.toast("নাম বদলাতে ৫০ LB লাগবে!")
-					return true
-			prof["name"] = NAME_PRESETS[ni]
-			prof["renames"] = renames + 1
-			_save_profile(g, prof)
-			g.toast("প্রোফাইল নাম আপডেট হয়েছে: " + NAME_PRESETS[ni])
+	if k=="lobby_prof_photo":
+		h.choose_cast_photo(int(_profile_data(g).get("avatar",-1)))
+		return true
+	if k=="lobby_prof_save" and is_instance_valid(name_edit):
+		var proposed:=name_edit.text.strip_edges()
+		var prof:=_profile_data(g)
+		name_edit.release_focus()
+		if proposed.is_empty() or proposed==str(prof.get("name","")):return true
+		var renames:=int(prof.get("renames",0))
+		if renames>0 and (g.economy_j==null or not g.economy_j.spend_lb(50,"profile_rename")):
+			g.toast("নাম বদলাতে ৫০ LB লাগবে!")
+			return true
+		prof["name"]=proposed
+		prof["renames"]=renames+1
+		_save_profile(g,prof)
+		g.toast("নাম সেভ হয়েছে")
 		return true
 	if k in ["lobby_dress", "lobby_inv", "lobby_weapons", "lobby_vehicles", "lobby_replay", "lobby_guide"]:
 		var map := {"lobby_dress":"dress","lobby_inv":"inventory","lobby_weapons":"weapons","lobby_vehicles":"vehicles","lobby_replay":"replay","lobby_guide":"guide"}

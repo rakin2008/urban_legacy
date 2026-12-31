@@ -151,6 +151,7 @@ func badge(text:String):
 func change_kit(k:int):
 	rig.outfit(clampi(k,0,25))
 
+var dance_beat:=-1.0
 func pose(dt:float,speed:float,crouching:bool=false,air:bool=false,riding:bool=false):
 	interaction.tick(dt)
 	idle+=dt
@@ -286,6 +287,15 @@ func pose(dt:float,speed:float,crouching:bool=false,air:bool=false,riding:bool=f
 		calves[i].rotation.x=lerp_angle(calves[i].rotation.x,knee,minf(1,dt*19))
 		arms[i].rotation.x=lerp_angle(arms[i].rotation.x,arm,minf(1,dt*18))
 		hands[i].rotation.x=lerp_angle(hands[i].rotation.x,elbow,rate)
+	if dance_beat>=0.:
+		torso.rotation.z=.16*sin(dance_beat)
+		torso.rotation.y=.28*cos(dance_beat)
+		for side in 2:
+			var t:=dance_beat+PI*side
+			arms[side].rotation.x=1.1+.96*sin(t)
+			hands[side].rotation.x=.85+.55*cos(t*2.)
+			legs[side].rotation.x=.52*maxf(0.,sin(t))
+			calves[side].rotation.x=-.72*maxf(0.,sin(t))
 	rig.animate(self,dt,running,air,riding)
 
 func provide_phone():

@@ -48,6 +48,11 @@ func draw(h,c:Vector2,r:float):
 		if p.length()<r-7.:
 			h.draw_circle(c+p,5.5,Color("b47430"))
 			h.txt("S",c.x+p.x,c.y+p.y,10,h.PAPER,h.FONT,1)
+	for stop_pos in g.transport_bus_o.platforms.values():
+		var pin:=project(n.pos(stop_pos),world,yaw,r,meters)
+		if pin.length()<r-8.0:
+			h.draw_circle(c+pin,7.0,Color("057888"))
+			h.txt("B",c.x+pin.x,c.y+pin.y,11,h.PAPER,h.FONT,1)
 	for npc in g.traffic.people:
 		if not npc.visible:continue
 		var p:=project(n.pos(npc.position),world,yaw,r,meters)

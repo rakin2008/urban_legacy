@@ -107,8 +107,33 @@ func settings_h():
 func save_h(key:String,value:Variant):
 	g.services11.store("hud_h_"+key,value)
 	g.save()
+var marked_side:Dictionary={}
+func side_near()->bool:
+	return not marked_side.is_empty() and nav_h!=null and nav_h.waypoint==g.red_vs_blue_w.side_point(marked_side) and g.indoor<0 and not g.player.ride and not g.story and not g.jobs.active() and not g.tracking() and not g.encounter_w.active and coord(g.player.position).distance_to(g.red_vs_blue_w.side_point(marked_side))<=12.
+
+func start_marked_side():
+	if not side_near():return
+	var id:=str(marked_side.id)
+	g.launch_campaign(id,true,false)
+	if g.encounter_w.active:marked_side={}
+
+func mark_side(sm:Dictionary):
+	var point:Vector2=g.red_vs_blue_w.side_point(sm)
+	if nav_h.set_waypoint(point,"SIDE • "+str(sm.title_bn)):
+		marked_side=sm
+		g.toast("GPS দেখে কাছে গিয়ে SIDE চাপো")
+		return true
+	g.toast("এই লোকেশন ম্যাপের বাইরে")
+	return false
+
 func map_h_select(p:Vector2):
 	if g.mode!="map" or not map_area_h.has_point(p):return
+	for sm in g.red_vs_blue_w.side_data.get("missions",[]):
+		if g.red_vs_blue_w.cleared_side_missions.get(str(sm.id),false):continue
+		var badge:Vector2=map_area_h.get_center()+(g.red_vs_blue_w.side_point(sm)-map_focus_h)*map_scale_h+Vector2(12,-12)
+		if badge.distance_to(p)<10.:
+			mark_side(sm)
+			return
 	var q:=map_focus_h+(p-map_area_h.get_center())/map_scale_h
 	if not g.city.layout.inside(q):return
 	var closest:=-1
@@ -204,6 +229,9 @@ func _to_local_hud(pos:Vector2)->Vector2:
 	return get_global_transform_with_canvas().affine_inverse()*pos
 
 func _input(e):
+	if is_instance_valid(lobby_ui_v.name_edit) and lobby_ui_v.name_edit.visible:
+		if e is InputEventKey and lobby_ui_v.name_edit.has_focus():return
+		if (e is InputEventScreenTouch or e is InputEventMouseButton) and lobby_ui_v.name_edit.get_rect().has_point(_to_local_hud(e.position)):return
 	if g==null:return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_ESCAPE:
@@ -365,8 +393,9 @@ func drag(index:int,p:Vector2,rel:Vector2):
 				var anchor_world:Vector2=map_focus_h+(map_pinch_mid_h-center)/old_scale
 				var old_zoom:float=map_overlay_h.zoom_factor
 				var new_zoom:float=map_overlay_h.apply_pinch(cur_dist/map_pinch_dist_h)
-				if not verbose_map and old_zoom>0.001:
+				if old_zoom>0.001:
 					var new_scale:float=old_scale*(new_zoom/old_zoom)
+					map_scale_h=new_scale
 					map_focus_h=(anchor_world-(cur_mid-center)/new_scale).clamp(Vector2(-7500,-7500),Vector2(7500,7500))
 			map_pinch_dist_h=cur_dist
 			map_pinch_mid_h=cur_mid
@@ -376,7 +405,7 @@ func drag(index:int,p:Vector2,rel:Vector2):
 			return
 		map_touch_last_h=p
 		if p.distance_to(map_touch_start_h)>8.:map_touch_moved_h=true
-		if map_touch_moved_h and not map_pinch_active_h and not verbose_map:
+		if map_touch_moved_h and not map_pinch_active_h:
 			map_focus_h=(map_focus_h-rel/maxf(0.001,map_scale_h)).clamp(Vector2(-7500,-7500),Vector2(7500,7500))
 		return
 	if k=="look" and g.mode=="journey99":g.trip.look(rel);return
@@ -402,6 +431,8 @@ func period()->int:
 
 func _process(dt):
 	ui_t+=dt
+	if is_instance_valid(lobby_ui_v.name_edit) and (not g or g.mode!="title" or lobby_ui_v.drawer!="profile"):
+		lobby_ui_v.name_edit.hide()
 	if g and g.mode=="replay":replay_t+=dt
 	if g:
 		phone_ui_v.tick(dt,g)
@@ -640,12 +671,14 @@ func controls(driving:bool,edit:bool):
 			var acat:String=g.arsenal_w.active_category()
 			if acat in ["PISTOL","SMG","AR","SHOTGUN","SNIPER","MARKSMAN"] and not g.arsenal_w.scope_active and not weapon_wheel_open:
 				var aim_col:Color=Color("38bdf8") if g.arsenal_w.ads_active else Color("ffffff")
-				var gap:float=5.0 if g.arsenal_w.ads_active else 9.0
-				for d in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
-					draw_line(C+d*gap,C+d*(gap+8.0),Color(0,0,0,0.70),3.4,true)
-					draw_line(C+d*gap,C+d*(gap+8.0),aim_col,1.6,true)
-				draw_circle(C,2.6,Color(0.0,0.0,0.0,0.75))
-				draw_circle(C,1.5,aim_col)
+				draw_circle(C,4.2,Color(0.0,0.0,0.0,0.75))
+				draw_circle(C,2.4,aim_col)
+				if g.arsenal_w.ads_active:
+					# Over-the-shoulder ADS tactical crosshair ticks
+					var gap:=8.0; var tlen:=9.0
+					for d in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
+						draw_line(C+d*gap,C+d*(gap+tlen),Color(0,0,0,0.70),3.4,true)
+						draw_line(C+d*gap,C+d*(gap+tlen),aim_col,1.8,true)
 	if g.get("arsenal_w")!=null:
 		if float(g.arsenal_w.flash_stun_timer)>0.0:
 			var fa:float=clampf(float(g.arsenal_w.flash_stun_timer)/1.6,0.0,0.85)
@@ -704,6 +737,13 @@ func customize():
 
 
 func back():
+	if g.mode=="meet_friend":g.switch("play");return
+	if g.mode=="bus_o":
+		g.transport_bus_o.handle("close",self)
+		return
+	if not g.transport_bus_o.riding_bus.is_empty():
+		g.switch("play" if g.mode=="pause" else "pause")
+		return
 	if g.mode!="cinema98" and g.film!=null and g.film.is_video_playing():
 		g.film.stop_video();return
 	if g.mode=="vehicle_g":g.switch("play");return
@@ -758,6 +798,30 @@ func back():
 		_:g.switch("play")
 
 func command(k:String):
+	if k=="friend_job" and g.mode=="meet_friend":
+		g.switch("play")
+		if contact!=g.player.identity and g.local98.can_meet():
+			g.caller=contact
+			g.receive_call()
+		return
+	var bus_service=g.transport_bus_o
+	if g.mode=="bus_o":
+		bus_service.handle(k,self)
+		return
+	if not bus_service.riding_bus.is_empty():
+		if k=="bus_off_h":bus_service.get_off_bus()
+		elif k in ["pause","resume","close"]:back()
+		return
+	if k=="bus_cancel":
+		bus_service.remove_bus()
+		return
+	if k=="bus_open" or k.begins_with("bus_pin_"):
+		if not bus_service.waiting.is_empty():
+			g.toast("Cancel your wait first")
+			return
+		var key:String=k.trim_prefix("bus_pin_") if k!="bus_open" else ""
+		bus_service.open_menu(g.mode,key)
+		return
 	if k.begins_with("ph_") and phone_ui_v.handle_command(self,k):return
 	if (k.begins_with("lobby_") or k.begins_with("guide_")) and lobby_ui_v.handle_command(self,k):return
 	if k=="scope_zoom_h" and g.get("arsenal_w")!=null:g.arsenal_w.cycle_scope_zoom();return
@@ -771,7 +835,6 @@ func command(k:String):
 	if k=="radio_prev_h" and g.get("car_radio_v")!=null:g.car_radio_v.prev_track();return
 	if k=="radio_next_h" and g.get("car_radio_v")!=null:g.car_radio_v.next_track();return
 	if k=="bounty_engage_h" and g.get("bounty_system_v")!=null:g.bounty_system_v.engage_active_bounty();return
-	if k=="bus_off_h" and g.get("transport_bus_o")!=null:g.transport_bus_o.get_off_bus();return
 	if k=="stop_video_h":
 		if g.film!=null:g.film.stop_video()
 		return
@@ -822,12 +885,13 @@ func command(k:String):
 	if k=="cancel_meetup_i" and g.mode=="play":g.traffic.residents.cancel_meetup();g.toast("Neighbourhood walk cancelled.");return
 	if k.begins_with("nav_h_") and g.mode=="map":
 		var action:=k.substr(6)
-		if action=="clear":nav_h.clear_waypoint();map_overlay_h.clear_selection()
+		if action=="clear":marked_side={};nav_h.clear_waypoint();map_overlay_h.clear_selection()
 		elif action=="zin":map_overlay_h.set_zoom(map_overlay_h.zoom_factor*1.28)
 		elif action=="zout":map_overlay_h.set_zoom(map_overlay_h.zoom_factor/1.28)
 		elif action=="list":map_overlay_h.show_side_list=not map_overlay_h.show_side_list
 		elif action=="here":
 			verbose_map=false
+			map_overlay_h.set_zoom(1.)
 			map_focus_h=nav_h.pos(nav_h.origin())
 		elif action.is_valid_int():
 			var i:=int(action)
@@ -851,6 +915,7 @@ func command(k:String):
 	if g.mode=="quick_h":
 		if k=="close":g.switch("play");return
 		if k=="legacy_quick_h":g.switch("quick");return
+		if k=="services_quick_h":g.plus.open("home");return
 		if not k.begins_with("qa_h_"):return
 		var action:=k.substr(5)
 		if not quick_h.valid(g,action):return
@@ -933,13 +998,11 @@ func command(k:String):
 		cursor_pos=challenge_pos
 		return
 	if k.begins_with("clip_"):
-		g.replay_id=int(k.substr(5));g.replay_frame=0;replay_t=0.;g.switch("replay");return
+		g.replay_id=int(k.substr(5));g.replay_frame=0;replay_t=0.;replay_loaded=-1;replay_texture=null;g.switch("replay");return
 	if k.begins_with("startjob"):
 		g.jobs.begin(g,int(k.substr(8)))
 		return
-	if k.begins_with("warp"):
-		g.transition(int(k.substr(4)))
-		return
+	if k.begins_with("warp"):return
 	if k.begins_with("auto"):
 		g.select_car(int(k.substr(4)))
 		return
@@ -962,10 +1025,21 @@ func command(k:String):
 			g.jobs.cancel()
 			g.switch("play")
 			g.hint_left=0
-		"story":g.begin(true)
+		"story":
+			var current:Dictionary=g.red_vs_blue_w.current_main_mission()
+			if current.is_empty():
+				lobby_ui_v.return_to_title=true
+				g.plus.open("missions")
+			else:
+				g.launch_campaign(str(current.id),false,true)
 		"free":g.begin(false)
 		"skip":return
 		"pause":g.switch("pause")
+		"side_map":
+			open_h_map()
+			verbose_map=true
+			map_focus_h=Vector2.ZERO
+			map_overlay_h.set_zoom(1.)
 		"quick":g.switch("quick_h")
 		"resume":g.switch("play")
 		"close":back()
@@ -980,6 +1054,9 @@ func command(k:String):
 		"advance":g.next_episode()
 		"explore":g.free_play()
 		"book":
+			if g.mode!="finish":
+				g.plus.open("missions")
+				return
 			notebook=g.mode
 			book_page=g.film.page(g.index)
 			g.switch("book")
@@ -989,19 +1066,20 @@ func command(k:String):
 		"map":open_h_map()
 		"zoom":
 			verbose_map=not verbose_map
+			map_overlay_h.set_zoom(1.)
 			map_focus_h=Vector2.ZERO if verbose_map else (nav_h.waypoint if nav_h.has_waypoint() else nav_h.pos(nav_h.origin()))
 		"track":
-			if g.phase==2:g.start_course()
-			elif g.indoor>=0 and g.indoor==g.goal_id() and g.phase==1:
-				g.respawn(g.ROOM+Vector3(0,0,-4.8))
+			var goal:int=g.goal_id()
+			if goal>=0 and goal<g.SPOTS.size():
+				nav_h.set_waypoint(coord(g.SPOTS[goal]),DB.PLACES[goal])
 				g.switch("play")
-			else:g.transition(g.goal_id())
 		"phone":g.open_phone()
 		"call":g.call_pal(contact)
 		"answercall":g.receive_call()
 		"hangup":g.end_call()
 		"reply_yes":g.reply_call(true)
 		"reply_later":g.reply_call(false)
+		"self_reel":g.toggle_self_reel()
 		"camera":g.open_camera(false)
 		"photo":g.capture_photo()
 		"record":
@@ -1043,6 +1121,7 @@ func command(k:String):
 			if g.story:
 				g.toast("গল্পের চরিত্র এই মিশনে নির্ধারিত")
 				return
+			if contact==g.player.identity:return
 			g.friend=contact
 			g.arrange()
 			g.switch("play")
@@ -1066,7 +1145,9 @@ func command(k:String):
 		"fix":
 			g.repair()
 			g.switch("play")
-		"restart":g.choose(g.index)
+		"restart":
+			if g.story:g.choose(g.index)
+			else:g.plus.open("missions")
 		"return":g.transition(-2)
 		"toggle":
 			if g.story:g.free_play()
@@ -1098,6 +1179,8 @@ func command(k:String):
 			g.sound.fx_level=(g.sound.fx_level+1)%3
 			g.save()
 		"hit":attempt(0)
+		"sport_move":sports.skill_move()
+		"sport_style":sports.alternative=not sports.alternative
 		"pass_ball":sports.kick(true)
 		"shoot_ball":sports.kick(false)
 		"bat_hit":sports.cricket_hit()
@@ -1163,7 +1246,51 @@ func bn_btn(key:String,label:String,x:float,y:float,w:float,h:float,on:bool=fals
 func para(t:String,x:float,y:float,w:float,px:int=22,lines:int=3,col:Color=PAPER):
 	draw_multiline_string(bn,Vector2(x,y),t,HORIZONTAL_ALIGNMENT_LEFT,w,px,lines,col,TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND)
 
+func choose_cast_photo(slot:int):
+	if slot<12 or slot>28:return
+	var picker:=FileDialog.new()
+	picker.access=FileDialog.ACCESS_FILESYSTEM
+	picker.file_mode=FileDialog.FILE_MODE_OPEN_FILE
+	picker.use_native_dialog=true
+	picker.filters=PackedStringArray(["*.jpg, *.jpeg, *.webp, *.png ; Portraits ; image/jpeg, image/webp, image/png"])
+	add_child(picker)
+	picker.canceled.connect(picker.queue_free)
+	picker.file_selected.connect(func(source:String):
+		picker.queue_free()
+		var photo:=Image.load_from_file(source)
+		if photo==null or photo.is_empty():
+			g.toast("ছবি খোলা যায়নি")
+			return
+		var scale_factor:=minf(1.,512./maxi(photo.get_width(),photo.get_height()))
+		if scale_factor<1.:photo.resize(maxi(1,roundi(photo.get_width()*scale_factor)),maxi(1,roundi(photo.get_height()*scale_factor)))
+		if photo.save_png("user://ULC_%02d.png"%(slot-11))!=OK:
+			g.toast("ছবি সেভ হয়নি")
+			return
+		portraits.erase(slot)
+		queue_redraw()
+	)
+	picker.popup_centered_ratio(.8)
+
 func portrait(i:int,area:Rect2):
+	if i>=12 and i<29:
+		var code:="ULC_%02d"%(i-11)
+		if not portraits.has(i):
+			var local_path:="user://"+code+".png"
+			var resource_path:="res://assets/"+code+".webp"
+			portraits[i]=null
+			if FileAccess.file_exists(local_path):
+				var photo:=Image.load_from_file(local_path)
+				if photo!=null and not photo.is_empty():portraits[i]=ImageTexture.create_from_image(photo)
+			elif ResourceLoader.exists(resource_path):
+				portraits[i]=load(resource_path)
+		var face:Texture2D=portraits[i]
+		if face==null:
+			txt("#%02d"%(i-11),area.get_center().x,area.get_center().y-5,17,SUN,FONT,1)
+		else:
+			var extent:=face.get_size()
+			var crop:=area.size*minf(extent.x/area.size.x,extent.y/area.size.y)
+			draw_texture_rect_region(face,area,Rect2((extent-crop)*Vector2(.5,.24),crop))
+		return
 	if i==0:
 		draw_texture_rect_region(preload("res://assets/art/app.webp"),area,Rect2(598,395,322,383))
 		return
@@ -1178,13 +1305,24 @@ func portrait(i:int,area:Rect2):
 
 func _draw():
 	if not g:return
-	# Close the scope when another menu or screen opens.
-	if g.get("arsenal_w")!=null and g.arsenal_w.scope_active and g.mode!=g.arsenal_w.scope_mode:g.arsenal_w.toggle_scope(false)
 	W=size.x
 	H=size.y
 	C=size*.5
 	pieces.clear()
 	button_places.clear()
+	if g.mode=="meet_friend":
+		header(CP.NAMES[contact],"NEARBY FRIEND",640,320)
+		btn("meet","EXPLORE TOGETHER",C.x-280,C.y-38,268,64,true,20)
+		btn("friend_job","MAKE A REEL" if contact==4 else "HELP WITH DELIVERY",C.x+12,C.y-38,268,64,false,20)
+		txt("Walk together or start a task",C.x,C.y+78,19,SEA,FONT,1)
+		return
+	if g.mode=="bus_o":
+		g.transport_bus_o.draw_menu(self)
+		return
+	if g.mode=="pause" and not g.transport_bus_o.riding_bus.is_empty():
+		header("BUS PAUSED","Resume to continue your journey",680,300)
+		btn("resume","RESUME",C.x-130,C.y+12,260,65,true)
+		return
 	if g.mode=="controls_h":
 		header("HUD / CAMERA","TOUCH SETTINGS")
 		var x:=C.x-370;var y:=C.y-130
@@ -1201,7 +1339,8 @@ func _draw():
 		for key in items:
 			btn("qa_h_"+key,items[key],x+(i%2)*380,y+floorf(i/2.)*70,360,58)
 			i+=1
-		btn("legacy_quick_h","CITY OPTIONS",x,y+230,740,58)
+		btn("legacy_quick_h","CITY OPTIONS",x,y+216,360,54)
+		btn("services_quick_h","CITY SERVICES",x+380,y+216,360,54)
 		return
 	if g.mode=="character_f":g.character_f.draw(self);return
 	if g.mode=="property23":g.property23.draw(self);return
@@ -1261,6 +1400,22 @@ func _draw():
 			lobby_ui_v.draw_sniper_scope(self)
 
 func _draw_video_overlay():
+	if str(g.film.video_key).begins_with("fsocial:"):
+		var ph:=minf(624.,H-56.)
+		var sr:Rect2=phone_ui_v._draw_phone_chassis(self,clampf(W-500.,24.,W-352.),(H-ph)*.5,336.,ph)
+		phone_ui_v._draw_status_bar(self,sr,g)
+		var bounds:=sr.grow_individual(-3,-30,-3,-94)
+		rect(bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y,Color.BLACK)
+		var video:VideoStreamPlayer=g.film.video
+		var texture:=video.get_video_texture()
+		if texture!=null and texture.get_width()>0 and texture.get_height()>0:
+			var dims:Vector2=texture.get_size()
+			video.size=dims*minf(bounds.size.x/dims.x,bounds.size.y/dims.y)
+			video.position=bounds.get_center()-video.size*.5
+			video.show()
+		txt(str(g.film.video_subtitle).left(32),sr.get_center().x,sr.end.y-70,14,PAPER,bn,1,sr.size.x-20)
+		btn("stop_video_h","BACK TO REELS",sr.position.x+16,sr.end.y-51,sr.size.x-32,42,true,17)
+		return
 	rect(0,0,W,58,Color(0.02,0.04,0.07,0.72))
 	btn("stop_video_h","SKIP  ✕",W-154,10,134,40,true,17)
 	var sub:String=str(g.film.video_subtitle) if (g.film!=null and not str(g.film.video_subtitle).is_empty()) else g.hint
@@ -1407,12 +1562,19 @@ func play():
 		btn("radio_prev_h","‹",rx+210,ry+5,28,28,false,14)
 		btn("radio_next_h","›",rx+244,ry+5,28,28,false,14)
 		txt("FM",rx+310,ry+19,12,SUN,FONT,1)
-	if g.get("transport_bus_o")!=null and not g.transport_bus_o.riding_bus.is_empty():
-		var rb:Dictionary=g.transport_bus_o.riding_bus
-		var j_txt:String=" • JAM!" if bool(rb.get("in_jam",false)) else ""
-		panel(C.x-180,H-110,360,48,Color(0.05,0.14,0.22,0.92),10,SUN)
-		txt("🚌 "+str(rb.get("name","Bus"))+j_txt,C.x-164,H-86,13,PAPER,bn,0,210)
-		btn("bus_off_h","GET OFF",C.x+64,H-102,106,32,true,12)
+	var transit=g.transport_bus_o
+	if not transit.riding_bus.is_empty():
+		var rb:Dictionary=transit.riding_bus
+		var stopped:bool=transit.dwell>0.0
+		var info:String=("STOP  /  " if stopped else ("JAM  /  " if rb.in_jam else "NEXT  /  "))+str(rb.stops[rb.stop_idx if stopped else transit.next_index()])
+		panel(C.x-344,H-124,688,92,NIGHT,16)
+		txt(rb.name,C.x-315,H-96,18,SKY)
+		txt(info,C.x-315,H-61,20,PAPER)
+		btn("bus_off_h","CANCEL EXIT" if transit.exit_requested else ("GET OFF" if stopped else "NEXT STOP: EXIT"),C.x+94,H-109,230,61,true,17)
+		btn("pause","PAUSE",W-160,26,132,54)
+		return
+	if not transit.waiting.is_empty():
+		btn("bus_cancel","BUS  %ds   /   CANCEL"%ceili(transit.wait_seconds),C.x-122,H-83,244,50,true,17)
 	if not g.story and not g.jobs.active() and not g.tracking() and not g.cases.active():point_to_waypoint_h()
 	if g.story:
 		var mission:String=g.episode.title
@@ -1555,17 +1717,17 @@ func overlay():
 			btn("map","CITY MAP",x,y+71,361,54)
 			btn("settings","SETTINGS",x+379,y+71,361,54)
 			btn("book","MISSIONS",x,y+137,361,54)
-			btn("toggle","FREE ROAM" if g.story else "PLAY STORY",x+379,y+137,361,54)
+			btn("toggle" if g.story else "side_map","FREE ROAM" if g.story else "SIDE MAP",x+379,y+137,361,54)
 			btn("profiles","THE CREW",x,y+203,361,54)
 			btn("fleet","VEHICLES",x+379,y+203,361,54)
-			btn("restart","RESTART MISSION",x,y+269,361,53)
+			btn("restart","RESTART MISSION" if g.story else "MAIN / SIDE",x,y+269,361,53)
 			btn("quit","SAVE & QUIT",x+379,y+269,361,53)
 		"quick":
 			header("QUICK ACTIONS","TIME    /    WEATHER    /    CITY")
 			btn("weather","WEATHER    /    "+["CLEAR","CLOUDY","RAIN"][g.weather],x,y,360,61)
 			btn("time","TIME    /    "+["MORNING","AFTERNOON","SUNSET","NIGHT"][period()],x+380,y,360,61)
-			btn("map","FAST TRAVEL",x,y+76,360,61)
-			btn("return","BACK TO MIRPUR",x+380,y+76,360,61)
+			btn("map","ROUTE / MAP",x,y+76,360,61)
+			btn("bus_open","BUS ROUTES",x+380,y+76,360,61)
 			btn("kit","OUTFIT   /   "+(g.local98.looks[g.kit] if g.kit<6 else g.shop21.CATALOG["Clothing"][g.kit-6]),x,y+152,360,61)
 			btn("fix","REPAIR VEHICLES",x+380,y+152,360,61)
 			btn("life","CITY LIFE",x,y+244,360,65,true)
@@ -1788,13 +1950,13 @@ func map_view():
 	var area:=Rect2(x,y,map_w,460)
 	var center:=area.get_center()
 	var p:=coord(g.player.position) if g.indoor<0 else coord(g.entry_pos if g.indoor==g.shop200.ROOM_ID else DB.SPOTS[g.indoor])
-	var focus:=Vector2.ZERO if verbose_map else map_focus_h
+	var focus:=map_focus_h
 	var full_base:float=minf(map_w,460.0)/14800.0
 	var scale_factor:=(full_base if verbose_map else 1.11)*map_overlay_h.zoom_factor
 	map_area_h=area;map_scale_h=scale_factor;map_focus_h=focus
 	pieces["map_canvas_h"]=area
 	panel(x,y,map_w,460,Color("0b151e"),12)
-	if verbose_map:
+	if verbose_map or scale_factor<.65:
 		var ts:Vector2=OVERVIEW_H.get_size()
 		var half_world_x:float=(map_w*0.5)/maxf(0.0001,scale_factor)
 		var half_world_y:float=230.0/maxf(0.0001,scale_factor)
@@ -1858,6 +2020,13 @@ func map_view():
 	if area.grow(-13).has_point(player_marker):
 		arrow(player_marker,-g.player.yaw,12,NIGHT)
 		arrow(player_marker,-g.player.yaw,9,SEA)
+	for key in g.transport_bus_o.platforms:
+		var pin:Vector2=center+(coord(g.transport_bus_o.platforms[key])-focus)*scale_factor
+		if area.grow(-16).has_point(pin) and pin.y<y+378:
+			draw_circle(pin,12,Color("057888"))
+			txt("B",pin.x,pin.y,15,PAPER,FONT,1)
+			pieces["bus_pin_"+str(key)]=Rect2(pin-Vector2(15,15),Vector2(30,30))
+	btn("bus_open","BUS",x+map_w-120,y+12,76,42,true,17)
 	btn("zoom","LOCAL" if verbose_map else "FULL MAP",x+12,y+397,118,48,false,18)
 	btn("nav_h_here","HERE",x+138,y+397,76,48,false,18)
 	btn("nav_h_clear","CLEAR",x+222,y+397,84,48,false,18)
@@ -1872,11 +2041,10 @@ func map_view():
 		for j in 6:
 			var i:=map_page*6+j
 			if i>=DB.SPOTS.size():break
-			btn("nav_h_"+str(i),"%02d    /    "%(i+1)+DB.PLACES[i],sx,y+59*j,324 if not g.story and not g.jobs.active() else 424,51,nav_h.has_waypoint() and nav_h.waypoint==coord(DB.SPOTS[i]),21)
-			if not g.story and not g.jobs.active():btn("warp"+str(i),"TRAVEL",sx+331,y+59*j,93,51,false,17)
+			btn("nav_h_"+str(i),"%02d    /    "%(i+1)+DB.PLACES[i],sx,y+59*j,424,51,nav_h.has_waypoint() and nav_h.waypoint==coord(DB.SPOTS[i]),21)
 		btn("mprev","‹",sx,y+360,76,51)
 		btn("mnext","›",sx+348,y+360,76,51)
-		if g.story:btn("track","GOAL    /    "+meters(g.gap()) if g.phase!=2 else "RESTART RUN",sx+87,y+360,249,51,true,21)
+		if g.story:btn("track","GOAL GPS  /  "+meters(g.gap()),sx+87,y+360,249,51,true,21)
 		else:txt("0%d    /    05"%(map_page+1),sx+209,y+385,20,SEA,FONT,1)
 		txt(nav_h.label()+"  /  "+meters(nav_h.route_distance) if nav_h.current_target!=nav_h.INVALID else "জায়গা বা ম্যাপে চাপ দিয়ে Route সেট করো",sx+212,y+443,18,SKY,bn,1,421)
 	else:
@@ -2260,6 +2428,8 @@ func camera_screen():
 	if g.camera_recording:
 		panel(C.x-150,H-88,300,9,NIGHT)
 		rect(C.x-150,H-88,300*clampf(g.camera_progress/(6. if int(g.choices.get(29,0))==0 else 8.),0.,1.),9,RED)
+	if g.player.identity==4 and not g.player.ride and not g.camera_recording and g.camera_return!="mission":
+		btn("self_reel","NORMAL" if g.camera_subject else "DANCE",C.x+136,H-67,140,51,false,18)
 	btn("photo","PHOTO",C.x-206,H-67,158,51)
 	btn("record","STOP" if g.camera_recording else "RECORD",C.x-38,H-67,158,51,true)
 	btn("close","BACK",W-125,22,99,45)
@@ -2321,7 +2491,12 @@ func tea_screen():
 	btn("close","BACK",W-120,23,90,45)
 
 func replay_screen():
-	header("VIDEO","IN-GAME RECORDING",890,570)
+	var ph:=minf(624.,H-56.)
+	var sr:Rect2=phone_ui_v._draw_phone_chassis(self,clampf(W-500.,24.,W-352.),(H-ph)*.5,336.,ph)
+	phone_ui_v._draw_status_bar(self,sr,g)
+	var bounds:=sr.grow_individual(-3,-30,-3,-70)
+	rect(bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y,Color.BLACK)
+	btn("close","BACK TO GALLERY",sr.position.x+16,sr.end.y-54,sr.size.x-32,42,true,17)
 	var dir:="user://clip_"+str(g.replay_id)
 	var files:=DirAccess.get_files_at(dir)
 	if files.size()==0:return
@@ -2330,7 +2505,10 @@ func replay_screen():
 		var frame:=Image.load_from_file(dir+"/%03d.jpg"%idx)
 		if frame and not frame.is_empty():replay_texture=ImageTexture.create_from_image(frame)
 		replay_loaded=idx
-	if replay_texture:draw_texture_rect(replay_texture,Rect2(C.x-390,C.y-159,780,438),false)
+	if replay_texture:
+		var dims:=replay_texture.get_size()
+		var fitted:=dims*minf(bounds.size.x/dims.x,bounds.size.y/dims.y)
+		draw_texture_rect(replay_texture,Rect2(bounds.get_center()-fitted*.5,fitted),false)
 
 func lift14():
 	header("HOSTEL LIFT","LEVEL "+str(g.campus.current+1),810,570)
