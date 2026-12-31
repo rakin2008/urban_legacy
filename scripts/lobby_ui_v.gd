@@ -255,27 +255,44 @@ func draw_title(h):
 	rx -= 86.0
 	h.btn("lobby_events", "EVENTS", rx - 80, 16, 80, 44, false, 14)
 
-	# Left Vertical Action Rail (7 compact buttons incl. REPLAY strictly in Lobby!)
-	var rail_x := 16.0; var rail_y := 86.0; var rail_w := 178.0; var rail_h := 45.0; var rail_gap := 6.0
+	# Left Vertical Action Rail (Free Fire style: slanted dark panel, yellow accent, vector icon + label)
+	var rail_x := 14.0; var rail_y := 84.0; var rail_w := 188.0; var rail_h := 46.0; var rail_gap := 6.0
 	var rail_items := [
-		["lobby_dress",    "DRESS UP",   drawer == "dress",     "PART-BY-PART"],
-		["lobby_inv",      "INVENTORY",  drawer == "inventory", "BAG & GEAR"],
-		["lobby_weapons",  "WEAPONS",    drawer == "weapons",   "34 GUNS + SCOPE"],
-		["lobby_vehicles", "VEHICLES",   drawer == "vehicles",  "126 + WORKSHOP"],
-		["lobby_replay",   "REPLAY",     drawer == "replay",    "WATCHED ONLY"],
-		["lobby_crew",     "CREW (12)",  false,                 "HEROES & SKILLS"],
-		["lobby_guide",    "GAME GUIDE", drawer == "guide",     "ENCYCLOPEDIA"]
+		["lobby_dress",    "DRESS UP",   drawer == "dress",     "PART-BY-PART",   "dress"],
+		["lobby_inv",      "INVENTORY",  drawer == "inventory", "VAULT & GEAR",   "inventory"],
+		["lobby_weapons",  "WEAPONS",    drawer == "weapons",   "34 GUNS + SCOPE","weapons"],
+		["lobby_vehicles", "GARAGE",     drawer == "vehicles",  "126 + WORKSHOP", "vehicles"],
+		["lobby_replay",   "REPLAY",     drawer == "replay",    "WATCHED ONLY",   "replay"],
+		["lobby_crew",     "CREW (12)",  false,                 "HEROES & SKILLS","crew"],
+		["lobby_guide",    "GAME GUIDE", drawer == "guide",     "JOURNAL BOOK",   "guide"]
 	]
 	for idx in rail_items.size():
 		var item: Array = rail_items[idx]
 		var yy := rail_y + float(idx) * (rail_h + rail_gap)
 		var active: bool = bool(item[2])
-		var edge_col: Color = h.PAPER if active else (Color("ef444499") if idx == 2 else Color(0.32, 0.92, 0.84, 0.45))
-		h.panel(rail_x, yy, rail_w, rail_h, Color("ffbb43") if active else Color(0.03, 0.08, 0.14, 0.90), 9, edge_col)
-		var accent: Color = h.NIGHT if active else (h.SUN if idx == 0 else (Color("ef4444") if idx == 2 else (Color("a78bfa") if idx == 4 else h.SEA)))
-		h.rect(rail_x + 4, yy + 8, 4, rail_h - 16, accent)
-		h.txt(str(item[1]), rail_x + 17, yy + 17, 15, h.NIGHT if active else h.PAPER, h.FONT)
-		h.txt(str(item[3]), rail_x + 17, yy + 33, 9, Color(0.06, 0.10, 0.16, 0.85) if active else h.SKY, h.FONT)
+		var kind: String = str(item[4])
+		var slant := 10.0
+		var poly := PackedVector2Array([
+			Vector2(rail_x + 4.0, yy),
+			Vector2(rail_x + rail_w, yy),
+			Vector2(rail_x + rail_w - slant, yy + rail_h),
+			Vector2(rail_x, yy + rail_h),
+		])
+		var fill_col: Color = Color("f59e0b") if active else Color(0.04, 0.08, 0.13, 0.92)
+		var border_col: Color = Color("fef08a") if active else Color("f59e0b88")
+		h.draw_colored_polygon(poly, fill_col)
+		h.draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), border_col, 1.8, true)
+		var accent: Color = h.NIGHT if active else Color("fbbf24")
+		h.draw_colored_polygon(PackedVector2Array([
+			Vector2(rail_x + 4.0, yy + 3.0),
+			Vector2(rail_x + 9.0, yy + 3.0),
+			Vector2(rail_x + 6.0, yy + rail_h - 3.0),
+			Vector2(rail_x + 1.0, yy + rail_h - 3.0),
+		]), accent)
+		var icon_col: Color = h.NIGHT if active else Color("fde047")
+		_draw_rail_icon(h, kind, rail_x + 27.0, yy + rail_h * 0.5, icon_col)
+		h.txt(str(item[1]), rail_x + 46.0, yy + 17.0, 14, h.NIGHT if active else h.PAPER, h.FONT)
+		h.txt(str(item[3]), rail_x + 46.0, yy + 34.0, 9, Color(0.06, 0.10, 0.16, 0.85) if active else Color("cbd5e1"), h.FONT)
 		h.pieces[str(item[0])] = Rect2(rail_x, yy, rail_w, rail_h)
 
 	if drawer.is_empty():
@@ -295,13 +312,83 @@ func draw_title(h):
 			int(prog.get("main_cleared", 0)), int(prog.get("main_total", 96)),
 			int(prog.get("side_cleared", 0)), int(prog.get("side_total", 54))
 		]
-	h.txt(g.episode.title if resume else "মিরপুর থেকে দিগন্তের ওপারে", 22, H - 54, 19, h.PAPER, h.bn, 0, 320)
-	h.txt("15×15 KM² OPEN WORLD  •  RED VS BLUE", 22, H - 28, 12, h.SEA, h.FONT, 0, 320)
+	# Free Fire style Bottom Quick Bar (VAULT / WEAPON / GARAGE / GUIDE with icons)
+	var qb_items := [
+		["lobby_inv", "VAULT", "inventory", drawer == "inventory"],
+		["lobby_weapons", "WEAPON", "weapons", drawer == "weapons"],
+		["lobby_vehicles", "GARAGE", "vehicles", drawer == "vehicles"],
+		["lobby_guide", "GUIDE", "guide", drawer == "guide"],
+	]
+	var qbx := 20.0
+	var qby := H - 72.0
+	for qbi in qb_items.size():
+		var qi: Array = qb_items[qbi]
+		var qact: bool = bool(qi[3])
+		var qbw := 106.0
+		h.panel(qbx, qby, qbw, 48, Color("f59e0b") if qact else Color("0d1824e6"), 6, Color("fef08a") if qact else Color("f59e0b66"))
+		_draw_rail_icon(h, str(qi[2]), qbx + 22.0, qby + 24.0, h.NIGHT if qact else Color("fde047"))
+		h.txt(str(qi[1]), qbx + 40.0, qby + 29.0, 12, h.NIGHT if qact else h.PAPER, h.FONT)
+		h.pieces[str(qi[0]) + "_bot"] = Rect2(qbx, qby, qbw, 48)
+		qbx += qbw + 8.0
 
 	var right := W - 20.0
 	h.btn("story", "CONTINUE" if resume else "START STORY", right - 248, H - 76, 248, 56, true, 24)
 	h.btn("free", "FREE ROAM", right - 426, H - 76, 166, 56, false, 20)
 	h.btn("lobby_missions", mission_label, right - 672, H - 76, 234, 56, false, 16)
+
+func _draw_lock_icon(h, cx: float, cy: float, col: Color):
+	# Crisp vector padlock (shackle + body + keyhole)
+	h.draw_arc(Vector2(cx, cy - 4.0), 5.0, PI, TAU, 12, col, 2.0, true)
+	h.draw_rect(Rect2(cx - 7.0, cy - 3.0, 14.0, 11.0), col, true)
+	h.draw_circle(Vector2(cx, cy + 2.0), 1.8, Color("09121c"))
+
+func _draw_rail_icon(h, kind: String, cx: float, cy: float, col: Color):
+	match kind:
+		"dress":
+			# T-shirt / outfit silhouette
+			h.draw_colored_polygon(PackedVector2Array([
+				Vector2(cx - 5, cy - 9), Vector2(cx + 5, cy - 9),
+				Vector2(cx + 11, cy - 4), Vector2(cx + 8, cy + 1),
+				Vector2(cx + 6, cy - 1), Vector2(cx + 6, cy + 9),
+				Vector2(cx - 6, cy + 9), Vector2(cx - 6, cy - 1),
+				Vector2(cx - 8, cy + 1), Vector2(cx - 11, cy - 4)
+			]), col)
+		"inventory":
+			# Vault / tactical crate box
+			h.draw_rect(Rect2(cx - 9, cy - 7, 18, 14), col, false, 2.0)
+			h.draw_line(Vector2(cx - 9, cy - 1), Vector2(cx + 9, cy - 1), col, 2.0)
+			h.draw_rect(Rect2(cx - 3, cy - 3, 6, 5), col, true)
+		"weapons":
+			# Sleek rifle / pistol silhouette
+			h.draw_rect(Rect2(cx - 11, cy - 4, 21, 5), col, true)
+			h.draw_rect(Rect2(cx - 5, cy + 1, 5, 7), col, true)
+			h.draw_rect(Rect2(cx + 4, cy - 6, 5, 2), col, true)
+		"vehicles":
+			# Steering wheel / car icon
+			h.draw_arc(Vector2(cx, cy), 9.0, 0.0, TAU, 18, col, 2.2, true)
+			h.draw_circle(Vector2(cx, cy), 2.6, col)
+			h.draw_line(Vector2(cx - 8, cy), Vector2(cx + 8, cy), col, 1.8)
+			h.draw_line(Vector2(cx, cy), Vector2(cx, cy + 8), col, 1.8)
+		"replay":
+			# Film frame + play triangle
+			h.draw_rect(Rect2(cx - 9, cy - 7, 18, 14), col, false, 1.8)
+			h.draw_colored_polygon(PackedVector2Array([
+				Vector2(cx - 3, cy - 4), Vector2(cx + 5, cy), Vector2(cx - 3, cy + 4)
+			]), col)
+		"crew":
+			# Squad silhouettes
+			h.draw_circle(Vector2(cx - 4, cy - 5), 3.6, col)
+			h.draw_rect(Rect2(cx - 9, cy, 10, 7), col, true)
+			h.draw_circle(Vector2(cx + 5, cy - 4), 3.0, col)
+			h.draw_rect(Rect2(cx + 2, cy + 1, 7, 6), col, true)
+		"guide":
+			# Open journal book
+			h.draw_rect(Rect2(cx - 10, cy - 7, 9, 14), col, false, 1.8)
+			h.draw_rect(Rect2(cx + 1, cy - 7, 9, 14), col, false, 1.8)
+			h.draw_line(Vector2(cx - 7, cy - 3), Vector2(cx - 3, cy - 3), col, 1.4)
+			h.draw_line(Vector2(cx + 3, cy - 3), Vector2(cx + 7, cy - 3), col, 1.4)
+		_:
+			h.draw_circle(Vector2(cx, cy), 6.0, col)
 
 func _draw_drawer(h):
 	var W: float = h.W; var H: float = h.H
@@ -399,15 +486,44 @@ func _draw_inventory_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 		h.txt(str(tile[0]), tx + cw * 0.5, ty + 16, 10, h.SKY, h.FONT, 1)
 		h.txt(str(tile[1]), tx + cw * 0.5, ty + 35, 16, tile[2], h.FONT, 1)
 
-	h.txt("EQUIPPED OUTFIT PARTS", dx + 18, dy + 186, 13, h.SEA, h.FONT)
+	h.txt("UNLOCKED COLLECTION & EQUIPPED GEAR", dx + 18, dy + 184, 13, h.SEA, h.FONT)
+	var w_own := 0; var w_tot := 34
+	if g.get("arsenal_w") != null:
+		w_tot = g.arsenal_w.CATALOG.size()
+		for wp in g.arsenal_w.CATALOG:
+			if g.arsenal_w.is_owned(str(wp.id)): w_own += 1
+	var v_own := 0; var v_tot := 126
+	if g.get("vehicle_rig_v") != null:
+		v_tot = g.vehicle_rig_v.CATALOG.size()
+		for vh in g.vehicle_rig_v.CATALOG:
+			if g.vehicle_rig_v.is_owned(str(vh.id)): v_own += 1
+	var d_own := 0; var d_tot := 210
+	if g.get("modular_rig_v") != null:
+		d_tot = g.modular_rig_v.CATALOG.size()
+		for dr in g.modular_rig_v.CATALOG:
+			if g.modular_rig_v.is_owned(str(dr.id)): d_own += 1
+	var sum_w := (dw - 48.0) / 3.0
+	var sums := [
+		["WEAPONS", "%d / %d" % [w_own, w_tot], w_own < w_tot],
+		["GARAGE",  "%d / %d" % [v_own, v_tot], v_own < v_tot],
+		["DRESSES", "%d / %d" % [d_own, d_tot], d_own < d_tot],
+	]
+	for si in sums.size():
+		var sx := dx + 18.0 + float(si) * (sum_w + 6.0)
+		var sy := dy + 200.0
+		var sm: Array = sums[si]
+		h.panel(sx, sy, sum_w, 34, Color("0c1c2c"), 7, Color("4ade8066") if not bool(sm[2]) else Color("f59e0b66"))
+		if bool(sm[2]):
+			_draw_lock_icon(h, sx + 16.0, sy + 17.0, Color("f59e0b"))
+		h.txt("%s: %s" % [str(sm[0]), str(sm[1])], sx + 30.0, sy + 21.0, 11, h.PAPER, h.FONT)
 	if g.get("modular_rig_v") != null:
 		var mr = g.modular_rig_v
 		for si in mr.SLOTS.size():
 			var sl := str(mr.SLOTS[si])
 			var it: Dictionary = mr.spec(mr.equipped_id(sl))
-			var py := dy + 202.0 + float(si) * 27.0
-			h.panel(dx + 18, py, dw - 36, 23, Color("0a1926"), 6)
-			h.txt("%s:  %s  [%s]" % [sl, str(it.get("name", "Default")), str(it.get("tier", "COMMON"))], dx + 28, py + 11, 12, _tier_color(str(it.get("tier", "COMMON"))), h.FONT, 0, dw - 56)
+			var py := dy + 240.0 + float(si) * 21.0
+			h.panel(dx + 18, py, dw - 36, 19, Color("0a1926"), 5)
+			h.txt("✓ %s: %s [%s]" % [sl, str(it.get("name", "Default")), str(it.get("tier", "COMMON"))], dx + 26, py + 13, 11, _tier_color(str(it.get("tier", "COMMON"))), h.FONT, 0, dw - 56)
 
 	var bw := (dw - 44.0) * 0.5
 	h.btn("lobby_use_med", "USE MEDICINE (×%d)" % med_c, dx + 18, dy + 348, bw, 38, med_c > 0, 12)
@@ -442,19 +558,28 @@ func _draw_weapons_drawer(h, dx: float, dy: float, dw: float, dh: float):
 		var eq := (eq_id == wid)
 		var tc := _tier_color(str(wp.get("tier", "COMMON")))
 		var cy := dy + 92.0 + float(row_i) * 116.0
-		h.panel(dx + 18, cy, dw - 36, 108, Color("102436") if eq else Color("091724"), 10, tc if eq else Color(tc.r, tc.g, tc.b, 0.45))
+		var unlocked_card: bool = owned or (active_cat == "TACTICAL" and aw.throwable_count(wid) > 0)
+		var card_bg: Color = Color("102436") if eq else (Color("091724") if unlocked_card else Color("060d14"))
+		var card_edge: Color = tc if eq else (Color(tc.r, tc.g, tc.b, 0.55) if unlocked_card else Color("47556988"))
+		h.panel(dx + 18, cy, dw - 36, 108, card_bg, 10, card_edge)
 		var sc_tag := "  •  SCOPE %.0f×" % float(wp.scope_zoom) if float(wp.scope_zoom) >= 2.0 else ""
-		h.txt("%s  [%s]%s" % [str(wp.name), str(wp.get("tier", "COMMON")), sc_tag], dx + 30, cy + 18, 15, tc, h.FONT, 0, dw - 196)
-		h.txt(str(wp.desc_bn), dx + 30, cy + 36, 11, h.SKY, h.bn, 0, dw - 196)
+		var title_x := dx + 30.0
+		if not unlocked_card:
+			_draw_lock_icon(h, dx + 34.0, cy + 20.0, Color("94a3b8"))
+			title_x = dx + 50.0
+		var status_tag := "  [UNLOCKED]" if unlocked_card else "  [LOCKED]"
+		h.txt("%s  [%s]%s%s" % [str(wp.name), str(wp.get("tier", "COMMON")), sc_tag, status_tag], title_x, cy + 18, 14, tc if unlocked_card else Color("94a3b8"), h.FONT, 0, dw - 210)
+		h.txt(str(wp.desc_bn), dx + 30, cy + 36, 11, h.SKY if unlocked_card else Color("64748b"), h.bn, 0, dw - 196)
 		var bw := dw - 245.0
 		var stats := [["DMG", float(wp.damage), 100.0, Color("ef4444")], ["RNG", float(wp.range_m), 520.0, Color("38bdf8")], ["ACC", float(wp.accuracy), 100.0, Color("4ade80")]]
 		for si in stats.size():
 			var st: Array = stats[si]
 			var sy := cy + 54.0 + float(si) * 16.0
-			h.txt(str(st[0]), dx + 30, sy + 4, 10, h.SKY, h.FONT)
+			h.txt(str(st[0]), dx + 30, sy + 4, 10, h.SKY if unlocked_card else Color("64748b"), h.FONT)
 			h.rect(dx + 64, sy, bw - 34.0, 8, Color("142736"))
-			h.rect(dx + 64, sy, maxf(4.0, (bw - 34.0) * clampf(float(st[1]) / float(st[2]), 0.0, 1.0)), 8, st[3])
-			h.txt("%d" % roundi(float(st[1])), dx + 68 + bw - 30.0 + 26.0, sy + 4, 10, h.PAPER, h.FONT, 2)
+			var bar_col: Color = st[3] if unlocked_card else Color("475569")
+			h.rect(dx + 64, sy, maxf(4.0, (bw - 34.0) * clampf(float(st[1]) / float(st[2]), 0.0, 1.0)), 8, bar_col)
+			h.txt("%d" % roundi(float(st[1])), dx + 68 + bw - 30.0 + 26.0, sy + 4, 10, h.PAPER if unlocked_card else Color("94a3b8"), h.FONT, 2)
 		var ax := dx + dw - 160.0
 		if active_cat == "TACTICAL":
 			h.btn("lobby_wuse_" + wid, "TEST (×%d)" % aw.throwable_count(wid), ax, cy + 14, 130, 34, true, 11)
@@ -464,7 +589,7 @@ func _draw_weapons_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			if active_cat in ["SNIPER", "MARKSMAN"]:
 				h.btn("lobby_scope_test", "◎ TEST SCOPE", ax, cy + 56, 130, 34, true, 11)
 		else:
-			h.btn("lobby_wbuy_" + wid, "BUY • TK %d" % int(wp.price_tk), ax, cy + 32, 130, 38, true, 12)
+			h.btn("lobby_wbuy_" + wid, "UNLOCK • TK %d" % int(wp.price_tk), ax, cy + 32, 130, 38, false, 11)
 
 	var py := dy + dh - 48.0
 	h.btn("lobby_wp_prev", "‹ PREV", dx + 18, py, 86, 32, false, 12)
@@ -498,15 +623,22 @@ func _draw_vehicles_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var sel: bool = (str(vr.selected_vehicle_id) == vid)
 			var tc := _tier_color(str(v.tier))
 			var cy := dy + 124.0 + float(row_i) * 72.0
-			h.panel(dx + 18, cy, dw - 36, 64, Color("102436") if sel else Color("0a1826"), 9, tc)
-			h.txt("%s  [%s • %s]" % [str(v.name), str(v.tier), str(v.zone)], dx + 30, cy + 20, 14, tc, h.FONT, 0, dw - 210)
+			var vbg: Color = Color("102436") if sel else (Color("0a1826") if owned else Color("060d14"))
+			var vedge: Color = tc if owned else Color("47556988")
+			h.panel(dx + 18, cy, dw - 36, 64, vbg, 9, vedge)
+			var vx_txt := dx + 30.0
+			if not owned:
+				_draw_lock_icon(h, dx + 34.0, cy + 24.0, Color("94a3b8"))
+				vx_txt = dx + 50.0
+			var vstat := " [UNLOCKED]" if owned else " [LOCKED]"
+			h.txt("%s [%s • %s]%s" % [str(v.name), str(v.tier), str(v.zone), vstat], vx_txt, cy + 20, 13, tc if owned else Color("94a3b8"), h.FONT, 0, dw - 220)
 			var aura := " • ✨" + str(v.aura) if not str(v.aura).is_empty() else ""
-			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], dx + 30, cy + 43, 11, h.PAPER, h.FONT, 0, dw - 210)
+			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], vx_txt, cy + 43, 11, h.PAPER if owned else Color("64748b"), h.FONT, 0, dw - 220)
 			var ax := dx + dw - 158.0
 			if owned:
 				h.btn("lobby_vsel_" + vid, "SELECTED" if sel else "SELECT", ax, cy + 15, 128, 34, sel, 12)
 			else:
-				h.btn("lobby_vbuy_" + vid, "BUY %s %d" % [str(v.curr), int(v.price)], ax, cy + 15, 128, 34, true, 11)
+				h.btn("lobby_vbuy_" + vid, "UNLOCK %s %d" % [str(v.curr), int(v.price)], ax, cy + 15, 128, 34, false, 10)
 		var py := dy + dh - 48.0
 		h.btn("lobby_vp_prev", "‹ PREV", dx + 18, py, 86, 32, false, 12)
 		h.txt("PAGE %d / %d" % [vehicle_page + 1, pages], dx + dw * 0.5, py + 16, 12, h.SEA, h.FONT, 1)
@@ -583,6 +715,7 @@ func draw_sniper_scope(h):
 func handle_command(h, k: String) -> bool:
 	if k.begins_with("guide_"): return guide.handle_command(h, k)
 	if not k.begins_with("lobby_"): return false
+	if k.ends_with("_bot"): k = k.substr(0, k.length() - 4)
 	var g = h.g
 	if k == "lobby_bg": cycle_bg_mode(h); return true
 	if k == "lobby_drawer_close": drawer = ""; return true
