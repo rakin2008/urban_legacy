@@ -137,12 +137,12 @@ func _tune_bloom(q: int) -> void:
 	if env == null:
 		return
 	env.set("glow_levels/1", 0.0)
-	env.set("glow_levels/2", 0.35)
-	env.set("glow_levels/3", 0.65)
-	env.set("glow_levels/4", 0.45)
-	env.set("glow_levels/5", 0.18)
-	env.glow_hdr_threshold = 0.92
-	env.glow_bloom = [0.06, 0.0, 0.09, 0.12][clampi(q, 0, 3)]
+	env.set("glow_levels/2", 0.25)
+	env.set("glow_levels/3", 0.48)
+	env.set("glow_levels/4", 0.30)
+	env.set("glow_levels/5", 0.10)
+	env.glow_hdr_threshold = 1.18
+	env.glow_bloom = [0.025, 0.0, 0.035, 0.045][clampi(q, 0, 3)]
 
 func apply_quality(q: int) -> void:
 	quality = clampi(q, 0, 3)
@@ -172,21 +172,21 @@ func update_environment(day: float, sunset: float, cloud: float, weather: int, i
 			env.adjustment_color_correction = luts[color_grade_name]
 		match color_grade_name:
 			"monsoon_rain":
-				env.adjustment_brightness = 0.96
-				env.adjustment_contrast = 1.08
-				env.adjustment_saturation = 0.80
+				env.adjustment_brightness = 0.95
+				env.adjustment_contrast = 1.09
+				env.adjustment_saturation = 0.86
 			"golden_sunset":
-				env.adjustment_brightness = 1.01
-				env.adjustment_contrast = 1.07
-				env.adjustment_saturation = 1.06
-			"neon_night":
-				env.adjustment_brightness = 0.98
-				env.adjustment_contrast = 1.10
+				env.adjustment_brightness = 1.0
+				env.adjustment_contrast = 1.08
 				env.adjustment_saturation = 1.08
+			"neon_night":
+				env.adjustment_brightness = 0.97
+				env.adjustment_contrast = 1.12
+				env.adjustment_saturation = 1.10
 			_:
 				env.adjustment_brightness = 1.0
-				env.adjustment_contrast = 1.05
-				env.adjustment_saturation = 0.96
+				env.adjustment_contrast = 1.06
+				env.adjustment_saturation = 1.04
 
 	var safe_dir := sun_dir.normalized() if sun_dir.length_squared() > 0.0001 else Vector3(-0.44, 0.41, -0.8)
 	for mtl in [shaft_mat, mist_mat]:

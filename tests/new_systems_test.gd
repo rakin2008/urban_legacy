@@ -667,6 +667,12 @@ func _ready() -> void:
 	var m_boot = hrig.ModularMeshes.get_shoes_mesh("boot")
 	check(m_tee != m_panjabi and m_jeans != m_cargo and m_sneak != m_boot, "Step 1: Distinct 3D skinned meshes for tee/panjabi, jeans/cargo, sneaker/boot")
 	check(hrig.head_attach.get_child_count() >= 2 and not (hrig._cap_node is MeshInstance3D and hrig._cap_node.mesh is BoxMesh), "Step 1: Proper multi-part cap & glasses mounted on Head BoneAttachment3D (no BoxMesh)")
+	# Graphics Step 2: BUG-05 Fix (clamped bloom/shadow_blur), ACES Filmic & gl_compatibility safety (no volumetric fog/SSR)
+	g.quality_mode(3)
+	check(g.env.glow_intensity <= 0.29 and g.env.glow_hdr_threshold >= 1.15, "Step 2: BUG-05 High/Ultra glow_intensity clamped <= 0.28 and hdr_threshold >= 1.15")
+	check(g.sun.shadow_blur <= 1.70 and g.env.tonemap_mode == Environment.TONE_MAPPER_ACES, "Step 2: BUG-05 shadow_blur clamped <= 1.70 with ACES Filmic tonemapping")
+	check(g.forward_effects or (not g.env.volumetric_fog_enabled and not g.env.ssr_enabled), "Step 2: Volumetric fog & SSR strictly disabled in gl_compatibility")
+	g.quality_mode(0)
 
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")

@@ -351,20 +351,20 @@ func environment_setup():
 	env.fog_density=0.0043
 	env.fog_sky_affect=0.0
 	env.tonemap_mode=Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure=.94
+	env.tonemap_exposure=.88
 	env.adjustment_enabled=true
-	env.adjustment_saturation=.92
-	env.adjustment_contrast=1.045
-	env.tonemap_white=2.2
+	env.adjustment_saturation=1.04
+	env.adjustment_contrast=1.06
+	env.tonemap_white=2.6
 	env.ssao_radius=1.3
 	env.ssao_intensity=1.32
 	env.ssao_power=1.15
 	env.ssao_detail=.65
 	env.ssao_light_affect=.18
-	env.glow_intensity=.36
-	env.glow_strength=.94
-	env.glow_bloom=.045
-	env.glow_hdr_threshold=.96
+	env.glow_intensity=.18
+	env.glow_strength=.78
+	env.glow_bloom=.03
+	env.glow_hdr_threshold=1.18
 	env.fog_sun_scatter=.38
 	env.fog_height=1.5
 	env.fog_height_density=.018
@@ -392,7 +392,7 @@ func environment_setup():
 	sun.shadow_normal_bias=.42
 	sun.shadow_bias=.045
 	sun.light_angular_distance=.72
-	sun.shadow_blur=1.55
+	sun.shadow_blur=1.25
 	sun.light_color=Color("ffdfad")
 	lighting()
 
@@ -403,12 +403,12 @@ func lighting():
 	var elevation:=clampf(sin(PI*(clock-6.)/12.)*55.,4.,55.)
 	sun.rotation_degrees=Vector3(-snappedf(elevation,.5),-144.+snappedf((clock-15)*6.6,.5),0)
 	var sun_dir:Vector3=sun.basis.z.normalized()
-	sun.light_energy=(.088+day*(.80+.18*sunset))*(1.-cloud*.84)
-	sun.light_color=Color("adc1dd").lerp(Color("fff2dc").lerp(Color("ffab64"),sunset),day)
-	env.ambient_light_color=Color("92a5c3").lerp(Color("c4d3e9").lerp(Color("ccd5df"),cloud),day)
-	env.ambient_light_energy=.40+day*(.05+cloud*.18+.025*sunset)
+	sun.light_energy=(.09+day*(.88+.16*sunset))*(1.-cloud*.80)
+	sun.light_color=Color("9db4d8").lerp(Color("fff0d4").lerp(Color("ff9e52"),sunset),day)
+	env.ambient_light_color=Color("7e94b8").lerp(Color("b8cde8").lerp(Color("becad6"),cloud),day)
+	env.ambient_light_energy=.36+day*(.08+cloud*.16+.03*sunset)
 	env.fog_sun_scatter=[.12,.04,.25,.36][quality]
-	env.fog_light_color=Color("17243a").lerp(Color("dadede").lerp(Color("f8c895"),sunset).lerp(Color("8aa0b5"),cloud),day)
+	env.fog_light_color=Color("131e33").lerp(Color("cfdce8").lerp(Color("f4b87c"),sunset).lerp(Color("8297ac"),cloud),day)
 	env.fog_density=[.00235,.00405,.00148,.00135][quality]+cloud*.0034
 	sky_mat.set_shader_parameter("lightness",.027+day*.973)
 	sky_mat.set_shader_parameter("clouds",cloud)
@@ -452,7 +452,7 @@ func quality_mode(value:int):
 	city.apply_graphics(quality)
 	env.ssao_enabled=quality>=2 and forward_effects
 	env.glow_enabled=quality!=1
-	env.glow_intensity=[.36,.0,.43,.49][quality]
+	env.glow_intensity=[.18,.0,.24,.28][quality]
 	env.ssr_max_steps=48 if quality==3 else 32
 	env.volumetric_fog_length=105. if quality==3 else 90.
 	env.volumetric_fog_enabled=quality>=2 and forward_effects
@@ -461,7 +461,7 @@ func quality_mode(value:int):
 	probe.visible=quality>=2
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if quality==3 else (DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if quality==2 else DirectionalLight3D.SHADOW_ORTHOGONAL)
 	sun.directional_shadow_max_distance=[88.,45.,132.,150.][quality]
-	sun.shadow_blur=[1.55,1.,2.0,2.45][quality]
+	sun.shadow_blur=[1.25,.85,1.45,1.65][quality]
 	graphics_env_v.apply_quality(quality)
 	blur_rect.visible=false
 	get_viewport().scaling_3d_scale=[0.84,0.68,1.0,1.0][quality]

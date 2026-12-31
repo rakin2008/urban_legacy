@@ -81,25 +81,25 @@ void fragment() {
 	float oil = rubber * wet * smoothstep(0.52, 0.78, basin);
 	vec3 oil_tint = vec3(0.92, 1.04, 1.08) + vec3(0.12, -0.04, 0.16) * sin(p.x * 1.4 + p.y * 1.9);
 	AO = mix(1.0, maps.r, coverage);
-	vec3 road_alb = mix(tarmac, tarmac * oil_tint, oil * 0.35) * (0.94 + 0.077 * tracks - 0.243 * verge + 0.093 * patch) * (1.0 - 0.54 * shine);
+	vec3 road_alb = mix(tarmac, tarmac * oil_tint, oil * 0.38) * (0.94 + 0.077 * tracks - 0.243 * verge + 0.093 * patch) * (1.0 - 0.62 * shine);
 
 	// Warm atmospheric depth haze on distant avenues
-	float haze_amt = smoothstep(55.0, 260.0, dist) * (0.24 + 0.14 * sunset) * (1.0 - night * 0.65);
-	vec3 haze_col = mix(vec3(0.74, 0.79, 0.82), vec3(0.92, 0.64, 0.42), sunset);
+	float haze_amt = smoothstep(65.0, 280.0, dist) * (0.20 + 0.14 * sunset) * (1.0 - night * 0.68);
+	vec3 haze_col = mix(vec3(0.76, 0.81, 0.86), vec3(0.94, 0.66, 0.42), sunset);
 	ALBEDO = mix(road_alb, haze_col, haze_amt);
-	SPECULAR = 0.22 + 0.68 * shine;
+	SPECULAR = 0.24 + 0.72 * shine;
 
 	vec3 eye = safe_norm(CAMERA_POSITION_WORLD - pos);
-	float grazing = pow(max(1.0 - max(eye.y, 0.0), 0.0001), 3.1);
+	float grazing = pow(max(1.0 - max(eye.y, 0.0), 0.0001), 2.8);
 	vec3 reflection = reflect(-eye, normal_world);
-	vec2 uv = vec2(atan(reflection.x, abs(reflection.x) + abs(reflection.z) < 1e-5 ? 1.0 : -reflection.z) / 6.2831853 + 0.146, 0.648 - reflection.y * 0.326 + (0.362 - fine) * 0.105);
-	vec3 sky = textureLod(panorama, uv, mix(3.4, 0.22, shine)).rgb;
-	vec3 reflected = mix(sky, sky * vec3(1.36, 0.78, 0.45), sunset);
+	vec2 uv = vec2(atan(reflection.x, abs(reflection.x) + abs(reflection.z) < 1e-5 ? 1.0 : -reflection.z) / 6.2831853 + 0.146, 0.648 - reflection.y * 0.326 + (0.362 - fine) * 0.085);
+	vec3 sky = textureLod(panorama, uv, mix(3.4, 0.12, shine)).rgb;
+	vec3 reflected = mix(sky, sky * vec3(1.38, 0.78, 0.44), sunset);
 	// Sun glint along worn wet tracks
 	vec3 sdir = safe_norm(sun_dir);
 	vec3 hv = safe_norm(eye + sdir);
-	float sun_glint = pow(max(dot(normal_world, hv), 0.0001), 120.0) * (0.14 + 0.75 * shine) * (1.0 - night * 0.9);
-	vec3 glint_col = mix(vec3(1.0, 0.94, 0.82), vec3(1.22, 0.70, 0.36), sunset) * sun_glint;
+	float sun_glint = pow(max(dot(normal_world, hv), 0.0001), 140.0) * (0.16 + 0.82 * shine) * (1.0 - night * 0.9);
+	vec3 glint_col = mix(vec3(1.0, 0.95, 0.84), vec3(1.25, 0.72, 0.36), sunset) * sun_glint;
 
 	float along = r.x < r.y ? mod(p.y, 100.0) : mod(p.x, 100.0);
 	float d1 = min(abs(along - 17.0), abs(along - 83.0));
@@ -108,10 +108,10 @@ void fragment() {
 	float delta = min(min(d1, d2), d3);
 	float pool = max(0.0, 1.0 - length(vec2((lane - 5.92) * 0.135, delta * 0.112)));
 	float strip = exp(-abs(lane - 6.0) * 1.05) * max(0.0, 1.0 - delta * 0.078);
-	float wet_streak = exp(-abs(lane - 5.95) * 0.82) * max(0.0, 1.0 - delta * 0.045) * grazing;
-	vec3 lantern = vec3(1.0, 0.65, 0.29) * (0.56 * pool * pool + shine * (strip * 2.3 + wet_streak * 1.9)) * (0.50 + fine * 1.42);
+	float wet_streak = exp(-abs(lane - 5.95) * 0.78) * max(0.0, 1.0 - delta * 0.040) * grazing;
+	vec3 lantern = vec3(1.0, 0.66, 0.28) * (0.58 * pool * pool + shine * (strip * 2.5 + wet_streak * 2.2)) * (0.50 + fine * 1.42);
 	float city = step(0.52, fract(uv.x * 119.0));
-	vec3 windows = mix(vec3(0.14, 0.64, 0.92), vec3(0.96, 0.34, 0.16), step(0.43, fract(uv.x * 97.0)));
-	vec3 neon = windows * city * shine * 0.46 * clamp(1.0 - eye.y, 0.0, 1.0);
-	EMISSION = reflected * grazing * (0.025 + 0.84 * shine) * (1.0 - night * 0.72) + glint_col + night * (lantern * 1.28 + neon);
+	vec3 windows = mix(vec3(0.14, 0.68, 0.96), vec3(0.98, 0.36, 0.16), step(0.43, fract(uv.x * 97.0)));
+	vec3 neon = windows * city * shine * 0.56 * clamp(1.0 - eye.y, 0.0, 1.0);
+	EMISSION = reflected * grazing * (0.03 + 0.92 * shine) * (1.0 - night * 0.70) + glint_col + night * (lantern * 1.32 + neon);
 }
