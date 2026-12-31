@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="320" height="140">
+  <rect x="3" y="3" width="314" height="134" rx="12" fill="#111318" stroke="#f2c44d" stroke-width="4"/>
+  <rect x="14" y="14" width="292" height="112" rx="8" fill="none" stroke="#b89235" stroke-width="1.5"/>
+  <polygon points="80,32 110,70 80,108 50,70" fill="#232018" stroke="#f2c44d" stroke-width="2.5"/>
+  <text x="80" y="78" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="22" fill="#ffd86e">LB</text>
+  <text x="198" y="54" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#ffe18c">LEGACY BOND</text>
+  <text x="198" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#d9c082">PROGRESSION TOKEN</text>
+  <text x="198" y="103" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a89e85">EARNED IN-GAME ONLY</text>
+</svg>

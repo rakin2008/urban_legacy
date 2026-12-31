@@ -1,0 +1,1495 @@
+{
+  "status": "design_only_not_playable",
+  "campaign_version": "W-new-01",
+  "legacy_count_reference": 54,
+  "chapters": [
+    {
+      "id": "w_ch01",
+      "title_bn": "নতুন ক্যাম্পাস",
+      "story_context_bn": "ক্যাম্পাসের প্রতিদ্বন্দ্বী আয়োজক মাহির নিজের দলকে সেরা করতে চায়; প্রতিযোগিতা হবে আয়োজন, পড়াশোনা ও খেলায়।",
+      "missions": [
+        {
+          "id": "w01_01",
+          "title_bn": "ক্যাম্পাসের প্রথম সকাল",
+          "lead": "RAN",
+          "support": [
+            "Sinha",
+            "Brishty"
+          ],
+          "venue": "কলেজ গেট",
+          "intro_bn": "ভর্তির দিনের ব্যস্ততা সামলে নতুন ছাত্রদের পথে সাহায্য করো।",
+          "objectives_bn": [
+            "গেটে সিনহার সঙ্গে দেখা",
+            "রিসেপশনে নিবন্ধন",
+            "নতুন ছাত্রকে শ্রেণিকক্ষ দেখানো",
+            "বৃষ্টির সঙ্গে ক্যান্টিনে কথা"
+          ],
+          "ending_bn": "RAN: নতুন ছাত্ররা এবার নিজেরাই ক্লাস খুঁজে পাবে। আমাদের প্রথম দিনের কাজ সার্থক।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_02",
+          "title_bn": "লাইব্রেরির নতুন দল",
+          "lead": "Brishty",
+          "support": [
+            "RAN"
+          ],
+          "venue": "কলেজ লাইব্রেরি",
+          "intro_bn": "লাইব্রেরির নতুন পড়ার দল চালু করার দায়িত্ব বৃষ্টির।",
+          "objectives_bn": [
+            "লাইব্রেরির দায়িত্বপ্রাপ্ত কর্মীর সঙ্গে কথা",
+            "প্রয়োজনীয় বই ডেস্ক থেকে নেওয়া",
+            "পড়ার দল পরিচালনা",
+            "শিক্ষকের কাছে অগ্রগতি জানানো"
+          ],
+          "ending_bn": "Brishty: লাইব্রেরিতে নিয়মিত দেখা হবে। বইগুলো ঠিক সময়ে ফেরত দিই।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_03",
+          "title_bn": "মাঠের সময়সূচি",
+          "lead": "Sinha",
+          "support": [
+            "RAN",
+            "Brishty"
+          ],
+          "venue": "কলেজ মাঠ",
+          "intro_bn": "দুটি ছাত্রদল একই মাঠ চায়। সবার অনুশীলনের সময় বের করো।",
+          "objectives_bn": [
+            "দুই অধিনায়কের সঙ্গে কথা",
+            "মাঠ পরিদর্শন",
+            "সময়সূচি নিয়ে আলোচনা",
+            "অনুশীলন শুরু"
+          ],
+          "ending_bn": "Sinha: দুই দলই এখন নির্ধারিত সময়ে মাঠ পাবে।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "নীল দল",
+            "fantasy_ability": "Tempo Breaker",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "তানহা-এর স্কোয়াডের বিরুদ্ধে টেম্পো ব্রেকার মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch1_campus_rhythm",
+            "boss": "তানহা",
+            "rival_team": "নীল দল",
+            "difficulty": 3
+          },
+          "mission_intro_video_design_bn": [
+            "দুটি ছাত্রদল একই মাঠ চায়। সবার অনুশীলনের সময় বের করো।",
+            "মাহির অথবা নীল দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Sinha: দুই দলই এখন নির্ধারিত সময়ে মাঠ পাবে।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w01_04",
+          "title_bn": "নোটিশ বোর্ডের দায়িত্ব",
+          "lead": "RAN",
+          "support": [
+            "Sinha"
+          ],
+          "venue": "কলেজ অফিস",
+          "intro_bn": "কলেজে স্বেচ্ছাসেবক নিবন্ধন শুরু হয়েছে। সঠিক তথ্য পৌঁছে দাও।",
+          "objectives_bn": [
+            "শিক্ষকের কাছে অনুমোদন নেওয়া",
+            "প্রিন্টিং দোকান থেকে নোটিশ নেওয়া",
+            "তিনটি অনুমোদিত নোটিশ বোর্ডে লাগানো",
+            "অফিসে কাজ জমা"
+          ],
+          "ending_bn": "RAN: নোটিশগুলো লাগানো হয়েছে, স্বেচ্ছাসেবকেরা এখন সঠিক তথ্য পাবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_05",
+          "title_bn": "হোস্টেলের নতুন বাসিন্দা",
+          "lead": "Brishty",
+          "support": [
+            "Sinha"
+          ],
+          "venue": "হোস্টেল",
+          "intro_bn": "এক নতুন শিক্ষার্থীকে হোস্টেলের নিয়ম বুঝিয়ে দাও।",
+          "objectives_bn": [
+            "রিসেপশনে কর্মীর সঙ্গে দেখা",
+            "লিফটে নির্ধারিত তলায় যাওয়া",
+            "পড়ার ঘর দেখানো",
+            "রিসেপশনে ফিরে সহায়তা শেষ"
+          ],
+          "ending_bn": "Brishty: হোস্টেলের নিয়ম বুঝেছে নতুন বাসিন্দা। এবার পড়াশোনায় মন দিতে পারবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_06",
+          "title_bn": "থিয়েটারের প্রস্তুতি",
+          "lead": "Sinha",
+          "support": [
+            "Brishty",
+            "RAN"
+          ],
+          "venue": "অডিটোরিয়াম",
+          "intro_bn": "মঞ্চের আলো আর সাজসজ্জা সময়মতো প্রস্তুত করতে হবে।",
+          "objectives_bn": [
+            "আয়োজন কমিটির সঙ্গে দেখা",
+            "বাজার থেকে অনুমোদিত উপকরণ কেনা",
+            "মঞ্চের কর্মীকে হস্তান্তর",
+            "মহড়া দেখা"
+          ],
+          "ending_bn": "Sinha: আলো জ্বলেছে, মঞ্চ প্রস্তুত। কাল সবাই নিজ দায়িত্বে থাকবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_07",
+          "title_bn": "ক্যাম্পাস সংবাদ",
+          "lead": "Brishty",
+          "support": [
+            "Hyper"
+          ],
+          "venue": "কলেজ মাঠ",
+          "intro_bn": "কলেজের খেলাধুলা ও সাংস্কৃতিক প্রস্তুতির সংবাদ প্রকাশ করো।",
+          "objectives_bn": [
+            "অনুমতি নিয়ে সাক্ষাৎকার",
+            "ফোনে ছবি তোলা",
+            "সংবাদ খসড়া জমা",
+            "ক্যাম্পাস ফিডে অনুমোদিত পোস্ট"
+          ],
+          "ending_bn": "Brishty: নিজেদের কলেজের গল্প অন্যরা এবার আমাদের চোখ দিয়ে দেখবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w01_08",
+          "title_bn": "প্রথম ক্রিকেট বাছাই",
+          "lead": "RAN",
+          "support": [
+            "Sinha",
+            "Brishty"
+          ],
+          "venue": "ক্রিকেট মাঠ",
+          "intro_bn": "মাহিরের দল শক্তিশালী; নিয়ম মেনে নিজের যোগ্যতা দেখাও।",
+          "objectives_bn": [
+            "নিবন্ধন",
+            "ব্যাটিং অনুশীলন",
+            "বোলিং অনুশীলন",
+            "দলীয় বাছাই ম্যাচ শেষ"
+          ],
+          "ending_bn": "RAN: ব্যাটিং আর বোলিং—দুটোতেই অনুশীলন দরকার। পরের ম্যাচের জন্য প্রস্তুত হই।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "নীল দল",
+            "fantasy_ability": "Spin Surge",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "সাকিব-এর স্কোয়াডের বিরুদ্ধে স্পিন সার্জ মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch1_pitch_clash",
+            "boss": "সাকিব",
+            "rival_team": "নীল দল",
+            "difficulty": 4
+          },
+          "mission_intro_video_design_bn": [
+            "মাহিরের দল শক্তিশালী; নিয়ম মেনে নিজের যোগ্যতা দেখাও।",
+            "মাহির অথবা নীল দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "RAN: ব্যাটিং আর বোলিং—দুটোতেই অনুশীলন দরকার। পরের ম্যাচের জন্য প্রস্তুত হই।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w01_09",
+          "title_bn": "কলেজ উৎসবের দিন",
+          "lead": "Sinha",
+          "support": [
+            "RAN",
+            "Brishty"
+          ],
+          "venue": "কলেজ অডিটোরিয়াম",
+          "intro_bn": "পরিকল্পিত সব আয়োজন ঠিকমতো চলছে কি না দেখো।",
+          "objectives_bn": [
+            "স্বেচ্ছাসেবকদের দায়িত্ব বণ্টন",
+            "দর্শকদের গাইড",
+            "সাংস্কৃতিক অনুষ্ঠান শুরু",
+            "পুরস্কার ও সমাপনী"
+          ],
+          "ending_bn": "Sinha: পরিশ্রমের ফল সবাই দেখল। এই উৎসব পুরো কলেজের।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "মাহির",
+            "fantasy_ability": "Rhythm Shield",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "পরিকল্পিত সব আয়োজন ঠিকমতো চলছে কি না দেখো।",
+            "মাহির অথবা নীল দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Sinha: পরিশ্রমের ফল সবাই দেখল। এই উৎসব পুরো কলেজের।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "কলেজের গেটে নতুন সেমিস্টার শুরু।",
+        "মাহিরের আয়োজক দল প্রতিযোগিতার জন্য প্রস্তুত।",
+        "নিজেদের শিক্ষা, খেলাধুলা আর উৎসবের দায়িত্ব সামলে এগিয়ে চলো।"
+      ],
+      "chapter_ending_bn": "কলেজ উৎসব শেষ। সিনহা আর বৃষ্টির সঙ্গে তৈরি দল এবার শহরের নতুন কাজে যাবে।"
+    },
+    {
+      "id": "w_ch02",
+      "title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "story_context_bn": "প্রাক্তন ছাত্র ক্লাবের অধিনায়ক নাবিল নতুন ক্লাবের প্রতিদ্বন্দ্বী; দক্ষতা ও দলীয় দায়িত্বেই এগোতে হবে।",
+      "missions": [
+        {
+          "id": "w02_01",
+          "title_bn": "ট্রাস্টের বিকেলের সাক্ষাৎ",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Tamim",
+            "Farabi"
+          ],
+          "venue": "ট্রাস্ট আবাসন",
+          "intro_bn": "পুরোনো বন্ধুদের নিয়ে একটি এলাকার যুব ক্লাব চালু করো।",
+          "objectives_bn": [
+            "সবাইকে আলাদা বার্তা পাঠানো",
+            "মিলনস্থলে অপেক্ষা",
+            "ক্লাবের প্রয়োজন নথিভুক্ত",
+            "কমিউনিটি কক্ষে আলোচনা"
+          ],
+          "ending_bn": "ALIF: পুরোনো বন্ধুদের নতুন ক্লাব—আমরা এবার নিয়মিত দেখা করব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_02",
+          "title_bn": "নতুন ক্লাবের অনুমতি",
+          "lead": "ALIF",
+          "support": [
+            "Farabi"
+          ],
+          "venue": "কমিউনিটি অফিস",
+          "intro_bn": "ক্লাব গড়ার আগে স্থানীয় কমিটির অনুমতি দরকার।",
+          "objectives_bn": [
+            "অফিসে যাওয়া",
+            "কর্মীর সঙ্গে কথা",
+            "মাঠের ব্যবহারযোগ্যতা দেখানো",
+            "আবেদন গ্রহণের খবর"
+          ],
+          "ending_bn": "ALIF: অনুমতি মিলেছে। মাঠ আর সদস্যদের দায়িত্ব আমাদের সবার।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_03",
+          "title_bn": "সাইকেলের নতুন সকাল",
+          "lead": "Tamim",
+          "support": [
+            "Farabi"
+          ],
+          "venue": "সাইকেল ওয়ার্কশপ",
+          "intro_bn": "দীর্ঘদিনের বন্ধ সাইকেলটি মেরামত করে স্বাভাবিক ভ্রমণে ফিরো।",
+          "objectives_bn": [
+            "নিজের সাইকেল নিয়ে কর্মশালায় যাওয়া",
+            "মেরামতের দাম নিশ্চিত",
+            "মেকানিকের কাজ শেষ হওয়া অপেক্ষা",
+            "নির্ধারিত নিরাপদ পথে চালানো"
+          ],
+          "ending_bn": "Tamim: সাইকেলটা আবার চলেছে। এবার শান্ত পথে বন্ধুর সঙ্গে ঘুরব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_04",
+          "title_bn": "প্রথম প্রশিক্ষণ",
+          "lead": "Farabi",
+          "support": [
+            "ALIF"
+          ],
+          "venue": "যুব ক্লাব মাঠ",
+          "intro_bn": "ক্লাবের সদস্যদের খেলাধুলার নিয়ম শেখাতে সাহায্য করো।",
+          "objectives_bn": [
+            "সরঞ্জাম সংগ্রহ",
+            "উপস্থিতি নেওয়া",
+            "অনুশীলনের স্টেশনগুলো ব্যবহার",
+            "মাঠ গুছিয়ে রাখা"
+          ],
+          "ending_bn": "Farabi: প্রথম অনুশীলন ভালো হয়েছে। নতুনরাও আমাদের পাশে আছে।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ট্রাস্ট স্টারস",
+            "fantasy_ability": "Dash Guard",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "রাহুল-এর স্কোয়াডের বিরুদ্ধে ড্যাশ গার্ড মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch2_club_sprint",
+            "boss": "রাহুল",
+            "rival_team": "ট্রাস্ট স্টারস",
+            "difficulty": 5
+          },
+          "mission_intro_video_design_bn": [
+            "ক্লাবের সদস্যদের খেলাধুলার নিয়ম শেখাতে সাহায্য করো।",
+            "নাবিল অথবা ট্রাস্ট স্টারস-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Farabi: প্রথম অনুশীলন ভালো হয়েছে। নতুনরাও আমাদের পাশে আছে।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w02_05",
+          "title_bn": "পাড়ার হাঁটার পথ",
+          "lead": "Tamim",
+          "support": [
+            "RAN"
+          ],
+          "venue": "আবাসিক এলাকা",
+          "intro_bn": "বাসিন্দাদের জন্য হাঁটার উপযোগী পথের প্রস্তাব তৈরি করো।",
+          "objectives_bn": [
+            "তিনটি পথ হেঁটে পর্যবেক্ষণ",
+            "বাসিন্দার মত নেওয়া",
+            "পার্কের কর্মীর সঙ্গে কথা",
+            "কমিউনিটি ভোটে প্রস্তাব"
+          ],
+          "ending_bn": "Tamim: বাসিন্দারা কথা বলেছে, হাঁটার পথের প্রস্তাব এখন তাদের হাতে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_06",
+          "title_bn": "বন্ধুর ভর্তি প্রস্তুতি",
+          "lead": "Tamim",
+          "support": [
+            "ALIF"
+          ],
+          "venue": "লাইব্রেরি",
+          "intro_bn": "বন্ধুর পড়াশোনা ও সময় ব্যবস্থাপনায় পাশে থাকো।",
+          "objectives_bn": [
+            "সময় ঠিক করা",
+            "বই ধার নেওয়া",
+            "পড়ার সেশন শেষ",
+            "ক্যান্টিনে দিনের পরিকল্পনা"
+          ],
+          "ending_bn": "Tamim: শুধু পড়া নয়, সময় ভাগ করে নিলেও কাজ সহজ হয়।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_07",
+          "title_bn": "সহযোগী দোকান",
+          "lead": "Farabi",
+          "support": [
+            "ALIF"
+          ],
+          "venue": "ক্রীড়াসামগ্রীর দোকান",
+          "intro_bn": "নতুন ক্লাবের সরঞ্জাম বৈধভাবে কেনার বাজেট সামলাও।",
+          "objectives_bn": [
+            "দাম তুলনা",
+            "অনুমোদিত বাজেট থেকে কেনা",
+            "রসিদ রাখা",
+            "সরঞ্জাম ক্লাবে পৌঁছানো"
+          ],
+          "ending_bn": "Farabi: সব রসিদ ঠিক আছে। ক্লাবের সরঞ্জামও পৌঁছে গেছে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w02_08",
+          "title_bn": "প্রথম বন্ধুত্বপূর্ণ ম্যাচ",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Tamim",
+            "Farabi"
+          ],
+          "venue": "ফুটবল মাঠ",
+          "intro_bn": "নাবিলের দলের বিরুদ্ধে পূর্ণ ফুটবল ম্যাচ খেলো।",
+          "objectives_bn": [
+            "দল নির্বাচন",
+            "ওয়ার্মআপ",
+            "ম্যাচের দুই অর্ধ শেষ",
+            "ফলাফল প্রকাশ"
+          ],
+          "ending_bn": "ALIF: ম্যাচের ফল যাই হোক, আমরা নিয়ম মেনে খেলেছি।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ট্রাস্ট স্টারস",
+            "fantasy_ability": "Wall Pulse",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "মিজান-এর স্কোয়াডের বিরুদ্ধে ওয়াল পালস মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch2_turf_cup",
+            "boss": "মিজান",
+            "rival_team": "ট্রাস্ট স্টারস",
+            "difficulty": 5
+          },
+          "mission_intro_video_design_bn": [
+            "নাবিলের দলের বিরুদ্ধে পূর্ণ ফুটবল ম্যাচ খেলো।",
+            "নাবিল অথবা ট্রাস্ট স্টারস-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "ALIF: ম্যাচের ফল যাই হোক, আমরা নিয়ম মেনে খেলেছি।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w02_09",
+          "title_bn": "ক্লাবের উদ্বোধন",
+          "lead": "Farabi",
+          "support": [
+            "ALIF",
+            "Tamim",
+            "RAN"
+          ],
+          "venue": "কমিউনিটি মাঠ",
+          "intro_bn": "এলাকার নতুন ক্লাব সবার জন্য খুলে দাও।",
+          "objectives_bn": [
+            "সদস্যদের স্বাগত",
+            "সরঞ্জাম বিতরণ",
+            "উদ্বোধনী অনুশীলন",
+            "কমিটির হাতে দায়িত্ব হস্তান্তর"
+          ],
+          "ending_bn": "Farabi: ক্লাব এখন এলাকার সবার। নতুন সদস্যদের স্বাগত।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "নাবিল",
+            "fantasy_ability": "Wave Guard",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "এলাকার নতুন ক্লাব সবার জন্য খুলে দাও।",
+            "নাবিল অথবা ট্রাস্ট স্টারস-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Farabi: ক্লাব এখন এলাকার সবার। নতুন সদস্যদের স্বাগত।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "ট্রাস্ট আবাসনে ফের দেখা হলো ছোটবেলার বন্ধুদের।",
+        "নাবিল তার প্রাক্তন ছাত্র ক্লাবের শক্তি দেখাতে প্রস্তুত।",
+        "আলিফ, তামিম আর ফারাবি নিজেদের ক্লাব গড়ার পথে নামল।"
+      ],
+      "chapter_ending_bn": "নতুন যুব ক্লাবের উদ্বোধনের পর মাধবদী থেকে HPX-এর আমন্ত্রণ এল।"
+    },
+    {
+      "id": "w_ch03",
+      "title_bn": "মাধবদীর দল",
+      "story_context_bn": "স্থানীয় আয়োজক রিফাতের দল HPX-এর প্রতিদ্বন্দ্বী; তাদের চ্যালেঞ্জ হলো আয়োজন ও নিয়ম মেনে প্রতিযোগিতা।",
+      "missions": [
+        {
+          "id": "w03_01",
+          "title_bn": "HPX-এর নতুন ঘর",
+          "lead": "Hyper",
+          "support": [
+            "Arnob",
+            "Jarif",
+            "Hanif"
+          ],
+          "venue": "HPX স্টুডিও",
+          "intro_bn": "স্টুডিওর নতুন eSports স্থান প্রস্তুত করো।",
+          "objectives_bn": [
+            "মালিকের সঙ্গে দেখা",
+            "কম্পিউটার স্টেশন পরীক্ষা",
+            "খেলার সময়সূচি তৈরি",
+            "দলের সদস্যদের ডাক"
+          ],
+          "ending_bn": "Hyper: HPX-এর স্টেশনগুলো প্রস্তুত। প্রথম প্রতিযোগিতার সময় ঠিক করি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_02",
+          "title_bn": "প্রথম অনলাইন সম্প্রচার",
+          "lead": "Arnob",
+          "support": [
+            "Hyper"
+          ],
+          "venue": "HPX স্টুডিও",
+          "intro_bn": "স্টুডিওর উদ্বোধনী অনুষ্ঠান দর্শকদের দেখাও।",
+          "objectives_bn": [
+            "অনুমোদিত ক্যামেরা স্থাপন",
+            "সঞ্চালকের সঙ্গে মহড়া",
+            "মূল অনুষ্ঠান ধারণ",
+            "ফিডে প্রকাশ"
+          ],
+          "ending_bn": "Arnob: অনুষ্ঠানের ভিডিও প্রকাশিত হয়েছে। দর্শকরাও এবার দলের খবর জানবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_03",
+          "title_bn": "অ্যারেনার প্রস্তুতি",
+          "lead": "Jarif",
+          "support": [
+            "Hanif"
+          ],
+          "venue": "HPX অ্যারেনা",
+          "intro_bn": "দর্শক এবং খেলোয়াড়দের জন্য আসন ও প্রবেশব্যবস্থা প্রস্তুত করো।",
+          "objectives_bn": [
+            "রিসেপশনে ম্যাচ তালিকা নেওয়া",
+            "দর্শক আসন যাচাই",
+            "দলের নিবন্ধন",
+            "খেলার স্টেশন বরাদ্দ"
+          ],
+          "ending_bn": "Jarif: দর্শকের আসন আর খেলোয়াড়ের জায়গা ঠিক হলো। এবার খেলা শুরু হোক।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_04",
+          "title_bn": "রানার লিগ",
+          "lead": "Hyper",
+          "support": [
+            "RAN"
+          ],
+          "venue": "HPX অ্যারেনা",
+          "intro_bn": "নিজস্ব runner mini-game-এ স্থানীয় প্রতিদ্বন্দ্বীর সঙ্গে পাল্লা দাও।",
+          "objectives_bn": [
+            "অংশগ্রহণ নিবন্ধন",
+            "অনুশীলন",
+            "AI প্রতিপক্ষের বিরুদ্ধে ম্যাচ",
+            "স্কোর নিশ্চিত"
+          ],
+          "ending_bn": "Hyper: স্কোরবোর্ডে নিজের ফল দেখেছি। পরের রাউন্ডে আরও অনুশীলন করব।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ক্রিমসন ক্রু",
+            "fantasy_ability": "Volt Step",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "নাঈম-এর স্কোয়াডের বিরুদ্ধে ভোল্ট স্টেপ মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch3_runner_league",
+            "boss": "নাঈম",
+            "rival_team": "ক্রিমসন ক্রু",
+            "difficulty": 6
+          },
+          "mission_intro_video_design_bn": [
+            "নিজস্ব runner mini-game-এ স্থানীয় প্রতিদ্বন্দ্বীর সঙ্গে পাল্লা দাও।",
+            "রিফাত অথবা ক্রিমসন ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Hyper: স্কোরবোর্ডে নিজের ফল দেখেছি। পরের রাউন্ডে আরও অনুশীলন করব।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w03_05",
+          "title_bn": "শহরের ছোট ব্যবসা",
+          "lead": "Hanif",
+          "support": [
+            "Jarif"
+          ],
+          "venue": "মাধবদী বাজার",
+          "intro_bn": "পুরোনো দোকানকে উৎসবের জন্য প্রস্তুত করতে সাহায্য করো।",
+          "objectives_bn": [
+            "দোকানদারের প্রয়োজন শোনা",
+            "অনুমোদিত সামগ্রী কেনা",
+            "হাতে পৌঁছে দেওয়া",
+            "দোকানের নতুন উদ্বোধন"
+          ],
+          "ending_bn": "Hanif: দোকানদার খুশি, উৎসবের আগে নতুন করে সাজিয়ে ফেলেছেন।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_06",
+          "title_bn": "নদীর পাড়ে তথ্যচিত্র",
+          "lead": "Arnob",
+          "support": [
+            "Hyper"
+          ],
+          "venue": "নদীতীর",
+          "intro_bn": "মাধবদীর মানুষ ও প্রকৃতি নিয়ে ছোট তথ্যচিত্র তৈরি করো।",
+          "objectives_bn": [
+            "স্থানীয় অনুমতি নেওয়া",
+            "প্রকৃতির দৃশ্য ধারণ",
+            "দুইজন স্বেচ্ছাসেবকের সঙ্গে সাক্ষাৎকার",
+            "ভিডিও জমা"
+          ],
+          "ending_bn": "Arnob: মাধবদীর মানুষ নিজেদের গল্প নিজেরাই বলেছে। ভিডিওটাও তাদের সম্মান রেখেছে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_07",
+          "title_bn": "মিনি গেমস সেমিফাইনাল",
+          "lead": "Jarif",
+          "support": [
+            "Hyper",
+            "Hanif"
+          ],
+          "venue": "HPX অ্যারেনা",
+          "intro_bn": "HPX-এর team event-এ দুটি ভিন্ন খেলা শেষ করো।",
+          "objectives_bn": [
+            "দলের তালিকা নিশ্চিত",
+            "runner ম্যাচ",
+            "arcade skill match",
+            "স্কোরবোর্ড দেখা"
+          ],
+          "ending_bn": "Jarif: দুই ম্যাচই শেষ। দল পরের রাউন্ডের জন্য অভিজ্ঞতা পেল।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ক্রিমসন ক্রু",
+            "fantasy_ability": "Arc Counter",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "ফাহিম-এর স্কোয়াডের বিরুদ্ধে আর্ক কাউন্টার মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch3_hpx_semi",
+            "boss": "ফাহিম",
+            "rival_team": "ক্রিমসন ক্রু",
+            "difficulty": 7
+          },
+          "mission_intro_video_design_bn": [
+            "HPX-এর team event-এ দুটি ভিন্ন খেলা শেষ করো।",
+            "রিফাত অথবা ক্রিমসন ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Jarif: দুই ম্যাচই শেষ। দল পরের রাউন্ডের জন্য অভিজ্ঞতা পেল।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w03_08",
+          "title_bn": "মাঠ বাঁচানোর সভা",
+          "lead": "Hanif",
+          "support": [
+            "RAN",
+            "Arnob"
+          ],
+          "venue": "মাধবদী মাঠ",
+          "intro_bn": "এলাকার খেলাধুলার মাঠ পরিষ্কার ও উন্নয়নে মতামত সংগ্রহ করো।",
+          "objectives_bn": [
+            "মাঠ পরিদর্শন",
+            "বাসিন্দাদের মত নেওয়া",
+            "কমিউনিটি ভোটে অংশগ্রহণ",
+            "স্বেচ্ছাসেবী পরিচ্ছন্নতা"
+          ],
+          "ending_bn": "Hanif: মাঠের সিদ্ধান্তে এলাকার মানুষই অংশ নিল। এখন কাজের অগ্রগতি দেখব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w03_09",
+          "title_bn": "HPX চ্যাম্পিয়নশিপ",
+          "lead": "Hyper",
+          "support": [
+            "Arnob",
+            "Jarif",
+            "Hanif",
+            "RAN"
+          ],
+          "venue": "HPX অ্যারেনা",
+          "intro_bn": "রিফাতের দলসহ প্রতিদ্বন্দ্বীদের সঙ্গে নিয়মমাফিক চূড়ান্ত প্রতিযোগিতা।",
+          "objectives_bn": [
+            "চূড়ান্ত নিবন্ধন",
+            "AI দলের বিরুদ্ধে পর্যায়ক্রমিক ম্যাচ",
+            "ফলাফল নিশ্চিত",
+            "ট্রফি অনুষ্ঠান"
+          ],
+          "ending_bn": "Hyper: ট্রফি শুধু ফল নয়—পুরো দলের অনুশীলনের স্মৃতি।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "রিফাত",
+            "fantasy_ability": "Flash Dash",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "রিফাতের দলসহ প্রতিদ্বন্দ্বীদের সঙ্গে নিয়মমাফিক চূড়ান্ত প্রতিযোগিতা।",
+            "রিফাত অথবা ক্রিমসন ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Hyper: ট্রফি শুধু ফল নয়—পুরো দলের অনুশীলনের স্মৃতি।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "মাধবদীর HPX স্টুডিওতে নতুন কম্পিউটারগুলো প্রস্তুত।",
+        "রিফাতের দল স্থানীয় আয়োজনের চ্যালেঞ্জ জানিয়েছে।",
+        "হাইপার, অর্ণব, জারিফ আর হানিফের সামনে লিগের নতুন অধ্যায়।"
+      ],
+      "chapter_ending_bn": "HPX-এর ট্রফি অনুষ্ঠানের পর এলাকার মানুষের নতুন আয়োজনের খবর এল।"
+    },
+    {
+      "id": "w_ch04",
+      "title_bn": "শহরের মানুষ ও পরিবার",
+      "story_context_bn": "স্বার্থপর প্রচারক সায়েম এলাকার উদ্যোগের কৃতিত্ব একা নিতে চায়; স্বচ্ছতা ও সহযোগিতা দিয়ে প্রকল্প শেষ করো।",
+      "missions": [
+        {
+          "id": "w04_01",
+          "title_bn": "বাজারের দিনের তালিকা",
+          "lead": "Rashmila",
+          "support": [
+            "RAN"
+          ],
+          "venue": "স্থানীয় বাজার",
+          "intro_bn": "পরিবারের প্রয়োজন ও বাজারের দামের মধ্যে সমন্বয় করো।",
+          "objectives_bn": [
+            "তালিকা নেওয়া",
+            "একাধিক দোকানের দাম দেখা",
+            "পণ্য কেনা",
+            "পরিবারের কাছে পৌঁছানো"
+          ],
+          "ending_bn": "Rashmila: পরিবারের প্রয়োজনীয় সব পণ্য পৌঁছেছে। হিসাবও ঠিক আছে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_02",
+          "title_bn": "পরিবারের আয়োজনের খবর",
+          "lead": "Ummamma",
+          "support": [
+            "Rashmila"
+          ],
+          "venue": "পরিবারের বাসা",
+          "intro_bn": "পরিবারের একটি সাংস্কৃতিক আয়োজনের খবর সবার কাছে পৌঁছাও।",
+          "objectives_bn": [
+            "ফোনে সময় নিশ্চিত",
+            "তথ্য সংগ্রহ",
+            "অনুমোদিত বার্তা পাঠানো",
+            "উত্তরের ভিত্তিতে আয়োজন ঠিক করা"
+          ],
+          "ending_bn": "Ummamma: সবাই সময় জানে, আয়োজনের দিন আর ভুল বোঝাবুঝি হবে না।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_03",
+          "title_bn": "চা-দোকানের আয়োজন",
+          "lead": "Rashmila",
+          "support": [
+            "Ummamma",
+            "Brishty"
+          ],
+          "venue": "চায়ের দোকান",
+          "intro_bn": "এলাকার চায়ের দোকানে ছোট সাংস্কৃতিক বিকেল আয়োজন করো।",
+          "objectives_bn": [
+            "মালিকের অনুমতি",
+            "অতিথির তালিকা",
+            "চা পরিবেশন ও অতিথি স্বাগত",
+            "অনুষ্ঠান শেষ"
+          ],
+          "ending_bn": "Rashmila: চায়ের দোকানে সুন্দর বিকেল কাটল। আয়োজককে ধন্যবাদ।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "অরোরা ক্লাব",
+            "fantasy_ability": "Steam Shield",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "আরিফ-এর স্কোয়াডের বিরুদ্ধে স্টিম শিল্ড মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch4_tea_showdown",
+            "boss": "আরিফ",
+            "rival_team": "অরোরা ক্লাব",
+            "difficulty": 7
+          },
+          "mission_intro_video_design_bn": [
+            "এলাকার চায়ের দোকানে ছোট সাংস্কৃতিক বিকেল আয়োজন করো।",
+            "সায়েম অথবা অরোরা ক্লাব-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Rashmila: চায়ের দোকানে সুন্দর বিকেল কাটল। আয়োজককে ধন্যবাদ।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w04_04",
+          "title_bn": "বৃষ্টির আগের প্রস্তুতি",
+          "lead": "Ummamma",
+          "support": [
+            "Rashmila"
+          ],
+          "venue": "আবাসিক এলাকা",
+          "intro_bn": "ঝড়ের পূর্বাভাসে পরিবারের সাধারণ প্রয়োজনের প্রস্তুতি নাও।",
+          "objectives_bn": [
+            "জনসম্মুখের আবহাওয়া বার্তা দেখা",
+            "দোকান থেকে অনুমোদিত প্রয়োজনীয় পণ্য",
+            "বাসায় ফিরে দেওয়া",
+            "পরিবারের খোঁজ"
+          ],
+          "ending_bn": "Ummamma: পরিবারের প্রস্তুতি হয়েছে। এখন নির্ভরযোগ্য আবহাওয়ার খবর দেখি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_05",
+          "title_bn": "জল কমার পরে",
+          "lead": "Rashmila",
+          "support": [
+            "ALIF",
+            "Farabi"
+          ],
+          "venue": "কমিউনিটি কেন্দ্র",
+          "intro_bn": "কর্তৃপক্ষ নিরাপদ ঘোষণা করলে এলাকার স্বেচ্ছাসেবী সহায়তায় যোগ দাও।",
+          "objectives_bn": [
+            "নিরাপদ কেন্দ্রের কর্মীর সঙ্গে দেখা",
+            "অনুমোদিত সাহায্যের তালিকা",
+            "কেন্দ্রে পণ্য হস্তান্তর",
+            "পরিষ্কার এলাকার অগ্রগতি জানানো"
+          ],
+          "ending_bn": "Rashmila: সহায়তার পণ্য কেন্দ্রে পৌঁছেছে। বাকিটা দায়িত্বপ্রাপ্ত কর্মীরা দেখবেন।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_06",
+          "title_bn": "নতুন কমিউনিটি গ্রন্থাগার",
+          "lead": "Ummamma",
+          "support": [
+            "Brishty"
+          ],
+          "venue": "কমিউনিটি গ্রন্থাগার",
+          "intro_bn": "সব বয়সের বাসিন্দাদের জন্য বই পড়ার জায়গার প্রস্তাব তৈরি করো।",
+          "objectives_bn": [
+            "বাসিন্দাদের মতামত",
+            "দোকানে বইয়ের দাম দেখা",
+            "কমিটিতে প্রস্তাব",
+            "ভোটের ফল দেখা"
+          ],
+          "ending_bn": "Ummamma: গ্রন্থাগারের বিষয়ে এলাকার মত শোনা গেছে। কমিটির সিদ্ধান্তের অপেক্ষা করি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_07",
+          "title_bn": "এলাকার গল্প",
+          "lead": "Rashmila",
+          "support": [
+            "Arnob"
+          ],
+          "venue": "বাজার",
+          "intro_bn": "স্থানীয় সংস্কৃতি ও জীবনযাত্রার সম্মানজনক প্রতিবেদনের কাজ করো।",
+          "objectives_bn": [
+            "স্থানীয় শিল্পীর অনুমতি",
+            "সাক্ষাৎকার",
+            "দোকানের দৃশ্য ধারণ",
+            "অনুমোদিত পোস্ট"
+          ],
+          "ending_bn": "Rashmila: স্থানীয় শিল্পীর গল্প সম্মান দিয়ে তুলে ধরেছি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w04_08",
+          "title_bn": "পাড়ার ক্রীড়া উৎসব",
+          "lead": "Ummamma",
+          "support": [
+            "RAN",
+            "Sinha"
+          ],
+          "venue": "স্থানীয় পার্ক",
+          "intro_bn": "পরিবারের সঙ্গে উৎসব উপভোগ ও স্বেচ্ছাসেবী দায়িত্ব শেষ করো।",
+          "objectives_bn": [
+            "পরিবারের সঙ্গে পৌঁছানো",
+            "দর্শক হিসেবে ম্যাচ দেখা",
+            "স্বেচ্ছাসেবী ডেস্কে সাহায্য",
+            "অনুষ্ঠানের ফলাফল দেখা"
+          ],
+          "ending_bn": "Ummamma: পরিবারের সবাই মাঠে আনন্দ করেছে। স্বেচ্ছাসেবকের দায়িত্বও শেষ।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "অরোরা ক্লাব",
+            "fantasy_ability": "Resonance Ring",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "সিয়াম-এর স্কোয়াডের বিরুদ্ধে রেজোন্যান্স রিং মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch4_park_fest",
+            "boss": "সিয়াম",
+            "rival_team": "অরোরা ক্লাব",
+            "difficulty": 8
+          },
+          "mission_intro_video_design_bn": [
+            "পরিবারের সঙ্গে উৎসব উপভোগ ও স্বেচ্ছাসেবী দায়িত্ব শেষ করো।",
+            "সায়েম অথবা অরোরা ক্লাব-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Ummamma: পরিবারের সবাই মাঠে আনন্দ করেছে। স্বেচ্ছাসেবকের দায়িত্বও শেষ।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w04_09",
+          "title_bn": "সবার জন্য উন্নয়ন",
+          "lead": "Rashmila",
+          "support": [
+            "Ummamma",
+            "ALIF"
+          ],
+          "venue": "কমিউনিটি সভা",
+          "intro_bn": "সায়েমের আলাদা দাবি সত্ত্বেও প্রকল্পের স্বচ্ছ অগ্রগতি প্রকাশ করো।",
+          "objectives_bn": [
+            "প্রকল্পের কর্মীদের মত নেওয়া",
+            "প্রকৃত হিসাব যাচাই",
+            "সভায় প্রতিবেদন তুলে ধরা",
+            "কমিটির সিদ্ধান্ত দেখা"
+          ],
+          "ending_bn": "Rashmila: প্রকল্পের প্রকৃত হিসাব সবার সামনে আছে। কৃতিত্বও সবার।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "সায়েম",
+            "fantasy_ability": "Echo Barrier",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "সায়েমের আলাদা দাবি সত্ত্বেও প্রকল্পের স্বচ্ছ অগ্রগতি প্রকাশ করো।",
+            "সায়েম অথবা অরোরা ক্লাব-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Rashmila: প্রকল্পের প্রকৃত হিসাব সবার সামনে আছে। কৃতিত্বও সবার।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "পরিবার ও প্রতিবেশীরা এলাকার উন্নয়নের পরিকল্পনায় জমায়েত।",
+        "সায়েম একা কৃতিত্ব নিতে চাইলেও কমিটি সবার মত শোনার সিদ্ধান্ত নিল।",
+        "রাশমিলা আর উম্মামা মানুষের প্রয়োজনের কথা তুলে ধরবে।"
+      ],
+      "chapter_ending_bn": "কমিউনিটির প্রকল্পে মানুষের আস্থা বাড়ল। এবার দেশের বিভিন্ন গন্তব্যে নতুন গল্প অপেক্ষা করছে।"
+    },
+    {
+      "id": "w_ch05",
+      "title_bn": "বাংলাদেশ অভিযাত্রা",
+      "story_context_bn": "প্রকৃতি পর্যটন দলের নেতা তানভীর দ্রুত জনপ্রিয়তা চায়; নিরাপদ ভ্রমণ ও স্থানীয় সংস্কৃতিকে সম্মান দিয়েই নিজের অভিযান সম্পন্ন করো।",
+      "missions": [
+        {
+          "id": "w05_01",
+          "title_bn": "পাহাড়ের পথে শুরু",
+          "lead": "RAN",
+          "support": [
+            "Tamim",
+            "Farabi"
+          ],
+          "venue": "রাঙামাটি",
+          "intro_bn": "রাঙামাটির গাইডের সঙ্গে প্রকৃতি ভ্রমণের প্রথম দিন।",
+          "objectives_bn": [
+            "ট্রেনের টিকিট ও স্বেচ্ছায় স্টেশন থেকে নামা",
+            "স্থানীয় গাইডের সঙ্গে দেখা",
+            "নির্ধারিত প্রকৃতি পথ ভ্রমণ",
+            "হ্রদের দৃশ্য ধারণ"
+          ],
+          "ending_bn": "RAN: পাহাড় আর হ্রদের স্মৃতি নিয়ে ফিরছি। গাইডের দেখানো পথটাই ঠিক ছিল।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "দিগন্ত দল",
+            "fantasy_ability": "Cloud Steps",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "অরুণ-এর স্কোয়াডের বিরুদ্ধে ক্লাউড স্টেপস মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "area_boss_00",
+            "boss": "অরুণ",
+            "rival_team": "দিগন্ত দল",
+            "difficulty": 7
+          },
+          "mission_intro_video_design_bn": [
+            "রাঙামাটির গাইডের সঙ্গে প্রকৃতি ভ্রমণের প্রথম দিন।",
+            "তানভীর অথবা দিগন্ত দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "RAN: পাহাড় আর হ্রদের স্মৃতি নিয়ে ফিরছি। গাইডের দেখানো পথটাই ঠিক ছিল।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w05_02",
+          "title_bn": "চায়ের দেশের শ্রমজীবন",
+          "lead": "Arnob",
+          "support": [
+            "Brishty"
+          ],
+          "venue": "সিলেট",
+          "intro_bn": "সিলেটের চা-সংস্কৃতি সম্পর্কে স্থানীয় মানুষের কাছ থেকে জানো।",
+          "objectives_bn": [
+            "টিকিট কেটে পৌঁছানো",
+            "অনুমোদিত চা-বাগান ভ্রমণ",
+            "গাইডের সঙ্গে আলাপ",
+            "স্থানীয় দোকানে চা ও স্মারক কেনা"
+          ],
+          "ending_bn": "Arnob: চা-বাগানের পেছনের মানুষের পরিশ্রম দেখলাম।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w05_03",
+          "title_bn": "হাওরের নৌপথ",
+          "lead": "Tamim",
+          "support": [
+            "ALIF"
+          ],
+          "venue": "সুনামগঞ্জ",
+          "intro_bn": "সুনামগঞ্জের হাওরকে পরিচ্ছন্ন পর্যটনের চোখে দেখো।",
+          "objectives_bn": [
+            "স্টেশন থেকে গাইডের কাছে যাওয়া",
+            "নির্ধারিত পর্যটক নৌযাত্রা",
+            "স্থানীয় খাবার চেখে দেখা",
+            "নিরাপদ ঘাটে ফেরা"
+          ],
+          "ending_bn": "Tamim: হাওরের নৌযাত্রা শেষ। স্থানীয়দের নিয়ম মেনে ঘাটে ফিরে এসেছি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w05_04",
+          "title_bn": "ঐতিহ্যের দিন",
+          "lead": "Sinha",
+          "support": [
+            "Brishty"
+          ],
+          "venue": "বাগেরহাট",
+          "intro_bn": "বাগেরহাটের ঐতিহাসিক স্থাপত্য ও স্থানীয় শিল্প সম্পর্কে জানো।",
+          "objectives_bn": [
+            "টিকিট কাউন্টার",
+            "অনুমোদিত গাইড",
+            "ঐতিহ্য স্থান ঘোরা",
+            "ভ্রমণ নোট জমা"
+          ],
+          "ending_bn": "Sinha: ঐতিহ্যকে দেখলাম, শিখলাম, অক্ষত রেখেই ফিরলাম।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w05_05",
+          "title_bn": "বনের সীমানা",
+          "lead": "Farabi",
+          "support": [
+            "Jarif"
+          ],
+          "venue": "খুলনা",
+          "intro_bn": "সুন্দরবনে গাইডের সঙ্গে অনুমোদিত পরিদর্শন।",
+          "objectives_bn": [
+            "ট্রেন থেকে পর্যটন অফিস",
+            "গাইডের টিকিট",
+            "দূর থেকে বন্যপ্রাণী পর্যবেক্ষণ",
+            "নির্ধারিত পথ ধরে ঘাটে ফেরা"
+          ],
+          "ending_bn": "Farabi: বনের প্রাণীদের দূর থেকেই দেখেছি। তাদের স্বাভাবিক জীবন চলতে দিলাম।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "দিগন্ত দল",
+            "fantasy_ability": "Mangrove Bloom",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "রুদ্র-এর স্কোয়াডের বিরুদ্ধে ম্যানগ্রোভ ব্লুম মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "area_boss_05",
+            "boss": "রুদ্র",
+            "rival_team": "দিগন্ত দল",
+            "difficulty": 8
+          },
+          "mission_intro_video_design_bn": [
+            "সুন্দরবনে গাইডের সঙ্গে অনুমোদিত পরিদর্শন।",
+            "তানভীর অথবা দিগন্ত দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Farabi: বনের প্রাণীদের দূর থেকেই দেখেছি। তাদের স্বাভাবিক জীবন চলতে দিলাম।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w05_06",
+          "title_bn": "পদ্মার বিকেল",
+          "lead": "Hanif",
+          "support": [
+            "RAN"
+          ],
+          "venue": "রাজশাহী",
+          "intro_bn": "রাজশাহীর আমবাগান ও পদ্মার পাশের বাজার দেখো।",
+          "objectives_bn": [
+            "স্টেশন থেকে স্থানীয় বাজার",
+            "কৃষকের সঙ্গে আলাপ",
+            "অনুমোদিত ফল কেনা",
+            "নদীর পাড় ভ্রমণ"
+          ],
+          "ending_bn": "Hanif: আমবাগান আর পদ্মার দিনটা মনে থাকবে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w05_07",
+          "title_bn": "তাঁতের গল্প",
+          "lead": "Rashmila",
+          "support": [
+            "Ummamma"
+          ],
+          "venue": "টাঙ্গাইল",
+          "intro_bn": "টাঙ্গাইলের তাঁতশিল্প সম্পর্কে কারিগরের কাছ থেকে জানো।",
+          "objectives_bn": [
+            "স্টেশন থেকে কর্মশালা",
+            "কারিগরের অনুমতি",
+            "তাঁত দেখানো",
+            "স্থানীয় পণ্য কেনা"
+          ],
+          "ending_bn": "Rashmila: তাঁতের কারিগরের পরিশ্রমের কথা সবাইকে জানাব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w05_08",
+          "title_bn": "ভ্রমণ প্রতিবেদন",
+          "lead": "RAN",
+          "support": [
+            "Arnob",
+            "ALIF"
+          ],
+          "venue": "পর্যটন অফিস",
+          "intro_bn": "তানভীরের তাড়াহুড়োর পরিকল্পনার বদলে দায়িত্বশীল ভ্রমণের তথ্য দেখাও।",
+          "objectives_bn": [
+            "ভ্রমণকারীদের মতামত",
+            "নিজেদের ছবি বাছাই",
+            "গাইডের মন্তব্য নেওয়া",
+            "অনুমোদিত প্রতিবেদন প্রকাশ"
+          ],
+          "ending_bn": "RAN: দায়িত্বশীল ভ্রমণের গল্প প্রকাশিত হলো। জনপ্রিয়তার চেয়ে সম্মান বড়।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "তানভীর",
+            "fantasy_ability": "Mist Step",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "তানভীরের তাড়াহুড়োর পরিকল্পনার বদলে দায়িত্বশীল ভ্রমণের তথ্য দেখাও।",
+            "তানভীর অথবা দিগন্ত দল-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "RAN: দায়িত্বশীল ভ্রমণের গল্প প্রকাশিত হলো। জনপ্রিয়তার চেয়ে সম্মান বড়।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w05_09",
+          "title_bn": "লক্ষ্য সমুদ্র",
+          "lead": "RAN",
+          "support": [
+            "Hyper",
+            "Rashmila",
+            "Farabi"
+          ],
+          "venue": "ঢাকার প্রধান স্টেশন",
+          "intro_bn": "পরবর্তী সমুদ্র সফরের প্রস্তুতি ও দলীয় বাজেট নির্ধারণ।",
+          "objectives_bn": [
+            "বন্ধুদের আমন্ত্রণ",
+            "দলের সদস্য নিশ্চিত",
+            "ট্রেনের টিকিট কেনা",
+            "নির্ধারিত ট্রেনে ওঠা"
+          ],
+          "ending_bn": "RAN: দলের টিকিট ঠিক আছে। সমুদ্রের পথে এবার একসঙ্গে রওনা দেব।",
+          "requires_actual_world_integration": true
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "স্টেশনের ভিড়ে নতুন দলের ভ্রমণ শুরু।",
+        "তানভীরের দ্রুত সফরের বিপরীতে গাইডের নির্ধারিত দায়িত্বশীল পথ বেছে নেওয়া হলো।",
+        "পাহাড়, হাওর, চা-বাগান আর ঐতিহ্যের পথে সবাই নিজ নিজ ভূমিকা পালন করবে।"
+      ],
+      "chapter_ending_bn": "বাংলাদেশের নানা জায়গার গল্প নিয়ে দল ফিরল। শেষ সফরের টিকিট কক্সবাজার পর্যন্ত।"
+    },
+    {
+      "id": "w_ch06",
+      "title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "story_context_bn": "দ্বীপ পর্যটন আয়োজক নীল প্রতিযোগী দলের নেতৃত্ব দেয়; দ্বীপের সংস্কৃতি, পরিচ্ছন্নতা ও বন্ধুত্বপূর্ণ প্রতিযোগিতায় finale।",
+      "missions": [
+        {
+          "id": "w06_01",
+          "title_bn": "কক্সবাজারে পৌঁছানো",
+          "lead": "RAN",
+          "support": [
+            "Hyper",
+            "Rashmila",
+            "Farabi"
+          ],
+          "venue": "কক্সবাজার",
+          "intro_bn": "সমুদ্রের শহরে ট্রেনযাত্রার শেষ স্টেশনে নিজের ইচ্ছায় নামো।",
+          "objectives_bn": [
+            "ট্রেনে যাত্রা",
+            "কক্সবাজারে স্বেচ্ছা exit",
+            "হোটেলের বৈধ বুকিং",
+            "সমুদ্রসৈকতে হাঁটা"
+          ],
+          "ending_bn": "RAN: ট্রেনযাত্রা শেষে কক্সবাজার পৌঁছেছি। জাহাজের সময় দেখে তারপর ঘাটে যাব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_02",
+          "title_bn": "মূল ভূখণ্ডের ঘাট",
+          "lead": "Farabi",
+          "support": [
+            "RAN",
+            "Hyper"
+          ],
+          "venue": "কক্সবাজার জাহাজ টার্মিনাল",
+          "intro_bn": "সেন্ট মার্টিনের জাহাজের জন্য নির্ধারিত টার্মিনালে পৌঁছাও।",
+          "objectives_bn": [
+            "হোটেল থেকে শারীরিকভাবে ঘাটে যাওয়া",
+            "ship timetable দেখা",
+            "আলাদা ship ticket কেনা",
+            "যাত্রী লাইনে boarding অপেক্ষা"
+          ],
+          "ending_bn": "Farabi: আলাদা জাহাজের টিকিট হাতে আছে। লাইনে থেকেই বোর্ডিংয়ের ডাক শুনব।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_03",
+          "title_bn": "খোলা সমুদ্রের দিন",
+          "lead": "Hyper",
+          "support": [
+            "RAN",
+            "Rashmila"
+          ],
+          "venue": "যাত্রীবাহী জাহাজ",
+          "intro_bn": "তিন বা চার ডেকের জাহাজে যাত্রী হিসেবে দ্বীপে যাত্রা।",
+          "objectives_bn": [
+            "বোর্ডিং যাচাই",
+            "পাবলিক সিঁড়িতে ডেক ভ্রমণ",
+            "রেস্টুরেন্টে খাবার",
+            "সমুদ্রের ছবি",
+            "দ্বীপের ঘাটে নামা"
+          ],
+          "ending_bn": "Hyper: সমুদ্র পেরিয়ে দ্বীপের ঘাটে পৌঁছেছি। ডেকের দৃশ্য ভোলার নয়।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_04",
+          "title_bn": "দ্বীপের সকাল",
+          "lead": "Rashmila",
+          "support": [
+            "RAN",
+            "Ummamma"
+          ],
+          "venue": "সেন্ট মার্টিন",
+          "intro_bn": "সেন্ট মার্টিনের স্থানীয় জীবন ও খাবারের পরিচয় নাও।",
+          "objectives_bn": [
+            "ঘাট থেকে স্থানীয় গাইডের কাছে যাওয়া",
+            "বাজার ঘোরা",
+            "স্থানীয় খাবার কেনা",
+            "হোটেলে check-in"
+          ],
+          "ending_bn": "Rashmila: স্থানীয় খাবার আর বাজারের মানুষ আমাদের দ্বীপের গল্প শুনিয়েছে।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ওশান ক্রু",
+            "fantasy_ability": "Foam Burst",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "ইরফান-এর স্কোয়াডের বিরুদ্ধে ফোম বার্স্ট মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch6_coral_morning",
+            "boss": "ইরফান",
+            "rival_team": "ওশান ক্রু",
+            "difficulty": 9
+          },
+          "mission_intro_video_design_bn": [
+            "সেন্ট মার্টিনের স্থানীয় জীবন ও খাবারের পরিচয় নাও।",
+            "নীল অথবা ওশান ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "Rashmila: স্থানীয় খাবার আর বাজারের মানুষ আমাদের দ্বীপের গল্প শুনিয়েছে।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w06_05",
+          "title_bn": "সৈকতের সহযোগিতা",
+          "lead": "Farabi",
+          "support": [
+            "Hanif",
+            "Jarif"
+          ],
+          "venue": "সেন্ট মার্টিন সৈকত",
+          "intro_bn": "স্থানীয় অনুমোদিত পরিচ্ছন্নতা কর্মসূচিতে অংশ নাও।",
+          "objectives_bn": [
+            "কমিটির সাথে কথা",
+            "নির্ধারিত জায়গায় কাজ",
+            "উপকরণ ফেরত",
+            "কর্মীর কাছে সমাপ্তি জানানো"
+          ],
+          "ending_bn": "Farabi: সৈকতের দায়িত্বের অংশ শেষ। পরের দর্শকরাও পরিষ্কার জায়গা পাবেন।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_06",
+          "title_bn": "দ্বীপের ছবির গল্প",
+          "lead": "Arnob",
+          "support": [
+            "Rashmila",
+            "Hyper"
+          ],
+          "venue": "সেন্ট মার্টিন",
+          "intro_bn": "দ্বীপের প্রকৃতি ও মানুষের অনুমোদিত ছবি দিয়ে ভ্রমণকাহিনি তৈরি করো।",
+          "objectives_bn": [
+            "গাইডের নির্ধারিত দৃশ্যস্থল ভ্রমণ",
+            "অনুমতি নিয়ে সাক্ষাৎকার",
+            "সূর্যাস্তের দৃশ্য ধারণ",
+            "ফিডে প্রতিবেদন"
+          ],
+          "ending_bn": "Arnob: দ্বীপের গল্পের ছবি আর সাক্ষাৎকার অনুমতি নিয়েই প্রকাশ করেছি।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_07",
+          "title_bn": "উপকূলীয় বন্ধুত্বপূর্ণ খেলা",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Sinha",
+            "Hyper"
+          ],
+          "venue": "সেন্ট মার্টিন ক্রীড়াস্থল",
+          "intro_bn": "নীলের দলের বিরুদ্ধে ছোট বন্ধুত্বপূর্ণ সৈকত ক্রীড়া আয়োজন।",
+          "objectives_bn": [
+            "আয়োজকের কাছে নিবন্ধন",
+            "দলের অনুশীলন",
+            "নিয়মমাফিক ম্যাচ",
+            "ফলাফল ও শুভেচ্ছা"
+          ],
+          "ending_bn": "RAN: খেলা শেষ, দুই দলই একসঙ্গে শুভেচ্ছা বিনিময় করল।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "rival_team_arcade",
+            "opponent": "ওশান ক্রু",
+            "fantasy_ability": "Crest Wave",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "সাদিক-এর স্কোয়াডের বিরুদ্ধে ক্রেস্ট ওয়েভ মোকাবিলা করে দলীয় আর্কেড চ্যালেঞ্জ জয় করো।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only",
+            "boss_id": "sub_ch6_coast_cup",
+            "boss": "সাদিক",
+            "rival_team": "ওশান ক্রু",
+            "difficulty": 9
+          },
+          "mission_intro_video_design_bn": [
+            "নীলের দলের বিরুদ্ধে ছোট বন্ধুত্বপূর্ণ সৈকত ক্রীড়া আয়োজন।",
+            "নীল অথবা ওশান ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "RAN: খেলা শেষ, দুই দলই একসঙ্গে শুভেচ্ছা বিনিময় করল।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        },
+        {
+          "id": "w06_08",
+          "title_bn": "ফেরার জাহাজ",
+          "lead": "Tamim",
+          "support": [
+            "RAN",
+            "Farabi"
+          ],
+          "venue": "সেন্ট মার্টিন ঘাট",
+          "intro_bn": "সবার টিকিট ও ফেরার সময় নিশ্চিত করে মূল ভূখণ্ডে ফেরো।",
+          "objectives_bn": [
+            "হোটেলে checkout",
+            "আলাদা ফেরার ship ticket",
+            "লাইনে boarding",
+            "মূল ভূখণ্ডে নামা"
+          ],
+          "ending_bn": "Tamim: ফেরার জাহাজ থেকে মূল ভূখণ্ডে নেমেছি। সবাই সঙ্গে আছে।",
+          "requires_actual_world_integration": true
+        },
+        {
+          "id": "w06_09",
+          "title_bn": "শেষ আলো নতুন শুরু",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Tamim",
+            "Farabi",
+            "Hyper",
+            "Arnob",
+            "Jarif",
+            "Hanif",
+            "Sinha",
+            "Brishty",
+            "Rashmila",
+            "Ummamma"
+          ],
+          "venue": "ঢাকার কমিউনিটি অ্যারেনা",
+          "intro_bn": "সব দলের অর্জন ও পরবর্তী স্বপ্ন নিয়ে ক্যাম্পেইনের সমাপনী।",
+          "objectives_bn": [
+            "ঢাকায় শারীরিকভাবে ফেরা",
+            "সব বন্ধুদের আমন্ত্রণ",
+            "ভ্রমণ ও ক্রীড়ার ফলাফল প্রদর্শন",
+            "নতুন কমিউনিটি প্রকল্পের ভোট",
+            "সমাপনী cinematic"
+          ],
+          "ending_bn": "RAN: নতুন পথ, পুরোনো বন্ধু, নিজেদের শহর—এবার পরের স্বপ্নগুলো একসঙ্গে পূরণ করি।",
+          "requires_actual_world_integration": true,
+          "encounter_design": {
+            "type": "chapter_boss",
+            "opponent": "নীল",
+            "fantasy_ability": "Tidal Guard",
+            "arena_only": true,
+            "non_graphic": true,
+            "objective_bn": "কাল্পনিক অ্যারেনায় ঐচ্ছিক স্কোরভিত্তিক প্রতিদ্বন্দ্বী চ্যালেঞ্জ; AI সঙ্গী নেওয়া যাবে।",
+            "reward_policy": "fictional gameplay reward only; no real stakes",
+            "integration_status": "design_only"
+          },
+          "mission_intro_video_design_bn": [
+            "সব দলের অর্জন ও পরবর্তী স্বপ্ন নিয়ে ক্যাম্পেইনের সমাপনী।",
+            "নীল অথবা ওশান ক্রু-এর প্রতিদ্বন্দ্বিতা পরিচয়।",
+            "নির্ধারিত গেম অ্যারেনার challenge preview।"
+          ],
+          "mission_ending_video_design_bn": [
+            "RAN: নতুন পথ, পুরোনো বন্ধু, নিজেদের শহর—এবার পরের স্বপ্নগুলো একসঙ্গে পূরণ করি।",
+            "ফলাফল, দলীয় প্রতিক্রিয়া ও পরবর্তী objective-এর আভাস।"
+          ]
+        }
+      ],
+      "chapter_intro_cues_bn": [
+        "ট্রেন কক্সবাজারের স্টেশনে থামল। সামনে জাহাজের ঘাট।",
+        "দ্বীপে নীলের দল বন্ধুত্বপূর্ণ প্রতিযোগিতা ও পর্যটন আয়োজনের ডাক দিল।",
+        "সমুদ্রের যাত্রা, দ্বীপের জীবন আর শেষ সমাপনী—এইবার নতুন দিগন্ত।"
+      ],
+      "chapter_ending_bn": "ট্রেন, জাহাজ আর বন্ধুদের দীর্ঘ যাত্রার স্মৃতি ঢাকার সমাপনী মঞ্চে একসঙ্গে ধরা পড়ল।"
+    }
+  ]
+}

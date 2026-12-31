@@ -1,0 +1,3247 @@
+{
+  "version": "W-factions-1.0",
+  "safety_notice_bn": "সম্পূর্ণ কাল্পনিক, রক্তপাতহীন আর্কেড-স্টাইল অ্যাকশন—এনার্জি শিল্ড, রিদম/স্কোর-নকআউট ও দলীয় অ্যারেনা প্রতিযোগিতা।",
+  "boss_aliases": {
+    "cap_nabil": "boss_nabil",
+    "rival_nil": "boss_nil"
+  },
+  "restricted_zone_note": {
+    "id": "restricted_sector",
+    "name_bn": "নিষিদ্ধ সেক্টর ০৪",
+    "controller": "police_ai_r.gd",
+    "note_bn": "এটি মিলিটারি পেরিমিটার অঞ্চল—গ্যাং বা বস টার্ফের অংশ নয়।"
+  },
+  "squad_templates": {
+    "rival_striker": {
+      "id": "rival_striker",
+      "name_bn": "স্ট্রাইকার",
+      "role_bn": "দ্রুত গতির আক্রমণকারী",
+      "max_hp": 45,
+      "max_shield": 10,
+      "attack_power": 7,
+      "attack_cooldown_s": 2.4,
+      "move_speed": 4.2,
+      "behavior": "rusher"
+    },
+    "rival_guard": {
+      "id": "rival_guard",
+      "name_bn": "শিল্ড গার্ড",
+      "role_bn": "প্রতিরক্ষা বলয় ধারী",
+      "max_hp": 65,
+      "max_shield": 25,
+      "attack_power": 6,
+      "attack_cooldown_s": 3.0,
+      "move_speed": 3.0,
+      "behavior": "guardian"
+    },
+    "rhythm_runner": {
+      "id": "rhythm_runner",
+      "name_bn": "রিদম রানার",
+      "role_bn": "ছন্দ-নির্ভর পার্শ্ব আক্রমণকারী",
+      "max_hp": 52,
+      "max_shield": 14,
+      "attack_power": 8,
+      "attack_cooldown_s": 2.2,
+      "move_speed": 4.8,
+      "behavior": "flanker"
+    },
+    "shield_captain": {
+      "id": "shield_captain",
+      "name_bn": "ক্যাপ্টেন গার্ড",
+      "role_bn": "দলীয় ঢাল সক্রিয়কারী",
+      "max_hp": 80,
+      "max_shield": 35,
+      "attack_power": 9,
+      "attack_cooldown_s": 2.8,
+      "move_speed": 3.3,
+      "behavior": "support"
+    },
+    "sprint_ace": {
+      "id": "sprint_ace",
+      "name_bn": "স্প্রিন্ট এস",
+      "role_bn": "বিদ্যুৎ-গতির ফ্ল্যাঙ্কার",
+      "max_hp": 58,
+      "max_shield": 18,
+      "attack_power": 10,
+      "attack_cooldown_s": 2.0,
+      "move_speed": 5.2,
+      "behavior": "flanker"
+    },
+    "echo_support": {
+      "id": "echo_support",
+      "name_bn": "ইকো সাপোর্ট",
+      "role_bn": "সতীর্থের শক্তি পুনরুদ্ধারকারী",
+      "max_hp": 55,
+      "max_shield": 22,
+      "attack_power": 7,
+      "attack_cooldown_s": 3.1,
+      "move_speed": 3.4,
+      "behavior": "support"
+    },
+    "mist_flanker": {
+      "id": "mist_flanker",
+      "name_bn": "মিস্ট ফ্ল্যাঙ্কার",
+      "role_bn": "কুয়াশা ধাপে অবস্থান পরিবর্তনকারী",
+      "max_hp": 68,
+      "max_shield": 20,
+      "attack_power": 11,
+      "attack_cooldown_s": 2.3,
+      "move_speed": 4.7,
+      "behavior": "flanker"
+    },
+    "tide_brawler": {
+      "id": "tide_brawler",
+      "name_bn": "টাইড ব্রলার",
+      "role_bn": "ঢেউয়ের ধাক্কার ভারী প্রতিদ্বন্দ্বী",
+      "max_hp": 90,
+      "max_shield": 30,
+      "attack_power": 12,
+      "attack_cooldown_s": 2.9,
+      "move_speed": 3.2,
+      "behavior": "guardian"
+    }
+  },
+  "chapter_factions": [
+    {
+      "id": "nil_dol",
+      "chapter": 1,
+      "chapter_id": "w_ch01",
+      "name_bn": "নীল দল",
+      "name_en": "Blue Squad (Nil Dol)",
+      "boss_id": "boss_mahir",
+      "region_id": "mirpur_ring",
+      "secondary_region_ids": [],
+      "turf_bn": "ঢাকা কমার্স কলেজ ও মিরপুর ক্যাম্পাস রিং",
+      "motto_bn": "ছন্দ আর শৃঙ্খলায় ক্যাম্পাসের শীর্ষে!",
+      "color_hex": "#2b7cff",
+      "border_hex": "#6aa5ff",
+      "signature_power_bn": "রিদম শিল্ড",
+      "signature_power_en": "Rhythm Shield",
+      "sub_encounter_ids": [
+        "sub_ch1_campus_rhythm",
+        "sub_ch1_pitch_clash"
+      ],
+      "story_role_bn": "ক্যাম্পাস অ্যারেনার উচ্চাকাঙ্ক্ষী প্রতিদ্বন্দ্বী দল, যারা স্কোর-নকআউট লিগে মিরপুর অঞ্চলের নেতৃত্ব দাবি করে।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -20,
+        "respected": 40,
+        "allied": 90
+      }
+    },
+    {
+      "id": "trust_stars",
+      "chapter": 2,
+      "chapter_id": "w_ch02",
+      "name_bn": "ট্রাস্ট স্টারস",
+      "name_en": "Trust Stars",
+      "boss_id": "boss_nabil",
+      "region_id": "coast_harbor",
+      "secondary_region_ids": [
+        "mirpur_ring"
+      ],
+      "turf_bn": "ট্রাস্ট আবাসন যুব ক্লাব ও উপকূলীয় হারবার নেটওয়ার্ক",
+      "motto_bn": "এক ঢেউয়ে সবাইকে ছাড়িয়ে!",
+      "color_hex": "#24b5d6",
+      "border_hex": "#6be0fa",
+      "signature_power_bn": "ওয়েভ গার্ড",
+      "signature_power_en": "Wave Guard",
+      "sub_encounter_ids": [
+        "sub_ch2_club_sprint",
+        "sub_ch2_turf_cup"
+      ],
+      "story_role_bn": "অধিনায়ক নাবিলের নেতৃত্বাধীন প্রাক্তন যুব ক্লাব দল; পরবর্তীতে উপকূলীয় হারবার টাইড কালেক্টিভের সঙ্গে যুক্ত হয়ে বড় অ্যারেনা টুর্নামেন্ট চালায়।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -25,
+        "respected": 45,
+        "allied": 95
+      }
+    },
+    {
+      "id": "crimson_crew",
+      "chapter": 3,
+      "chapter_id": "w_ch03",
+      "name_bn": "ক্রিমসন ক্রু",
+      "name_en": "Crimson Crew",
+      "boss_id": "boss_rifat",
+      "region_id": "madhabdi_yard",
+      "secondary_region_ids": [],
+      "turf_bn": "মাধবদী HPX এরিনা ও ফ্রেইট ইয়ার্ড",
+      "motto_bn": "বিদ্যুৎ-গতির ছন্দে কোনো বিরতি নেই!",
+      "color_hex": "#e03c4d",
+      "border_hex": "#ff7a87",
+      "signature_power_bn": "ফ্ল্যাশ ড্যাশ",
+      "signature_power_en": "Flash Dash",
+      "sub_encounter_ids": [
+        "sub_ch3_runner_league",
+        "sub_ch3_hpx_semi"
+      ],
+      "story_role_bn": "মাধবদী HPX লিগের দুর্ধর্ষ গতিশীল প্রতিদ্বন্দ্বী স্কোয়াড, যারা দলীয় সমন্বয় ও ঝড়ো ড্যাশ কৌশলে পারদর্শী।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -30,
+        "respected": 50,
+        "allied": 100
+      }
+    },
+    {
+      "id": "aurora_club",
+      "chapter": 4,
+      "chapter_id": "w_ch04",
+      "name_bn": "অরোরা ক্লাব",
+      "name_en": "Aurora Club",
+      "boss_id": "boss_sayem",
+      "region_id": "mirpur_ring",
+      "secondary_region_ids": [
+        "madhabdi_yard"
+      ],
+      "turf_bn": "লেকের পাড় কমিউনিটি এরিনা ও নগর উদ্যান",
+      "motto_bn": "প্রতিধ্বনির বলয়ে মঞ্চ আমাদের!",
+      "color_hex": "#9e5cf6",
+      "border_hex": "#c79dff",
+      "signature_power_bn": "ইকো ব্যারিয়ার",
+      "signature_power_en": "Echo Barrier",
+      "sub_encounter_ids": [
+        "sub_ch4_tea_showdown",
+        "sub_ch4_park_fest"
+      ],
+      "story_role_bn": "স্বার্থপর প্রচারক সায়েমের নেতৃত্বে গঠিত আলোক-ঢাল কৌশলের দল, যারা কমিউনিটি উৎসবের কৃতিত্ব একা দাবি করতে চায়।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -30,
+        "respected": 55,
+        "allied": 105
+      }
+    },
+    {
+      "id": "diganta_dol",
+      "chapter": 5,
+      "chapter_id": "w_ch05",
+      "name_bn": "দিগন্ত দল",
+      "name_en": "Diganta Squad",
+      "boss_id": "boss_tanvir",
+      "region_id": "hill_crest",
+      "secondary_region_ids": [],
+      "turf_bn": "রাঙামাটি, সিলেট ও পাহাড়ি রেলপথের অ্যারেনা",
+      "motto_bn": "কুয়াশা ভেদ করে দিগন্ত জয়!",
+      "color_hex": "#2ab878",
+      "border_hex": "#6be8ae",
+      "signature_power_bn": "মিস্ট স্টেপ",
+      "signature_power_en": "Mist Step",
+      "sub_encounter_ids": [
+        "sub_ch5_hill_trail",
+        "sub_ch5_forest_edge"
+      ],
+      "story_role_bn": "তানভীরের দ্রুতগামী অভিযাত্রী দল, যারা সারা দেশের পর্যটন রুটে চ্যালেঞ্জ ছুড়ে দিয়ে জনপ্রিয়তা ছিনিয়ে নিতে চায়।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -35,
+        "respected": 60,
+        "allied": 110
+      }
+    },
+    {
+      "id": "ocean_crew",
+      "chapter": 6,
+      "chapter_id": "w_ch06",
+      "name_bn": "ওশান ক্রু",
+      "name_en": "Ocean Crew",
+      "boss_id": "boss_nil",
+      "region_id": "coast_harbor",
+      "secondary_region_ids": [],
+      "turf_bn": "কক্সবাজার ঘাট, সেন্ট মার্টিন দ্বীপ ও মহা-ফাইনাল এরিনা",
+      "motto_bn": "গভীর সমুদ্রের ঢেউয়ে চূড়ান্ত পরীক্ষা!",
+      "color_hex": "#f29f24",
+      "border_hex": "#ffd078",
+      "signature_power_bn": "টাইডাল গার্ড",
+      "signature_power_en": "Tidal Guard",
+      "sub_encounter_ids": [
+        "sub_ch6_coral_morning",
+        "sub_ch6_coast_cup"
+      ],
+      "story_role_bn": "সেন্ট মার্টিনের দ্বীপ-চ্যাম্পিয়ন নীলের নেতৃত্বাধীন শক্তিশালী উপকূলীয় দল—Campaign W-এর চূড়ান্ত ফাইনাল প্রতিপক্ষ।",
+      "reputation_thresholds": {
+        "neutral": 0,
+        "rival": -40,
+        "respected": 65,
+        "allied": 120
+      }
+    }
+  ],
+  "regional_captains": [
+    {
+      "id": "cap_kabbo",
+      "region_id": "mirpur_ring",
+      "territory_name_bn": "মিরপুর সিগন্যাল সিন্ডিকেট",
+      "territory_name_en": "Mirpur Signal Syndicate",
+      "name_bn": "কাব্য",
+      "name_en": "Kabbo",
+      "boss_id": "cap_kabbo",
+      "faction_id": "nil_dol",
+      "story_bn": "মিরপুরের রাতের স্প্রিন্ট রুট আর গ্যারেজ অ্যারেনার নিয়ন্ত্রক। মাহিরের নীল দলের কৌশলগত মিত্র।",
+      "signature_power_bn": "সিগন্যাল ব্রেক",
+      "center": [
+        200.0,
+        420.0
+      ],
+      "radius": 520.0
+    },
+    {
+      "id": "cap_rafi",
+      "region_id": "madhabdi_yard",
+      "territory_name_bn": "মাধবদী ফ্রেইট ক্রু",
+      "territory_name_en": "Madhabdi Freight Crew",
+      "name_bn": "রাফি",
+      "name_en": "Rafi",
+      "boss_id": "cap_rafi",
+      "faction_id": "crimson_crew",
+      "story_bn": "মাধবদী ইয়ার্ড ও গুদামঘর অ্যারেনার অধিনায়ক। রিফাতের ক্রিমসন ক্রু-র ভারী প্রতিরক্ষা স্তম্ভ।",
+      "signature_power_bn": "কার্গো শকওয়েভ",
+      "center": [
+        5200.0,
+        3900.0
+      ],
+      "radius": 680.0
+    },
+    {
+      "id": "cap_tarek",
+      "region_id": "hill_crest",
+      "territory_name_bn": "হিল ক্রেস্ট কুরিয়ার্স",
+      "territory_name_en": "Hill Crest Couriers",
+      "name_bn": "তারেক",
+      "name_en": "Tarek",
+      "boss_id": "cap_tarek",
+      "faction_id": "diganta_dol",
+      "story_bn": "পাহাড়ি পথের কনভয় ও রিলে দৌড়ের কিংবদন্তি। তানভীরের দিগন্ত দলের পথপ্রদর্শক লেফটেন্যান্ট।",
+      "signature_power_bn": "ক্রেস্ট র‍্যালি",
+      "center": [
+        -4600.0,
+        -5600.0
+      ],
+      "radius": 720.0
+    },
+    {
+      "id": "cap_nabil",
+      "region_id": "coast_harbor",
+      "territory_name_bn": "হারবার টাইড কালেক্টিভ",
+      "territory_name_en": "Harbor Tide Collective",
+      "name_bn": "নাবিল",
+      "name_en": "Nabil",
+      "boss_id": "boss_nabil",
+      "faction_id": "trust_stars",
+      "story_bn": "অধ্যায় ২-এর ট্রাস্ট স্টারস অধিনায়ক নাবিলই উপকূলীয় হারবার টাইড কালেক্টিভের প্রধান সংযোগকারী—ট্রাস্ট আবাসন থেকে সেন্ট মার্টিন ফেরি ঘাট পর্যন্ত তাঁর অ্যারেনা নেটওয়ার্ক।",
+      "signature_power_bn": "ওয়েভ গার্ড",
+      "center": [
+        -2300.0,
+        6900.0
+      ],
+      "radius": 700.0,
+      "unified_with_chapter_boss": "boss_nabil"
+    }
+  ],
+  "area_rivals": [
+    {
+      "id": "tour_area_00",
+      "index": 0,
+      "destination_bn": "রাঙামাটি",
+      "destination_en": "Rangamati",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_00",
+      "boss_name_bn": "অরুণ",
+      "boss_name_en": "Arun",
+      "team_name_bn": "হিল ইকো",
+      "team_name_en": "Hill Echo",
+      "signature_power_bn": "ক্লাউড স্টেপস",
+      "signature_power_en": "Cloud Steps",
+      "role_bn": "রাঙামাটি অঞ্চলের হিল ইকো দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_0",
+      "intro_clip": "res://assets/cinematics/area_intro_0.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#2ab878"
+    },
+    {
+      "id": "tour_area_01",
+      "index": 1,
+      "destination_bn": "চট্টগ্রাম",
+      "destination_en": "Chattogram",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_01",
+      "boss_name_bn": "তীর্থ",
+      "boss_name_en": "Tirtha",
+      "team_name_bn": "পোর্ট স্টারস",
+      "team_name_en": "Port Stars",
+      "signature_power_bn": "হারবার গ্লো",
+      "signature_power_en": "Harbor Glow",
+      "role_bn": "চট্টগ্রাম অঞ্চলের পোর্ট স্টারস দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_1",
+      "intro_clip": "res://assets/cinematics/area_intro_1.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#24b5d6"
+    },
+    {
+      "id": "tour_area_02",
+      "index": 2,
+      "destination_bn": "সিলেট",
+      "destination_en": "Sylhet",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_02",
+      "boss_name_bn": "রায়হান",
+      "boss_name_en": "Raihan",
+      "team_name_bn": "গ্রিন ক্রেস্ট",
+      "team_name_en": "Green Crest",
+      "signature_power_bn": "টি মিস্ট",
+      "signature_power_en": "Tea Mist",
+      "role_bn": "সিলেট অঞ্চলের গ্রিন ক্রেস্ট দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_2",
+      "intro_clip": "res://assets/cinematics/area_intro_2.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e08543"
+    },
+    {
+      "id": "tour_area_03",
+      "index": 3,
+      "destination_bn": "কক্সবাজার",
+      "destination_en": "Cox's Bazar",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_03",
+      "boss_name_bn": "সাগর",
+      "boss_name_en": "Sagar",
+      "team_name_bn": "স্যান্ড ক্রু",
+      "team_name_en": "Sand Crew",
+      "signature_power_bn": "ওয়েভ পালস",
+      "signature_power_en": "Wave Pulse",
+      "role_bn": "কক্সবাজার অঞ্চলের স্যান্ড ক্রু দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_3",
+      "intro_clip": "res://assets/cinematics/area_intro_3.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#9e5cf6"
+    },
+    {
+      "id": "tour_area_04",
+      "index": 4,
+      "destination_bn": "রাজশাহী",
+      "destination_en": "Rajshahi",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_04",
+      "boss_name_bn": "শুভ্র",
+      "boss_name_en": "Shuvro",
+      "team_name_bn": "ম্যাঙ্গো লিগ",
+      "team_name_en": "Mango League",
+      "signature_power_bn": "অ্যাম্বার শিল্ড",
+      "signature_power_en": "Amber Shield",
+      "role_bn": "রাজশাহী অঞ্চলের ম্যাঙ্গো লিগ দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_4",
+      "intro_clip": "res://assets/cinematics/area_intro_4.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e03c4d"
+    },
+    {
+      "id": "tour_area_05",
+      "index": 5,
+      "destination_bn": "খুলনা",
+      "destination_en": "Khulna",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_05",
+      "boss_name_bn": "রুদ্র",
+      "boss_name_en": "Rudro",
+      "team_name_bn": "রিভার রুটস",
+      "team_name_en": "River Roots",
+      "signature_power_bn": "ম্যানগ্রোভ ব্লুম",
+      "signature_power_en": "Mangrove Bloom",
+      "role_bn": "খুলনা অঞ্চলের রিভার রুটস দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_5",
+      "intro_clip": "res://assets/cinematics/area_intro_5.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#2ab878"
+    },
+    {
+      "id": "tour_area_06",
+      "index": 6,
+      "destination_bn": "বরিশাল",
+      "destination_en": "Barishal",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_06",
+      "boss_name_bn": "আকাশ",
+      "boss_name_en": "Akash",
+      "team_name_bn": "ডেল্টা ক্রু",
+      "team_name_en": "Delta Crew",
+      "signature_power_bn": "রিপল রিং",
+      "signature_power_en": "Ripple Ring",
+      "role_bn": "বরিশাল অঞ্চলের ডেল্টা ক্রু দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_6",
+      "intro_clip": "res://assets/cinematics/area_intro_6.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#24b5d6"
+    },
+    {
+      "id": "tour_area_07",
+      "index": 7,
+      "destination_bn": "রংপুর",
+      "destination_en": "Rangpur",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_07",
+      "boss_name_bn": "জয়",
+      "boss_name_en": "Joy",
+      "team_name_bn": "নর্থ স্টারস",
+      "team_name_en": "North Stars",
+      "signature_power_bn": "ফিল্ড ফ্ল্যাশ",
+      "signature_power_en": "Field Flash",
+      "role_bn": "রংপুর অঞ্চলের নর্থ স্টারস দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_7",
+      "intro_clip": "res://assets/cinematics/area_intro_7.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e08543"
+    },
+    {
+      "id": "tour_area_08",
+      "index": 8,
+      "destination_bn": "দিনাজপুর",
+      "destination_en": "Dinajpur",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_08",
+      "boss_name_bn": "দীপ",
+      "boss_name_en": "Deep",
+      "team_name_bn": "হেরিটেজ টিম",
+      "team_name_en": "Heritage Team",
+      "signature_power_bn": "ল্যান্টার্ন ওয়ার্ড",
+      "signature_power_en": "Lantern Ward",
+      "role_bn": "দিনাজপুর অঞ্চলের হেরিটেজ টিম দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_8",
+      "intro_clip": "res://assets/cinematics/area_intro_8.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#9e5cf6"
+    },
+    {
+      "id": "tour_area_09",
+      "index": 9,
+      "destination_bn": "বগুড়া",
+      "destination_en": "Bogura",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_09",
+      "boss_name_bn": "ইমন",
+      "boss_name_en": "Emon",
+      "team_name_bn": "অ্যানশিয়েন্ট ক্রেস্ট",
+      "team_name_en": "Ancient Crest",
+      "signature_power_bn": "স্টোন লাইট",
+      "signature_power_en": "Stone Light",
+      "role_bn": "বগুড়া অঞ্চলের অ্যানশিয়েন্ট ক্রেস্ট দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_9",
+      "intro_clip": "res://assets/cinematics/area_intro_9.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e03c4d"
+    },
+    {
+      "id": "tour_area_10",
+      "index": 10,
+      "destination_bn": "পাবনা",
+      "destination_en": "Pabna",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_10",
+      "boss_name_bn": "অর্ক",
+      "boss_name_en": "Orko",
+      "team_name_bn": "সিলভার স্ট্রিম",
+      "team_name_en": "Silver Stream",
+      "signature_power_bn": "রিভার ইকো",
+      "signature_power_en": "River Echo",
+      "role_bn": "পাবনা অঞ্চলের সিলভার স্ট্রিম দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_10",
+      "intro_clip": "res://assets/cinematics/area_intro_10.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#2ab878"
+    },
+    {
+      "id": "tour_area_11",
+      "index": 11,
+      "destination_bn": "কুষ্টিয়া",
+      "destination_en": "Kushtia",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_11",
+      "boss_name_bn": "সুর",
+      "boss_name_en": "Shur",
+      "team_name_bn": "ফোক স্টারস",
+      "team_name_en": "Folk Stars",
+      "signature_power_bn": "রিদম ফিল্ড",
+      "signature_power_en": "Rhythm Field",
+      "role_bn": "কুষ্টিয়া অঞ্চলের ফোক স্টারস দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_11",
+      "intro_clip": "res://assets/cinematics/area_intro_11.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#24b5d6"
+    },
+    {
+      "id": "tour_area_12",
+      "index": 12,
+      "destination_bn": "যশোর",
+      "destination_en": "Jashore",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_12",
+      "boss_name_bn": "রণিত",
+      "boss_name_en": "Ronit",
+      "team_name_bn": "ব্লুম লিগ",
+      "team_name_en": "Bloom League",
+      "signature_power_bn": "পেটাল বার্স্ট",
+      "signature_power_en": "Petal Burst",
+      "role_bn": "যশোর অঞ্চলের ব্লুম লিগ দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_12",
+      "intro_clip": "res://assets/cinematics/area_intro_12.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e08543"
+    },
+    {
+      "id": "tour_area_13",
+      "index": 13,
+      "destination_bn": "সাতক্ষীরা",
+      "destination_en": "Satkhira",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_13",
+      "boss_name_bn": "নীরব",
+      "boss_name_en": "Nirob",
+      "team_name_bn": "ওয়েটল্যান্ড ক্রু",
+      "team_name_en": "Wetland Crew",
+      "signature_power_bn": "টাইডাল অরা",
+      "signature_power_en": "Tidal Aura",
+      "role_bn": "সাতক্ষীরা অঞ্চলের ওয়েটল্যান্ড ক্রু দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_13",
+      "intro_clip": "res://assets/cinematics/area_intro_13.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#9e5cf6"
+    },
+    {
+      "id": "tour_area_14",
+      "index": 14,
+      "destination_bn": "বাগেরহাট",
+      "destination_en": "Bagerhat",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_14",
+      "boss_name_bn": "প্রান্ত",
+      "boss_name_en": "Pranto",
+      "team_name_bn": "ব্রিক ক্রেস্ট",
+      "team_name_en": "Brick Crest",
+      "signature_power_bn": "আর্ক বিকন",
+      "signature_power_en": "Arch Beacon",
+      "role_bn": "বাগেরহাট অঞ্চলের ব্রিক ক্রেস্ট দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_14",
+      "intro_clip": "res://assets/cinematics/area_intro_14.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e03c4d"
+    },
+    {
+      "id": "tour_area_15",
+      "index": 15,
+      "destination_bn": "ময়মনসিংহ",
+      "destination_en": "Mymensingh",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_15",
+      "boss_name_bn": "নয়ন",
+      "boss_name_en": "Noyon",
+      "team_name_bn": "ব্রহ্ম স্টারস",
+      "team_name_en": "Brahma Stars",
+      "signature_power_bn": "স্ট্রিম শিল্ড",
+      "signature_power_en": "Stream Shield",
+      "role_bn": "ময়মনসিংহ অঞ্চলের ব্রহ্ম স্টারস দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_15",
+      "intro_clip": "res://assets/cinematics/area_intro_15.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#2ab878"
+    },
+    {
+      "id": "tour_area_16",
+      "index": 16,
+      "destination_bn": "টাঙ্গাইল",
+      "destination_en": "Tangail",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_16",
+      "boss_name_bn": "তপন",
+      "boss_name_en": "Tapon",
+      "team_name_bn": "উইভ লিগ",
+      "team_name_en": "Weave League",
+      "signature_power_bn": "থ্রেড গ্লো",
+      "signature_power_en": "Thread Glow",
+      "role_bn": "টাঙ্গাইল অঞ্চলের উইভ লিগ দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_16",
+      "intro_clip": "res://assets/cinematics/area_intro_16.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#24b5d6"
+    },
+    {
+      "id": "tour_area_17",
+      "index": 17,
+      "destination_bn": "কুমিল্লা",
+      "destination_en": "Cumilla",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_17",
+      "boss_name_bn": "মেঘ",
+      "boss_name_en": "Megh",
+      "team_name_bn": "ময়নামতি ক্রু",
+      "team_name_en": "Mainamati Crew",
+      "signature_power_bn": "সান ডিস্ক",
+      "signature_power_en": "Sun Disc",
+      "role_bn": "কুমিল্লা অঞ্চলের ময়নামতি ক্রু দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "madhabdi_yard",
+      "seen_key": "area_intro_17",
+      "intro_clip": "res://assets/cinematics/area_intro_17.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e08543"
+    },
+    {
+      "id": "tour_area_18",
+      "index": 18,
+      "destination_bn": "ফেনী",
+      "destination_en": "Feni",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_18",
+      "boss_name_bn": "প্রিয়",
+      "boss_name_en": "Priyo",
+      "team_name_bn": "ইস্ট ক্রেস্ট",
+      "team_name_en": "East Crest",
+      "signature_power_bn": "স্পার্ক রিং",
+      "signature_power_en": "Spark Ring",
+      "role_bn": "ফেনী অঞ্চলের ইস্ট ক্রেস্ট দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_18",
+      "intro_clip": "res://assets/cinematics/area_intro_18.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#9e5cf6"
+    },
+    {
+      "id": "tour_area_19",
+      "index": 19,
+      "destination_bn": "নোয়াখালী",
+      "destination_en": "Noakhali",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_19",
+      "boss_name_bn": "রৌদ্র",
+      "boss_name_en": "Roudro",
+      "team_name_bn": "কোস্টাল স্টারস",
+      "team_name_en": "Coastal Stars",
+      "signature_power_bn": "কোস্ট অরা",
+      "signature_power_en": "Coast Aura",
+      "role_bn": "নোয়াখালী অঞ্চলের কোস্টাল স্টারস দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_19",
+      "intro_clip": "res://assets/cinematics/area_intro_19.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e03c4d"
+    },
+    {
+      "id": "tour_area_20",
+      "index": 20,
+      "destination_bn": "সুনামগঞ্জ",
+      "destination_en": "Sunamganj",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_20",
+      "boss_name_bn": "বিহান",
+      "boss_name_en": "Bihan",
+      "team_name_bn": "হাওর লিগ",
+      "team_name_en": "Haor League",
+      "signature_power_bn": "ওয়াটার লাইট",
+      "signature_power_en": "Water Light",
+      "role_bn": "সুনামগঞ্জ অঞ্চলের হাওর লিগ দলের অ্যারেনা প্রধান",
+      "difficulty": "expert",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_20",
+      "intro_clip": "res://assets/cinematics/area_intro_20.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#2ab878"
+    },
+    {
+      "id": "tour_area_21",
+      "index": 21,
+      "destination_bn": "হবিগঞ্জ",
+      "destination_en": "Habiganj",
+      "arrival_type": "rail_station_exit",
+      "boss_id": "area_boss_21",
+      "boss_name_bn": "অভ্র",
+      "boss_name_en": "Avro",
+      "team_name_bn": "টি রিজ",
+      "team_name_en": "Tea Ridge",
+      "signature_power_bn": "ফরেস্ট ইকো",
+      "signature_power_en": "Forest Echo",
+      "role_bn": "হবিগঞ্জ অঞ্চলের টি রিজ দলের অ্যারেনা প্রধান",
+      "difficulty": "medium",
+      "region_id": "hill_crest",
+      "seen_key": "area_intro_21",
+      "intro_clip": "res://assets/cinematics/area_intro_21.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#24b5d6"
+    },
+    {
+      "id": "island_saint_martin",
+      "index": 22,
+      "destination_bn": "সেন্ট মার্টিন",
+      "destination_en": "Saint Martin",
+      "arrival_type": "ship_port_exit",
+      "boss_id": "boss_nil",
+      "boss_name_bn": "নীল",
+      "boss_name_en": "Nil",
+      "team_name_bn": "ওশান ক্রু",
+      "team_name_en": "Ocean Crew",
+      "signature_power_bn": "টাইডাল গার্ড",
+      "signature_power_en": "Tidal Guard",
+      "role_bn": "সেন্ট মার্টিন অঞ্চলের ওশান ক্রু দলের অ্যারেনা প্রধান",
+      "difficulty": "hard",
+      "region_id": "coast_harbor",
+      "seen_key": "area_intro_22",
+      "intro_clip": "res://assets/cinematics/area_intro_22.ogv",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "color_hex": "#e08543"
+    }
+  ],
+  "bosses": {
+    "boss_mahir": {
+      "id": "boss_mahir",
+      "name_bn": "মাহির",
+      "name_en": "Mahir",
+      "faction_id": "nil_dol",
+      "tier": "chapter_boss",
+      "role_bn": "ক্যাম্পাস অ্যারেনার প্রধান প্রতিদ্বন্দ্বী",
+      "turf_bn": "ঢাকা কমার্স কলেজ অডিটোরিয়াম",
+      "region_id": "mirpur_ring",
+      "venue_id": 13,
+      "difficulty": "medium",
+      "difficulty_rank": 3,
+      "max_hp": 220,
+      "max_shield": 75,
+      "phase_thresholds": [
+        0.66,
+        0.33
+      ],
+      "abilities": [
+        {
+          "id": "rhythm_shield",
+          "name_bn": "রিদম শিল্ড",
+          "name_en": "Rhythm Shield",
+          "type": "shield_pulse",
+          "telegraph_s": 1.2,
+          "cooldown_s": 8.5,
+          "power": 14,
+          "counter_hint_bn": "আলোর বৃত্ত জ্বললে বসে পড়ে পাল্টা আঘাত করো!"
+        },
+        {
+          "id": "tempo_sweep",
+          "name_bn": "টেম্পো সুইপ",
+          "name_en": "Tempo Sweep",
+          "type": "arc_wave",
+          "telegraph_s": 1.0,
+          "cooldown_s": 6.5,
+          "power": 12,
+          "counter_hint_bn": "ঝুঁকে পড়ে সুইপ এড়ালেই কাউন্টার বোনাস পাবে।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rhythm_runner"
+      ],
+      "intro_clip": "w_ch01",
+      "arena_theme": "campus_arena",
+      "reward": {
+        "tk": 750,
+        "lb": 14,
+        "xp": 100,
+        "armor_restore": 35,
+        "unlock_gadget": "pulse_baton_mk1"
+      }
+    },
+    "boss_nabil": {
+      "id": "boss_nabil",
+      "name_bn": "নাবিল",
+      "name_en": "Nabil",
+      "faction_id": "trust_stars",
+      "tier": "chapter_boss",
+      "role_bn": "ট্রাস্ট স্টারস ও হারবার টাইড কালেক্টিভের অধিনায়ক",
+      "turf_bn": "ট্রাস্ট আবাসন মাঠ ও উপকূলীয় ফেরি ঘাট",
+      "region_id": "coast_harbor",
+      "venue_id": 6,
+      "difficulty": "hard",
+      "difficulty_rank": 5,
+      "max_hp": 280,
+      "max_shield": 95,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "abilities": [
+        {
+          "id": "wave_guard",
+          "name_bn": "ওয়েভ গার্ড",
+          "name_en": "Wave Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 8.0,
+          "power": 16,
+          "counter_hint_bn": "ঢালের আলো কমলেই লাইট-বিম দিয়ে ভেঙে দাও।"
+        },
+        {
+          "id": "tide_dash",
+          "name_bn": "টাইড ড্যাশ",
+          "name_en": "Tide Dash",
+          "type": "lunge_beam",
+          "telegraph_s": 0.95,
+          "cooldown_s": 6.0,
+          "power": 15,
+          "counter_hint_bn": "ড্যাশ আসার আগে ক্রাউচ করলে স্টান ওপেন হবে!"
+        }
+      ],
+      "squad_template": [
+        "rival_guard",
+        "rival_striker",
+        "rhythm_runner"
+      ],
+      "intro_clip": "w_ch02",
+      "arena_theme": "trust_club_harbor",
+      "reward": {
+        "tk": 1050,
+        "lb": 18,
+        "xp": 130,
+        "armor_restore": 40,
+        "unlock_gadget": "wave_deflector_mk1"
+      }
+    },
+    "boss_rifat": {
+      "id": "boss_rifat",
+      "name_bn": "রিফাত",
+      "name_en": "Rifat",
+      "faction_id": "crimson_crew",
+      "tier": "chapter_boss",
+      "role_bn": "HPX চ্যাম্পিয়নশিপের ক্রিমসন ক্রু অধিনায়ক",
+      "turf_bn": "মাধবদী HPX এরিনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": 13,
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 340,
+      "max_shield": 110,
+      "phase_thresholds": [
+        0.68,
+        0.34
+      ],
+      "abilities": [
+        {
+          "id": "flash_dash",
+          "name_bn": "ফ্ল্যাশ ড্যাশ",
+          "name_en": "Flash Dash",
+          "type": "lunge_beam",
+          "telegraph_s": 0.9,
+          "cooldown_s": 5.5,
+          "power": 18,
+          "counter_hint_bn": "লাল আলোর রেখা দেখা মাত্র ডজ করো!"
+        },
+        {
+          "id": "crimson_surge",
+          "name_bn": "ক্রিমসন সার্জ",
+          "name_en": "Crimson Surge",
+          "type": "shock_ring",
+          "telegraph_s": 1.25,
+          "cooldown_s": 9.0,
+          "power": 20,
+          "counter_hint_bn": "বৃত্ত ছড়ানোর আগেই নিচে বসো ও কাউন্টার চালাও।"
+        },
+        {
+          "id": "overdrive_guard",
+          "name_bn": "ওভারড্রাইভ গার্ড",
+          "name_en": "Overdrive Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.1,
+          "cooldown_s": 10.5,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে শিল্ড দ্রুত নামাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "shield_captain",
+        "rival_striker"
+      ],
+      "intro_clip": "w_ch03",
+      "arena_theme": "hpx_championship",
+      "reward": {
+        "tk": 1400,
+        "lb": 22,
+        "xp": 160,
+        "armor_restore": 45,
+        "unlock_gadget": "flash_visor_mk1"
+      }
+    },
+    "boss_sayem": {
+      "id": "boss_sayem",
+      "name_bn": "সায়েম",
+      "name_en": "Sayem",
+      "faction_id": "aurora_club",
+      "tier": "chapter_boss",
+      "role_bn": "অরোরা ক্লাবের প্রতিধ্বনি-কৌশলী নেতা",
+      "turf_bn": "লেকের পাড় কমিউনিটি এরিনা",
+      "region_id": "mirpur_ring",
+      "venue_id": 14,
+      "difficulty": "expert",
+      "difficulty_rank": 7,
+      "max_hp": 390,
+      "max_shield": 130,
+      "phase_thresholds": [
+        0.7,
+        0.4,
+        0.18
+      ],
+      "abilities": [
+        {
+          "id": "echo_barrier",
+          "name_bn": "ইকো ব্যারিয়ার",
+          "name_en": "Echo Barrier",
+          "type": "shield_pulse",
+          "telegraph_s": 1.1,
+          "cooldown_s": 8.0,
+          "power": 19,
+          "counter_hint_bn": "প্রতিধ্বনি শিল্ডে বিম আঘাত বেশি কার্যকর।"
+        },
+        {
+          "id": "prism_slam",
+          "name_bn": "প্রিজম স্ল্যাম",
+          "name_en": "Prism Slam",
+          "type": "shock_ring",
+          "telegraph_s": 1.05,
+          "cooldown_s": 6.8,
+          "power": 21,
+          "counter_hint_bn": "বেগুনি আলোর মুহূর্তে বসে কাউন্টার হিট মারো!"
+        },
+        {
+          "id": "crowd_rally",
+          "name_bn": "ক্রাউড র‍্যালি",
+          "name_en": "Crowd Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.3,
+          "cooldown_s": 12.0,
+          "power": 15,
+          "counter_hint_bn": "সহকারী ইউনিটকে আগে নকআউট করো।"
+        }
+      ],
+      "squad_template": [
+        "echo_support",
+        "shield_captain",
+        "rhythm_runner"
+      ],
+      "intro_clip": "w_ch04",
+      "arena_theme": "lake_community_arena",
+      "reward": {
+        "tk": 1800,
+        "lb": 28,
+        "xp": 200,
+        "armor_restore": 50,
+        "unlock_gadget": "echo_emitter_mk2"
+      }
+    },
+    "boss_tanvir": {
+      "id": "boss_tanvir",
+      "name_bn": "তানভীর",
+      "name_en": "Tanvir",
+      "faction_id": "diganta_dol",
+      "tier": "chapter_boss",
+      "role_bn": "দিগন্ত দলের পাহাড়-সফর প্রতিদ্বন্দ্বী প্রধান",
+      "turf_bn": "রাঙামাটি ও জাতীয় পর্যটন অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "rangamati",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 440,
+      "max_shield": 150,
+      "phase_thresholds": [
+        0.72,
+        0.42,
+        0.2
+      ],
+      "abilities": [
+        {
+          "id": "mist_step",
+          "name_bn": "মিস্ট স্টেপ",
+          "name_en": "Mist Step",
+          "type": "lunge_beam",
+          "telegraph_s": 0.85,
+          "cooldown_s": 5.2,
+          "power": 22,
+          "counter_hint_bn": "কুয়াশার ঝিলিক থামলেই ক্রাউচ-কাউন্টার!"
+        },
+        {
+          "id": "horizon_pulse",
+          "name_bn": "হরাইজন পালস",
+          "name_en": "Horizon Pulse",
+          "type": "shock_ring",
+          "telegraph_s": 1.0,
+          "cooldown_s": 7.5,
+          "power": 24,
+          "counter_hint_bn": "বিস্তৃত তরঙ্গ এড়িয়ে কম্বো ধরে রাখো।"
+        },
+        {
+          "id": "summit_shield",
+          "name_bn": "সামিট শিল্ড",
+          "name_en": "Summit Shield",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 10.0,
+          "power": 18,
+          "counter_hint_bn": "দলের অ্যাসিস্ট মোড চালু রাখো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "sprint_ace",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch05",
+      "arena_theme": "hill_horizon_arena",
+      "reward": {
+        "tk": 2300,
+        "lb": 34,
+        "xp": 250,
+        "armor_restore": 60,
+        "unlock_gadget": "mist_boots_mk2"
+      }
+    },
+    "boss_nil": {
+      "id": "boss_nil",
+      "name_bn": "নীল",
+      "name_en": "Nil",
+      "faction_id": "ocean_crew",
+      "tier": "chapter_boss",
+      "role_bn": "ওশান ক্রু প্রধান ও সেন্ট মার্টিন চ্যাম্পিয়ন",
+      "turf_bn": "সেন্ট মার্টিন দ্বীপ ও ঢাকা গ্র্যান্ড ফাইনাল অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "saint_martin_island",
+      "difficulty": "legend",
+      "difficulty_rank": 10,
+      "max_hp": 520,
+      "max_shield": 180,
+      "phase_thresholds": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "abilities": [
+        {
+          "id": "tidal_guard",
+          "name_bn": "টাইডাল গার্ড",
+          "name_en": "Tidal Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.0,
+          "cooldown_s": 8.5,
+          "power": 24,
+          "counter_hint_bn": "ঢেউয়ের ঢাল জ্বললে লাইট-বিম ও দলীয় আক্রমণ একসাথে চালাও।"
+        },
+        {
+          "id": "coral_breaker",
+          "name_bn": "কোরাল ব্রেকার",
+          "name_en": "Coral Breaker",
+          "type": "shock_ring",
+          "telegraph_s": 0.9,
+          "cooldown_s": 6.0,
+          "power": 26,
+          "counter_hint_bn": "সমুদ্র-বৃত্তের ঠিক আগে ক্রাউচ করো—ডাবল কাউন্টার!"
+        },
+        {
+          "id": "deep_surge",
+          "name_bn": "ডিপ সার্জ",
+          "name_en": "Deep Surge",
+          "type": "lunge_beam",
+          "telegraph_s": 0.85,
+          "cooldown_s": 5.5,
+          "power": 25,
+          "counter_hint_bn": "লম্বা ড্যাশ থামলেই সর্বোচ্চ ড্যামেজ উইন্ডো খুলবে।"
+        }
+      ],
+      "squad_template": [
+        "tide_brawler",
+        "shield_captain",
+        "mist_flanker",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch06",
+      "arena_theme": "grand_coral_finale",
+      "reward": {
+        "tk": 3500,
+        "lb": 55,
+        "xp": 350,
+        "armor_restore": 100,
+        "unlock_gadget": "tidal_aegis_mk3"
+      }
+    },
+    "cap_kabbo": {
+      "id": "cap_kabbo",
+      "name_bn": "কাব্য",
+      "name_en": "Kabbo",
+      "faction_id": "nil_dol",
+      "tier": "regional_captain",
+      "role_bn": "মিরপুর সিগন্যাল সিন্ডিকেটের আঞ্চলিক ক্যাপ্টেন",
+      "turf_bn": "মিরপুর সিগন্যাল রিং ও নাইট গ্যারেজ ডক",
+      "region_id": "mirpur_ring",
+      "venue_id": 11,
+      "difficulty": "hard",
+      "difficulty_rank": 5,
+      "max_hp": 290,
+      "max_shield": 90,
+      "phase_thresholds": [
+        0.66,
+        0.33
+      ],
+      "abilities": [
+        {
+          "id": "signal_break",
+          "name_bn": "সিগন্যাল ব্রেক",
+          "name_en": "Signal Break",
+          "type": "lunge_beam",
+          "telegraph_s": 0.95,
+          "cooldown_s": 6.0,
+          "power": 17,
+          "counter_hint_bn": "সবুজ সিগন্যাল লাল হতেই বসে পড়ো।"
+        },
+        {
+          "id": "turbo_ward",
+          "name_bn": "টার্বো ওয়ার্ড",
+          "name_en": "Turbo Ward",
+          "type": "shield_pulse",
+          "telegraph_s": 1.2,
+          "cooldown_s": 9.5,
+          "power": 14,
+          "counter_hint_bn": "ধারাবাহিক বিম হিটে শিল্ড নামাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard"
+      ],
+      "intro_clip": "w_ch01",
+      "arena_theme": "signal_dock_night",
+      "reward": {
+        "tk": 1100,
+        "lb": 16,
+        "xp": 140,
+        "armor_restore": 40,
+        "unlock_gadget": "signal_pulse_kit"
+      }
+    },
+    "cap_rafi": {
+      "id": "cap_rafi",
+      "name_bn": "রাফি",
+      "name_en": "Rafi",
+      "faction_id": "crimson_crew",
+      "tier": "regional_captain",
+      "role_bn": "মাধবদী ফ্রেইট ক্রু-র আঞ্চলিক ক্যাপ্টেন",
+      "turf_bn": "মাধবদী ফ্রেইট ইয়ার্ড ও গুদাম অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": 9,
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 330,
+      "max_shield": 115,
+      "phase_thresholds": [
+        0.65,
+        0.32
+      ],
+      "abilities": [
+        {
+          "id": "cargo_shockwave",
+          "name_bn": "কার্গো শকওয়েভ",
+          "name_en": "Cargo Shockwave",
+          "type": "shock_ring",
+          "telegraph_s": 1.15,
+          "cooldown_s": 7.2,
+          "power": 19,
+          "counter_hint_bn": "কম্পনের রিং এড়াতে ঠিক সময়ে ডজ করো।"
+        },
+        {
+          "id": "yard_barrier",
+          "name_bn": "ইয়ার্ড ব্যারিয়ার",
+          "name_en": "Yard Barrier",
+          "type": "shield_pulse",
+          "telegraph_s": 1.25,
+          "cooldown_s": 10.0,
+          "power": 16,
+          "counter_hint_bn": "সাপোর্ট গার্ডকে সরিয়ে দিলে ঢাল দুর্বল হবে।"
+        }
+      ],
+      "squad_template": [
+        "tide_brawler",
+        "rival_guard"
+      ],
+      "intro_clip": "w_ch03",
+      "arena_theme": "freight_yard_arena",
+      "reward": {
+        "tk": 1350,
+        "lb": 20,
+        "xp": 155,
+        "armor_restore": 45,
+        "unlock_gadget": "cargo_vest_mk1"
+      }
+    },
+    "cap_tarek": {
+      "id": "cap_tarek",
+      "name_bn": "তারেক",
+      "name_en": "Tarek",
+      "faction_id": "diganta_dol",
+      "tier": "regional_captain",
+      "role_bn": "হিল ক্রেস্ট কুরিয়ার্সের আঞ্চলিক ক্যাপ্টেন",
+      "turf_bn": "পাহাড়ি কনভয় রুট ও ক্রেস্ট ওভারলুক",
+      "region_id": "hill_crest",
+      "venue_id": "rangamati",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 380,
+      "max_shield": 125,
+      "phase_thresholds": [
+        0.68,
+        0.35
+      ],
+      "abilities": [
+        {
+          "id": "crest_rally",
+          "name_bn": "ক্রেস্ট র‍্যালি",
+          "name_en": "Crest Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.2,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "দলীয় বাফ চালু হলে ফ্ল্যাঙ্কারদের আগে থামাও।"
+        },
+        {
+          "id": "ridge_glide",
+          "name_bn": "রিজ গ্লাইড",
+          "name_en": "Ridge Glide",
+          "type": "lunge_beam",
+          "telegraph_s": 0.9,
+          "cooldown_s": 5.8,
+          "power": 21,
+          "counter_hint_bn": "বাতাসের আঁচ অনুভব করলেই বসে কাউন্টার!"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "rhythm_runner",
+        "rival_guard"
+      ],
+      "intro_clip": "w_ch05",
+      "arena_theme": "mountain_convoy_ring",
+      "reward": {
+        "tk": 1750,
+        "lb": 25,
+        "xp": 190,
+        "armor_restore": 55,
+        "unlock_gadget": "crest_glide_mod"
+      }
+    },
+    "sub_ch1_campus_rhythm": {
+      "id": "sub_ch1_campus_rhythm",
+      "name_bn": "তানহা",
+      "name_en": "Tanha",
+      "faction_id": "nil_dol",
+      "tier": "rival_squad_boss",
+      "role_bn": "ক্যাম্পাস পালস দলের দলনেতা",
+      "turf_bn": "কলেজ মাঠ",
+      "region_id": "mirpur_ring",
+      "venue_id": 12,
+      "difficulty": "easy",
+      "difficulty_rank": 2,
+      "max_hp": 140,
+      "max_shield": 40,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "tempo_breaker",
+          "name_bn": "টেম্পো ব্রেকার",
+          "name_en": "Tempo Breaker",
+          "type": "shock_ring",
+          "telegraph_s": 1.19,
+          "cooldown_s": 7.699999999999999,
+          "power": 12.8,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "tempo_breaker_guard",
+          "name_bn": "টেম্পো ব্রেকার গার্ড",
+          "name_en": "Tempo Breaker Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 10,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "rhythm_runner",
+        "rival_striker"
+      ],
+      "intro_clip": "w_ch01",
+      "arena_theme": "nil_dol_sub_arena",
+      "reward": {
+        "tk": 380,
+        "lb": 7,
+        "xp": 55,
+        "armor_restore": 31,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch1_pitch_clash": {
+      "id": "sub_ch1_pitch_clash",
+      "name_bn": "সাকিব",
+      "name_en": "Sakib",
+      "faction_id": "nil_dol",
+      "tier": "rival_squad_boss",
+      "role_bn": "পিচ স্ট্রাইকার্সের অলরাউন্ডার অধিনায়ক",
+      "turf_bn": "ক্রিকেট মাঠ",
+      "region_id": "mirpur_ring",
+      "venue_id": 12,
+      "difficulty": "medium",
+      "difficulty_rank": 3,
+      "max_hp": 175,
+      "max_shield": 50,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "spin_surge",
+          "name_bn": "স্পিন সার্জ",
+          "name_en": "Spin Surge",
+          "type": "lunge_beam",
+          "telegraph_s": 1.16,
+          "cooldown_s": 7.449999999999999,
+          "power": 14.2,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "spin_surge_guard",
+          "name_bn": "স্পিন সার্জ গার্ড",
+          "name_en": "Spin Surge Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 11,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "rhythm_runner",
+        "rival_striker"
+      ],
+      "intro_clip": "w_ch01",
+      "arena_theme": "nil_dol_sub_arena",
+      "reward": {
+        "tk": 460,
+        "lb": 9,
+        "xp": 65,
+        "armor_restore": 34,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch2_club_sprint": {
+      "id": "sub_ch2_club_sprint",
+      "name_bn": "রাহুল",
+      "name_en": "Rahul",
+      "faction_id": "trust_stars",
+      "tier": "rival_squad_boss",
+      "role_bn": "ট্রাস্ট স্প্রিন্টের গতির রাজা",
+      "turf_bn": "যুব ক্লাব মাঠ",
+      "region_id": "coast_harbor",
+      "venue_id": 6,
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 200,
+      "max_shield": 60,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "dash_guard",
+          "name_bn": "ড্যাশ গার্ড",
+          "name_en": "Dash Guard",
+          "type": "shock_ring",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.199999999999999,
+          "power": 15.6,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "dash_guard_guard",
+          "name_bn": "ড্যাশ গার্ড গার্ড",
+          "name_en": "Dash Guard Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 12,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "rhythm_runner",
+        "rival_striker"
+      ],
+      "intro_clip": "w_ch02",
+      "arena_theme": "trust_stars_sub_arena",
+      "reward": {
+        "tk": 560,
+        "lb": 10,
+        "xp": 75,
+        "armor_restore": 37,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch2_turf_cup": {
+      "id": "sub_ch2_turf_cup",
+      "name_bn": "মিজান",
+      "name_en": "Mizan",
+      "faction_id": "trust_stars",
+      "tier": "rival_squad_boss",
+      "role_bn": "আবাসন ইউনাইটেডের প্রাচীর অধিনায়ক",
+      "turf_bn": "ফুটবল মাঠ",
+      "region_id": "coast_harbor",
+      "venue_id": 12,
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 230,
+      "max_shield": 75,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "wall_pulse",
+          "name_bn": "ওয়াল পালস",
+          "name_en": "Wall Pulse",
+          "type": "shock_ring",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.199999999999999,
+          "power": 15.6,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "wall_pulse_guard",
+          "name_bn": "ওয়াল পালস গার্ড",
+          "name_en": "Wall Pulse Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 12,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "rhythm_runner",
+        "rival_striker"
+      ],
+      "intro_clip": "w_ch02",
+      "arena_theme": "trust_stars_sub_arena",
+      "reward": {
+        "tk": 640,
+        "lb": 12,
+        "xp": 85,
+        "armor_restore": 37,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch3_runner_league": {
+      "id": "sub_ch3_runner_league",
+      "name_bn": "নাঈম",
+      "name_en": "Naim",
+      "faction_id": "crimson_crew",
+      "tier": "rival_squad_boss",
+      "role_bn": "ফ্ল্যাশ রানার্সের চ্যাম্পিয়ন স্প্রিন্টার",
+      "turf_bn": "HPX অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": 13,
+      "difficulty": "hard",
+      "difficulty_rank": 5,
+      "max_hp": 255,
+      "max_shield": 80,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "volt_step",
+          "name_bn": "ভোল্ট স্টেপ",
+          "name_en": "Volt Step",
+          "type": "lunge_beam",
+          "telegraph_s": 1.1,
+          "cooldown_s": 6.949999999999999,
+          "power": 17.0,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "volt_step_guard",
+          "name_bn": "ভোল্ট স্টেপ গার্ড",
+          "name_en": "Volt Step Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 13,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch03",
+      "arena_theme": "crimson_crew_sub_arena",
+      "reward": {
+        "tk": 760,
+        "lb": 13,
+        "xp": 95,
+        "armor_restore": 40,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch3_hpx_semi": {
+      "id": "sub_ch3_hpx_semi",
+      "name_bn": "ফাহিম",
+      "name_en": "Fahim",
+      "faction_id": "crimson_crew",
+      "tier": "rival_squad_boss",
+      "role_bn": "সায়বার ব্লেডের সেমিফাইনাল মাস্টার",
+      "turf_bn": "HPX অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": 13,
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 290,
+      "max_shield": 95,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "arc_counter",
+          "name_bn": "আর্ক কাউন্টার",
+          "name_en": "Arc Counter",
+          "type": "shock_ring",
+          "telegraph_s": 1.07,
+          "cooldown_s": 6.699999999999999,
+          "power": 18.4,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "arc_counter_guard",
+          "name_bn": "আর্ক কাউন্টার গার্ড",
+          "name_en": "Arc Counter Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 14,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch03",
+      "arena_theme": "crimson_crew_sub_arena",
+      "reward": {
+        "tk": 890,
+        "lb": 15,
+        "xp": 110,
+        "armor_restore": 43,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch4_tea_showdown": {
+      "id": "sub_ch4_tea_showdown",
+      "name_bn": "আরিফ",
+      "name_en": "Arif",
+      "faction_id": "aurora_club",
+      "tier": "rival_squad_boss",
+      "role_bn": "মিরপুর ভাইব স্কোয়াডের নেতা",
+      "turf_bn": "চায়ের দোকান প্রাঙ্গণ",
+      "region_id": "mirpur_ring",
+      "venue_id": 0,
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 305,
+      "max_shield": 100,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "steam_shield",
+          "name_bn": "স্টিম শিল্ড",
+          "name_en": "Steam Shield",
+          "type": "shock_ring",
+          "telegraph_s": 1.07,
+          "cooldown_s": 6.699999999999999,
+          "power": 18.4,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "steam_shield_guard",
+          "name_bn": "স্টিম শিল্ড গার্ড",
+          "name_en": "Steam Shield Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 14,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch04",
+      "arena_theme": "aurora_club_sub_arena",
+      "reward": {
+        "tk": 980,
+        "lb": 16,
+        "xp": 120,
+        "armor_restore": 43,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch4_park_fest": {
+      "id": "sub_ch4_park_fest",
+      "name_bn": "সিয়াম",
+      "name_en": "Siam",
+      "faction_id": "aurora_club",
+      "tier": "rival_squad_boss",
+      "role_bn": "ইকো স্কোয়াডের উৎসব ক্যাপ্টেন",
+      "turf_bn": "স্থানীয় পার্ক অ্যারেনা",
+      "region_id": "mirpur_ring",
+      "venue_id": 3,
+      "difficulty": "expert",
+      "difficulty_rank": 7,
+      "max_hp": 335,
+      "max_shield": 115,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "resonance_ring",
+          "name_bn": "রেজোন্যান্স রিং",
+          "name_en": "Resonance Ring",
+          "type": "lunge_beam",
+          "telegraph_s": 1.04,
+          "cooldown_s": 6.449999999999999,
+          "power": 19.799999999999997,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "resonance_ring_guard",
+          "name_bn": "রেজোন্যান্স রিং গার্ড",
+          "name_en": "Resonance Ring Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 15,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch04",
+      "arena_theme": "aurora_club_sub_arena",
+      "reward": {
+        "tk": 1120,
+        "lb": 18,
+        "xp": 135,
+        "armor_restore": 46,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch5_hill_trail": {
+      "id": "sub_ch5_hill_trail",
+      "name_bn": "রিজওয়ান",
+      "name_en": "Rizwan",
+      "faction_id": "diganta_dol",
+      "tier": "rival_squad_boss",
+      "role_bn": "কাপ্তাই উইংসের পাহাড়ি স্কোয়াড প্রধান",
+      "turf_bn": "রাঙামাটি হ্রদ এরিনা",
+      "region_id": "hill_crest",
+      "venue_id": "rangamati",
+      "difficulty": "expert",
+      "difficulty_rank": 7,
+      "max_hp": 360,
+      "max_shield": 120,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "wind_veil",
+          "name_bn": "উইন্ড ভেইল",
+          "name_en": "Wind Veil",
+          "type": "lunge_beam",
+          "telegraph_s": 1.04,
+          "cooldown_s": 6.449999999999999,
+          "power": 19.799999999999997,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "wind_veil_guard",
+          "name_bn": "উইন্ড ভেইল গার্ড",
+          "name_en": "Wind Veil Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 15,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch05",
+      "arena_theme": "diganta_dol_sub_arena",
+      "reward": {
+        "tk": 1280,
+        "lb": 20,
+        "xp": 150,
+        "armor_restore": 46,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch5_forest_edge": {
+      "id": "sub_ch5_forest_edge",
+      "name_bn": "আশিক",
+      "name_en": "Ashik",
+      "faction_id": "diganta_dol",
+      "tier": "rival_squad_boss",
+      "role_bn": "সুন্দরবন গার্ডের টহল অধিনায়ক",
+      "turf_bn": "খুলনা নদী-বন অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "khulna",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 395,
+      "max_shield": 135,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "root_snare",
+          "name_bn": "রুট স্নেয়ার",
+          "name_en": "Root Snare",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.199999999999999,
+          "power": 21.2,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "root_snare_guard",
+          "name_bn": "রুট স্নেয়ার গার্ড",
+          "name_en": "Root Snare Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 16,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch05",
+      "arena_theme": "diganta_dol_sub_arena",
+      "reward": {
+        "tk": 1420,
+        "lb": 22,
+        "xp": 165,
+        "armor_restore": 49,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch6_coral_morning": {
+      "id": "sub_ch6_coral_morning",
+      "name_bn": "ইরফান",
+      "name_en": "Irfan",
+      "faction_id": "ocean_crew",
+      "tier": "rival_squad_boss",
+      "role_bn": "কোরাল ভাইবসের দ্বীপ দলনেতা",
+      "turf_bn": "সেন্ট মার্টিন সৈকত এরিনা",
+      "region_id": "coast_harbor",
+      "venue_id": "saint_martin_island",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 420,
+      "max_shield": 145,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "foam_burst",
+          "name_bn": "ফোম বার্স্ট",
+          "name_en": "Foam Burst",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.199999999999999,
+          "power": 21.2,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "foam_burst_guard",
+          "name_bn": "ফোম বার্স্ট গার্ড",
+          "name_en": "Foam Burst Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 16,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch06",
+      "arena_theme": "ocean_crew_sub_arena",
+      "reward": {
+        "tk": 1600,
+        "lb": 25,
+        "xp": 185,
+        "armor_restore": 49,
+        "unlock_gadget": ""
+      }
+    },
+    "sub_ch6_coast_cup": {
+      "id": "sub_ch6_coast_cup",
+      "name_bn": "সাদিক",
+      "name_en": "Sadiq",
+      "faction_id": "ocean_crew",
+      "tier": "rival_squad_boss",
+      "role_bn": "বে সার্ফার্সের উপকূলীয় অলরাউন্ডার",
+      "turf_bn": "সেন্ট মার্টিন ক্রীড়াস্থল",
+      "region_id": "coast_harbor",
+      "venue_id": "saint_martin_island",
+      "difficulty": "legend",
+      "difficulty_rank": 9,
+      "max_hp": 460,
+      "max_shield": 160,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "crest_wave",
+          "name_bn": "ক্রেস্ট ওয়েভ",
+          "name_en": "Crest Wave",
+          "type": "lunge_beam",
+          "telegraph_s": 0.98,
+          "cooldown_s": 5.949999999999999,
+          "power": 22.6,
+          "counter_hint_bn": "টেলিগ্রাফ আলোর মুহূর্তে বসে পড়লে কাউন্টার বোনাস পাবে!"
+        },
+        {
+          "id": "crest_wave_guard",
+          "name_bn": "ক্রেস্ট ওয়েভ গার্ড",
+          "name_en": "Crest Wave Guard",
+          "type": "shield_pulse",
+          "telegraph_s": 1.15,
+          "cooldown_s": 9.0,
+          "power": 17,
+          "counter_hint_bn": "লাইট-বিম ও দলীয় ফোকাসে শিল্ড ভেঙে দাও।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "echo_support"
+      ],
+      "intro_clip": "w_ch06",
+      "arena_theme": "ocean_crew_sub_arena",
+      "reward": {
+        "tk": 1850,
+        "lb": 30,
+        "xp": 210,
+        "armor_restore": 52,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_00": {
+      "id": "area_boss_00",
+      "name_bn": "অরুণ",
+      "name_en": "Arun",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "রাঙামাটি অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "রাঙামাটি ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_00",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "cloud_steps",
+          "name_bn": "ক্লাউড স্টেপস",
+          "name_en": "Cloud Steps",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "রাঙামাটি অ্যারেনায় ক্লাউড স্টেপস জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_00",
+          "name_bn": "হিল ইকো র‍্যালি",
+          "name_en": "Hill Echo Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_0",
+      "arena_theme": "tour_area_00_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_01": {
+      "id": "area_boss_01",
+      "name_bn": "তীর্থ",
+      "name_en": "Tirtha",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "চট্টগ্রাম অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "চট্টগ্রাম ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_01",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "harbor_glow",
+          "name_bn": "হারবার গ্লো",
+          "name_en": "Harbor Glow",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "চট্টগ্রাম অ্যারেনায় হারবার গ্লো জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_01",
+          "name_bn": "পোর্ট স্টারস র‍্যালি",
+          "name_en": "Port Stars Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_1",
+      "arena_theme": "tour_area_01_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_02": {
+      "id": "area_boss_02",
+      "name_bn": "রায়হান",
+      "name_en": "Raihan",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "সিলেট অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "সিলেট ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_02",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "tea_mist",
+          "name_bn": "টি মিস্ট",
+          "name_en": "Tea Mist",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "সিলেট অ্যারেনায় টি মিস্ট জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_02",
+          "name_bn": "গ্রিন ক্রেস্ট র‍্যালি",
+          "name_en": "Green Crest Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_2",
+      "arena_theme": "tour_area_02_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_03": {
+      "id": "area_boss_03",
+      "name_bn": "সাগর",
+      "name_en": "Sagar",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "কক্সবাজার অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "কক্সবাজার ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_03",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "wave_pulse",
+          "name_bn": "ওয়েভ পালস",
+          "name_en": "Wave Pulse",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "কক্সবাজার অ্যারেনায় ওয়েভ পালস জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_03",
+          "name_bn": "স্যান্ড ক্রু র‍্যালি",
+          "name_en": "Sand Crew Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_3",
+      "arena_theme": "tour_area_03_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_04": {
+      "id": "area_boss_04",
+      "name_bn": "শুভ্র",
+      "name_en": "Shuvro",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "রাজশাহী অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "রাজশাহী ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_04",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "amber_shield",
+          "name_bn": "অ্যাম্বার শিল্ড",
+          "name_en": "Amber Shield",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "রাজশাহী অ্যারেনায় অ্যাম্বার শিল্ড জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_04",
+          "name_bn": "ম্যাঙ্গো লিগ র‍্যালি",
+          "name_en": "Mango League Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_4",
+      "arena_theme": "tour_area_04_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_05": {
+      "id": "area_boss_05",
+      "name_bn": "রুদ্র",
+      "name_en": "Rudro",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "খুলনা অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "খুলনা ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_05",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "mangrove_bloom",
+          "name_bn": "ম্যানগ্রোভ ব্লুম",
+          "name_en": "Mangrove Bloom",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "খুলনা অ্যারেনায় ম্যানগ্রোভ ব্লুম জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_05",
+          "name_bn": "রিভার রুটস র‍্যালি",
+          "name_en": "River Roots Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_5",
+      "arena_theme": "tour_area_05_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_06": {
+      "id": "area_boss_06",
+      "name_bn": "আকাশ",
+      "name_en": "Akash",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "বরিশাল অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "বরিশাল ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_06",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "ripple_ring",
+          "name_bn": "রিপল রিং",
+          "name_en": "Ripple Ring",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "বরিশাল অ্যারেনায় রিপল রিং জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_06",
+          "name_bn": "ডেল্টা ক্রু র‍্যালি",
+          "name_en": "Delta Crew Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_6",
+      "arena_theme": "tour_area_06_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_07": {
+      "id": "area_boss_07",
+      "name_bn": "জয়",
+      "name_en": "Joy",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "রংপুর অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "রংপুর ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_07",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "field_flash",
+          "name_bn": "ফিল্ড ফ্ল্যাশ",
+          "name_en": "Field Flash",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "রংপুর অ্যারেনায় ফিল্ড ফ্ল্যাশ জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_07",
+          "name_bn": "নর্থ স্টারস র‍্যালি",
+          "name_en": "North Stars Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_7",
+      "arena_theme": "tour_area_07_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_08": {
+      "id": "area_boss_08",
+      "name_bn": "দীপ",
+      "name_en": "Deep",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "দিনাজপুর অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "দিনাজপুর ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_08",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "lantern_ward",
+          "name_bn": "ল্যান্টার্ন ওয়ার্ড",
+          "name_en": "Lantern Ward",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "দিনাজপুর অ্যারেনায় ল্যান্টার্ন ওয়ার্ড জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_08",
+          "name_bn": "হেরিটেজ টিম র‍্যালি",
+          "name_en": "Heritage Team Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_8",
+      "arena_theme": "tour_area_08_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_09": {
+      "id": "area_boss_09",
+      "name_bn": "ইমন",
+      "name_en": "Emon",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "বগুড়া অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "বগুড়া ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_09",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "stone_light",
+          "name_bn": "স্টোন লাইট",
+          "name_en": "Stone Light",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "বগুড়া অ্যারেনায় স্টোন লাইট জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_09",
+          "name_bn": "অ্যানশিয়েন্ট ক্রেস্ট র‍্যালি",
+          "name_en": "Ancient Crest Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_9",
+      "arena_theme": "tour_area_09_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_10": {
+      "id": "area_boss_10",
+      "name_bn": "অর্ক",
+      "name_en": "Orko",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "পাবনা অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "পাবনা ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_10",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "river_echo",
+          "name_bn": "রিভার ইকো",
+          "name_en": "River Echo",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "পাবনা অ্যারেনায় রিভার ইকো জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_10",
+          "name_bn": "সিলভার স্ট্রিম র‍্যালি",
+          "name_en": "Silver Stream Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_10",
+      "arena_theme": "tour_area_10_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_11": {
+      "id": "area_boss_11",
+      "name_bn": "সুর",
+      "name_en": "Shur",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "কুষ্টিয়া অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "কুষ্টিয়া ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_11",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "rhythm_field",
+          "name_bn": "রিদম ফিল্ড",
+          "name_en": "Rhythm Field",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "কুষ্টিয়া অ্যারেনায় রিদম ফিল্ড জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_11",
+          "name_bn": "ফোক স্টারস র‍্যালি",
+          "name_en": "Folk Stars Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_11",
+      "arena_theme": "tour_area_11_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_12": {
+      "id": "area_boss_12",
+      "name_bn": "রণিত",
+      "name_en": "Ronit",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "যশোর অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "যশোর ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_12",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "petal_burst",
+          "name_bn": "পেটাল বার্স্ট",
+          "name_en": "Petal Burst",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "যশোর অ্যারেনায় পেটাল বার্স্ট জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_12",
+          "name_bn": "ব্লুম লিগ র‍্যালি",
+          "name_en": "Bloom League Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_12",
+      "arena_theme": "tour_area_12_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_13": {
+      "id": "area_boss_13",
+      "name_bn": "নীরব",
+      "name_en": "Nirob",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "সাতক্ষীরা অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "সাতক্ষীরা ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_13",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "tidal_aura",
+          "name_bn": "টাইডাল অরা",
+          "name_en": "Tidal Aura",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "সাতক্ষীরা অ্যারেনায় টাইডাল অরা জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_13",
+          "name_bn": "ওয়েটল্যান্ড ক্রু র‍্যালি",
+          "name_en": "Wetland Crew Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_13",
+      "arena_theme": "tour_area_13_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_14": {
+      "id": "area_boss_14",
+      "name_bn": "প্রান্ত",
+      "name_en": "Pranto",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "বাগেরহাট অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "বাগেরহাট ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_14",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "arch_beacon",
+          "name_bn": "আর্ক বিকন",
+          "name_en": "Arch Beacon",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "বাগেরহাট অ্যারেনায় আর্ক বিকন জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_14",
+          "name_bn": "ব্রিক ক্রেস্ট র‍্যালি",
+          "name_en": "Brick Crest Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_14",
+      "arena_theme": "tour_area_14_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_15": {
+      "id": "area_boss_15",
+      "name_bn": "নয়ন",
+      "name_en": "Noyon",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "ময়মনসিংহ অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "ময়মনসিংহ ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_15",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "stream_shield",
+          "name_bn": "স্ট্রিম শিল্ড",
+          "name_en": "Stream Shield",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "ময়মনসিংহ অ্যারেনায় স্ট্রিম শিল্ড জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_15",
+          "name_bn": "ব্রহ্ম স্টারস র‍্যালি",
+          "name_en": "Brahma Stars Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_15",
+      "arena_theme": "tour_area_15_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_16": {
+      "id": "area_boss_16",
+      "name_bn": "তপন",
+      "name_en": "Tapon",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "টাঙ্গাইল অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "টাঙ্গাইল ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_16",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "thread_glow",
+          "name_bn": "থ্রেড গ্লো",
+          "name_en": "Thread Glow",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "টাঙ্গাইল অ্যারেনায় থ্রেড গ্লো জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_16",
+          "name_bn": "উইভ লিগ র‍্যালি",
+          "name_en": "Weave League Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_16",
+      "arena_theme": "tour_area_16_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_17": {
+      "id": "area_boss_17",
+      "name_bn": "মেঘ",
+      "name_en": "Megh",
+      "faction_id": "crimson_crew",
+      "tier": "area_boss",
+      "role_bn": "কুমিল্লা অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "কুমিল্লা ট্যুর অ্যারেনা",
+      "region_id": "madhabdi_yard",
+      "venue_id": "tour_area_17",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "sun_disc",
+          "name_bn": "সান ডিস্ক",
+          "name_en": "Sun Disc",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "কুমিল্লা অ্যারেনায় সান ডিস্ক জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_17",
+          "name_bn": "ময়নামতি ক্রু র‍্যালি",
+          "name_en": "Mainamati Crew Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_17",
+      "arena_theme": "tour_area_17_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_18": {
+      "id": "area_boss_18",
+      "name_bn": "প্রিয়",
+      "name_en": "Priyo",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "ফেনী অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "ফেনী ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_18",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "spark_ring",
+          "name_bn": "স্পার্ক রিং",
+          "name_en": "Spark Ring",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "ফেনী অ্যারেনায় স্পার্ক রিং জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_18",
+          "name_bn": "ইস্ট ক্রেস্ট র‍্যালি",
+          "name_en": "East Crest Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_18",
+      "arena_theme": "tour_area_18_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_19": {
+      "id": "area_boss_19",
+      "name_bn": "রৌদ্র",
+      "name_en": "Roudro",
+      "faction_id": "ocean_crew",
+      "tier": "area_boss",
+      "role_bn": "নোয়াখালী অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "নোয়াখালী ট্যুর অ্যারেনা",
+      "region_id": "coast_harbor",
+      "venue_id": "tour_area_19",
+      "difficulty": "hard",
+      "difficulty_rank": 6,
+      "max_hp": 370,
+      "max_shield": 127,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "coast_aura",
+          "name_bn": "কোস্ট অরা",
+          "name_en": "Coast Aura",
+          "type": "lunge_beam",
+          "telegraph_s": 1.07,
+          "cooldown_s": 7.1,
+          "power": 21.0,
+          "counter_hint_bn": "নোয়াখালী অ্যারেনায় কোস্ট অরা জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_19",
+          "name_bn": "কোস্টাল স্টারস র‍্যালি",
+          "name_en": "Coastal Stars Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 16,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "sprint_ace",
+        "rival_guard",
+        "rhythm_runner"
+      ],
+      "intro_clip": "area_intro_19",
+      "arena_theme": "tour_area_19_arena",
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 160,
+        "armor_restore": 48,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_20": {
+      "id": "area_boss_20",
+      "name_bn": "বিহান",
+      "name_en": "Bihan",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "সুনামগঞ্জ অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "সুনামগঞ্জ ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_20",
+      "difficulty": "expert",
+      "difficulty_rank": 8,
+      "max_hp": 430,
+      "max_shield": 151,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "water_light",
+          "name_bn": "ওয়াটার লাইট",
+          "name_en": "Water Light",
+          "type": "shock_ring",
+          "telegraph_s": 1.01,
+          "cooldown_s": 6.6,
+          "power": 24.0,
+          "counter_hint_bn": "সুনামগঞ্জ অ্যারেনায় ওয়াটার লাইট জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_20",
+          "name_bn": "হাওর লিগ র‍্যালি",
+          "name_en": "Haor League Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 18,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "mist_flanker",
+        "shield_captain",
+        "echo_support"
+      ],
+      "intro_clip": "area_intro_20",
+      "arena_theme": "tour_area_20_arena",
+      "reward": {
+        "tk": 1360,
+        "lb": 24,
+        "xp": 190,
+        "armor_restore": 54,
+        "unlock_gadget": ""
+      }
+    },
+    "area_boss_21": {
+      "id": "area_boss_21",
+      "name_bn": "অভ্র",
+      "name_en": "Avro",
+      "faction_id": "diganta_dol",
+      "tier": "area_boss",
+      "role_bn": "হবিগঞ্জ অ্যারেনার স্বাধীন প্রতিদ্বন্দ্বী অধিনায়ক",
+      "turf_bn": "হবিগঞ্জ ট্যুর অ্যারেনা",
+      "region_id": "hill_crest",
+      "venue_id": "tour_area_21",
+      "difficulty": "medium",
+      "difficulty_rank": 4,
+      "max_hp": 310,
+      "max_shield": 103,
+      "phase_thresholds": [
+        0.65,
+        0.3
+      ],
+      "abilities": [
+        {
+          "id": "forest_echo",
+          "name_bn": "ফরেস্ট ইকো",
+          "name_en": "Forest Echo",
+          "type": "shield_pulse",
+          "telegraph_s": 1.13,
+          "cooldown_s": 7.6,
+          "power": 18.0,
+          "counter_hint_bn": "হবিগঞ্জ অ্যারেনায় ফরেস্ট ইকো জ্বললেই ক্রাউচ-ডজ করো!"
+        },
+        {
+          "id": "area_rally_21",
+          "name_bn": "টি রিজ র‍্যালি",
+          "name_en": "Tea Ridge Rally",
+          "type": "squad_buff",
+          "telegraph_s": 1.25,
+          "cooldown_s": 11.0,
+          "power": 14,
+          "counter_hint_bn": "সঙ্গীদের ফোকাস অর্ডার দিয়ে প্রতিদ্বন্দ্বীর ছন্দ ভাঙো।"
+        }
+      ],
+      "squad_template": [
+        "rival_striker",
+        "rival_guard"
+      ],
+      "intro_clip": "area_intro_21",
+      "arena_theme": "tour_area_21_arena",
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 130,
+        "armor_restore": 42,
+        "unlock_gadget": ""
+      }
+    }
+  }
+}

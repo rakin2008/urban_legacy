@@ -1,0 +1,45 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS clip begin tea_prepare
+PASS sample applied tea_prepare
+PASS returns to idle tea_prepare
+PASS clip begin serve
+PASS sample applied serve
+PASS returns to idle serve
+PASS clip begin eat
+PASS sample applied eat
+PASS returns to idle eat
+PASS clip begin drink
+PASS sample applied drink
+PASS returns to idle drink
+PASS clip begin board
+PASS sample applied board
+PASS returns to idle board
+PASS clip begin exit
+PASS sample applied exit
+PASS returns to idle exit
+PASS clip begin phone
+PASS sample applied phone
+PASS returns to idle phone
+PASS clip begin lift
+PASS sample applied lift
+PASS returns to idle lift
+PASS clip begin greet
+PASS sample applied greet
+PASS returns to idle greet
+PASS reject invalid clip
+PASS drink hook
+PASS cup and pose live
+PASS fruit hook
+PASS phone hook
+PASS phone transition cancels
+PASS respawn clears transient action
+PASS tea vendor preparation hook
+PASS kettle prop and animated preparation
+PASS vendor serving hook
+PASS tea delivered to player
+PASS tea scene restores gameplay
+INTERACTION G failures=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+OK

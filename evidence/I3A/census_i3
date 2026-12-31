@@ -1,0 +1,47 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SAMPLE preset=0 region=0 hour=8.0 7/13
+SAMPLE preset=0 region=0 hour=12.0 10/16
+SAMPLE preset=0 region=0 hour=16.6 10/16
+SAMPLE preset=0 region=0 hour=20.0 7/13
+SAMPLE preset=0 region=1 hour=8.0 6/12
+SAMPLE preset=0 region=1 hour=12.0 5/11
+SAMPLE preset=0 region=1 hour=16.6 5/11
+SAMPLE preset=0 region=1 hour=20.0 5/11
+SAMPLE preset=0 region=2 hour=8.0 4/9
+SAMPLE preset=0 region=2 hour=12.0 5/10
+SAMPLE preset=0 region=2 hour=16.6 4/9
+SAMPLE preset=0 region=2 hour=20.0 3/8
+SAMPLE preset=0 region=3 hour=8.0 4/8
+SAMPLE preset=0 region=3 hour=12.0 4/8
+SAMPLE preset=0 region=3 hour=16.6 4/8
+SAMPLE preset=0 region=3 hour=20.0 4/8
+SAMPLE preset=0 region=4 hour=8.0 5/9
+SAMPLE preset=0 region=4 hour=12.0 5/9
+SAMPLE preset=0 region=4 hour=16.6 6/10
+SAMPLE preset=0 region=4 hour=20.0 5/9
+PRESET 0 sampled 108/208 = 51.9230769230769%
+SAMPLE preset=1 region=0 hour=8.0 7/11
+SAMPLE preset=1 region=0 hour=12.0 9/13
+SAMPLE preset=1 region=0 hour=16.6 9/13
+SAMPLE preset=1 region=0 hour=20.0 7/11
+SAMPLE preset=1 region=1 hour=8.0 6/10
+SAMPLE preset=1 region=1 hour=12.0 5/9
+SAMPLE preset=1 region=1 hour=16.6 5/9
+SAMPLE preset=1 region=1 hour=20.0 5/9
+SAMPLE preset=1 region=2 hour=8.0 4/7
+SAMPLE preset=1 region=2 hour=12.0 5/8
+SAMPLE preset=1 region=2 hour=16.6 4/7
+SAMPLE preset=1 region=2 hour=20.0 3/6
+SAMPLE preset=1 region=3 hour=8.0 4/7
+SAMPLE preset=1 region=3 hour=12.0 4/7
+SAMPLE preset=1 region=3 hour=16.6 4/7
+SAMPLE preset=1 region=3 hour=20.0 4/7
+SAMPLE preset=1 region=4 hour=8.0 5/8
+SAMPLE preset=1 region=4 hour=12.0 5/8
+SAMPLE preset=1 region=4 hour=16.6 6/9
+SAMPLE preset=1 region=4 hour=20.0 5/8
+PRESET 1 sampled 106/174 = 60.9195402298851%
+AGGREGATE outdoor actor-observations 214/382 = 56.020942408377%
+PASS sampled all five regions at four times and two presets
+OK

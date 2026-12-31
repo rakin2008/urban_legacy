@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS venue visitor actors 2
+PASS physical clerk coverage 2
+PASS stable active venue resident venue_2_0
+PASS stable active venue resident venue_2_1
+PASS stable active venue resident venue_2_2
+PASS venue visitor actors 9
+PASS physical clerk coverage 9
+PASS stable active venue resident venue_9_0
+PASS stable active venue resident venue_9_1
+PASS stable active venue resident venue_9_2
+PASS venue visitor actors 22
+PASS physical clerk coverage 22
+PASS stable active venue resident venue_22_0
+PASS stable active venue resident venue_22_1
+PASS stable active venue resident venue_22_2
+PASS venue visitor actors 27
+PASS physical clerk coverage 27
+PASS stable active venue resident venue_27_0
+PASS stable active venue resident venue_27_1
+PASS stable active venue resident venue_27_2
+PASS 12 unique resident keys across venues
+PASS clock-driven arrivals and departures
+FAIL restaurant lunch schedule
+PASS deterministic offscreen schedule
+PASS autonomous movement in loaded room
+PASS visible phone use
+PASS reading animation and book prop
+PASS meal animation and book hidden
+PASS contextual venue chat action
+PASS world interaction opens visitor dialogue
+PASS daily trust and meaningful responses saved
+PASS leave conversation restores control
+PASS venue unload clears actor refs
+PASS identity and memory survive venue revisit
+PASS night schedule removes visitor from visible room
+PASS day schedule returns visitor
+PASS existing physical shop service retains priority
+VENUE I failures=1
+error

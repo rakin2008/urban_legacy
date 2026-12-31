@@ -1,0 +1,90 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS real character selection 0
+PASS identity-specific skin and rig 0
+PASS model 0 LOD 0 — 31300 tris
+PASS model 0 LOD 1 — 5862 tris
+PASS model 0 LOD 2 — 1980 tris
+PASS animated new mesh 0
+PASS real character selection 1
+PASS identity-specific skin and rig 1
+PASS model 1 LOD 0 — 29724 tris
+PASS model 1 LOD 1 — 5544 tris
+PASS model 1 LOD 2 — 1904 tris
+PASS animated new mesh 1
+PASS real character selection 2
+PASS identity-specific skin and rig 2
+PASS model 2 LOD 0 — 29064 tris
+PASS model 2 LOD 1 — 5816 tris
+PASS model 2 LOD 2 — 1980 tris
+PASS animated new mesh 2
+PASS real character selection 3
+PASS identity-specific skin and rig 3
+PASS model 3 LOD 0 — 31066 tris
+PASS model 3 LOD 1 — 6000 tris
+PASS model 3 LOD 2 — 1976 tris
+PASS animated new mesh 3
+PASS real character selection 4
+PASS identity-specific skin and rig 4
+PASS model 4 LOD 0 — 32004 tris
+PASS model 4 LOD 1 — 5926 tris
+PASS model 4 LOD 2 — 1924 tris
+PASS animated new mesh 4
+PASS real character selection 5
+PASS identity-specific skin and rig 5
+PASS model 5 LOD 0 — 27944 tris
+PASS model 5 LOD 1 — 5712 tris
+PASS model 5 LOD 2 — 1924 tris
+PASS animated new mesh 5
+PASS real character selection 6
+PASS identity-specific skin and rig 6
+PASS model 6 LOD 0 — 29940 tris
+PASS model 6 LOD 1 — 5544 tris
+PASS model 6 LOD 2 — 1904 tris
+PASS animated new mesh 6
+PASS real character selection 7
+PASS identity-specific skin and rig 7
+PASS model 7 LOD 0 — 30418 tris
+PASS model 7 LOD 1 — 6000 tris
+PASS model 7 LOD 2 — 1976 tris
+PASS animated new mesh 7
+PASS real character selection 8
+PASS identity-specific skin and rig 8
+PASS model 8 LOD 0 — 29456 tris
+PASS model 8 LOD 1 — 5712 tris
+PASS model 8 LOD 2 — 1924 tris
+PASS animated new mesh 8
+PASS real character selection 9
+PASS identity-specific skin and rig 9
+PASS model 9 LOD 0 — 30898 tris
+PASS model 9 LOD 1 — 6008 tris
+PASS model 9 LOD 2 — 1984 tris
+PASS animated new mesh 9
+PASS real character selection 10
+PASS identity-specific skin and rig 10
+PASS model 10 LOD 0 — 30748 tris
+PASS model 10 LOD 1 — 6064 tris
+PASS model 10 LOD 2 — 2098 tris
+PASS animated new mesh 10
+PASS real character selection 11
+PASS identity-specific skin and rig 11
+PASS model 11 LOD 0 — 30756 tris
+PASS model 11 LOD 1 — 5904 tris
+PASS model 11 LOD 2 — 2024 tris
+PASS animated new mesh 11
+PASS 12 different actual vertex datasets
+PASS bounded high-detail mesh cache
+PASS high detail has actual facade meshes
+PASS near streets have actual drain meshes
+PASS collision shapes preserved
+PASS low skips additional geometry
+PASS actual vertex budget scales by preset
+PASS expanded original PBR atlas world_albedo
+PASS expanded original PBR atlas world_normal_map
+PASS expanded original PBR atlas world_orm
+PASS legacy Mirpur walls share new atlas
+PASS legacy interior material inherits atlas
+PASS paver material mapped to actual footpath
+PASS actual generated brick, corrugated roof and timber door mesh slots
+ART DF failures=0
+OK

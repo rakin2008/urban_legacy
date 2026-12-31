@@ -1,0 +1,282 @@
+[
+  {
+    "key": "chapter_0",
+    "duration": 12.0,
+    "bytes": 1834586,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "chapter_1",
+    "duration": 12.0,
+    "bytes": 1760109,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "chapter_2",
+    "duration": 12.0,
+    "bytes": 1757338,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "chapter_3",
+    "duration": 12.0,
+    "bytes": 1698372,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "chapter_4",
+    "duration": 12.0,
+    "bytes": 1585171,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "chapter_5",
+    "duration": 12.0,
+    "bytes": 1335014,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "metro_intro_20",
+    "duration": 9.0,
+    "bytes": 1314741,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "metro_intro_24",
+    "duration": 9.0,
+    "bytes": 1331862,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "metro_intro_25",
+    "duration": 9.0,
+    "bytes": 1354469,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "metro_intro_26",
+    "duration": 9.0,
+    "bytes": 1354235,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "metro_intro_21",
+    "duration": 9.0,
+    "bytes": 1312040,
+    "decode": "pass",
+    "integration": "active"
+  },
+  {
+    "key": "area_intro_0",
+    "duration": 12.0,
+    "bytes": 905022,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_1",
+    "duration": 12.0,
+    "bytes": 1678679,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_2",
+    "duration": 12.0,
+    "bytes": 1358228,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_3",
+    "duration": 12.0,
+    "bytes": 1174827,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_4",
+    "duration": 12.0,
+    "bytes": 1170344,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_5",
+    "duration": 12.0,
+    "bytes": 884633,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_6",
+    "duration": 12.0,
+    "bytes": 1188362,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_7",
+    "duration": 12.0,
+    "bytes": 1455574,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_8",
+    "duration": 12.0,
+    "bytes": 1553245,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_9",
+    "duration": 12.0,
+    "bytes": 1522514,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_10",
+    "duration": 12.0,
+    "bytes": 1088674,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_11",
+    "duration": 12.0,
+    "bytes": 1486947,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_12",
+    "duration": 12.0,
+    "bytes": 1468688,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_13",
+    "duration": 12.0,
+    "bytes": 1124226,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_14",
+    "duration": 12.0,
+    "bytes": 1562968,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_15",
+    "duration": 12.0,
+    "bytes": 1163038,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_16",
+    "duration": 12.0,
+    "bytes": 1527737,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_17",
+    "duration": 12.0,
+    "bytes": 1499404,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_18",
+    "duration": 12.0,
+    "bytes": 1373442,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_19",
+    "duration": 12.0,
+    "bytes": 1206700,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_20",
+    "duration": 12.0,
+    "bytes": 1163167,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_21",
+    "duration": 12.0,
+    "bytes": 1418481,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "area_intro_22",
+    "duration": 12.0,
+    "bytes": 1249171,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch01",
+    "duration": 12.0,
+    "bytes": 1666366,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch02",
+    "duration": 12.0,
+    "bytes": 1631664,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch03",
+    "duration": 12.0,
+    "bytes": 1634969,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch04",
+    "duration": 12.0,
+    "bytes": 1625772,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch05",
+    "duration": 12.0,
+    "bytes": 1566125,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  },
+  {
+    "key": "w_ch06",
+    "duration": 12.0,
+    "bytes": 1237020,
+    "decode": "pass",
+    "integration": "prepared_for_future_phase"
+  }
+]

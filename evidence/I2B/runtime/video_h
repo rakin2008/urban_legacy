@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS chapter clip 0
+PASS chapter clip 1
+PASS chapter clip 2
+PASS chapter clip 3
+PASS chapter clip 4
+PASS chapter clip 5
+PASS metro clip 20
+PASS metro clip 24
+PASS metro clip 25
+PASS metro clip 26
+PASS metro clip 21
+PASS unknown keys refused
+PASS actual chapter starts video
+PASS Theora playback active
+PASS HUD receives skip input above video
+PASS video fits screen
+PASS Bengali cue clock
+PASS skip stops video; preserves live mission opening
+PASS mission state preserved
+PASS chapter replay loads video
+PASS replay cleans up
+PASS undiscovered arrival not replayable
+PASS verified station-exit starts arrival video
+PASS seen station supports replay
+PASS arrival replay returns to archive
+PASS 3D fallback if video disabled
+PASS fallback restores game
+PASS external mode switch cleans video
+VIDEO H failures=0
+OK

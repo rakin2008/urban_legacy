@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS legacy migration
+PASS selection and wallet
+PASS profile 0
+PASS profile 1
+PASS profile 2
+PASS profile 3
+PASS profile 4
+PASS profile 5
+PASS profile 6
+PASS profile 7
+PASS profile 8
+PASS profile 9
+PASS profile 10
+PASS profile 11
+PASS backup
+PASS fallback
+PASS future version protected
+PASS wallet guard
+PASS item guard
+PASS ALIF selected
+PASS ALIF restored
+PASS separate items
+PASS NPC persisted
+FAILURES 0
+OK

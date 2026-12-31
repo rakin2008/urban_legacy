@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS parked player vehicle with baked door
+PASS physical separated panel
+PASS body opening uses separate baked geometry
+PASS hinged rotation
+PASS restore original mesh
+PASS actual entry transition
+PASS visible door instance
+PASS door opens while body moves
+PASS driving locked during entry
+PASS entry returns to drive
+PASS driver pose and original mesh restored
+PASS actual exit transition
+PASS character travels from seat toward exterior
+PASS skip restores on-foot state
+PASS exit cleans door
+PASS programmatic mount unchanged
+PASS forced transition immediate
+PASS baked geometry car0
+PASS baked geometry car1
+PASS baked geometry car2
+PASS baked geometry car3
+PASS baked geometry storm
+PASS baked geometry rosso
+PASS baked geometry eclipse
+PASS baked geometry suv
+PASS baked geometry pickup
+PASS baked geometry van
+PASS baked geometry medic
+PASS baked geometry truck
+PASS baked geometry bus
+PASS bike entry animation with no car door
+PASS bike skip returns to ride
+VEHICLE G failures=0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+OK

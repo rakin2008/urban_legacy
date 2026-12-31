@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS actual hostel membership
+PASS actual hostel resident
+PASS invite targets sixth-floor library
+PASS NPC must travel between floors
+PASS wrong floor cannot start
+PASS use real lift
+PASS actual lift reaches library
+PASS student arrives on correct floor after simulated travel
+PASS resident walks to library meetup
+PASS physical meeting ready
+PASS other playable character cannot claim this appointment
+PASS owner can claim
+PASS hostel group study completed
+HOSTEL GROUP I failures=0
+OK

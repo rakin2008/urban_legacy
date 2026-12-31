@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS all 54 existing missions assigned
+PASS chapter cue 0
+PASS chapter cue 1
+PASS chapter cue 2
+PASS chapter cue 3
+PASS chapter cue 4
+PASS chapter cue 5
+PASS future tour entry 0
+PASS future tour entry 1
+PASS future tour entry 2
+PASS future tour entry 3
+PASS future tour entry 4
+PASS future tour entry 5
+PASS future tour entry 6
+PASS future tour entry 7
+PASS future tour entry 8
+PASS future tour entry 9
+PASS future tour entry 10
+PASS future tour entry 11
+PASS future tour entry 12
+PASS future tour entry 13
+PASS future tour entry 14
+PASS future tour entry 15
+PASS future tour entry 16
+PASS future tour entry 17
+PASS future tour entry 18
+PASS future tour entry 19
+PASS future tour entry 20
+PASS future tour entry 21
+PASS invalid tour ids rejected
+PASS actual chapter stage
+PASS real character actors, hero hidden
+PASS timed Bengali subtitle advances
+PASS skip chapter marks seen and enters mission opening
+PASS skip episode restores play
+PASS cinematics preserve mission
+PASS seen chapter replays
+PASS replay returns to journal without selecting mission
+PASS unseen chapter replay prevented
+PASS ordinary station visit does not trigger arrival intro
+PASS physical ticket purchased
+PASS existing physical boarding path
+PASS genuine metro arrival awaits exit
+PASS physical door triggers loading transition
+PASS intro only on station exit
+PASS arrival skip saved in inventory
+PASS seen destination not forced again
+PASS leaving station by unrelated travel cancels pending arrival
+CINEMATIC G failures=0
+OK

@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "total_slots": 71,
+  "target_format": "OGG Theora/Vorbis (.ogv)",
+  "slots": [
+    {
+      "slot_id": "guide_char_0",
+      "category": "blue_character_lifestyle",
+      "subject": "RAN",
+      "file": "assets/guide_videos/guide_char_0.ogv"
+    },
+    {
+      "slot_id": "guide_char_1",
+      "category": "blue_character_lifestyle",
+      "subject": "ALIF",
+      "file": "assets/guide_videos/guide_char_1.ogv"
+    },
+    {
+      "slot_id": "guide_char_2",
+      "category": "blue_character_lifestyle",
+      "subject": "Tamim",
+      "file": "assets/guide_videos/guide_char_2.ogv"
+    },
+    {
+      "slot_id": "guide_char_3",
+      "category": "blue_character_lifestyle",
+      "subject": "Farabi",
+      "file": "assets/guide_videos/guide_char_3.ogv"
+    },
+    {
+      "slot_id": "guide_char_4",
+      "category": "blue_character_lifestyle",
+      "subject": "Hyper (Sohan)",
+      "file": "assets/guide_videos/guide_char_4.ogv"
+    },
+    {
+      "slot_id": "guide_char_5",
+      "category": "blue_character_lifestyle",
+      "subject": "Arnob",
+      "file": "assets/guide_videos/guide_char_5.ogv"
+    },
+    {
+      "slot_id": "guide_char_6",
+      "category": "blue_character_lifestyle",
+      "subject": "Jarif",
+      "file": "assets/guide_videos/guide_char_6.ogv"
+    },
+    {
+      "slot_id": "guide_char_7",
+      "category": "blue_character_lifestyle",
+      "subject": "Hanif",
+      "file": "assets/guide_videos/guide_char_7.ogv"
+    },
+    {
+      "slot_id": "guide_char_8",
+      "category": "blue_character_lifestyle",
+      "subject": "Sinha",
+      "file": "assets/guide_videos/guide_char_8.ogv"
+    },
+    {
+      "slot_id": "guide_char_9",
+      "category": "blue_character_lifestyle",
+      "subject": "Brishty",
+      "file": "assets/guide_videos/guide_char_9.ogv"
+    },
+    {
+      "slot_id": "guide_char_10",
+      "category": "blue_character_lifestyle",
+      "subject": "Rashmila",
+      "file": "assets/guide_videos/guide_char_10.ogv"
+    },
+    {
+      "slot_id": "guide_char_11",
+      "category": "blue_character_lifestyle",
+      "subject": "Ummamma",
+      "file": "assets/guide_videos/guide_char_11.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_01",
+      "category": "red_boss_lifestyle",
+      "subject": "Arch (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_01.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_02",
+      "category": "red_boss_lifestyle",
+      "subject": "Tide (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_02.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_03",
+      "category": "red_boss_lifestyle",
+      "subject": "Apex (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_03.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_04",
+      "category": "red_boss_lifestyle",
+      "subject": "Ink (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_04.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_05",
+      "category": "red_boss_lifestyle",
+      "subject": "Derby (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_05.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_06",
+      "category": "red_boss_lifestyle",
+      "subject": "Seven (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_06.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_07",
+      "category": "red_boss_lifestyle",
+      "subject": "Grid (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_07.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_08",
+      "category": "red_boss_lifestyle",
+      "subject": "Loom (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_08.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_09",
+      "category": "red_boss_lifestyle",
+      "subject": "Regent (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_09.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_10",
+      "category": "red_boss_lifestyle",
+      "subject": "Blue (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_10.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_11",
+      "category": "red_boss_lifestyle",
+      "subject": "Bridge (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_11.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_12",
+      "category": "red_boss_lifestyle",
+      "subject": "Pixel (blue)",
+      "file": "assets/guide_videos/guide_boss_ulc_12.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_13",
+      "category": "red_boss_lifestyle",
+      "subject": "Onyx (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_13.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_14",
+      "category": "red_boss_lifestyle",
+      "subject": "Bend (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_14.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_15",
+      "category": "red_boss_lifestyle",
+      "subject": "Mosaic (red)",
+      "file": "assets/guide_videos/guide_boss_ulc_15.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_16",
+      "category": "red_boss_lifestyle",
+      "subject": "Anchor (blue)",
+      "file": "assets/guide_videos/guide_boss_ulc_16.ogv"
+    },
+    {
+      "slot_id": "guide_boss_ulc_17",
+      "category": "red_boss_lifestyle",
+      "subject": "Chota (blue)",
+      "file": "assets/guide_videos/guide_boss_ulc_17.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_pistol_9mm",
+      "category": "weapon_showcase",
+      "subject": "pistol_9mm",
+      "file": "assets/guide_videos/guide_weapon_pistol_9mm.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_pistol_tac",
+      "category": "weapon_showcase",
+      "subject": "pistol_tac",
+      "file": "assets/guide_videos/guide_weapon_pistol_tac.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_smg_viper",
+      "category": "weapon_showcase",
+      "subject": "smg_viper",
+      "file": "assets/guide_videos/guide_weapon_smg_viper.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_smg_pulse",
+      "category": "weapon_showcase",
+      "subject": "smg_pulse",
+      "file": "assets/guide_videos/guide_weapon_smg_pulse.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_ar_dhaka",
+      "category": "weapon_showcase",
+      "subject": "ar_dhaka",
+      "file": "assets/guide_videos/guide_weapon_ar_dhaka.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_ar_vanguard",
+      "category": "weapon_showcase",
+      "subject": "ar_vanguard",
+      "file": "assets/guide_videos/guide_weapon_ar_vanguard.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_sniper_hawk",
+      "category": "weapon_showcase",
+      "subject": "sniper_hawk",
+      "file": "assets/guide_videos/guide_weapon_sniper_hawk.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_sniper_apex",
+      "category": "weapon_showcase",
+      "subject": "sniper_apex",
+      "file": "assets/guide_videos/guide_weapon_sniper_apex.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_shotgun_ramp",
+      "category": "weapon_showcase",
+      "subject": "shotgun_ramp",
+      "file": "assets/guide_videos/guide_weapon_shotgun_ramp.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_shotgun_breach",
+      "category": "weapon_showcase",
+      "subject": "shotgun_breach",
+      "file": "assets/guide_videos/guide_weapon_shotgun_breach.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_grenade_arc",
+      "category": "weapon_showcase",
+      "subject": "grenade_arc",
+      "file": "assets/guide_videos/guide_weapon_grenade_arc.ogv"
+    },
+    {
+      "slot_id": "guide_weapon_flashbang_arc",
+      "category": "weapon_showcase",
+      "subject": "flashbang_arc",
+      "file": "assets/guide_videos/guide_weapon_flashbang_arc.ogv"
+    },
+    {
+      "slot_id": "guide_empire_overview",
+      "category": "showroom_empire_dressup",
+      "subject": "120 Commercial Venues",
+      "file": "assets/guide_videos/guide_empire_overview.ogv"
+    },
+    {
+      "slot_id": "guide_supply_chain",
+      "category": "showroom_empire_dressup",
+      "subject": "7-Day Weekly Supply Chain",
+      "file": "assets/guide_videos/guide_supply_chain.ogv"
+    },
+    {
+      "slot_id": "guide_hr_payroll",
+      "category": "showroom_empire_dressup",
+      "subject": "Staff HR & Dual Payroll",
+      "file": "assets/guide_videos/guide_hr_payroll.ogv"
+    },
+    {
+      "slot_id": "guide_showroom_tour",
+      "category": "showroom_empire_dressup",
+      "subject": "Car & Bike Showroom",
+      "file": "assets/guide_videos/guide_showroom_tour.ogv"
+    },
+    {
+      "slot_id": "guide_workshop_garage",
+      "category": "showroom_empire_dressup",
+      "subject": "Workshop & Custom Garage",
+      "file": "assets/guide_videos/guide_workshop_garage.ogv"
+    },
+    {
+      "slot_id": "guide_dressup_salon",
+      "category": "showroom_empire_dressup",
+      "subject": "Dress Up & 6 Salon Hairstyles",
+      "file": "assets/guide_videos/guide_dressup_salon.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_00",
+      "category": "vehicle_showcase",
+      "subject": "VORTEX GT",
+      "file": "assets/guide_videos/guide_vehicle_00.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_01",
+      "category": "vehicle_showcase",
+      "subject": "AZURE R",
+      "file": "assets/guide_videos/guide_vehicle_01.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_02",
+      "category": "vehicle_showcase",
+      "subject": "COMET 07",
+      "file": "assets/guide_videos/guide_vehicle_02.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_03",
+      "category": "vehicle_showcase",
+      "subject": "FIAMMA V8",
+      "file": "assets/guide_videos/guide_vehicle_03.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_04",
+      "category": "vehicle_showcase",
+      "subject": "ECLIPSE X",
+      "file": "assets/guide_videos/guide_vehicle_04.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_05",
+      "category": "vehicle_showcase",
+      "subject": "NIGHT 1000",
+      "file": "assets/guide_videos/guide_vehicle_05.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_06",
+      "category": "vehicle_showcase",
+      "subject": "ENVOY 350",
+      "file": "assets/guide_videos/guide_vehicle_06.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_07",
+      "category": "vehicle_showcase",
+      "subject": "METRO COMPACT",
+      "file": "assets/guide_videos/guide_vehicle_07.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_08",
+      "category": "vehicle_showcase",
+      "subject": "PADMA 4X4",
+      "file": "assets/guide_videos/guide_vehicle_08.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_09",
+      "category": "vehicle_showcase",
+      "subject": "CITY EXPRESS",
+      "file": "assets/guide_videos/guide_vehicle_09.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_10",
+      "category": "vehicle_showcase",
+      "subject": "DELTA CARGO",
+      "file": "assets/guide_videos/guide_vehicle_10.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_11",
+      "category": "vehicle_showcase",
+      "subject": "JAMUNA LX",
+      "file": "assets/guide_videos/guide_vehicle_11.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_12",
+      "category": "vehicle_showcase",
+      "subject": "CITY CNG",
+      "file": "assets/guide_videos/guide_vehicle_12.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_13",
+      "category": "vehicle_showcase",
+      "subject": "SHUTTLE 11",
+      "file": "assets/guide_videos/guide_vehicle_13.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_14",
+      "category": "vehicle_showcase",
+      "subject": "RESPONSE 01",
+      "file": "assets/guide_videos/guide_vehicle_14.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_15",
+      "category": "vehicle_showcase",
+      "subject": "VELO ROAD",
+      "file": "assets/guide_videos/guide_vehicle_15.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_16",
+      "category": "vehicle_showcase",
+      "subject": "RANG DHAKA",
+      "file": "assets/guide_videos/guide_vehicle_16.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_17",
+      "category": "vehicle_showcase",
+      "subject": "AERO STREET",
+      "file": "assets/guide_videos/guide_vehicle_17.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_18",
+      "category": "vehicle_showcase",
+      "subject": "SOLARIS APEX",
+      "file": "assets/guide_videos/guide_vehicle_18.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_19",
+      "category": "vehicle_showcase",
+      "subject": "MIRPUR GT-R",
+      "file": "assets/guide_videos/guide_vehicle_19.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_20",
+      "category": "vehicle_showcase",
+      "subject": "BENGAL LEGACY",
+      "file": "assets/guide_videos/guide_vehicle_20.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_21",
+      "category": "vehicle_showcase",
+      "subject": "METRO EXECUTIVE",
+      "file": "assets/guide_videos/guide_vehicle_21.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_22",
+      "category": "vehicle_showcase",
+      "subject": "HILL EXPLORER",
+      "file": "assets/guide_videos/guide_vehicle_22.ogv"
+    },
+    {
+      "slot_id": "guide_vehicle_23",
+      "category": "vehicle_showcase",
+      "subject": "THUNDER 650",
+      "file": "assets/guide_videos/guide_vehicle_23.ogv"
+    }
+  ]
+}

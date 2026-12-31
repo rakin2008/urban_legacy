@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS original tileable RGBA weathering map loaded
+PASS road and water reflection panoramas assigned
+PASS preset 1 applied
+PASS material detail 1
+PASS renderer-aware effects preset 1
+PASS bloom and frame cap 1
+PASS preset 0 applied
+PASS material detail 0
+PASS renderer-aware effects preset 0
+PASS bloom and frame cap 0
+PASS preset 2 applied
+PASS material detail 2
+PASS renderer-aware effects preset 2
+PASS bloom and frame cap 2
+PASS preset 3 applied
+PASS material detail 3
+PASS renderer-aware effects preset 3
+PASS bloom and frame cap 3
+PASS ACES tone mapping retained
+PASS ultra streaming remains bounded
+PASS building walls encode actual base height for contact shading
+PASS warm low golden-hour sun
+PASS golden hour linked to surface
+PASS dawn golden hour also linked
+PASS backlight direction passed to thin foliage and flags
+PASS dry surface
+PASS rain activates weathered wet surface
+PASS no motion blur while paused
+PASS low excludes blur and dynamic directional shadows
+PASS bounded camera motion blur on ultra
+PASS teleport clears blur
+FAILURES 0
+OK

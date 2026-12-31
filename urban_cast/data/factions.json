@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "source_cast_version": 3,
+  "scope": "Fictional game design proposal; no active missions, pathfinding or combat behaviour; regions are semantic hints, not real coordinates.",
+  "factions": {
+    "red": {
+      "name": "Red",
+      "color": "#EF4444",
+      "story_bn": "ক্ষমতা ও নিয়ন্ত্রণকে অগ্রাধিকার দেওয়া কাল্পনিক প্রতিপক্ষদের জোট।"
+    },
+    "blue": {
+      "name": "Blue",
+      "color": "#38BDF8",
+      "story_bn": "নিরীহ মানুষের পাশে দাঁড়ানো ও অন্যায়ের প্রতিবাদ করা কাল্পনিক সহযোগীদের দল।"
+    }
+  },
+  "groups": {
+    "arch": {
+      "id": "arch",
+      "name": "Red Arch",
+      "type": "gang",
+      "color": "#E97976",
+      "emblem_bn": "ভাঙা খিলান",
+      "region_hint": "old_dhaka",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_01",
+        "ULC_04"
+      ],
+      "leader_ids": [
+        "ULC_01"
+      ]
+    },
+    "tide": {
+      "id": "tide",
+      "name": "Delta Riders",
+      "type": "gang",
+      "color": "#47D6C3",
+      "emblem_bn": "ঢেউয়ের ওপর চাকা",
+      "region_hint": "noakhali_rural",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_02",
+        "ULC_14"
+      ],
+      "leader_ids": [
+        "ULC_02"
+      ]
+    },
+    "line": {
+      "id": "line",
+      "name": "Northline",
+      "type": "riding club",
+      "color": "#9CC5FF",
+      "emblem_bn": "জোড়া লেন",
+      "region_hint": "gazipur",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_03",
+        "ULC_07"
+      ],
+      "leader_ids": [
+        "ULC_03"
+      ]
+    },
+    "sport": {
+      "id": "sport",
+      "name": "Twin Field",
+      "type": "sports club",
+      "color": "#C3E981",
+      "emblem_bn": "অর্ধেক বল ও তিন স্টাম্প",
+      "region_hint": "bogura_mirpur",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_05",
+        "ULC_06",
+        "ULC_10",
+        "ULC_11"
+      ],
+      "leader_ids": [
+        "ULC_05"
+      ]
+    },
+    "loom": {
+      "id": "loom",
+      "name": "Copper Thread",
+      "type": "gang",
+      "color": "#FFB375",
+      "emblem_bn": "আড়াআড়ি বোনা সুতা",
+      "region_hint": "madhabdi",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_08"
+      ],
+      "leader_ids": [
+        "ULC_08"
+      ]
+    },
+    "crown": {
+      "id": "crown",
+      "name": "Glass Crown",
+      "type": "rival faction",
+      "color": "#C6B1FF",
+      "emblem_bn": "তিন টুকরো কাচ",
+      "region_hint": "dhaka",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_09",
+        "ULC_15"
+      ],
+      "leader_ids": [
+        "ULC_09"
+      ]
+    },
+    "circle": {
+      "id": "circle",
+      "name": "Campus Circle",
+      "type": "friends",
+      "color": "#F9D677",
+      "emblem_bn": "দুটি সংযুক্ত বৃত্ত",
+      "region_hint": "mirpur_madhabdi",
+      "faction_id": "blue",
+      "member_ids": [
+        "ULC_12",
+        "ULC_16",
+        "ULC_17"
+      ],
+      "leader_ids": []
+    },
+    "campus_rival": {
+      "id": "campus_rival",
+      "name": "Campus Rival",
+      "type": "rival",
+      "color": "#D0AC7C",
+      "emblem_bn": "কলেজের প্রতিদ্বন্দ্বিতা",
+      "region_hint": "mirpur",
+      "faction_id": "red",
+      "member_ids": [
+        "ULC_13"
+      ],
+      "leader_ids": []
+    }
+  },
+  "characters": [
+    {
+      "id": "ULC_01",
+      "display_alias": "Arch",
+      "source_group": "arch",
+      "group_id": "arch",
+      "faction_id": "red",
+      "rank": "leader",
+      "region_hint": "old_dhaka",
+      "role": "Area Boss",
+      "outfit_bn": "গাঢ় লাল কলার ও পিতলের বোতাম",
+      "story_hook_bn": "Red Arch-এর সিদ্ধান্তনির্ভর আঞ্চলিক সংঘাত ও নেতৃত্ব।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_02",
+      "display_alias": "Tide",
+      "source_group": "tide",
+      "group_id": "tide",
+      "faction_id": "red",
+      "rank": "leader",
+      "region_hint": "noakhali_rural",
+      "role": "Regional Gang Boss",
+      "outfit_bn": "ধূসর রাইডিং জ্যাকেট ও লাল হেলমেট",
+      "story_hook_bn": "Delta Riders-এর গ্রামীণ প্রভাব নিয়ে Blue-এর সঙ্গে বিরোধ।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_03",
+      "display_alias": "Apex",
+      "source_group": "line",
+      "group_id": "line",
+      "faction_id": "red",
+      "rank": "captain",
+      "region_hint": "gazipur",
+      "role": "Rider Captain",
+      "outfit_bn": "মেরুন রাইডিং জার্সি ও কালো গ্লাভস",
+      "story_hook_bn": "Northline-এর রাইডিং ক্লাবের নেতৃত্ব নিয়ে প্রতিদ্বন্দ্বিতা।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_04",
+      "display_alias": "Ink",
+      "source_group": "arch",
+      "group_id": "arch",
+      "faction_id": "red",
+      "rank": "lieutenant",
+      "region_hint": "dhaka",
+      "role": "Gang Lieutenant",
+      "outfit_bn": "নিজস্ব ভাঙা খিলানের ছাপসহ কালো টি-শার্ট",
+      "story_hook_bn": "Red Arch-এর সহকারী ও দলের পরিচয় রক্ষার প্রশ্নে দ্বন্দ্ব।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_05",
+      "display_alias": "Derby",
+      "source_group": "sport",
+      "group_id": "sport",
+      "faction_id": "red",
+      "rank": "leader",
+      "region_hint": "bogura",
+      "role": "Sports Boss",
+      "outfit_bn": "খয়েরি ট্র্যাক টপ ও দুই রঙের আর্মব্যান্ড",
+      "story_hook_bn": "খেলাধুলার প্রতিদ্বন্দ্বিতা থেকে দলীয় মতবিরোধ।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_06",
+      "display_alias": "Seven",
+      "source_group": "sport",
+      "group_id": "sport",
+      "faction_id": "red",
+      "rank": "rival",
+      "region_hint": "mirpur",
+      "role": "Football Rival",
+      "outfit_bn": "ক্রিম জার্সিতে নিজস্ব ৭ নম্বর",
+      "story_hook_bn": "ফুটবলভিত্তিক প্রতিদ্বন্দ্বী, ক্লাবের পরিচয় ও আনুগত্যের দ্বন্দ্ব।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_07",
+      "display_alias": "Grid",
+      "source_group": "line",
+      "group_id": "line",
+      "faction_id": "red",
+      "rank": "specialist",
+      "region_hint": "gazipur",
+      "role": "Garage Specialist",
+      "outfit_bn": "হালকা নীল ওভারশার্ট ও টুল পাউচ",
+      "story_hook_bn": "Northline-এর ওয়ার্কশপ ও ক্লাব পরিচয়ের অংশ।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_08",
+      "display_alias": "Loom",
+      "source_group": "loom",
+      "group_id": "loom",
+      "faction_id": "red",
+      "rank": "leader",
+      "region_hint": "madhabdi",
+      "role": "Area Boss",
+      "outfit_bn": "কালো শার্টে তামার রঙের বোনা পাড়",
+      "story_hook_bn": "Copper Thread-এর বাজারকেন্দ্রিক আঞ্চলিক দ্বন্দ্ব।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_09",
+      "display_alias": "Regent",
+      "source_group": "crown",
+      "group_id": "crown",
+      "faction_id": "red",
+      "rank": "leader_candidate",
+      "region_hint": "dhaka",
+      "role": "Main Villain Candidate",
+      "outfit_bn": "সাদা শার্ট, নেভি কোট ও রুপালি পিন",
+      "story_hook_bn": "Glass Crown-এর প্রভাব ও আঞ্চলিক দলগুলোর সম্পর্ক। বর্তমান মূল প্রতিপক্ষকে প্রতিস্থাপন করবে না।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_10",
+      "display_alias": "Blue",
+      "source_group": "circle",
+      "group_id": "sport",
+      "faction_id": "red",
+      "rank": "driver",
+      "region_hint": "mirpur",
+      "role": "Driver",
+      "outfit_bn": "নীল বর্ডার দেওয়া পোলো ও গাড়ির চাবি",
+      "story_hook_bn": "Twin Field-এর যাতায়াত ও ক্লাবভিত্তিক সম্পর্ক।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_11",
+      "display_alias": "Bridge",
+      "source_group": "sport",
+      "group_id": "sport",
+      "faction_id": "red",
+      "rank": "liaison",
+      "region_hint": "mirpur_bogura",
+      "role": "Club Liaison",
+      "outfit_bn": "অফ-হোয়াইট পাঞ্জাবি ও সবুজ কবজিবন্ধ",
+      "story_hook_bn": "দুই এলাকার ক্লাবের সংযোগ এবং পারিবারিক আনুগত্যের দ্বন্দ্ব।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_12",
+      "display_alias": "Pixel",
+      "source_group": "circle",
+      "group_id": "circle",
+      "faction_id": "blue",
+      "rank": "ally",
+      "region_hint": "fictional_hostel",
+      "role": "Hostel Ally",
+      "outfit_bn": "মৌলিক 3D অবতার, টিল হুডি ও হেডসেট",
+      "story_hook_bn": "প্রধান চরিত্রের হোস্টেল-ভিত্তিক সহায়তা ও গেমিং পরিচয়।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_13",
+      "display_alias": "Onyx",
+      "source_group": "circle",
+      "group_id": "campus_rival",
+      "faction_id": "red",
+      "rank": "rival",
+      "region_hint": "mirpur",
+      "role": "Campus Rival",
+      "outfit_bn": "কালো শার্ট, সরু ডোরাকাটা টাই ও কালো ফ্রেম",
+      "story_hook_bn": "কলেজের সামাজিক ও বিতর্কভিত্তিক প্রতিদ্বন্দ্বিতা।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_14",
+      "display_alias": "Bend",
+      "source_group": "tide",
+      "group_id": "tide",
+      "faction_id": "red",
+      "rank": "guide",
+      "region_hint": "noakhali_rural",
+      "role": "Rural Route Guide",
+      "outfit_bn": "নীল নকশা করা শার্টের গোটানো হাতা ও কালো ট্রাউজার",
+      "story_hook_bn": "Delta Riders-এর গ্রামীণ পরিচয় ও স্থানীয় সংযোগ।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_15",
+      "display_alias": "Mosaic",
+      "source_group": "crown",
+      "group_id": "crown",
+      "faction_id": "red",
+      "rank": "envoy",
+      "region_hint": "dhaka",
+      "role": "Faction Envoy",
+      "outfit_bn": "সাদা পাঞ্জাবির কাফে সূক্ষ্ম জ্যামিতিক নকশা ও রুপালি ঘড়ি",
+      "story_hook_bn": "Glass Crown-এর প্রতিনিধি হিসেবে সংলাপ ও আলোচনা।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_16",
+      "display_alias": "Anchor",
+      "source_group": "circle",
+      "group_id": "circle",
+      "faction_id": "blue",
+      "rank": "ally",
+      "region_hint": "madhabdi",
+      "role": "Childhood Ally",
+      "outfit_bn": "কালো জ্যাকেট, সাদা শার্ট ও সাদামাটা ল্যানিয়ার্ড। মুখের জন্য মৌলিক ডিজাইন",
+      "story_hook_bn": "শৈশবের বন্ধুত্ব ও মাধবদীর স্থানীয় যোগাযোগ।",
+      "requires_existing_actor_mapping": true
+    },
+    {
+      "id": "ULC_17",
+      "display_alias": "Chota",
+      "source_group": "circle",
+      "group_id": "circle",
+      "faction_id": "blue",
+      "rank": "coordinator",
+      "region_hint": "mirpur",
+      "role": "Core Friend & Squad Coordinator",
+      "outfit_bn": "হালকা আকাশি পাঞ্জাবি, কলার ও বুকজুড়ে নেভি নকশা। দৈনন্দিন পোশাকে একই রঙের ওভারশার্ট।",
+      "story_hook_bn": "Blue দলের বন্ধুত্ব ও দলীয় সমন্বয়।",
+      "requires_existing_actor_mapping": true
+    }
+  ],
+  "relationships": [
+    {
+      "from_id": "ULC_06",
+      "type": "roommate",
+      "to_id": "ULC_10"
+    },
+    {
+      "from_id": "ULC_06",
+      "type": "close_friend",
+      "to_id": "ULC_11"
+    },
+    {
+      "from_id": "ULC_05",
+      "type": "paternal_first_cousin",
+      "to_id": "ULC_11"
+    },
+    {
+      "from_id": "ULC_12",
+      "type": "roommate",
+      "to_id": "external:RAN"
+    },
+    {
+      "from_id": "ULC_13",
+      "type": "same_college",
+      "to_id": "external:RAN"
+    },
+    {
+      "from_id": "ULC_16",
+      "type": "childhood_friend",
+      "to_id": "external:RAN"
+    },
+    {
+      "from_id": "ULC_17",
+      "type": "friend",
+      "to_id": "external:RAN"
+    },
+    {
+      "from_id": "ULC_17",
+      "type": "friend",
+      "to_id": "external:FARABI"
+    },
+    {
+      "from_id": "ULC_17",
+      "type": "friend",
+      "to_id": "external:ALIF"
+    }
+  ],
+  "story_reference": "See STORY_AND_ROLES.md outside the game project.",
+  "proposals_only": true
+}

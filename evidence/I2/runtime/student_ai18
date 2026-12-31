@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS eight independent campus records
+PASS hunger chooses dining floor
+PASS offscreen meal reduces hunger
+PASS fatigue chooses home floor
+PASS knowledge need selects study
+PASS social need selects friends
+PASS activity need selects roof
+PASS lift to dining
+PASS visible resident spawned in actual dining floor
+PASS seated eating animation with prop
+PASS friendly talk interaction
+PASS player response changes relationship
+PASS return to floor
+PASS save valid
+PASS individual lifestyle state persisted
+FAILURES 0
+OK

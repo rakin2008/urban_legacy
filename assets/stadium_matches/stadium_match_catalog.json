@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "purpose": "national team spectator highlight only; not real footage or a playable match simulation",
+  "format": {
+    "container": "OGV",
+    "video": "Theora",
+    "audio": "Vorbis stadium ambience",
+    "resolution": "960x540",
+    "fps": 24,
+    "seconds": 72
+  },
+  "venue_aliases_note": "Proposed pack aliases; map to current project stadium IDs, not verified latest runtime IDs.",
+  "entries": [
+    {
+      "index": 1,
+      "key": "stadium_cricket_01_ban_ind",
+      "sport": "cricket",
+      "venue_alias": "mirpur_sher_e_bangla",
+      "venue_name": "Mirpur Sher-e-Bangla National Cricket Stadium",
+      "home_code": "BAN",
+      "away_code": "IND",
+      "away_name": "India",
+      "away_name_bn": "ভারত",
+      "featured_players": [
+        "Litton Das",
+        "Tanzid Hasan Tamim"
+      ],
+      "scene_captions_bn": [
+        "মিরপুরে আন্তর্জাতিক ক্রিকেট",
+        "Litton Das • ব্যাটিং",
+        "Tanzid Hasan Tamim • রান",
+        "বাংলাদেশ • দলীয় মুহূর্ত"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/cricket/stadium_cricket_01_ban_ind.ogv"
+    },
+    {
+      "index": 2,
+      "key": "stadium_cricket_02_ban_sri",
+      "sport": "cricket",
+      "venue_alias": "mirpur_sher_e_bangla",
+      "venue_name": "Mirpur Sher-e-Bangla National Cricket Stadium",
+      "home_code": "BAN",
+      "away_code": "SRI",
+      "away_name": "Sri Lanka",
+      "away_name_bn": "শ্রীলঙ্কা",
+      "featured_players": [
+        "Mustafizur Rahman",
+        "Rishad Hossain"
+      ],
+      "scene_captions_bn": [
+        "মিরপুরে সন্ধ্যার ম্যাচ",
+        "Mustafizur Rahman • পেস",
+        "Rishad Hossain • স্পিন",
+        "বাংলাদেশ • ফিল্ডিং"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/cricket/stadium_cricket_02_ban_sri.ogv"
+    },
+    {
+      "index": 3,
+      "key": "stadium_cricket_03_ban_pak",
+      "sport": "cricket",
+      "venue_alias": "mirpur_sher_e_bangla",
+      "venue_name": "Mirpur Sher-e-Bangla National Cricket Stadium",
+      "home_code": "BAN",
+      "away_code": "PAK",
+      "away_name": "Pakistan",
+      "away_name_bn": "পাকিস্তান",
+      "featured_players": [
+        "Taskin Ahmed",
+        "Najmul Hossain Shanto",
+        "Tawhid Hridoy"
+      ],
+      "scene_captions_bn": [
+        "মিরপুরে রাতের ম্যাচ",
+        "Taskin Ahmed • বোলিং",
+        "Najmul Hossain Shanto • ব্যাটিং",
+        "বাংলাদেশ • ব্যাটিং জুটি"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/cricket/stadium_cricket_03_ban_pak.ogv"
+    },
+    {
+      "index": 4,
+      "key": "stadium_football_01_ban_nep",
+      "sport": "football",
+      "venue_alias": "gulistan_national_football",
+      "venue_name": "Gulistan National Football Stadium, Dhaka",
+      "home_code": "BAN",
+      "away_code": "NEP",
+      "away_name": "Nepal",
+      "away_name_bn": "নেপাল",
+      "featured_players": [
+        "Hamza Choudhury",
+        "Rakib Hossain",
+        "Sheikh Morsalin"
+      ],
+      "scene_captions_bn": [
+        "গুলিস্তানে জাতীয় দলের ম্যাচ",
+        "Hamza Choudhury • মিডফিল্ড",
+        "Rakib Hossain • আক্রমণ",
+        "বাংলাদেশ • গোল উদ্‌যাপন"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/football/stadium_football_01_ban_nep.ogv"
+    },
+    {
+      "index": 5,
+      "key": "stadium_football_02_ban_mdv",
+      "sport": "football",
+      "venue_alias": "gulistan_national_football",
+      "venue_name": "Gulistan National Football Stadium, Dhaka",
+      "home_code": "BAN",
+      "away_code": "MDV",
+      "away_name": "Maldives",
+      "away_name_bn": "মালদ্বীপ",
+      "featured_players": [
+        "Jamal Bhuyan",
+        "Shamit Shome",
+        "Mitul Marma"
+      ],
+      "scene_captions_bn": [
+        "গুলিস্তানে বিকেলের ম্যাচ",
+        "Jamal Bhuyan • পাস",
+        "Mitul Marma • সেভ",
+        "বাংলাদেশ • দলীয় মুহূর্ত"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/football/stadium_football_02_ban_mdv.ogv"
+    },
+    {
+      "index": 6,
+      "key": "stadium_football_03_ban_bhu",
+      "sport": "football",
+      "venue_alias": "gulistan_national_football",
+      "venue_name": "Gulistan National Football Stadium, Dhaka",
+      "home_code": "BAN",
+      "away_code": "BHU",
+      "away_name": "Bhutan",
+      "away_name_bn": "ভুটান",
+      "featured_players": [
+        "Hamza Choudhury",
+        "Sheikh Morsalin",
+        "Rakib Hossain"
+      ],
+      "scene_captions_bn": [
+        "গুলিস্তানে রাতের ম্যাচ",
+        "Hamza Choudhury • ড্রিবল",
+        "Sheikh Morsalin • শট",
+        "বাংলাদেশ • উদ্‌যাপন"
+      ],
+      "fictional_highlight": true,
+      "duration_seconds": 72.0,
+      "resource": "res://assets/stadium_matches/football/stadium_football_03_ban_bhu.ogv"
+    }
+  ],
+  "roster_sources": [
+    {
+      "name": "ICC Bangladesh central contracts 2026",
+      "url": "https://www.icc-cricket.com/news/bangladesh-announce-central-contracts-for-2026"
+    },
+    {
+      "name": "ICC Bangladesh Asian Games 2026 squad",
+      "url": "https://www.icc-cricket.com/news/bangladesh-unveil-men-s-squad-for-asian-games-2026"
+    },
+    {
+      "name": "BFF National Men player page",
+      "url": "https://bff.com.bd/category/national-men"
+    },
+    {
+      "name": "BSS October 2026 preliminary football squad",
+      "url": "https://www.bssnews.net/sports/437866"
+    }
+  ]
+}

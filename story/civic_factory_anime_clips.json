@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "description": "Plug-and-play anime/cinematic slots for City Emergency Services, Factory/Garments Operations, Legacy TV News, and Fan Selfie moments.",
+  "folder": "res://assets/cinematics/civic/",
+  "format": "OGV (Theora video + Vorbis audio, 960x540, 24fps)",
+  "slots": {
+    "service_ambulance_rescue":   {"file": "service_ambulance_rescue.ogv",   "title_bn": "সড়ক দুর্ঘটনা ও অ্যাম্বুলেন্স উদ্ধার অভিযান"},
+    "service_fire_extinguish":    {"file": "service_fire_extinguish.ogv",    "title_bn": "ফায়ার সার্ভিসের আগুন নেভানোর অভিযান"},
+    "service_waste_truck":        {"file": "service_waste_truck.ogv",        "title_bn": "সাপ্তাহিক ময়লা সংগ্রহ ও পরিচ্ছন্ন শহর"},
+    "factory_garments_work":      {"file": "factory_garments_work.ogv",      "title_bn": "গার্মেন্টস ফ্যাক্টরিতে কাজ ও এক্সপোর্ট প্যাকিং"},
+    "factory_manufacturing_work": {"file": "factory_manufacturing_work.ogv", "title_bn": "ম্যানুফ্যাকচারিং প্ল্যান্ট প্রোডাকশন"},
+    "factory_food_work":          {"file": "factory_food_work.ogv",          "title_bn": "ফুড ফ্যাক্টরি প্যাকেজিং লাইন"},
+    "factory_logistics_work":     {"file": "factory_logistics_work.ogv",     "title_bn": "লজিস্টিকস ডিপো ও সাপ্লাই ট্রাক লোডিং"},
+    "factory_office_work":        {"file": "factory_office_work.ogv",        "title_bn": "কোম্পানি অফিস মিটিং ও পেরোল পরিচালনা"},
+    "tv_breaking_news_intro":     {"file": "tv_breaking_news_intro.ogv",     "title_bn": "লেগ্যাসি টিভি ব্রেকিং নিউজ ইন্ট্রো"},
+    "fan_selfie_moment":          {"file": "fan_selfie_moment.ogv",          "title_bn": "ফ্যান সেলফি ও পোজ মুহূর্ত"},
+    "fan_autograph_moment":       {"file": "fan_autograph_moment.ogv",       "title_bn": "ফ্যান অটোগ্রাফ ও সিগনেচার মুহূর্ত"}
+  }
+}

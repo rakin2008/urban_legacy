@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS proximity grocery
+PASS grocery opens
+PASS all 145 original catalog products preserved
+PASS 198 catalog entries including 53 additional branch catalog entries
+PASS 3D product present
+PASS small product draw range and shadows optimized
+PASS low visuals preserve commerce gameplay
+PASS cash handover and valid clerk attachment
+PASS buyer and clerk G gesture active
+PASS no debit during animation
+PASS visible product at delivery
+PASS purchase committed exactly once
+PASS regional inventory stock debited
+PASS receipt and correct change
+PASS cancelled payment no charge
+PASS cancel clears both G gestures
+PASS customer autonomous motion
+PASS cooking uses owned ingredient
+PASS book use animated
+PASS study increases skill
+PASS clothing equips and persists
+PASS purchased outfit renders in quick HUD
+PASS rural pricing region
+PASS fruit consumes
+PASS owned electronics visible inspection
+PASS equipment inspection completes
+PASS standalone restaurant exterior and map entry
+PASS standalone restaurant entry HUD renders
+PASS owner physically approachable
+PASS negotiation and deed
+PASS no duplicate deed charge
+PASS property reception
+PASS owned unit entry
+PASS unit exit restores exterior
+FAILURES 0
+OK

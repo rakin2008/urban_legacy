@@ -1,0 +1,16 @@
+# Godot 4 auto-generated import & editor cache
+.godot/
+*.translation
+
+# Private reference files, raw MP4s, and transfer archives (keep out of GitHub)
+handoff/
+
+# Agent / test temporary artifacts
+.agents/
+.e2e_tmp/
+*.tmp
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

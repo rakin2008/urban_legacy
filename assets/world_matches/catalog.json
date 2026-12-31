@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "match",
+  "fictional_anime": true,
+  "entries": [
+    {
+      "key": "world_match_01_arg_bra",
+      "home_code": "ARG",
+      "away_code": "BRA",
+      "home_name": "Argentina",
+      "away_name": "Brazil",
+      "featured_players": [
+        "Lionel Messi",
+        "Neymar Jr"
+      ],
+      "sheet": 8,
+      "row": 0,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_01_arg_bra.ogv",
+      "fictional": true
+    },
+    {
+      "key": "world_match_02_por_esp",
+      "home_code": "POR",
+      "away_code": "ESP",
+      "home_name": "Portugal",
+      "away_name": "Spain",
+      "featured_players": [
+        "Cristiano Ronaldo",
+        "Pedri"
+      ],
+      "sheet": 8,
+      "row": 1,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_02_por_esp.ogv",
+      "fictional": true
+    },
+    {
+      "key": "world_match_03_fra_ger",
+      "home_code": "FRA",
+      "away_code": "GER",
+      "home_name": "France",
+      "away_name": "Germany",
+      "featured_players": [
+        "Kylian Mbappé",
+        "Jamal Musiala"
+      ],
+      "sheet": 9,
+      "row": 0,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_03_fra_ger.ogv",
+      "fictional": true
+    },
+    {
+      "key": "world_match_04_eng_ned",
+      "home_code": "ENG",
+      "away_code": "NED",
+      "home_name": "England",
+      "away_name": "Netherlands",
+      "featured_players": [
+        "Jude Bellingham",
+        "Virgil van Dijk"
+      ],
+      "sheet": 9,
+      "row": 1,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_04_eng_ned.ogv",
+      "fictional": true
+    },
+    {
+      "key": "world_match_05_bra_fra",
+      "home_code": "BRA",
+      "away_code": "FRA",
+      "home_name": "Brazil",
+      "away_name": "France",
+      "featured_players": [
+        "Vinícius Júnior",
+        "Kylian Mbappé"
+      ],
+      "sheet": 10,
+      "row": 0,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_05_bra_fra.ogv",
+      "fictional": true
+    },
+    {
+      "key": "world_match_06_arg_esp",
+      "home_code": "ARG",
+      "away_code": "ESP",
+      "home_name": "Argentina",
+      "away_name": "Spain",
+      "featured_players": [
+        "Lautaro Martínez",
+        "Lamine Yamal"
+      ],
+      "sheet": 10,
+      "row": 1,
+      "venue_alias": "gulistan_national_football",
+      "duration_sec": 72,
+      "resource": "res://assets/world_matches/world_match_06_arg_esp.ogv",
+      "fictional": true
+    }
+  ]
+}

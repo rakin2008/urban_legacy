@@ -1,0 +1,4 @@
+Verifies
+Signer #1 certificate SHA-256 digest: c3a96ee82a98986b8a508393da88617c3b5ca7582a6bc5f296d9f38fd56f75e7
+package: name='com.hpx.urbanlegacy.mirpur' versionCode='20' versionName='0.10.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+No errors detected in compressed data of release/UrbanLegacy_v0.10.0.apk.

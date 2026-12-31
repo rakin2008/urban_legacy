@@ -1,0 +1,116 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 12 roster records
+PASS original touch routing opens F menu
+PASS second roster page
+PASS actual character mesh changed
+PASS playable 0
+PASS ability activation 0
+PASS matching reward channel 0
+PASS other channel unchanged 0
+PASS earning boosted XP 0
+PASS duplicate reward rejected 0
+PASS cooldown blocked 0
+PASS expiration and remaining cooldown 0
+PASS playable 1
+PASS ability activation 1
+PASS matching reward channel 1
+PASS other channel unchanged 1
+PASS earning boosted XP 1
+PASS duplicate reward rejected 1
+PASS cooldown blocked 1
+PASS expiration and remaining cooldown 1
+PASS playable 2
+PASS ability activation 2
+PASS matching reward channel 2
+PASS other channel unchanged 2
+PASS earning boosted XP 2
+PASS duplicate reward rejected 2
+PASS cooldown blocked 2
+PASS expiration and remaining cooldown 2
+PASS playable 3
+PASS ability activation 3
+PASS matching reward channel 3
+PASS other channel unchanged 3
+PASS earning boosted XP 3
+PASS duplicate reward rejected 3
+PASS cooldown blocked 3
+PASS expiration and remaining cooldown 3
+PASS playable 4
+PASS ability activation 4
+PASS matching reward channel 4
+PASS other channel unchanged 4
+PASS earning boosted XP 4
+PASS duplicate reward rejected 4
+PASS cooldown blocked 4
+PASS expiration and remaining cooldown 4
+PASS playable 5
+PASS ability activation 5
+PASS matching reward channel 5
+PASS other channel unchanged 5
+PASS earning boosted XP 5
+PASS duplicate reward rejected 5
+PASS cooldown blocked 5
+PASS expiration and remaining cooldown 5
+PASS playable 6
+PASS ability activation 6
+PASS matching reward channel 6
+PASS other channel unchanged 6
+PASS earning boosted XP 6
+PASS duplicate reward rejected 6
+PASS cooldown blocked 6
+PASS expiration and remaining cooldown 6
+PASS playable 7
+PASS ability activation 7
+PASS matching reward channel 7
+PASS other channel unchanged 7
+PASS earning boosted XP 7
+PASS duplicate reward rejected 7
+PASS cooldown blocked 7
+PASS expiration and remaining cooldown 7
+PASS playable 8
+PASS ability activation 8
+PASS matching reward channel 8
+PASS other channel unchanged 8
+PASS earning boosted XP 8
+PASS duplicate reward rejected 8
+PASS cooldown blocked 8
+PASS expiration and remaining cooldown 8
+PASS playable 9
+PASS ability activation 9
+PASS matching reward channel 9
+PASS other channel unchanged 9
+PASS earning boosted XP 9
+PASS duplicate reward rejected 9
+PASS cooldown blocked 9
+PASS expiration and remaining cooldown 9
+PASS playable 10
+PASS ability activation 10
+PASS matching reward channel 10
+PASS other channel unchanged 10
+PASS earning boosted XP 10
+PASS duplicate reward rejected 10
+PASS cooldown blocked 10
+PASS expiration and remaining cooldown 10
+PASS playable 11
+PASS ability activation 11
+PASS matching reward channel 11
+PASS other channel unchanged 11
+PASS earning boosted XP 11
+PASS duplicate reward rejected 11
+PASS cooldown blocked 11
+PASS expiration and remaining cooldown 11
+PASS six original garment patterns across playable roster
+PASS invalid ids blocked
+PASS story locks
+PASS indoor selection locked
+PASS ride selection locked
+PASS job selection locked
+PASS switch available again
+PASS monotonic across midnight
+PASS real successful focus practice hook
+PASS ability via mobile HUD
+PASS saved clock and XP restored
+PASS cooldown restored and active boost not restored
+FAILURES 0
+OK

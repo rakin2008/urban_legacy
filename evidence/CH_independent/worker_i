@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 30 unique worker identities across ten counters
+PASS every open minute has exactly one worker on every counter
+PASS all workers off duty outside opening hours
+PASS morning commute
+PASS morning worker takes lunch
+PASS relief worker covers lunch
+PASS evening shift handover
+PASS relief worker covers dinner
+PASS night rest
+PASS closing fallback protects active visit
+PASS live mall workers initialized
+PASS visible morning identity
+PASS visible break relief identity
+PASS counter remains staffed
+PASS live evening identity
+PASS commerce still accessible with replacement staff
+PASS completed transaction records worker identity
+CENSUS {"campus":{"lifestyle":0,"records":0,"roster_capacity":8,"slots":0},"civic":{"lifestyle":0,"slots":5},"companions":{"lifestyle":0,"slots":0},"expanded_shop_workers":{"lifestyle":0,"roster_capacity":570,"slots":0},"legacy_campus":{"lifestyle":0,"slots":0},"legacy_room_staff":{"lifestyle":0,"slots":0},"local_spectators":{"lifestyle":0,"slots":0},"platform_passengers":{"lifestyle":0,"slots":25},"street":{"lifestyle":20,"slots":20},"tea_vendors":{"lifestyle":0,"slots":2},"traffic":{"lifestyle":0,"slots":16},"venue_visitors":{"lifestyle":3,"roster_capacity":12,"slots":3},"venue_workers":{"lifestyle":3,"roster_capacity":30,"slots":3}}
+PASS street and traffic pools counted separately
+PASS venue lifestyle slots counted separately
+PASS persistent identity capacities separated from loaded slots
+PASS legacy transit not misclassified
+PASS worker references clear on venue exit
+PASS stable day worker identity after revisit
+WORKER I failures=0
+OK

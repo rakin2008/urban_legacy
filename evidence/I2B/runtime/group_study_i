@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS resident loaded in real college
+PASS proximity opens conversation
+PASS invitation needs trust
+PASS familiar available student offers study
+PASS busy class refuses invitation
+PASS accepted separate study appointment
+PASS same-room NPC walks from actual position
+PASS cannot start meetup before arriving
+PASS appointment persisted
+PASS appointment restored on load
+PASS resident physically walks to real college library
+PASS study animation with book
+PASS library action prioritized when partner ready
+PASS real library menu
+PASS actual shared study animation starts
+PASS cancelled study no normal or group reward
+PASS full study completes invitation
+PASS skill and persistent completion
+PASS same day repeat blocked
+PASS duplicate reward prevented
+PASS expired plan clears saved state
+GROUP STUDY I failures=0
+OK

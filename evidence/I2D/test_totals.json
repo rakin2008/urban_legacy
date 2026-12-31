@@ -1,0 +1,21 @@
+{
+  "suites": {
+    "shop23": 34,
+    "worker_i": 23,
+    "shop200_i": 74,
+    "navigation_h": 43,
+    "cinematic_g": 49,
+    "shop200_sites_i": 1,
+    "hostel_group_i": 13,
+    "interaction_g": 39,
+    "venue_i": 37,
+    "world11": 42,
+    "video_h": 28,
+    "character_effects_f": 25,
+    "group_study_i": 21,
+    "street_ai19": 49
+  },
+  "total": 478,
+  "site_meshes_tested": 190,
+  "shop_minutes_enumerated": 288000
+}

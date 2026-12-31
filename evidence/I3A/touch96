@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 95 save fields retained
+PASS Facebook status by touch
+PASS Instagram by touch
+PASS call through delivery by touch
+PASS bench touch
+PASS stand touch
+PASS metro touch
+PASS metro exit
+FAILURES 0
+OK

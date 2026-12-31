@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS resident available in real model pool
+PASS nearby resident conversation
+PASS first reply grants trust
+PASS same-day spam cannot increase trust
+PASS low trust rejects invitation
+PASS next game day earns new trust
+PASS busy resident refuses
+PASS accepted invitation creates real walk activity
+PASS invitation does not teleport player
+PASS invited resident remains streamed
+PASS meeting location is a separate point
+PASS resident daily schedule is redirected
+PASS invite and trust persist through saved-state reload
+PASS NPC walks toward meeting point via existing pose controller
+PASS being away cannot complete
+PASS AI reaches the meeting point
+PASS NPC arrival alone cannot complete
+PASS player joins physically and earns persistent activity completion
+PASS daily completion cap
+PASS valid saved game
+PASS completed meetup saved
+PASS remote invitation cannot start local walk
+PASS new day enables new meetup
+PASS cancel clears saved plan
+PASS new invite after cancellation
+PASS expired meetup cleaned
+PASS campus dialogue memory and daily trust cap
+SOCIAL I failures=0
+OK

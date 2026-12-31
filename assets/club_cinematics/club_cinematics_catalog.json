@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "optional generic club transition cinematics; no identifiable hero or national players",
+  "entries": [
+    {
+      "key": "club_cricket_practice",
+      "sport": "cricket",
+      "event": "practice",
+      "duration_seconds": 16,
+      "resource": "res://assets/club_cinematics/cricket/club_cricket_practice.ogv",
+      "generic_character": true,
+      "audio": false
+    },
+    {
+      "key": "club_cricket_match",
+      "sport": "cricket",
+      "event": "match",
+      "duration_seconds": 16,
+      "resource": "res://assets/club_cinematics/cricket/club_cricket_match.ogv",
+      "generic_character": true,
+      "audio": false
+    },
+    {
+      "key": "club_football_practice",
+      "sport": "football",
+      "event": "practice",
+      "duration_seconds": 16,
+      "resource": "res://assets/club_cinematics/football/club_football_practice.ogv",
+      "generic_character": true,
+      "audio": false
+    },
+    {
+      "key": "club_football_match",
+      "sport": "football",
+      "event": "match",
+      "duration_seconds": 16,
+      "resource": "res://assets/club_cinematics/football/club_football_match.ogv",
+      "generic_character": true,
+      "audio": false
+    }
+  ]
+}

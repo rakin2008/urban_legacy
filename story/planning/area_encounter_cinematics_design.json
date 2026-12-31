@@ -1,0 +1,613 @@
+{
+  "status": "design_only_not_playable",
+  "safety": "Original fictional non-graphic arcade arena encounters, not simulation of real-world crime or violence.",
+  "chapter_intros": [
+    {
+      "chapter_id": "w_ch01",
+      "boss": "মাহির",
+      "role_bn": "ক্যাম্পাস অ্যারেনার প্রতিদ্বন্দ্বী",
+      "fantasy_ability": "Rhythm Shield",
+      "rival_team": "নীল দল",
+      "chapter_video_storyboard_bn": [
+        "কলেজের গেটে নতুন সেমিস্টার শুরু।",
+        "মাহির ও নীল দল-এর পরিচয়; ক্যাম্পাস অ্যারেনার প্রতিদ্বন্দ্বী।",
+        "কাল্পনিক গেম অ্যারেনায় Rhythm Shield এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "নিজেদের শিক্ষা, খেলাধুলা আর উৎসবের দায়িত্ব সামলে এগিয়ে চলো।"
+      ],
+      "chapter_end_cue_bn": "কলেজ উৎসব শেষ। সিনহা আর বৃষ্টির সঙ্গে তৈরি দল এবার শহরের নতুন কাজে যাবে।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch01.ogv"
+    },
+    {
+      "chapter_id": "w_ch02",
+      "boss": "নাবিল",
+      "role_bn": "যুব ক্লাবের প্রতিদ্বন্দ্বী অধিনায়ক",
+      "fantasy_ability": "Wave Guard",
+      "rival_team": "ট্রাস্ট স্টারস",
+      "chapter_video_storyboard_bn": [
+        "ট্রাস্ট আবাসনে ফের দেখা হলো ছোটবেলার বন্ধুদের।",
+        "নাবিল ও ট্রাস্ট স্টারস-এর পরিচয়; যুব ক্লাবের প্রতিদ্বন্দ্বী অধিনায়ক।",
+        "কাল্পনিক গেম অ্যারেনায় Wave Guard এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "আলিফ, তামিম আর ফারাবি নিজেদের ক্লাব গড়ার পথে নামল।"
+      ],
+      "chapter_end_cue_bn": "নতুন যুব ক্লাবের উদ্বোধনের পর মাধবদী থেকে HPX-এর আমন্ত্রণ এল।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch02.ogv"
+    },
+    {
+      "chapter_id": "w_ch03",
+      "boss": "রিফাত",
+      "role_bn": "HPX-এর কাল্পনিক প্রতিযোগী দলের অধিনায়ক",
+      "fantasy_ability": "Flash Dash",
+      "rival_team": "ক্রিমসন ক্রু",
+      "chapter_video_storyboard_bn": [
+        "মাধবদীর HPX স্টুডিওতে নতুন কম্পিউটারগুলো প্রস্তুত।",
+        "রিফাত ও ক্রিমসন ক্রু-এর পরিচয়; HPX-এর কাল্পনিক প্রতিযোগী দলের অধিনায়ক।",
+        "কাল্পনিক গেম অ্যারেনায় Flash Dash এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "হাইপার, অর্ণব, জারিফ আর হানিফের সামনে লিগের নতুন অধ্যায়।"
+      ],
+      "chapter_end_cue_bn": "HPX-এর ট্রফি অনুষ্ঠানের পর এলাকার মানুষের নতুন আয়োজনের খবর এল।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch03.ogv"
+    },
+    {
+      "chapter_id": "w_ch04",
+      "boss": "সায়েম",
+      "role_bn": "কমিউনিটি উৎসবের কাল্পনিক প্রতিযোগী",
+      "fantasy_ability": "Echo Barrier",
+      "rival_team": "অরোরা ক্লাব",
+      "chapter_video_storyboard_bn": [
+        "পরিবার ও প্রতিবেশীরা এলাকার উন্নয়নের পরিকল্পনায় জমায়েত।",
+        "সায়েম ও অরোরা ক্লাব-এর পরিচয়; কমিউনিটি উৎসবের কাল্পনিক প্রতিযোগী।",
+        "কাল্পনিক গেম অ্যারেনায় Echo Barrier এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "রাশমিলা আর উম্মামা মানুষের প্রয়োজনের কথা তুলে ধরবে।"
+      ],
+      "chapter_end_cue_bn": "কমিউনিটির প্রকল্পে মানুষের আস্থা বাড়ল। এবার দেশের বিভিন্ন গন্তব্যে নতুন গল্প অপেক্ষা করছে।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch04.ogv"
+    },
+    {
+      "chapter_id": "w_ch05",
+      "boss": "তানভীর",
+      "role_bn": "পর্যটন দলের প্রতিদ্বন্দ্বী নেতা",
+      "fantasy_ability": "Mist Step",
+      "rival_team": "দিগন্ত দল",
+      "chapter_video_storyboard_bn": [
+        "স্টেশনের ভিড়ে নতুন দলের ভ্রমণ শুরু।",
+        "তানভীর ও দিগন্ত দল-এর পরিচয়; পর্যটন দলের প্রতিদ্বন্দ্বী নেতা।",
+        "কাল্পনিক গেম অ্যারেনায় Mist Step এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "পাহাড়, হাওর, চা-বাগান আর ঐতিহ্যের পথে সবাই নিজ নিজ ভূমিকা পালন করবে।"
+      ],
+      "chapter_end_cue_bn": "বাংলাদেশের নানা জায়গার গল্প নিয়ে দল ফিরল। শেষ সফরের টিকিট কক্সবাজার পর্যন্ত।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch05.ogv"
+    },
+    {
+      "chapter_id": "w_ch06",
+      "boss": "নীল",
+      "role_bn": "উপকূলীয় গেম অ্যারেনার প্রতিদ্বন্দ্বী",
+      "fantasy_ability": "Tidal Guard",
+      "rival_team": "ওশান ক্রু",
+      "chapter_video_storyboard_bn": [
+        "ট্রেন কক্সবাজারের স্টেশনে থামল। সামনে জাহাজের ঘাট।",
+        "নীল ও ওশান ক্রু-এর পরিচয়; উপকূলীয় গেম অ্যারেনার প্রতিদ্বন্দ্বী।",
+        "কাল্পনিক গেম অ্যারেনায় Tidal Guard এবং দলের চ্যালেঞ্জের অল্প আভাস।",
+        "সমুদ্রের যাত্রা, দ্বীপের জীবন আর শেষ সমাপনী—এইবার নতুন দিগন্ত।"
+      ],
+      "chapter_end_cue_bn": "ট্রেন, জাহাজ আর বন্ধুদের দীর্ঘ যাত্রার স্মৃতি ঢাকার সমাপনী মঞ্চে একসঙ্গে ধরা পড়ল।",
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/w_ch06.ogv"
+    }
+  ],
+  "area_intros": [
+    {
+      "id": "tour_area_00",
+      "destination": "Rangamati",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "অরুণ",
+      "fictional_rival_team": "Hill Echo",
+      "fantasy_ability": "Cloud Steps",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "রাঙামাটির হ্রদ ও পাহাড় — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী অরুণ, দল Hill Echo, এবং Cloud Steps fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_0",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_0.ogv"
+    },
+    {
+      "id": "tour_area_01",
+      "destination": "Chattogram",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "তীর্থ",
+      "fictional_rival_team": "Port Stars",
+      "fantasy_ability": "Harbor Glow",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "চট্টগ্রামের বন্দর ও পাহাড় — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী তীর্থ, দল Port Stars, এবং Harbor Glow fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_1",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_1.ogv"
+    },
+    {
+      "id": "tour_area_02",
+      "destination": "Sylhet",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "রায়হান",
+      "fictional_rival_team": "Green Crest",
+      "fantasy_ability": "Tea Mist",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "সিলেটের চা-বাগান — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী রায়হান, দল Green Crest, এবং Tea Mist fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_2",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_2.ogv"
+    },
+    {
+      "id": "tour_area_03",
+      "destination": "Cox's Bazar",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "সাগর",
+      "fictional_rival_team": "Sand Crew",
+      "fantasy_ability": "Wave Pulse",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "কক্সবাজারের সৈকত — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী সাগর, দল Sand Crew, এবং Wave Pulse fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_3",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_3.ogv"
+    },
+    {
+      "id": "tour_area_04",
+      "destination": "Rajshahi",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "শুভ্র",
+      "fictional_rival_team": "Mango League",
+      "fantasy_ability": "Amber Shield",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "রাজশাহীর পদ্মা ও বাগান — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী শুভ্র, দল Mango League, এবং Amber Shield fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_4",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_4.ogv"
+    },
+    {
+      "id": "tour_area_05",
+      "destination": "Khulna",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "রুদ্র",
+      "fictional_rival_team": "River Roots",
+      "fantasy_ability": "Mangrove Bloom",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "খুলনার নদী ও বনাঞ্চল — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী রুদ্র, দল River Roots, এবং Mangrove Bloom fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_5",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_5.ogv"
+    },
+    {
+      "id": "tour_area_06",
+      "destination": "Barishal",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "আকাশ",
+      "fictional_rival_team": "Delta Crew",
+      "fantasy_ability": "Ripple Ring",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "বরিশালের নদীপথ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী আকাশ, দল Delta Crew, এবং Ripple Ring fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_6",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_6.ogv"
+    },
+    {
+      "id": "tour_area_07",
+      "destination": "Rangpur",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "জয়",
+      "fictional_rival_team": "North Stars",
+      "fantasy_ability": "Field Flash",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "রংপুরের মাঠ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী জয়, দল North Stars, এবং Field Flash fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_7",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_7.ogv"
+    },
+    {
+      "id": "tour_area_08",
+      "destination": "Dinajpur",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "দীপ",
+      "fictional_rival_team": "Heritage Team",
+      "fantasy_ability": "Lantern Ward",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "দিনাজপুরের ঐতিহ্য — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী দীপ, দল Heritage Team, এবং Lantern Ward fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_8",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_8.ogv"
+    },
+    {
+      "id": "tour_area_09",
+      "destination": "Bogura",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "ইমন",
+      "fictional_rival_team": "Ancient Crest",
+      "fantasy_ability": "Stone Light",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "বগুড়ার প্রাচীন জনপদ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী ইমন, দল Ancient Crest, এবং Stone Light fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_9",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_9.ogv"
+    },
+    {
+      "id": "tour_area_10",
+      "destination": "Pabna",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "অর্ক",
+      "fictional_rival_team": "Silver Stream",
+      "fantasy_ability": "River Echo",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "পাবনার নদী ও জনপদ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী অর্ক, দল Silver Stream, এবং River Echo fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_10",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_10.ogv"
+    },
+    {
+      "id": "tour_area_11",
+      "destination": "Kushtia",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "সুর",
+      "fictional_rival_team": "Folk Stars",
+      "fantasy_ability": "Rhythm Field",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "কুষ্টিয়ার লোকসংগীত ও সংস্কৃতি — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী সুর, দল Folk Stars, এবং Rhythm Field fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_11",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_11.ogv"
+    },
+    {
+      "id": "tour_area_12",
+      "destination": "Jashore",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "রণিত",
+      "fictional_rival_team": "Bloom League",
+      "fantasy_ability": "Petal Burst",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "যশোরের ফুল ও সবুজ ক্ষেত — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী রণিত, দল Bloom League, এবং Petal Burst fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_12",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_12.ogv"
+    },
+    {
+      "id": "tour_area_13",
+      "destination": "Satkhira",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "নীরব",
+      "fictional_rival_team": "Wetland Crew",
+      "fantasy_ability": "Tidal Aura",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "সাতক্ষীরার জলাভূমি ও ম্যানগ্রোভ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী নীরব, দল Wetland Crew, এবং Tidal Aura fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_13",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_13.ogv"
+    },
+    {
+      "id": "tour_area_14",
+      "destination": "Bagerhat",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "প্রান্ত",
+      "fictional_rival_team": "Brick Crest",
+      "fantasy_ability": "Arch Beacon",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "বাগেরহাটের ঐতিহ্য — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী প্রান্ত, দল Brick Crest, এবং Arch Beacon fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_14",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_14.ogv"
+    },
+    {
+      "id": "tour_area_15",
+      "destination": "Mymensingh",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "নয়ন",
+      "fictional_rival_team": "Brahma Stars",
+      "fantasy_ability": "Stream Shield",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "ময়মনসিংহের ব্রহ্মপুত্র — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী নয়ন, দল Brahma Stars, এবং Stream Shield fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_15",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_15.ogv"
+    },
+    {
+      "id": "tour_area_16",
+      "destination": "Tangail",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "তপন",
+      "fictional_rival_team": "Weave League",
+      "fantasy_ability": "Thread Glow",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "টাঙ্গাইলের তাঁতশিল্প ও পল্লি — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী তপন, দল Weave League, এবং Thread Glow fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_16",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_16.ogv"
+    },
+    {
+      "id": "tour_area_17",
+      "destination": "Cumilla",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "মেঘ",
+      "fictional_rival_team": "Mainamati Crew",
+      "fantasy_ability": "Sun Disc",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "কুমিল্লার ইতিহাস ও বাজার — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী মেঘ, দল Mainamati Crew, এবং Sun Disc fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_17",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_17.ogv"
+    },
+    {
+      "id": "tour_area_18",
+      "destination": "Feni",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "প্রিয়",
+      "fictional_rival_team": "East Crest",
+      "fantasy_ability": "Spark Ring",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "ফেনীর গ্রাম ও নদী — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী প্রিয়, দল East Crest, এবং Spark Ring fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_18",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_18.ogv"
+    },
+    {
+      "id": "tour_area_19",
+      "destination": "Noakhali",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "রৌদ্র",
+      "fictional_rival_team": "Coastal Stars",
+      "fantasy_ability": "Coast Aura",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "নোয়াখালীর উপকূল — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী রৌদ্র, দল Coastal Stars, এবং Coast Aura fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_19",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_19.ogv"
+    },
+    {
+      "id": "tour_area_20",
+      "destination": "Sunamganj",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "বিহান",
+      "fictional_rival_team": "Haor League",
+      "fantasy_ability": "Water Light",
+      "difficulty": "expert",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "সুনামগঞ্জের হাওর — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী বিহান, দল Haor League, এবং Water Light fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_20",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_20.ogv"
+    },
+    {
+      "id": "tour_area_21",
+      "destination": "Habiganj",
+      "arrival_type": "rail_station_exit",
+      "fictional_area_boss": "অভ্র",
+      "fictional_rival_team": "Tea Ridge",
+      "fantasy_ability": "Forest Echo",
+      "difficulty": "medium",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "হবিগঞ্জের চা-বাগান ও বনপথ — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী অভ্র, দল Tea Ridge, এবং Forest Echo fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_21",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_21.ogv"
+    },
+    {
+      "id": "island_saint_martin",
+      "destination": "Saint Martin",
+      "arrival_type": "ship_port_exit",
+      "fictional_area_boss": "নীল",
+      "fictional_rival_team": "Ocean Crew",
+      "fantasy_ability": "Tidal Guard",
+      "difficulty": "hard",
+      "standalone_arena_challenge": true,
+      "optional_ai_teammates": true,
+      "intro_video_storyboard_bn": [
+        "সেন্ট মার্টিনের দ্বীপ ও সমুদ্র — আকাশ ও স্থানীয় পরিবেশের পরিচয়।",
+        "পর্যটক ও স্থানীয় মানুষের সাধারণ জীবন; এলাকার গেম অ্যারেনা দেখা যায়।",
+        "কাল্পনিক প্রতিদ্বন্দ্বী নীল, দল Ocean Crew, এবং Tidal Guard fantasy effect-এর পরিচয়।",
+        "এলাকার স্থানীয় অভিযান এবং ঐচ্ছিক arcade challenge-এর আভাস।"
+      ],
+      "seen_key": "area_intro_22",
+      "skip": true,
+      "replay": true,
+      "media_status": "original_motion_illustration_rendered_not_hooked",
+      "intro_video_asset": "res://assets/cinematics/area_intro_22.ogv"
+    }
+  ],
+  "independent_area_encounters": true,
+  "chapter_encounters": 18,
+  "cinematic_media_status": "40 original motion illustration clips rendered; 11 legacy chapter/metro videos hooked; 29 future area/campaign clips not hooked; individual mission intro/end and chapter ending video pending"
+}

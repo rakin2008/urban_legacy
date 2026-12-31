@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="320" height="140">
+  <rect x="3" y="3" width="314" height="134" rx="12" fill="#3f1a24" stroke="#f6c85f" stroke-width="4"/>
+  <rect x="14" y="14" width="292" height="112" rx="8" fill="none" stroke="#cf7c8e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="80" cy="70" r="34" fill="#592533" stroke="#f6c85f" stroke-width="2"/>
+  <text x="80" y="78" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#ffe08f">1000</text>
+  <text x="198" y="54" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#fff5f7">URBAN LEGACY</text>
+  <text x="198" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#f0b6c2">ONE THOUSAND TAKA</text>
+  <text x="198" y="103" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e6cfa0">FICTIONAL IN-GAME CURRENCY</text>
+</svg>

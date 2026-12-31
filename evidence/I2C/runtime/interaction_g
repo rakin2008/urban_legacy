@@ -1,0 +1,264 @@
+WorkerThreadPool: 9 threads, 2 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scripts/character_profiles.gd remapped: res://scripts/character_profiles.gd
+Completed load for: 'res://scripts/character_profiles.gd' remapped 'res://scripts/character_profiles.gd' at thread -1
+Loading resource: res://scripts/story_manager.gd remapped: res://scripts/story_manager.gd
+Completed load for: 'res://scripts/story_manager.gd' remapped 'res://scripts/story_manager.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://tests/interaction_g.tscn remapped: res://tests/interaction_g.tscn
+Loading resource: res://tests/interaction_g.gd remapped: res://tests/interaction_g.gd
+Loading resource: res://scenes/Main.tscn remapped: res://scenes/Main.tscn
+Loading resource: res://scripts/world.gd remapped: res://scripts/world.gd
+Loading resource: res://scripts/sky.gdshader remapped: res://scripts/sky.gdshader
+Completed load for: 'res://scripts/sky.gdshader' remapped 'res://scripts/sky.gdshader' at thread -1
+Loading resource: res://assets/surfaces/horizon.png remapped: res://assets/surfaces/horizon.png
+Loading resource: res://.godot/imported/horizon.png-8f2ca6aeef0181c6a3ccb7663ffda4e9.s3tc.ctex remapped: res://.godot/imported/horizon.png-8f2ca6aeef0181c6a3ccb7663ffda4e9.s3tc.ctex
+Completed load for: 'res://assets/surfaces/horizon.png' remapped 'res://assets/surfaces/horizon.png' at thread -1
+Loading resource: res://scripts/cinematic_blur.gdshader remapped: res://scripts/cinematic_blur.gdshader
+Completed load for: 'res://scripts/cinematic_blur.gdshader' remapped 'res://scripts/cinematic_blur.gdshader' at thread -1
+Loading resource: res://scripts/paper_flag.gdshader remapped: res://scripts/paper_flag.gdshader
+Completed load for: 'res://scripts/paper_flag.gdshader' remapped 'res://scripts/paper_flag.gdshader' at thread -1
+Loading resource: res://assets/fonts/bn.ttf remapped: res://assets/fonts/bn.ttf
+Loading resource: res://.godot/imported/bn.ttf-2fac1fbda2ec1db665f343b7073c7e99.fontdata remapped: res://.godot/imported/bn.ttf-2fac1fbda2ec1db665f343b7073c7e99.fontdata
+Completed load for: 'res://assets/fonts/bn.ttf' remapped 'res://assets/fonts/bn.ttf' at thread -1
+Loading resource: res://assets/fonts/BarlowCondensed_700Bold.ttf remapped: res://assets/fonts/BarlowCondensed_700Bold.ttf
+Loading resource: res://.godot/imported/BarlowCondensed_700Bold.ttf-9518d11cd17e7cc4d90f01e06f51b6f7.fontdata remapped: res://.godot/imported/BarlowCondensed_700Bold.ttf-9518d11cd17e7cc4d90f01e06f51b6f7.fontdata
+Completed load for: 'res://assets/fonts/BarlowCondensed_700Bold.ttf' remapped 'res://assets/fonts/BarlowCondensed_700Bold.ttf' at thread -1
+Loading resource: res://assets/surfaces/materials.png remapped: res://assets/surfaces/materials.png
+Loading resource: res://.godot/imported/materials.png-ea5291f18b312117410fd0f35e549ea4.s3tc.ctex remapped: res://.godot/imported/materials.png-ea5291f18b312117410fd0f35e549ea4.s3tc.ctex
+Completed load for: 'res://assets/surfaces/materials.png' remapped 'res://assets/surfaces/materials.png' at thread -1
+Loading resource: res://scripts/fabric.gdshader remapped: res://scripts/fabric.gdshader
+Completed load for: 'res://scripts/fabric.gdshader' remapped 'res://scripts/fabric.gdshader' at thread -1
+Loading resource: res://scripts/color.gdshader remapped: res://scripts/color.gdshader
+Completed load for: 'res://scripts/color.gdshader' remapped 'res://scripts/color.gdshader' at thread -1
+Loading resource: res://scripts/streets.gdshader remapped: res://scripts/streets.gdshader
+Completed load for: 'res://scripts/streets.gdshader' remapped 'res://scripts/streets.gdshader' at thread -1
+Loading resource: res://assets/surfaces/shops.png remapped: res://assets/surfaces/shops.png
+Loading resource: res://.godot/imported/shops.png-ebe647aede9ab2885e99e60484332e41.s3tc.ctex remapped: res://.godot/imported/shops.png-ebe647aede9ab2885e99e60484332e41.s3tc.ctex
+Completed load for: 'res://assets/surfaces/shops.png' remapped 'res://assets/surfaces/shops.png' at thread -1
+Loading resource: res://scripts/foliage.gdshader remapped: res://scripts/foliage.gdshader
+Completed load for: 'res://scripts/foliage.gdshader' remapped 'res://scripts/foliage.gdshader' at thread -1
+Loading resource: res://assets/surfaces/foliage.png remapped: res://assets/surfaces/foliage.png
+Loading resource: res://.godot/imported/foliage.png-fae8dc21e5018c3ad6d7e03e3ca04964.s3tc.ctex remapped: res://.godot/imported/foliage.png-fae8dc21e5018c3ad6d7e03e3ca04964.s3tc.ctex
+Completed load for: 'res://assets/surfaces/foliage.png' remapped 'res://assets/surfaces/foliage.png' at thread -1
+Loading resource: res://scripts/avenue.gdshader remapped: res://scripts/avenue.gdshader
+Completed load for: 'res://scripts/avenue.gdshader' remapped 'res://scripts/avenue.gdshader' at thread -1
+Loading resource: res://scripts/terrain_visual12.gdshader remapped: res://scripts/terrain_visual12.gdshader
+Completed load for: 'res://scripts/terrain_visual12.gdshader' remapped 'res://scripts/terrain_visual12.gdshader' at thread -1
+Loading resource: res://assets/world12/albedo.png remapped: res://assets/world12/albedo.png
+Loading resource: res://.godot/imported/albedo.png-c5650621db4021d61b61fa1a4d7120da.ctex remapped: res://.godot/imported/albedo.png-c5650621db4021d61b61fa1a4d7120da.ctex
+Completed load for: 'res://assets/world12/albedo.png' remapped 'res://assets/world12/albedo.png' at thread -1
+Loading resource: res://assets/world12/normal.png remapped: res://assets/world12/normal.png
+Loading resource: res://.godot/imported/normal.png-a28f087ae57bbe0486e516639f6e87d2.ctex remapped: res://.godot/imported/normal.png-a28f087ae57bbe0486e516639f6e87d2.ctex
+Completed load for: 'res://assets/world12/normal.png' remapped 'res://assets/world12/normal.png' at thread -1
+Loading resource: res://assets/world12/orm.png remapped: res://assets/world12/orm.png
+Loading resource: res://.godot/imported/orm.png-0500bc19f6b352a6d87bd5e37e940572.ctex remapped: res://.godot/imported/orm.png-0500bc19f6b352a6d87bd5e37e940572.ctex
+Completed load for: 'res://assets/world12/orm.png' remapped 'res://assets/world12/orm.png' at thread -1
+Loading resource: res://assets/world13/weathering.png remapped: res://assets/world13/weathering.png
+Loading resource: res://.godot/imported/weathering.png-8d610843ea0f72383831b0374a4dfff4.ctex remapped: res://.godot/imported/weathering.png-8d610843ea0f72383831b0374a4dfff4.ctex
+Completed load for: 'res://assets/world13/weathering.png' remapped 'res://assets/world13/weathering.png' at thread -1
+Loading resource: res://scripts/cast.gdshader remapped: res://scripts/cast.gdshader
+Completed load for: 'res://scripts/cast.gdshader' remapped 'res://scripts/cast.gdshader' at thread -1
+Loading resource: res://assets/cast/faces.png remapped: res://assets/cast/faces.png
+Loading resource: res://.godot/imported/faces.png-fea00112ed042f11155b0b5e7ef43b49.s3tc.ctex remapped: res://.godot/imported/faces.png-fea00112ed042f11155b0b5e7ef43b49.s3tc.ctex
+Completed load for: 'res://assets/cast/faces.png' remapped 'res://assets/cast/faces.png' at thread -1
+Loading resource: res://assets/cast/weave.png remapped: res://assets/cast/weave.png
+Loading resource: res://.godot/imported/weave.png-dcc7f11e5081f0f4ca9265ac5b74a985.s3tc.ctex remapped: res://.godot/imported/weave.png-dcc7f11e5081f0f4ca9265ac5b74a985.s3tc.ctex
+Completed load for: 'res://assets/cast/weave.png' remapped 'res://assets/cast/weave.png' at thread -1
+Loading resource: res://assets/fx/avenue.wav remapped: res://assets/fx/avenue.wav
+Loading resource: res://.godot/imported/avenue.wav-6de55e90ec9a2786a7d610647be97b07.sample remapped: res://.godot/imported/avenue.wav-6de55e90ec9a2786a7d610647be97b07.sample
+Completed load for: 'res://assets/fx/avenue.wav' remapped 'res://assets/fx/avenue.wav' at thread -1
+Loading resource: res://scripts/ridge99.gdshader remapped: res://scripts/ridge99.gdshader
+Completed load for: 'res://scripts/ridge99.gdshader' remapped 'res://scripts/ridge99.gdshader' at thread -1
+Loading resource: res://assets/pbr/concrete_albedo.png remapped: res://assets/pbr/concrete_albedo.png
+Loading resource: res://.godot/imported/concrete_albedo.png-4bcc10cf8f77754a8189e6e66b258b05.s3tc.ctex remapped: res://.godot/imported/concrete_albedo.png-4bcc10cf8f77754a8189e6e66b258b05.s3tc.ctex
+Completed load for: 'res://assets/pbr/concrete_albedo.png' remapped 'res://assets/pbr/concrete_albedo.png' at thread -1
+Loading resource: res://assets/pbr/concrete_normal.png remapped: res://assets/pbr/concrete_normal.png
+Loading resource: res://.godot/imported/concrete_normal.png-5eb65453ab66a8174cc3871baeac71b6.s3tc.ctex remapped: res://.godot/imported/concrete_normal.png-5eb65453ab66a8174cc3871baeac71b6.s3tc.ctex
+Completed load for: 'res://assets/pbr/concrete_normal.png' remapped 'res://assets/pbr/concrete_normal.png' at thread -1
+Loading resource: res://scripts/coast99.gdshader remapped: res://scripts/coast99.gdshader
+Completed load for: 'res://scripts/coast99.gdshader' remapped 'res://scripts/coast99.gdshader' at thread -1
+Loading resource: res://scripts/canopy99.gdshader remapped: res://scripts/canopy99.gdshader
+Completed load for: 'res://scripts/canopy99.gdshader' remapped 'res://scripts/canopy99.gdshader' at thread -1
+Completed load for: 'res://scripts/world.gd' remapped 'res://scripts/world.gd' at thread -1
+Loading resource: res://scripts/mobile_hud.gd remapped: res://scripts/mobile_hud.gd
+Loading resource: res://assets/fonts/BarlowCondensed_700Bold_Italic.ttf remapped: res://assets/fonts/BarlowCondensed_700Bold_Italic.ttf
+Loading resource: res://.godot/imported/BarlowCondensed_700Bold_Italic.ttf-014b85a4ef8725ca0c7a5270eba0ac70.fontdata remapped: res://.godot/imported/BarlowCondensed_700Bold_Italic.ttf-014b85a4ef8725ca0c7a5270eba0ac70.fontdata
+Completed load for: 'res://assets/fonts/BarlowCondensed_700Bold_Italic.ttf' remapped 'res://assets/fonts/BarlowCondensed_700Bold_Italic.ttf' at thread -1
+Loading resource: res://assets/art/lobby.webp remapped: res://assets/art/lobby.webp
+Loading resource: res://.godot/imported/lobby.webp-9de2154d28db374d656024ffb39471f3.ctex remapped: res://.godot/imported/lobby.webp-9de2154d28db374d656024ffb39471f3.ctex
+Completed load for: 'res://assets/art/lobby.webp' remapped 'res://assets/art/lobby.webp' at thread -1
+Loading resource: res://assets/art/splash.webp remapped: res://assets/art/splash.webp
+Loading resource: res://.godot/imported/splash.webp-9a1b59eeca4620e712e6a09f451ef0c7.ctex remapped: res://.godot/imported/splash.webp-9a1b59eeca4620e712e6a09f451ef0c7.ctex
+Completed load for: 'res://assets/art/splash.webp' remapped 'res://assets/art/splash.webp' at thread -1
+Loading resource: res://assets/navigation/overview_h.png remapped: res://assets/navigation/overview_h.png
+Loading resource: res://.godot/imported/overview_h.png-ae1efb87986db9324a15fdd1ac40bd0a.ctex remapped: res://.godot/imported/overview_h.png-ae1efb87986db9324a15fdd1ac40bd0a.ctex
+Completed load for: 'res://assets/navigation/overview_h.png' remapped 'res://assets/navigation/overview_h.png' at thread -1
+Loading resource: res://assets/art/app.webp remapped: res://assets/art/app.webp
+Loading resource: res://.godot/imported/app.webp-9d60b0a506d45fb1125c2a8b73fecd5f.ctex remapped: res://.godot/imported/app.webp-9d60b0a506d45fb1125c2a8b73fecd5f.ctex
+Completed load for: 'res://assets/art/app.webp' remapped 'res://assets/art/app.webp' at thread -1
+Completed load for: 'res://scripts/mobile_hud.gd' remapped 'res://scripts/mobile_hud.gd' at thread -1
+Completed load for: 'res://scenes/Main.tscn' remapped 'res://scenes/Main.tscn' at thread -1
+Completed load for: 'res://tests/interaction_g.gd' remapped 'res://tests/interaction_g.gd' at thread -1
+Completed load for: 'res://tests/interaction_g.tscn' remapped 'res://tests/interaction_g.tscn' at thread -1
+Loading resource: res://assets/pbr/metal_albedo.png remapped: res://assets/pbr/metal_albedo.png
+Loading resource: res://.godot/imported/metal_albedo.png-923d80f53465ea2c4af5a0cd66aae1de.s3tc.ctex remapped: res://.godot/imported/metal_albedo.png-923d80f53465ea2c4af5a0cd66aae1de.s3tc.ctex
+Completed load for: 'res://assets/pbr/metal_albedo.png' remapped 'res://assets/pbr/metal_albedo.png' at thread -1
+Loading resource: res://assets/pbr/metal_normal.png remapped: res://assets/pbr/metal_normal.png
+Loading resource: res://.godot/imported/metal_normal.png-1d755af5b8dd81befc2d979ce2984c2b.s3tc.ctex remapped: res://.godot/imported/metal_normal.png-1d755af5b8dd81befc2d979ce2984c2b.s3tc.ctex
+Completed load for: 'res://assets/pbr/metal_normal.png' remapped 'res://assets/pbr/metal_normal.png' at thread -1
+Loading resource: res://assets/pbr/metal_orm.png remapped: res://assets/pbr/metal_orm.png
+Loading resource: res://.godot/imported/metal_orm.png-b112ea9c14432e8fcf2c593046744e12.s3tc.ctex remapped: res://.godot/imported/metal_orm.png-b112ea9c14432e8fcf2c593046744e12.s3tc.ctex
+Completed load for: 'res://assets/pbr/metal_orm.png' remapped 'res://assets/pbr/metal_orm.png' at thread -1
+Loading resource: res://assets/pbr/metal_detail.png remapped: res://assets/pbr/metal_detail.png
+Loading resource: res://.godot/imported/metal_detail.png-e0dcb017bf562ebd2dd8b983a32e06a8.s3tc.ctex remapped: res://.godot/imported/metal_detail.png-e0dcb017bf562ebd2dd8b983a32e06a8.s3tc.ctex
+Completed load for: 'res://assets/pbr/metal_detail.png' remapped 'res://assets/pbr/metal_detail.png' at thread -1
+Loading resource: res://assets/pbr/concrete_orm.png remapped: res://assets/pbr/concrete_orm.png
+Loading resource: res://.godot/imported/concrete_orm.png-b6b72a2f37eecffd7730a3afeedfe2f9.s3tc.ctex remapped: res://.godot/imported/concrete_orm.png-b6b72a2f37eecffd7730a3afeedfe2f9.s3tc.ctex
+Completed load for: 'res://assets/pbr/concrete_orm.png' remapped 'res://assets/pbr/concrete_orm.png' at thread -1
+Loading resource: res://assets/pbr/concrete_detail.png remapped: res://assets/pbr/concrete_detail.png
+Loading resource: res://.godot/imported/concrete_detail.png-2a8b25c99443d65906d4197513f19c04.s3tc.ctex remapped: res://.godot/imported/concrete_detail.png-2a8b25c99443d65906d4197513f19c04.s3tc.ctex
+Completed load for: 'res://assets/pbr/concrete_detail.png' remapped 'res://assets/pbr/concrete_detail.png' at thread -1
+Loading resource: res://assets/pbr/asphalt_albedo.png remapped: res://assets/pbr/asphalt_albedo.png
+Loading resource: res://.godot/imported/asphalt_albedo.png-960de32762c6da9e4c02f079ad1d0799.s3tc.ctex remapped: res://.godot/imported/asphalt_albedo.png-960de32762c6da9e4c02f079ad1d0799.s3tc.ctex
+Completed load for: 'res://assets/pbr/asphalt_albedo.png' remapped 'res://assets/pbr/asphalt_albedo.png' at thread -1
+Loading resource: res://assets/pbr/asphalt_normal.png remapped: res://assets/pbr/asphalt_normal.png
+Loading resource: res://.godot/imported/asphalt_normal.png-63b1ddf49920ce6b5c529200c0b8ab93.s3tc.ctex remapped: res://.godot/imported/asphalt_normal.png-63b1ddf49920ce6b5c529200c0b8ab93.s3tc.ctex
+Completed load for: 'res://assets/pbr/asphalt_normal.png' remapped 'res://assets/pbr/asphalt_normal.png' at thread -1
+Loading resource: res://assets/pbr/asphalt_orm.png remapped: res://assets/pbr/asphalt_orm.png
+Loading resource: res://.godot/imported/asphalt_orm.png-ce58ab144e67e1a1feacaf724a0fbb03.s3tc.ctex remapped: res://.godot/imported/asphalt_orm.png-ce58ab144e67e1a1feacaf724a0fbb03.s3tc.ctex
+Completed load for: 'res://assets/pbr/asphalt_orm.png' remapped 'res://assets/pbr/asphalt_orm.png' at thread -1
+Loading resource: res://assets/pbr/asphalt_detail.png remapped: res://assets/pbr/asphalt_detail.png
+Loading resource: res://.godot/imported/asphalt_detail.png-f04525dc32c790087a3bae5a414f8dcf.s3tc.ctex remapped: res://.godot/imported/asphalt_detail.png-f04525dc32c790087a3bae5a414f8dcf.s3tc.ctex
+Completed load for: 'res://assets/pbr/asphalt_detail.png' remapped 'res://assets/pbr/asphalt_detail.png' at thread -1
+Loading resource: res://models/far_6.res remapped: res://models/far_6.res
+Completed load for: 'res://models/far_6.res' remapped 'res://models/far_6.res' at thread -1
+Loading resource: res://models/far_9.res remapped: res://models/far_9.res
+Completed load for: 'res://models/far_9.res' remapped 'res://models/far_9.res' at thread -1
+Loading resource: res://models/far_11.res remapped: res://models/far_11.res
+Completed load for: 'res://models/far_11.res' remapped 'res://models/far_11.res' at thread -1
+Loading resource: res://models/far_14.res remapped: res://models/far_14.res
+Completed load for: 'res://models/far_14.res' remapped 'res://models/far_14.res' at thread -1
+Loading resource: res://models/far_16.res remapped: res://models/far_16.res
+Completed load for: 'res://models/far_16.res' remapped 'res://models/far_16.res' at thread -1
+Loading resource: res://models/near_0.res remapped: res://models/near_0.res
+Completed load for: 'res://models/near_0.res' remapped 'res://models/near_0.res' at thread -1
+Loading resource: res://models/near_1.res remapped: res://models/near_1.res
+Completed load for: 'res://models/near_1.res' remapped 'res://models/near_1.res' at thread -1
+Loading resource: res://models/far_15.res remapped: res://models/far_15.res
+Completed load for: 'res://models/far_15.res' remapped 'res://models/far_15.res' at thread -1
+Loading resource: res://models/near_2.res remapped: res://models/near_2.res
+Completed load for: 'res://models/near_2.res' remapped 'res://models/near_2.res' at thread -1
+Loading resource: res://models/near_3.res remapped: res://models/near_3.res
+Completed load for: 'res://models/near_3.res' remapped 'res://models/near_3.res' at thread -1
+Loading resource: res://models/far_23.res remapped: res://models/far_23.res
+Completed load for: 'res://models/far_23.res' remapped 'res://models/far_23.res' at thread -1
+Loading resource: res://models/far_25.res remapped: res://models/far_25.res
+Completed load for: 'res://models/far_25.res' remapped 'res://models/far_25.res' at thread -1
+Loading resource: res://models/far_7.res remapped: res://models/far_7.res
+Completed load for: 'res://models/far_7.res' remapped 'res://models/far_7.res' at thread -1
+Loading resource: res://assets/cast/body0_0.res remapped: res://assets/cast/body0_0.res
+Completed load for: 'res://assets/cast/body0_0.res' remapped 'res://assets/cast/body0_0.res' at thread -1
+Loading resource: res://assets/cast/body0_1.res remapped: res://assets/cast/body0_1.res
+Completed load for: 'res://assets/cast/body0_1.res' remapped 'res://assets/cast/body0_1.res' at thread -1
+Loading resource: res://assets/cast/body1_1.res remapped: res://assets/cast/body1_1.res
+Completed load for: 'res://assets/cast/body1_1.res' remapped 'res://assets/cast/body1_1.res' at thread -1
+Loading resource: res://assets/cast/body2_1.res remapped: res://assets/cast/body2_1.res
+Completed load for: 'res://assets/cast/body2_1.res' remapped 'res://assets/cast/body2_1.res' at thread -1
+Loading resource: res://assets/cast/body3_1.res remapped: res://assets/cast/body3_1.res
+Completed load for: 'res://assets/cast/body3_1.res' remapped 'res://assets/cast/body3_1.res' at thread -1
+Loading resource: res://models/cng.res remapped: res://models/cng.res
+Completed load for: 'res://models/cng.res' remapped 'res://models/cng.res' at thread -1
+Loading resource: res://assets/cast/body0_2.res remapped: res://assets/cast/body0_2.res
+Completed load for: 'res://assets/cast/body0_2.res' remapped 'res://assets/cast/body0_2.res' at thread -1
+Loading resource: res://models/bus.res remapped: res://models/bus.res
+Completed load for: 'res://models/bus.res' remapped 'res://models/bus.res' at thread -1
+Loading resource: res://assets/cast/body1_2.res remapped: res://assets/cast/body1_2.res
+Completed load for: 'res://assets/cast/body1_2.res' remapped 'res://assets/cast/body1_2.res' at thread -1
+Loading resource: res://models/car1.res remapped: res://models/car1.res
+Completed load for: 'res://models/car1.res' remapped 'res://models/car1.res' at thread -1
+Loading resource: res://models/truck.res remapped: res://models/truck.res
+Completed load for: 'res://models/truck.res' remapped 'res://models/truck.res' at thread -1
+Loading resource: res://models/van.res remapped: res://models/van.res
+Completed load for: 'res://models/van.res' remapped 'res://models/van.res' at thread -1
+Loading resource: res://models/ninja.res remapped: res://models/ninja.res
+Completed load for: 'res://models/ninja.res' remapped 'res://models/ninja.res' at thread -1
+Loading resource: res://models/medic.res remapped: res://models/medic.res
+Completed load for: 'res://models/medic.res' remapped 'res://models/medic.res' at thread -1
+Loading resource: res://models/suv.res remapped: res://models/suv.res
+Completed load for: 'res://models/suv.res' remapped 'res://models/suv.res' at thread -1
+Loading resource: res://models/rickshaw.res remapped: res://models/rickshaw.res
+Completed load for: 'res://models/rickshaw.res' remapped 'res://models/rickshaw.res' at thread -1
+Loading resource: res://assets/cast/body2_2.res remapped: res://assets/cast/body2_2.res
+Completed load for: 'res://assets/cast/body2_2.res' remapped 'res://assets/cast/body2_2.res' at thread -1
+Loading resource: res://models/car0.res remapped: res://models/car0.res
+Completed load for: 'res://models/car0.res' remapped 'res://models/car0.res' at thread -1
+Loading resource: res://assets/cast/body3_2.res remapped: res://assets/cast/body3_2.res
+Completed load for: 'res://assets/cast/body3_2.res' remapped 'res://assets/cast/body3_2.res' at thread -1
+Loading resource: res://models/classic.res remapped: res://models/classic.res
+Completed load for: 'res://models/classic.res' remapped 'res://models/classic.res' at thread -1
+Loading resource: res://models/pickup.res remapped: res://models/pickup.res
+Completed load for: 'res://models/pickup.res' remapped 'res://models/pickup.res' at thread -1
+Loading resource: res://models/blue.res remapped: res://models/blue.res
+Completed load for: 'res://models/blue.res' remapped 'res://models/blue.res' at thread -1
+Loading resource: res://models/storm.res remapped: res://models/storm.res
+Completed load for: 'res://models/storm.res' remapped 'res://models/storm.res' at thread -1
+Loading resource: res://assets/cast/body1_0.res remapped: res://assets/cast/body1_0.res
+Completed load for: 'res://assets/cast/body1_0.res' remapped 'res://assets/cast/body1_0.res' at thread -1
+Loading resource: res://assets/cast/body3_0.res remapped: res://assets/cast/body3_0.res
+Completed load for: 'res://assets/cast/body3_0.res' remapped 'res://assets/cast/body3_0.res' at thread -1
+PASS clip begin tea_prepare
+PASS sample applied tea_prepare
+PASS returns to idle tea_prepare
+PASS clip begin serve
+PASS sample applied serve
+PASS returns to idle serve
+PASS clip begin eat
+PASS sample applied eat
+PASS returns to idle eat
+PASS clip begin drink
+PASS sample applied drink
+PASS returns to idle drink
+PASS clip begin board
+PASS sample applied board
+PASS returns to idle board
+PASS clip begin exit
+PASS sample applied exit
+PASS returns to idle exit
+PASS clip begin phone
+PASS sample applied phone
+PASS returns to idle phone
+PASS clip begin lift
+PASS sample applied lift
+PASS returns to idle lift
+PASS clip begin greet
+PASS sample applied greet
+PASS returns to idle greet
+PASS reject invalid clip
+PASS drink hook
+PASS cup and pose live
+PASS fruit hook
+PASS phone hook
+PASS phone transition cancels
+Loading resource: res://models/far_26.res remapped: res://models/far_26.res
+Completed load for: 'res://models/far_26.res' remapped 'res://models/far_26.res' at thread -1
+PASS respawn clears transient action
+PASS tea vendor preparation hook
+PASS kettle prop and animated preparation
+PASS vendor serving hook
+PASS tea delivered to player
+PASS tea scene restores gameplay
+INTERACTION G failures=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

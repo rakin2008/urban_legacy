@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "source_project": "URBAN_LEGACY_Antigravity_Transfer_2026-12-30.zip",
+  "source_route": "scripts/tour_rail_o.gd STOPS and SHIP_ROUTE",
+  "rail_stations": [
+    {
+      "id": "dhaka_central",
+      "name": "Dhaka Central",
+      "region": "Dhaka"
+    },
+    {
+      "id": "airport_rail",
+      "name": "Airport Junction",
+      "region": "Dhaka"
+    },
+    {
+      "id": "tongi",
+      "name": "Tongi Bridge",
+      "region": "Dhaka"
+    },
+    {
+      "id": "gazipur",
+      "name": "Gazipur Pines",
+      "region": "Dhaka"
+    },
+    {
+      "id": "narsingdi",
+      "name": "Narsingdi",
+      "region": "Madhabdi"
+    },
+    {
+      "id": "madhabdi_hub",
+      "name": "Madhabdi Yard",
+      "region": "Madhabdi"
+    },
+    {
+      "id": "bhairab",
+      "name": "Bhairab River",
+      "region": "Village"
+    },
+    {
+      "id": "brahmanbaria",
+      "name": "Brahmanbaria",
+      "region": "Village"
+    },
+    {
+      "id": "akhaura",
+      "name": "Akhaura Pass",
+      "region": "Village"
+    },
+    {
+      "id": "srimangal",
+      "name": "Srimangal Tea",
+      "region": "Hills"
+    },
+    {
+      "id": "sylhet",
+      "name": "Sylhet Valley",
+      "region": "Hills"
+    },
+    {
+      "id": "cumilla",
+      "name": "Cumilla Ridge",
+      "region": "Village"
+    },
+    {
+      "id": "feni",
+      "name": "Feni Crossing",
+      "region": "Village"
+    },
+    {
+      "id": "sitakunda",
+      "name": "Sitakunda Hills",
+      "region": "Hills"
+    },
+    {
+      "id": "chattogram",
+      "name": "Chattogram Port",
+      "region": "Coast"
+    },
+    {
+      "id": "rangamati",
+      "name": "Rangamati Lake",
+      "region": "Hills"
+    },
+    {
+      "id": "bandarban",
+      "name": "Bandarban Crest",
+      "region": "Hills"
+    },
+    {
+      "id": "chakaria",
+      "name": "Chakaria Trail",
+      "region": "Coast"
+    },
+    {
+      "id": "coxs_bazar",
+      "name": "Cox's Bazar Sea",
+      "region": "Coast"
+    },
+    {
+      "id": "himchari",
+      "name": "Himchari Cliff",
+      "region": "Coast"
+    },
+    {
+      "id": "inani",
+      "name": "Inani Shore",
+      "region": "Coast"
+    },
+    {
+      "id": "teknaf_pier",
+      "name": "Teknaf Ferry Pier",
+      "region": "Coast"
+    }
+  ],
+  "rail_segment_count": 21,
+  "ship_segment_count": 1,
+  "total_clips": 22,
+  "duration_sec_per_clip": 15,
+  "video": {
+    "codec": "theora",
+    "container": "ogv",
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "audio": false,
+    "style": "2D anime landscape motion illustration; horizontal window-like pan; no characters, no subtitles"
+  },
+  "entries": [
+    {
+      "index": 1,
+      "key": "travel_rail_01_dhaka_central_to_airport_rail",
+      "mode": "rail",
+      "origin_id": "dhaka_central",
+      "origin_name": "Dhaka Central",
+      "destination_id": "airport_rail",
+      "destination_name": "Airport Junction",
+      "theme_bn": "ঢাকার শহরতলি ও বহুতল ভবন",
+      "asset_path": "res://assets/travel_scenic/travel_rail_01_dhaka_central_to_airport_rail.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 2,
+      "key": "travel_rail_02_airport_rail_to_tongi",
+      "mode": "rail",
+      "origin_id": "airport_rail",
+      "origin_name": "Airport Junction",
+      "destination_id": "tongi",
+      "destination_name": "Tongi Bridge",
+      "theme_bn": "টঙ্গীর সেতু ও নদী",
+      "asset_path": "res://assets/travel_scenic/travel_rail_02_airport_rail_to_tongi.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 3,
+      "key": "travel_rail_03_tongi_to_gazipur",
+      "mode": "rail",
+      "origin_id": "tongi",
+      "origin_name": "Tongi Bridge",
+      "destination_id": "gazipur",
+      "destination_name": "Gazipur Pines",
+      "theme_bn": "গাজীপুরের সবুজ বন",
+      "asset_path": "res://assets/travel_scenic/travel_rail_03_tongi_to_gazipur.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 4,
+      "key": "travel_rail_04_gazipur_to_narsingdi",
+      "mode": "rail",
+      "origin_id": "gazipur",
+      "origin_name": "Gazipur Pines",
+      "destination_id": "narsingdi",
+      "destination_name": "Narsingdi",
+      "theme_bn": "নরসিংদীর বিস্তৃত ফসলের মাঠ",
+      "asset_path": "res://assets/travel_scenic/travel_rail_04_gazipur_to_narsingdi.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 5,
+      "key": "travel_rail_05_narsingdi_to_madhabdi_hub",
+      "mode": "rail",
+      "origin_id": "narsingdi",
+      "origin_name": "Narsingdi",
+      "destination_id": "madhabdi_hub",
+      "destination_name": "Madhabdi Yard",
+      "theme_bn": "মাধবদীর গ্রাম ও পুকুর",
+      "asset_path": "res://assets/travel_scenic/travel_rail_05_narsingdi_to_madhabdi_hub.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 6,
+      "key": "travel_rail_06_madhabdi_hub_to_bhairab",
+      "mode": "rail",
+      "origin_id": "madhabdi_hub",
+      "origin_name": "Madhabdi Yard",
+      "destination_id": "bhairab",
+      "destination_name": "Bhairab River",
+      "theme_bn": "ভৈরবের প্রশস্ত নদী ও সেতু",
+      "asset_path": "res://assets/travel_scenic/travel_rail_06_madhabdi_hub_to_bhairab.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 7,
+      "key": "travel_rail_07_bhairab_to_brahmanbaria",
+      "mode": "rail",
+      "origin_id": "bhairab",
+      "origin_name": "Bhairab River",
+      "destination_id": "brahmanbaria",
+      "destination_name": "Brahmanbaria",
+      "theme_bn": "ব্রাহ্মণবাড়িয়ার পল্লি ও খাল",
+      "asset_path": "res://assets/travel_scenic/travel_rail_07_bhairab_to_brahmanbaria.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 8,
+      "key": "travel_rail_08_brahmanbaria_to_akhaura",
+      "mode": "rail",
+      "origin_id": "brahmanbaria",
+      "origin_name": "Brahmanbaria",
+      "destination_id": "akhaura",
+      "destination_name": "Akhaura Pass",
+      "theme_bn": "আখাউড়ার কুয়াশাচ্ছন্ন প্রান্তর",
+      "asset_path": "res://assets/travel_scenic/travel_rail_08_brahmanbaria_to_akhaura.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 9,
+      "key": "travel_rail_09_akhaura_to_srimangal",
+      "mode": "rail",
+      "origin_id": "akhaura",
+      "origin_name": "Akhaura Pass",
+      "destination_id": "srimangal",
+      "destination_name": "Srimangal Tea",
+      "theme_bn": "শ্রীমঙ্গলের চা-বাগান",
+      "asset_path": "res://assets/travel_scenic/travel_rail_09_akhaura_to_srimangal.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 10,
+      "key": "travel_rail_10_srimangal_to_sylhet",
+      "mode": "rail",
+      "origin_id": "srimangal",
+      "origin_name": "Srimangal Tea",
+      "destination_id": "sylhet",
+      "destination_name": "Sylhet Valley",
+      "theme_bn": "সিলেটের সবুজ উপত্যকা",
+      "asset_path": "res://assets/travel_scenic/travel_rail_10_srimangal_to_sylhet.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 11,
+      "key": "travel_rail_11_sylhet_to_cumilla",
+      "mode": "rail",
+      "origin_id": "sylhet",
+      "origin_name": "Sylhet Valley",
+      "destination_id": "cumilla",
+      "destination_name": "Cumilla Ridge",
+      "theme_bn": "কুমিল্লার টিলা ও গ্রাম",
+      "asset_path": "res://assets/travel_scenic/travel_rail_11_sylhet_to_cumilla.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 12,
+      "key": "travel_rail_12_cumilla_to_feni",
+      "mode": "rail",
+      "origin_id": "cumilla",
+      "origin_name": "Cumilla Ridge",
+      "destination_id": "feni",
+      "destination_name": "Feni Crossing",
+      "theme_bn": "ফেনীর মাঠ ও রেলক্রসিং",
+      "asset_path": "res://assets/travel_scenic/travel_rail_12_cumilla_to_feni.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 13,
+      "key": "travel_rail_13_feni_to_sitakunda",
+      "mode": "rail",
+      "origin_id": "feni",
+      "origin_name": "Feni Crossing",
+      "destination_id": "sitakunda",
+      "destination_name": "Sitakunda Hills",
+      "theme_bn": "সীতাকুণ্ডের পাহাড় ও সমতল ভূমি",
+      "asset_path": "res://assets/travel_scenic/travel_rail_13_feni_to_sitakunda.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 14,
+      "key": "travel_rail_14_sitakunda_to_chattogram",
+      "mode": "rail",
+      "origin_id": "sitakunda",
+      "origin_name": "Sitakunda Hills",
+      "destination_id": "chattogram",
+      "destination_name": "Chattogram Port",
+      "theme_bn": "চট্টগ্রামের পাহাড়ি বন্দর",
+      "asset_path": "res://assets/travel_scenic/travel_rail_14_sitakunda_to_chattogram.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 15,
+      "key": "travel_rail_15_chattogram_to_rangamati",
+      "mode": "rail",
+      "origin_id": "chattogram",
+      "origin_name": "Chattogram Port",
+      "destination_id": "rangamati",
+      "destination_name": "Rangamati Lake",
+      "theme_bn": "রাঙামাটির পাহাড় ও হ্রদ",
+      "asset_path": "res://assets/travel_scenic/travel_rail_15_chattogram_to_rangamati.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 16,
+      "key": "travel_rail_16_rangamati_to_bandarban",
+      "mode": "rail",
+      "origin_id": "rangamati",
+      "origin_name": "Rangamati Lake",
+      "destination_id": "bandarban",
+      "destination_name": "Bandarban Crest",
+      "theme_bn": "বান্দরবানের সবুজ পর্বতমালা",
+      "asset_path": "res://assets/travel_scenic/travel_rail_16_rangamati_to_bandarban.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 17,
+      "key": "travel_rail_17_bandarban_to_chakaria",
+      "mode": "rail",
+      "origin_id": "bandarban",
+      "origin_name": "Bandarban Crest",
+      "destination_id": "chakaria",
+      "destination_name": "Chakaria Trail",
+      "theme_bn": "চকরিয়ার উপকূলীয় জলাভূমি",
+      "asset_path": "res://assets/travel_scenic/travel_rail_17_bandarban_to_chakaria.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 18,
+      "key": "travel_rail_18_chakaria_to_coxs_bazar",
+      "mode": "rail",
+      "origin_id": "chakaria",
+      "origin_name": "Chakaria Trail",
+      "destination_id": "coxs_bazar",
+      "destination_name": "Cox's Bazar Sea",
+      "theme_bn": "কক্সবাজারের উপকূল ও লবণক্ষেত",
+      "asset_path": "res://assets/travel_scenic/travel_rail_18_chakaria_to_coxs_bazar.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 19,
+      "key": "travel_rail_19_coxs_bazar_to_himchari",
+      "mode": "rail",
+      "origin_id": "coxs_bazar",
+      "origin_name": "Cox's Bazar Sea",
+      "destination_id": "himchari",
+      "destination_name": "Himchari Cliff",
+      "theme_bn": "হিমছড়ির পাহাড় ও সমুদ্র",
+      "asset_path": "res://assets/travel_scenic/travel_rail_19_coxs_bazar_to_himchari.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 20,
+      "key": "travel_rail_20_himchari_to_inani",
+      "mode": "rail",
+      "origin_id": "himchari",
+      "origin_name": "Himchari Cliff",
+      "destination_id": "inani",
+      "destination_name": "Inani Shore",
+      "theme_bn": "ইনানীর পাথুরে উপকূল",
+      "asset_path": "res://assets/travel_scenic/travel_rail_20_himchari_to_inani.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 21,
+      "key": "travel_rail_21_inani_to_teknaf_pier",
+      "mode": "rail",
+      "origin_id": "inani",
+      "origin_name": "Inani Shore",
+      "destination_id": "teknaf_pier",
+      "destination_name": "Teknaf Ferry Pier",
+      "theme_bn": "টেকনাফের নদী ও ঘাট",
+      "asset_path": "res://assets/travel_scenic/travel_rail_21_inani_to_teknaf_pier.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    },
+    {
+      "index": 22,
+      "key": "travel_ship_22_teknaf_pier_to_saint_martin_island",
+      "mode": "ship",
+      "origin_id": "teknaf_pier",
+      "origin_name": "Teknaf Ferry Pier",
+      "destination_id": "saint_martin_island",
+      "destination_name": "Saint Martin Island",
+      "theme_bn": "সেন্ট মার্টিনের নীল সমুদ্র ও দ্বীপ",
+      "asset_path": "res://assets/travel_scenic/travel_ship_22_teknaf_pier_to_saint_martin_island.ogv",
+      "duration_sec": 15.0,
+      "reverse_reuse": true
+    }
+  ]
+}

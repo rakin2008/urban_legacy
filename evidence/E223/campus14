@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS new campus geometry installed
+PASS distinct classroom library canteen and real solid furniture
+PASS seven-level hostel generated
+PASS actual elevator cabin and seven landing gates
+PASS collidable floor slabs and furniture
+PASS cannot select lift outside panel range
+PASS local lift prompt
+PASS unbooked room cannot access residential lift
+PASS reception booking
+PASS local physical lift panel opens
+PASS select sixth floor starts animated lift
+PASS player travels with physical lift
+PASS sixth floor reached and persisted
+PASS player ground height on actual floor
+PASS cannot exit directly from upper floor
+PASS library study works at sixth floor
+PASS return elevator requested
+PASS return to ground floor
+PASS request floor 2
+PASS arrive floor 2
+PASS only destination landing opens 2
+PASS request floor 3
+PASS arrive floor 3
+PASS only destination landing opens 3
+PASS request floor 4
+PASS arrive floor 4
+PASS only destination landing opens 4
+PASS request floor 5
+PASS arrive floor 5
+PASS only destination landing opens 5
+PASS request floor 7
+PASS arrive floor 7
+PASS only destination landing opens 7
+PASS request floor 1
+PASS arrive floor 1
+PASS only destination landing opens 1
+PASS exterior return and interior cleanup
+FAILURES 0
+OK

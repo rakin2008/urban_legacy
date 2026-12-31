@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS B1 migration once and malformed quantities removed
+PASS write schema 2
+PASS recover verified temporary file
+PASS repeated commits
+PASS truncated primary falls back
+PASS changed payload rejected
+PASS protect unreadable only copy
+PASS invalid life values repaired
+PASS economy event
+PASS HUD uses verified save
+PASS personal and shared 0
+PASS personal and shared 1
+PASS personal and shared 2
+PASS personal and shared 3
+PASS personal and shared 4
+PASS personal and shared 5
+PASS personal and shared 6
+PASS personal and shared 7
+PASS personal and shared 8
+PASS personal and shared 9
+PASS personal and shared 10
+PASS personal and shared 11
+FAILURES 0
+OK

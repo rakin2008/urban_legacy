@@ -1,0 +1,48 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS no waypoint initially
+PASS circle clipping both edges
+PASS outside segment rejected
+PASS correct heading-up rotation
+PASS circular minimap opens actual full map
+PASS destination selection creates actual saved waypoint
+PASS route selection never teleports
+PASS route follows host road planner
+PASS route cached between updates
+PASS live GPS distance advances without rebuilding route
+PASS bounded cached local road geometry
+PASS cached by logical cell
+PASS pan does not change selected waypoint
+PASS map canvas tap sets new waypoint without teleport
+PASS full world overview
+PASS actual cached original map texture
+PASS recenter local view
+PASS waypoint state round-trip via inventory service
+PASS actual saved file contains waypoint
+PASS out-of-world waypoint rejected
+PASS clear route state
+PASS mission route resumes with no manual pin
+PASS map returns to previous mode
+PASS context quick actions
+PASS camera preset saved via quick action
+PASS camera recenter
+PASS HUD settings open
+PASS north-up setting persisted
+PASS button scale stored
+PASS cycle wide to near
+PASS actual driving HUD wheel
+PASS wheel touch steering input
+PASS independent gas/steering multitouch
+PASS release steering retains other touch
+PASS release gas
+PASS driving context hides phone and roster
+PASS arrow preference saved
+PASS alternative steering buttons preserved
+PASS custom HUD drag records normalized position
+PASS custom HUD layout saved
+PASS long route spans 15km world
+PASS long route not rebuilt on every frame
+PASS regional road cache rebuilt within budget
+PASS exact world target endpoint
+NAV H failures=0
+OK

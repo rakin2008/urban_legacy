@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/e2e/t2_save_corruption.gd" id="1_t2s"]
+
+[node name="T2SaveCorruptionTest" type="Node"]
+script = ExtResource("1_t2s")

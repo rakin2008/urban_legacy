@@ -1,0 +1,1783 @@
+{
+  "schema_version": 1,
+  "base_dir": "res://assets/cinematics/football_world",
+  "source_drop_dir": "handoff/world_football_videos",
+  "conversion_script": "tools/build_world_football_cinematics.sh",
+  "legal_note": "In-game display names use fictional/inspired football legend archetypes. Only add video clips you have rights/permission to use.",
+  "counts": {
+    "superstars": 3,
+    "superstar_slots": 30,
+    "world_stars": 24,
+    "world_star_slots": 72,
+    "international_match_slots": 12,
+    "social_reel_slots": 18,
+    "total_slots": 132
+  },
+  "international_fixtures": [
+    {
+      "slot": "match_bra_arg",
+      "home": "Brazil",
+      "away": "Argentina",
+      "cup": "Superclasico Exhibition",
+      "label_bn": "ব্রাজিল বনাম আর্জেন্টিনা — হাই-ভোল্টেজ প্রীতি ম্যাচ"
+    },
+    {
+      "slot": "match_por_esp",
+      "home": "Portugal",
+      "away": "Spain",
+      "cup": "Iberian Derby Cup",
+      "label_bn": "পর্তুগাল বনাম স্পেন — ইবেরিয়ান ডার্বি"
+    },
+    {
+      "slot": "match_fra_ger",
+      "home": "France",
+      "away": "Germany",
+      "cup": "European Classic",
+      "label_bn": "ফ্রান্স বনাম জার্মানি — ইউরোপীয় ক্লাসিক"
+    },
+    {
+      "slot": "match_eng_ita",
+      "home": "England",
+      "away": "Italy",
+      "cup": "Heritage Friendly",
+      "label_bn": "ইংল্যান্ড বনাম ইতালি — হেরিটেজ ফ্রেন্ডলি"
+    },
+    {
+      "slot": "match_arg_fra",
+      "home": "Argentina",
+      "away": "France",
+      "cup": "Champions Showcase",
+      "label_bn": "আর্জেন্টিনা বনাম ফ্রান্স — চ্যাম্পিয়ন্স শোকেস"
+    },
+    {
+      "slot": "match_bra_por",
+      "home": "Brazil",
+      "away": "Portugal",
+      "cup": "Joga Bonito Clash",
+      "label_bn": "ব্রাজিল বনাম পর্তুগাল — ছন্দময় ফুটবল লড়াই"
+    },
+    {
+      "slot": "match_esp_ger",
+      "home": "Spain",
+      "away": "Germany",
+      "cup": "Tactical Masters",
+      "label_bn": "স্পেন বনাম জার্মানি — ট্যাকটিক্যাল ক্ল্যাশ"
+    },
+    {
+      "slot": "match_ned_arg",
+      "home": "Netherlands",
+      "away": "Argentina",
+      "cup": "Orange vs Skyblue",
+      "label_bn": "নেদারল্যান্ডস বনাম আর্জেন্টিনা — রোমাঞ্চকর ম্যাচ"
+    },
+    {
+      "slot": "match_bra_eng",
+      "home": "Brazil",
+      "away": "England",
+      "cup": "World Stadium Cup",
+      "label_bn": "ব্রাজিল বনাম ইংল্যান্ড — ওয়ার্ল্ড এক্সিবিশন"
+    },
+    {
+      "slot": "match_por_fra",
+      "home": "Portugal",
+      "away": "France",
+      "cup": "Lightning Clash",
+      "label_bn": "পর্তুগাল বনাম ফ্রান্স — দুর্দান্ত লড়াই"
+    },
+    {
+      "slot": "match_uru_bra",
+      "home": "Uruguay",
+      "away": "Brazil",
+      "cup": "South America Night",
+      "label_bn": "উরুগুয়ে বনাম ব্রাজিল — দক্ষিণ আমেরিকান নাইট"
+    },
+    {
+      "slot": "match_ban_world",
+      "home": "Bangladesh XI",
+      "away": "World Legends XI",
+      "cup": "Dhaka Dream Match",
+      "label_bn": "বাংলাদেশ বনাম ওয়ার্ল্ড লিজেন্ডস XI — ঢাকার স্বপ্নম্যাচ"
+    }
+  ],
+  "social_reels": [
+    {
+      "slot": "reel_goal_curl_m10",
+      "type": "goal",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "অবিশ্বাস্য কার্লিং ফ্রি-কিক! টপ কর্নারে জাদুকরী গোল!"
+    },
+    {
+      "slot": "reel_goal_solo_m10",
+      "type": "goal",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "৪ জন ডিফেন্ডারকে কাটিয়ে একক ড্রিবলিং গোল!"
+    },
+    {
+      "slot": "reel_skill_elastico_n10",
+      "type": "skill",
+      "player_id": "legend_n10",
+      "author": "Joga N10",
+      "caption_bn": "ইলাস্টিকো ও রেইনবো ফ্লিক! গ্যালারি স্তব্ধ!"
+    },
+    {
+      "slot": "reel_skill_rainbow_n10",
+      "type": "skill",
+      "player_id": "legend_n10",
+      "author": "Joga N10",
+      "caption_bn": "ব্রাজিলিয়ান জোওগা বোনিতো স্টাইল স্কিল রিল!"
+    },
+    {
+      "slot": "reel_goal_bicycle_r7",
+      "type": "goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "আকাশচুম্বী বাইসাইকেল কিক! অবিশ্বাস্য ফিনিশ!"
+    },
+    {
+      "slot": "reel_goal_rocket_r7",
+      "type": "goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "৩০ গজ দূর থেকে রকেট শট — গোলকিপারের কোনো সুযোগ নেই!"
+    },
+    {
+      "slot": "reel_goal_header_r7",
+      "type": "goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "বাতাসে ভেসে শক্তিশালী হেডার গোল!"
+    },
+    {
+      "slot": "reel_defense_slide_iron",
+      "type": "defense",
+      "player_id": "world_p10",
+      "author": "Iron V4",
+      "caption_bn": "শেষ মুহূর্তের ক্লিন স্লাইডিং ট্যাকেল — নিশ্চিত গোল বাঁচাল!"
+    },
+    {
+      "slot": "reel_defense_block_shield",
+      "type": "defense",
+      "player_id": "world_p13",
+      "author": "Shield R3",
+      "caption_bn": "দুর্দান্ত গোললাইন ব্লক ও হেড ক্লিয়ারেন্স!"
+    },
+    {
+      "slot": "reel_defense_save_wall",
+      "type": "defense",
+      "player_id": "world_p15",
+      "author": "Wall E23",
+      "caption_bn": "অবিশ্বাস্য ডাবল সেভ — পেনাল্টি বক্সে দেয়াল!"
+    },
+    {
+      "slot": "reel_defense_save_silk",
+      "type": "defense",
+      "player_id": "world_p17",
+      "author": "Silk A22",
+      "caption_bn": "টপ-কর্নার ডাইভিং সেভ — সেরা গোলকিপিং মোমেন্ট!"
+    },
+    {
+      "slot": "reel_skill_nutmeg_bra",
+      "type": "skill",
+      "player_id": "world_p02",
+      "author": "Tempo V7",
+      "caption_bn": "গতি আর নাটমেগে উইং দিয়ে দুর্দান্ত ব্রেকআউট!"
+    },
+    {
+      "slot": "reel_skill_pass_arg",
+      "type": "skill",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "ডিফেন্স চেরা থ্রু-পাস — দেখার মতো ভিশন!"
+    },
+    {
+      "slot": "reel_skill_sprint_fra",
+      "type": "skill",
+      "player_id": "world_p01",
+      "author": "Blaze K9",
+      "caption_bn": "রকেট স্প্রিন্টে হাফ-লাইন থেকে কাউন্টার-অ্যাটাক!"
+    },
+    {
+      "slot": "reel_skill_roulette_esp",
+      "type": "skill",
+      "player_id": "world_p03",
+      "author": "Maestro L8",
+      "caption_bn": "টিক-টাকা ও ৩৬০ রুলেট টার্নে মিডফিল্ড নিয়ন্ত্রণ!"
+    },
+    {
+      "slot": "reel_goal_volley_uru",
+      "type": "goal",
+      "player_id": "world_p12",
+      "author": "Engine F8",
+      "caption_bn": "বক্সের বাইরে থেকে অবিশ্বাস্য ফার্স্ট-টাইম ভলি!"
+    },
+    {
+      "slot": "reel_defense_chase_mor",
+      "type": "defense",
+      "player_id": "world_p22",
+      "author": "Atlas H2",
+      "caption_bn": "বিদ্যুৎ-গতির রিকভারি স্প্রিন্ট ও ক্লিন ইন্টারসেপশন!"
+    },
+    {
+      "slot": "reel_goal_bangla_dream",
+      "type": "goal",
+      "player_id": "bangladesh_xi",
+      "author": "Bangladesh XI",
+      "caption_bn": "গুলিস্তান জাতীয় স্টেডিয়ামে বাংলাদেশের দুর্দান্ত জয়সূচক গোল!"
+    }
+  ],
+  "slots": {
+    "legend_m10_01": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_01.ogv"
+    },
+    "legend_m10_02": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_02.ogv"
+    },
+    "legend_m10_03": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_03.ogv"
+    },
+    "legend_m10_04": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_04.ogv"
+    },
+    "legend_m10_05": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_05.ogv"
+    },
+    "legend_m10_06": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_06.ogv"
+    },
+    "legend_m10_07": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_07.ogv"
+    },
+    "legend_m10_08": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_08.ogv"
+    },
+    "legend_m10_09": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_09.ogv"
+    },
+    "legend_m10_10": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_m10",
+      "display_name": "La Pulga M10",
+      "country": "Argentina",
+      "role": "Playmaker / Forward",
+      "alias_hints": [
+        "messi",
+        "m10",
+        "argentina_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_m10_10.ogv"
+    },
+    "legend_n10_01": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_01.ogv"
+    },
+    "legend_n10_02": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_02.ogv"
+    },
+    "legend_n10_03": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_03.ogv"
+    },
+    "legend_n10_04": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_04.ogv"
+    },
+    "legend_n10_05": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_05.ogv"
+    },
+    "legend_n10_06": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_06.ogv"
+    },
+    "legend_n10_07": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_07.ogv"
+    },
+    "legend_n10_08": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_08.ogv"
+    },
+    "legend_n10_09": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_09.ogv"
+    },
+    "legend_n10_10": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_n10",
+      "display_name": "Joga N10",
+      "country": "Brazil",
+      "role": "Winger / Trickster",
+      "alias_hints": [
+        "neymar",
+        "n10",
+        "brazil_10"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_n10_10.ogv"
+    },
+    "legend_r7_01": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_01.ogv"
+    },
+    "legend_r7_02": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_02.ogv"
+    },
+    "legend_r7_03": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_03.ogv"
+    },
+    "legend_r7_04": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_04.ogv"
+    },
+    "legend_r7_05": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_05.ogv"
+    },
+    "legend_r7_06": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_06.ogv"
+    },
+    "legend_r7_07": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_07.ogv"
+    },
+    "legend_r7_08": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_08.ogv"
+    },
+    "legend_r7_09": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_09.ogv"
+    },
+    "legend_r7_10": {
+      "group": "players",
+      "category": "superstar_highlight",
+      "player_id": "legend_r7",
+      "display_name": "Striker R7",
+      "country": "Portugal",
+      "role": "Forward / Finisher",
+      "alias_hints": [
+        "ronaldo",
+        "cr7",
+        "portugal_7"
+      ],
+      "path": "res://assets/cinematics/football_world/players/legend_r7_10.ogv"
+    },
+    "world_p01_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p01",
+      "display_name": "Blaze K9",
+      "country": "France",
+      "role": "Forward",
+      "alias_hints": [
+        "mbappe"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p01_01.ogv"
+    },
+    "world_p01_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p01",
+      "display_name": "Blaze K9",
+      "country": "France",
+      "role": "Forward",
+      "alias_hints": [
+        "mbappe"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p01_02.ogv"
+    },
+    "world_p01_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p01",
+      "display_name": "Blaze K9",
+      "country": "France",
+      "role": "Forward",
+      "alias_hints": [
+        "mbappe"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p01_03.ogv"
+    },
+    "world_p02_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p02",
+      "display_name": "Tempo V7",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "vinicius",
+        "vini"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p02_01.ogv"
+    },
+    "world_p02_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p02",
+      "display_name": "Tempo V7",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "vinicius",
+        "vini"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p02_02.ogv"
+    },
+    "world_p02_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p02",
+      "display_name": "Tempo V7",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "vinicius",
+        "vini"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p02_03.ogv"
+    },
+    "world_p03_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p03",
+      "display_name": "Maestro L8",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "pedri",
+        "iniesta"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p03_01.ogv"
+    },
+    "world_p03_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p03",
+      "display_name": "Maestro L8",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "pedri",
+        "iniesta"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p03_02.ogv"
+    },
+    "world_p03_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p03",
+      "display_name": "Maestro L8",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "pedri",
+        "iniesta"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p03_03.ogv"
+    },
+    "world_p04_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p04",
+      "display_name": "Titan H9",
+      "country": "Norway",
+      "role": "Striker",
+      "alias_hints": [
+        "haaland"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p04_01.ogv"
+    },
+    "world_p04_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p04",
+      "display_name": "Titan H9",
+      "country": "Norway",
+      "role": "Striker",
+      "alias_hints": [
+        "haaland"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p04_02.ogv"
+    },
+    "world_p04_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p04",
+      "display_name": "Titan H9",
+      "country": "Norway",
+      "role": "Striker",
+      "alias_hints": [
+        "haaland"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p04_03.ogv"
+    },
+    "world_p05_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p05",
+      "display_name": "Pulse J5",
+      "country": "England",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bellingham"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p05_01.ogv"
+    },
+    "world_p05_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p05",
+      "display_name": "Pulse J5",
+      "country": "England",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bellingham"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p05_02.ogv"
+    },
+    "world_p05_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p05",
+      "display_name": "Pulse J5",
+      "country": "England",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bellingham"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p05_03.ogv"
+    },
+    "world_p06_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p06",
+      "display_name": "Arc K17",
+      "country": "Belgium",
+      "role": "Playmaker",
+      "alias_hints": [
+        "de_bruyne",
+        "kdb"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p06_01.ogv"
+    },
+    "world_p06_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p06",
+      "display_name": "Arc K17",
+      "country": "Belgium",
+      "role": "Playmaker",
+      "alias_hints": [
+        "de_bruyne",
+        "kdb"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p06_02.ogv"
+    },
+    "world_p06_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p06",
+      "display_name": "Arc K17",
+      "country": "Belgium",
+      "role": "Playmaker",
+      "alias_hints": [
+        "de_bruyne",
+        "kdb"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p06_03.ogv"
+    },
+    "world_p07_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p07",
+      "display_name": "Comet L19",
+      "country": "Spain",
+      "role": "Winger",
+      "alias_hints": [
+        "yamal"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p07_01.ogv"
+    },
+    "world_p07_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p07",
+      "display_name": "Comet L19",
+      "country": "Spain",
+      "role": "Winger",
+      "alias_hints": [
+        "yamal"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p07_02.ogv"
+    },
+    "world_p07_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p07",
+      "display_name": "Comet L19",
+      "country": "Spain",
+      "role": "Winger",
+      "alias_hints": [
+        "yamal"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p07_03.ogv"
+    },
+    "world_p08_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p08",
+      "display_name": "Maestro M10",
+      "country": "Croatia",
+      "role": "Midfielder",
+      "alias_hints": [
+        "modric"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p08_01.ogv"
+    },
+    "world_p08_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p08",
+      "display_name": "Maestro M10",
+      "country": "Croatia",
+      "role": "Midfielder",
+      "alias_hints": [
+        "modric"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p08_02.ogv"
+    },
+    "world_p08_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p08",
+      "display_name": "Maestro M10",
+      "country": "Croatia",
+      "role": "Midfielder",
+      "alias_hints": [
+        "modric"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p08_03.ogv"
+    },
+    "world_p09_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p09",
+      "display_name": "Flash S11",
+      "country": "Egypt",
+      "role": "Winger",
+      "alias_hints": [
+        "salah"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p09_01.ogv"
+    },
+    "world_p09_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p09",
+      "display_name": "Flash S11",
+      "country": "Egypt",
+      "role": "Winger",
+      "alias_hints": [
+        "salah"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p09_02.ogv"
+    },
+    "world_p09_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p09",
+      "display_name": "Flash S11",
+      "country": "Egypt",
+      "role": "Winger",
+      "alias_hints": [
+        "salah"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p09_03.ogv"
+    },
+    "world_p10_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p10",
+      "display_name": "Iron V4",
+      "country": "Netherlands",
+      "role": "Defender",
+      "alias_hints": [
+        "van_dijk"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p10_01.ogv"
+    },
+    "world_p10_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p10",
+      "display_name": "Iron V4",
+      "country": "Netherlands",
+      "role": "Defender",
+      "alias_hints": [
+        "van_dijk"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p10_02.ogv"
+    },
+    "world_p10_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p10",
+      "display_name": "Iron V4",
+      "country": "Netherlands",
+      "role": "Defender",
+      "alias_hints": [
+        "van_dijk"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p10_03.ogv"
+    },
+    "world_p11_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p11",
+      "display_name": "Arrow R11",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "rodrygo"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p11_01.ogv"
+    },
+    "world_p11_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p11",
+      "display_name": "Arrow R11",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "rodrygo"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p11_02.ogv"
+    },
+    "world_p11_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p11",
+      "display_name": "Arrow R11",
+      "country": "Brazil",
+      "role": "Winger",
+      "alias_hints": [
+        "rodrygo"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p11_03.ogv"
+    },
+    "world_p12_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p12",
+      "display_name": "Engine F8",
+      "country": "Uruguay",
+      "role": "Midfielder",
+      "alias_hints": [
+        "valverde"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p12_01.ogv"
+    },
+    "world_p12_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p12",
+      "display_name": "Engine F8",
+      "country": "Uruguay",
+      "role": "Midfielder",
+      "alias_hints": [
+        "valverde"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p12_02.ogv"
+    },
+    "world_p12_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p12",
+      "display_name": "Engine F8",
+      "country": "Uruguay",
+      "role": "Midfielder",
+      "alias_hints": [
+        "valverde"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p12_03.ogv"
+    },
+    "world_p13_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p13",
+      "display_name": "Shield R3",
+      "country": "Portugal",
+      "role": "Defender",
+      "alias_hints": [
+        "ruben_dias"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p13_01.ogv"
+    },
+    "world_p13_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p13",
+      "display_name": "Shield R3",
+      "country": "Portugal",
+      "role": "Defender",
+      "alias_hints": [
+        "ruben_dias"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p13_02.ogv"
+    },
+    "world_p13_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p13",
+      "display_name": "Shield R3",
+      "country": "Portugal",
+      "role": "Defender",
+      "alias_hints": [
+        "ruben_dias"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p13_03.ogv"
+    },
+    "world_p14_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p14",
+      "display_name": "Hawk L22",
+      "country": "Argentina",
+      "role": "Striker",
+      "alias_hints": [
+        "lautaro"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p14_01.ogv"
+    },
+    "world_p14_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p14",
+      "display_name": "Hawk L22",
+      "country": "Argentina",
+      "role": "Striker",
+      "alias_hints": [
+        "lautaro"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p14_02.ogv"
+    },
+    "world_p14_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p14",
+      "display_name": "Hawk L22",
+      "country": "Argentina",
+      "role": "Striker",
+      "alias_hints": [
+        "lautaro"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p14_03.ogv"
+    },
+    "world_p15_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p15",
+      "display_name": "Wall E23",
+      "country": "Argentina",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "dibu",
+        "emiliano"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p15_01.ogv"
+    },
+    "world_p15_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p15",
+      "display_name": "Wall E23",
+      "country": "Argentina",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "dibu",
+        "emiliano"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p15_02.ogv"
+    },
+    "world_p15_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p15",
+      "display_name": "Wall E23",
+      "country": "Argentina",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "dibu",
+        "emiliano"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p15_03.ogv"
+    },
+    "world_p16_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p16",
+      "display_name": "Spark B8",
+      "country": "Portugal",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bruno"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p16_01.ogv"
+    },
+    "world_p16_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p16",
+      "display_name": "Spark B8",
+      "country": "Portugal",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bruno"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p16_02.ogv"
+    },
+    "world_p16_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p16",
+      "display_name": "Spark B8",
+      "country": "Portugal",
+      "role": "Midfielder",
+      "alias_hints": [
+        "bruno"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p16_03.ogv"
+    },
+    "world_p17_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p17",
+      "display_name": "Silk A22",
+      "country": "Brazil",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "alisson"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p17_01.ogv"
+    },
+    "world_p17_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p17",
+      "display_name": "Silk A22",
+      "country": "Brazil",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "alisson"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p17_02.ogv"
+    },
+    "world_p17_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p17",
+      "display_name": "Silk A22",
+      "country": "Brazil",
+      "role": "Goalkeeper",
+      "alias_hints": [
+        "alisson"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p17_03.ogv"
+    },
+    "world_p18_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p18",
+      "display_name": "Glide M14",
+      "country": "Germany",
+      "role": "Midfielder",
+      "alias_hints": [
+        "musiala"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p18_01.ogv"
+    },
+    "world_p18_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p18",
+      "display_name": "Glide M14",
+      "country": "Germany",
+      "role": "Midfielder",
+      "alias_hints": [
+        "musiala"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p18_02.ogv"
+    },
+    "world_p18_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p18",
+      "display_name": "Glide M14",
+      "country": "Germany",
+      "role": "Midfielder",
+      "alias_hints": [
+        "musiala"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p18_03.ogv"
+    },
+    "world_p19_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p19",
+      "display_name": "Blitz K6",
+      "country": "Germany",
+      "role": "Fullback",
+      "alias_hints": [
+        "kimmich"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p19_01.ogv"
+    },
+    "world_p19_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p19",
+      "display_name": "Blitz K6",
+      "country": "Germany",
+      "role": "Fullback",
+      "alias_hints": [
+        "kimmich"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p19_02.ogv"
+    },
+    "world_p19_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p19",
+      "display_name": "Blitz K6",
+      "country": "Germany",
+      "role": "Fullback",
+      "alias_hints": [
+        "kimmich"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p19_03.ogv"
+    },
+    "world_p20_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p20",
+      "display_name": "Drift H7",
+      "country": "South Korea",
+      "role": "Winger",
+      "alias_hints": [
+        "son"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p20_01.ogv"
+    },
+    "world_p20_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p20",
+      "display_name": "Drift H7",
+      "country": "South Korea",
+      "role": "Winger",
+      "alias_hints": [
+        "son"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p20_02.ogv"
+    },
+    "world_p20_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p20",
+      "display_name": "Drift H7",
+      "country": "South Korea",
+      "role": "Winger",
+      "alias_hints": [
+        "son"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p20_03.ogv"
+    },
+    "world_p21_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p21",
+      "display_name": "Ninja M22",
+      "country": "Japan",
+      "role": "Winger",
+      "alias_hints": [
+        "mitoma"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p21_01.ogv"
+    },
+    "world_p21_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p21",
+      "display_name": "Ninja M22",
+      "country": "Japan",
+      "role": "Winger",
+      "alias_hints": [
+        "mitoma"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p21_02.ogv"
+    },
+    "world_p21_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p21",
+      "display_name": "Ninja M22",
+      "country": "Japan",
+      "role": "Winger",
+      "alias_hints": [
+        "mitoma"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p21_03.ogv"
+    },
+    "world_p22_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p22",
+      "display_name": "Atlas H2",
+      "country": "Morocco",
+      "role": "Fullback",
+      "alias_hints": [
+        "hakimi"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p22_01.ogv"
+    },
+    "world_p22_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p22",
+      "display_name": "Atlas H2",
+      "country": "Morocco",
+      "role": "Fullback",
+      "alias_hints": [
+        "hakimi"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p22_02.ogv"
+    },
+    "world_p22_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p22",
+      "display_name": "Atlas H2",
+      "country": "Morocco",
+      "role": "Fullback",
+      "alias_hints": [
+        "hakimi"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p22_03.ogv"
+    },
+    "world_p23_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p23",
+      "display_name": "Crest G10",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "gavi",
+        "rodri"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p23_01.ogv"
+    },
+    "world_p23_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p23",
+      "display_name": "Crest G10",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "gavi",
+        "rodri"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p23_02.ogv"
+    },
+    "world_p23_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p23",
+      "display_name": "Crest G10",
+      "country": "Spain",
+      "role": "Midfielder",
+      "alias_hints": [
+        "gavi",
+        "rodri"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p23_03.ogv"
+    },
+    "world_p24_01": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p24",
+      "display_name": "Arrow C7",
+      "country": "England",
+      "role": "Winger",
+      "alias_hints": [
+        "saka"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p24_01.ogv"
+    },
+    "world_p24_02": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p24",
+      "display_name": "Arrow C7",
+      "country": "England",
+      "role": "Winger",
+      "alias_hints": [
+        "saka"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p24_02.ogv"
+    },
+    "world_p24_03": {
+      "group": "players",
+      "category": "world_star_highlight",
+      "player_id": "world_p24",
+      "display_name": "Arrow C7",
+      "country": "England",
+      "role": "Winger",
+      "alias_hints": [
+        "saka"
+      ],
+      "path": "res://assets/cinematics/football_world/players/world_p24_03.ogv"
+    },
+    "match_bra_arg": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Brazil",
+      "away": "Argentina",
+      "cup": "Superclasico Exhibition",
+      "label_bn": "ব্রাজিল বনাম আর্জেন্টিনা — হাই-ভোল্টেজ প্রীতি ম্যাচ",
+      "path": "res://assets/cinematics/football_world/matches/match_bra_arg.ogv"
+    },
+    "match_por_esp": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Portugal",
+      "away": "Spain",
+      "cup": "Iberian Derby Cup",
+      "label_bn": "পর্তুগাল বনাম স্পেন — ইবেরিয়ান ডার্বি",
+      "path": "res://assets/cinematics/football_world/matches/match_por_esp.ogv"
+    },
+    "match_fra_ger": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "France",
+      "away": "Germany",
+      "cup": "European Classic",
+      "label_bn": "ফ্রান্স বনাম জার্মানি — ইউরোপীয় ক্লাসিক",
+      "path": "res://assets/cinematics/football_world/matches/match_fra_ger.ogv"
+    },
+    "match_eng_ita": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "England",
+      "away": "Italy",
+      "cup": "Heritage Friendly",
+      "label_bn": "ইংল্যান্ড বনাম ইতালি — হেরিটেজ ফ্রেন্ডলি",
+      "path": "res://assets/cinematics/football_world/matches/match_eng_ita.ogv"
+    },
+    "match_arg_fra": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Argentina",
+      "away": "France",
+      "cup": "Champions Showcase",
+      "label_bn": "আর্জেন্টিনা বনাম ফ্রান্স — চ্যাম্পিয়ন্স শোকেস",
+      "path": "res://assets/cinematics/football_world/matches/match_arg_fra.ogv"
+    },
+    "match_bra_por": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Brazil",
+      "away": "Portugal",
+      "cup": "Joga Bonito Clash",
+      "label_bn": "ব্রাজিল বনাম পর্তুগাল — ছন্দময় ফুটবল লড়াই",
+      "path": "res://assets/cinematics/football_world/matches/match_bra_por.ogv"
+    },
+    "match_esp_ger": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Spain",
+      "away": "Germany",
+      "cup": "Tactical Masters",
+      "label_bn": "স্পেন বনাম জার্মানি — ট্যাকটিক্যাল ক্ল্যাশ",
+      "path": "res://assets/cinematics/football_world/matches/match_esp_ger.ogv"
+    },
+    "match_ned_arg": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Netherlands",
+      "away": "Argentina",
+      "cup": "Orange vs Skyblue",
+      "label_bn": "নেদারল্যান্ডস বনাম আর্জেন্টিনা — রোমাঞ্চকর ম্যাচ",
+      "path": "res://assets/cinematics/football_world/matches/match_ned_arg.ogv"
+    },
+    "match_bra_eng": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Brazil",
+      "away": "England",
+      "cup": "World Stadium Cup",
+      "label_bn": "ব্রাজিল বনাম ইংল্যান্ড — ওয়ার্ল্ড এক্সিবিশন",
+      "path": "res://assets/cinematics/football_world/matches/match_bra_eng.ogv"
+    },
+    "match_por_fra": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Portugal",
+      "away": "France",
+      "cup": "Lightning Clash",
+      "label_bn": "পর্তুগাল বনাম ফ্রান্স — দুর্দান্ত লড়াই",
+      "path": "res://assets/cinematics/football_world/matches/match_por_fra.ogv"
+    },
+    "match_uru_bra": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Uruguay",
+      "away": "Brazil",
+      "cup": "South America Night",
+      "label_bn": "উরুগুয়ে বনাম ব্রাজিল — দক্ষিণ আমেরিকান নাইট",
+      "path": "res://assets/cinematics/football_world/matches/match_uru_bra.ogv"
+    },
+    "match_ban_world": {
+      "group": "matches",
+      "category": "international_match",
+      "home": "Bangladesh XI",
+      "away": "World Legends XI",
+      "cup": "Dhaka Dream Match",
+      "label_bn": "বাংলাদেশ বনাম ওয়ার্ল্ড লিজেন্ডস XI — ঢাকার স্বপ্নম্যাচ",
+      "path": "res://assets/cinematics/football_world/matches/match_ban_world.ogv"
+    },
+    "reel_goal_curl_m10": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "অবিশ্বাস্য কার্লিং ফ্রি-কিক! টপ কর্নারে জাদুকরী গোল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_curl_m10.ogv"
+    },
+    "reel_goal_solo_m10": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "৪ জন ডিফেন্ডারকে কাটিয়ে একক ড্রিবলিং গোল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_solo_m10.ogv"
+    },
+    "reel_skill_elastico_n10": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "legend_n10",
+      "author": "Joga N10",
+      "caption_bn": "ইলাস্টিকো ও রেইনবো ফ্লিক! গ্যালারি স্তব্ধ!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_elastico_n10.ogv"
+    },
+    "reel_skill_rainbow_n10": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "legend_n10",
+      "author": "Joga N10",
+      "caption_bn": "ব্রাজিলিয়ান জোওগা বোনিতো স্টাইল স্কিল রিল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_rainbow_n10.ogv"
+    },
+    "reel_goal_bicycle_r7": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "আকাশচুম্বী বাইসাইকেল কিক! অবিশ্বাস্য ফিনিশ!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_bicycle_r7.ogv"
+    },
+    "reel_goal_rocket_r7": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "৩০ গজ দূর থেকে রকেট শট — গোলকিপারের কোনো সুযোগ নেই!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_rocket_r7.ogv"
+    },
+    "reel_goal_header_r7": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "legend_r7",
+      "author": "Striker R7",
+      "caption_bn": "বাতাসে ভেসে শক্তিশালী হেডার গোল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_header_r7.ogv"
+    },
+    "reel_defense_slide_iron": {
+      "group": "reels",
+      "category": "social_reel_defense",
+      "player_id": "world_p10",
+      "author": "Iron V4",
+      "caption_bn": "শেষ মুহূর্তের ক্লিন স্লাইডিং ট্যাকেল — নিশ্চিত গোল বাঁচাল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_defense_slide_iron.ogv"
+    },
+    "reel_defense_block_shield": {
+      "group": "reels",
+      "category": "social_reel_defense",
+      "player_id": "world_p13",
+      "author": "Shield R3",
+      "caption_bn": "দুর্দান্ত গোললাইন ব্লক ও হেড ক্লিয়ারেন্স!",
+      "path": "res://assets/cinematics/football_world/reels/reel_defense_block_shield.ogv"
+    },
+    "reel_defense_save_wall": {
+      "group": "reels",
+      "category": "social_reel_defense",
+      "player_id": "world_p15",
+      "author": "Wall E23",
+      "caption_bn": "অবিশ্বাস্য ডাবল সেভ — পেনাল্টি বক্সে দেয়াল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_defense_save_wall.ogv"
+    },
+    "reel_defense_save_silk": {
+      "group": "reels",
+      "category": "social_reel_defense",
+      "player_id": "world_p17",
+      "author": "Silk A22",
+      "caption_bn": "টপ-কর্নার ডাইভিং সেভ — সেরা গোলকিপিং মোমেন্ট!",
+      "path": "res://assets/cinematics/football_world/reels/reel_defense_save_silk.ogv"
+    },
+    "reel_skill_nutmeg_bra": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "world_p02",
+      "author": "Tempo V7",
+      "caption_bn": "গতি আর নাটমেগে উইং দিয়ে দুর্দান্ত ব্রেকআউট!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_nutmeg_bra.ogv"
+    },
+    "reel_skill_pass_arg": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "legend_m10",
+      "author": "La Pulga M10",
+      "caption_bn": "ডিফেন্স চেরা থ্রু-পাস — দেখার মতো ভিশন!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_pass_arg.ogv"
+    },
+    "reel_skill_sprint_fra": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "world_p01",
+      "author": "Blaze K9",
+      "caption_bn": "রকেট স্প্রিন্টে হাফ-লাইন থেকে কাউন্টার-অ্যাটাক!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_sprint_fra.ogv"
+    },
+    "reel_skill_roulette_esp": {
+      "group": "reels",
+      "category": "social_reel_skill",
+      "player_id": "world_p03",
+      "author": "Maestro L8",
+      "caption_bn": "টিক-টাকা ও ৩৬০ রুলেট টার্নে মিডফিল্ড নিয়ন্ত্রণ!",
+      "path": "res://assets/cinematics/football_world/reels/reel_skill_roulette_esp.ogv"
+    },
+    "reel_goal_volley_uru": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "world_p12",
+      "author": "Engine F8",
+      "caption_bn": "বক্সের বাইরে থেকে অবিশ্বাস্য ফার্স্ট-টাইম ভলি!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_volley_uru.ogv"
+    },
+    "reel_defense_chase_mor": {
+      "group": "reels",
+      "category": "social_reel_defense",
+      "player_id": "world_p22",
+      "author": "Atlas H2",
+      "caption_bn": "বিদ্যুৎ-গতির রিকভারি স্প্রিন্ট ও ক্লিন ইন্টারসেপশন!",
+      "path": "res://assets/cinematics/football_world/reels/reel_defense_chase_mor.ogv"
+    },
+    "reel_goal_bangla_dream": {
+      "group": "reels",
+      "category": "social_reel_goal",
+      "player_id": "bangladesh_xi",
+      "author": "Bangladesh XI",
+      "caption_bn": "গুলিস্তান জাতীয় স্টেডিয়ামে বাংলাদেশের দুর্দান্ত জয়সূচক গোল!",
+      "path": "res://assets/cinematics/football_world/reels/reel_goal_bangla_dream.ogv"
+    }
+  }
+}

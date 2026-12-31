@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/e2e/t3_pairwise.gd" id="1_t3p"]
+
+[node name="T3PairwiseTest" type="Node"]
+script = ExtResource("1_t3p")

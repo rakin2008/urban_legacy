@@ -1,0 +1,49 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 15,000m x 15,000m / 22,500 addressable 100m cells
+Warp inverse maximum error m: 0.00244312221184
+PASS sampled bounded invertible road coordinates
+PASS authored landmark origins preserved
+PASS 20 unique in-bound reserved location anchors
+PASS road curvature measurably non-linear
+PASS hill height above city
+PASS continuous cross-world route follows sampled road curves
+Overpass deck clearance m: 5.79999876022339
+PASS ascending ramp reaches elevated deck
+PASS crossing road remains at ground level
+PASS all 27 existing landmarks remain in map
+PASS city actual streamed terrain and props
+PASS city bounded chunk count / old district unloaded
+PASS city mesh spans real world cell
+PASS city player grounded at local elevation
+PASS village actual streamed terrain and props
+PASS village bounded chunk count / old district unloaded
+PASS village mesh spans real world cell
+PASS village player grounded at local elevation
+PASS hill actual streamed terrain and props
+PASS hill bounded chunk count / old district unloaded
+PASS hill mesh spans real world cell
+PASS hill player grounded at local elevation
+PASS woodland actual streamed terrain and props
+PASS woodland bounded chunk count / old district unloaded
+PASS woodland mesh spans real world cell
+PASS woodland player grounded at local elevation
+PASS coast actual streamed terrain and props
+PASS coast bounded chunk count / old district unloaded
+PASS coast mesh spans real world cell
+PASS coast player grounded at local elevation
+PASS river surface and swim zone
+PASS river road deck exposed
+PASS coastal water mesh and swim zone
+PASS roundabout island physical collision
+PASS flyover geometry streamed
+PASS actual elevated guardrail physics shapes
+PASS real walking controller follows hill surface
+PASS jump leaves elevated terrain
+PASS actual vehicle follows flyover ramp
+PASS vehicle controller stops at map boundary
+PASS outdated position clamped on respawn
+PASS positive outer edge streams last legal cell
+PASS negative outer edge streams last legal cell
+FAILURES 0
+OK

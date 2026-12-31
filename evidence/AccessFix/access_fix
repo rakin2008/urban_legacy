@@ -1,0 +1,151 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+APPROACH 1 (-50.0, 0.0, -46.75) anchor (-50.0, 0.0, -49.0) clear=true action=ENTER access={ "kind": "building", "id": 1 }
+PASS building prompt 1
+PASS one touch enters room 1
+PASS door prompt 1
+PASS one touch exits room 1
+PASS return to exterior 1
+APPROACH 2 (7.75, 0.0, -24.0) anchor (10.0, 0.0, -24.0) clear=true action=ENTER access={ "kind": "building", "id": 2 }
+PASS building prompt 2
+PASS one touch enters room 2
+PASS door prompt 2
+PASS one touch exits room 2
+PASS return to exterior 2
+APPROACH 4 (8.75, 0.0, 50.0) anchor (11.0, 0.0, 50.0) clear=true action=ENTER access={ "kind": "building", "id": 4 }
+PASS building prompt 4
+PASS one touch enters room 4
+PASS door prompt 4
+PASS one touch exits room 4
+PASS return to exterior 4
+APPROACH 5 (-150.0, 0.0, -14.75) anchor (-150.0, 0.0, -17.0) clear=true action=ENTER access={ "kind": "building", "id": 5 }
+PASS building prompt 5
+PASS one touch enters room 5
+PASS door prompt 5
+PASS one touch exits room 5
+PASS return to exterior 5
+APPROACH 6 (-2450.0, 0.0, -1714.75) anchor (-2450.0, 0.0, -1717.0) clear=true action=ENTER access={ "kind": "building", "id": 6 }
+PASS building prompt 6
+PASS one touch enters room 6
+PASS door prompt 6
+PASS one touch exits room 6
+PASS return to exterior 6
+APPROACH 7 (5350.0, 0.0, 3985.25) anchor (5350.0, 0.0, 3983.0) clear=true action=ENTER access={ "kind": "building", "id": 7 }
+PASS building prompt 7
+PASS one touch enters room 7
+PASS door prompt 7
+PASS one touch exits room 7
+PASS return to exterior 7
+APPROACH 9 (5407.75, 0.0, 3976.0) anchor (5410.0, 0.0, 3976.0) clear=true action=ENTER access={ "kind": "building", "id": 9 }
+PASS building prompt 9
+PASS one touch enters room 9
+PASS door prompt 9
+PASS one touch exits room 9
+PASS return to exterior 9
+APPROACH 11 (50.0, 0.0, -114.75) anchor (50.0, 0.0, -117.0) clear=true action=ENTER access={ "kind": "building", "id": 11 }
+PASS building prompt 11
+PASS one touch enters room 11
+PASS door prompt 11
+PASS one touch exits room 11
+PASS return to exterior 11
+APPROACH 13 (-50.0, 0.0, -114.75) anchor (-50.0, 0.0, -117.0) clear=true action=ENTER access={ "kind": "building", "id": 13 }
+PASS building prompt 13
+PASS one touch enters room 13
+PASS door prompt 13
+PASS one touch exits room 13
+PASS return to exterior 13
+APPROACH 16 (1550.0, 0.0, -1814.75) anchor (1550.0, 0.0, -1817.0) clear=true action=ENTER access={ "kind": "building", "id": 16 }
+PASS building prompt 16
+PASS one touch enters room 16
+PASS door prompt 16
+PASS one touch exits room 16
+PASS return to exterior 16
+APPROACH 17 (150.0, 0.0, -14.75) anchor (150.0, 0.0, -17.0) clear=true action=ENTER access={ "kind": "building", "id": 17 }
+PASS building prompt 17
+PASS one touch enters room 17
+PASS door prompt 17
+PASS one touch exits room 17
+PASS return to exterior 17
+APPROACH 18 (-250.0, 0.0, -14.75) anchor (-250.0, 0.0, -17.0) clear=true action=ENTER access={ "kind": "building", "id": 18 }
+PASS building prompt 18
+PASS one touch enters room 18
+PASS door prompt 18
+PASS one touch exits room 18
+PASS return to exterior 18
+APPROACH 19 (350.0, 0.0, -114.75) anchor (350.0, 0.0, -117.0) clear=true action=ENTER access={ "kind": "building", "id": 19 }
+PASS building prompt 19
+PASS one touch enters room 19
+PASS door prompt 19
+PASS one touch exits room 19
+PASS return to exterior 19
+APPROACH 20 (-350.0, 0.0, -214.75) anchor (-350.0, 0.0, -217.0) clear=true action=ENTER access={ "kind": "building", "id": 20 }
+PASS building prompt 20
+PASS one touch enters room 20
+PASS door prompt 20
+PASS one touch exits room 20
+PASS return to exterior 20
+APPROACH 21 (7250.0, 0.0, 5485.25) anchor (7250.0, 0.0, 5483.0) clear=true action=ENTER access={ "kind": "building", "id": 21 }
+PASS building prompt 21
+PASS one touch enters room 21
+PASS door prompt 21
+PASS one touch exits room 21
+PASS return to exterior 21
+APPROACH 22 (250.0, 0.0, -14.75) anchor (250.0, 0.0, -17.0) clear=true action=ENTER access={ "kind": "building", "id": 22 }
+PASS building prompt 22
+PASS one touch enters room 22
+PASS door prompt 22
+PASS one touch exits room 22
+PASS return to exterior 22
+APPROACH 24 (-350.0, 0.0, -1014.75) anchor (-350.0, 0.0, -1017.0) clear=true action=ENTER access={ "kind": "building", "id": 24 }
+PASS building prompt 24
+PASS one touch enters room 24
+PASS door prompt 24
+PASS one touch exits room 24
+PASS return to exterior 24
+APPROACH 25 (-350.0, 0.0, 585.25) anchor (-350.0, 0.0, 583.0) clear=true action=ENTER access={ "kind": "building", "id": 25 }
+PASS building prompt 25
+PASS one touch enters room 25
+PASS door prompt 25
+PASS one touch exits room 25
+PASS return to exterior 25
+APPROACH 26 (-350.0, 0.0, 1385.25) anchor (-350.0, 0.0, 1383.0) clear=true action=ENTER access={ "kind": "building", "id": 26 }
+PASS building prompt 26
+PASS one touch enters room 26
+PASS door prompt 26
+PASS one touch exits room 26
+PASS return to exterior 26
+APPROACH 27 (450.0, 0.0, -114.75) anchor (450.0, 0.0, -117.0) clear=true action=ENTER access={ "kind": "building", "id": 27 }
+PASS building prompt 27
+PASS one touch enters room 27
+PASS door prompt 27
+PASS one touch exits room 27
+PASS return to exterior 27
+PASS closed venue does not enter
+PASS college gate prompt wins over nearby teacher
+PASS college gate touch enters college
+CAR (-1.785, 0.0, -0.29) position (-4.395, 0.0, 20.28) clear true path [(-4.395, 0.0, 20.28)]
+PASS parked vehicle prompt (-1.785, 0.0, -0.29)
+PASS parked vehicle touch (-1.785, 0.0, -0.29)
+PASS entry animation completed (-1.785, 0.0, -0.29)
+PASS vehicle exit (-1.785, 0.0, -0.29)
+CAR (1.985, 0.0, -0.29) position (-0.625, 0.0, 20.28) clear true path [(-0.705, 0.0, 17.4), (-4.515, 0.0, 17.4), (-4.395, 0.0, 20.28)]
+PASS parked vehicle prompt (1.985, 0.0, -0.29)
+PASS parked vehicle touch (1.985, 0.0, -0.29)
+PASS entry animation completed (1.985, 0.0, -0.29)
+PASS vehicle exit (1.985, 0.0, -0.29)
+CAR (0.0, 0.0, -3.27) position (-2.61, 0.0, 17.3) clear true path [(-0.705, 0.0, 17.4), (-4.515, 0.0, 17.4), (-4.395, 0.0, 20.28)]
+PASS parked vehicle prompt (0.0, 0.0, -3.27)
+PASS parked vehicle touch (0.0, 0.0, -3.27)
+PASS entry animation completed (0.0, 0.0, -3.27)
+PASS vehicle exit (0.0, 0.0, -3.27)
+CAR (0.0, 0.0, 3.27) position (-2.61, 0.0, 23.84) clear true path [(-0.705, 0.0, 23.74), (-4.515, 0.0, 23.74), (-4.395, 0.0, 20.28)]
+PASS parked vehicle prompt (0.0, 0.0, 3.27)
+PASS parked vehicle touch (0.0, 0.0, 3.27)
+PASS entry animation completed (0.0, 0.0, 3.27)
+PASS vehicle exit (0.0, 0.0, 3.27)
+PASS moving player vehicle is not a parked access target
+PASS blocked door walk path rejected
+PASS no mount through blocked doorway
+PASS USE center wins even with overlapping jump control
+ACCESS FIX failures=0
+OK

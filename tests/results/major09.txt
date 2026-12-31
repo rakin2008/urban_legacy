@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS main menu crew
+PASS auto run with no joystick
+PASS auto run release
+PASS steer left button while accelerating
+PASS steer releases
+PASS 54 correctly grouped mission records
+PASS Tamim owns his exam
+PASS no duplicate active character
+PASS private mission
+PASS five tea actors and props
+PASS call rings then conversation
+PASS call reply creates task
+PASS phone camera mission
+PASS wallet purchase
+PASS fruit consumption
+PASS metro transport
+PASS pond water region
+PASS swimming state
+PASS 20 km chunk boundary
+PASS actual map building footprints
+PASS football playable controls
+PASS football ball velocity
+PASS cricket timed batting
+PASS arcade traffic consequences
+PASS police station destination
+MAJOR TEST FAILURES 0

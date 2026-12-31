@@ -1,0 +1,46 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS remote fee rejected
+PASS insufficient funds
+PASS HUD button u_rent
+PASS exact 5000 booking and 30 days
+PASS advance payment extends due
+PASS receipt ledger
+PASS phone upcoming fee
+PASS phone due date
+PASS phone overdue
+PASS overdue payment restarts period
+PASS lift to library
+PASS physical library action
+PASS library opens
+PASS HUD button u_subject0
+PASS reading animation and page mesh
+PASS animated page hinge
+PASS no skill before completion
+PASS subject and knowledge award
+PASS reading cleanup
+PASS double completion prevented
+PASS daily repeat blocked
+PASS floor task accepted
+PASS remote reward rejected
+PASS physical task prompt
+PASS task completion reward
+PASS no duplicate reward
+PASS lift returns to reception
+PASS physical classroom prompt
+PASS class closed during lunch
+PASS HUD button u_attend
+PASS afternoon class scene
+PASS class knowledge credit
+PASS no repeated attendance
+PASS college physical library
+PASS second character can read same day
+PASS cancelled study does not give skill
+PASS second character can restart study
+PASS independent character knowledge
+PASS save written
+PASS fee receipt subject task persisted
+FAILURES 0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+OK

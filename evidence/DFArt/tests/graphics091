@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS asphalt albedo
+PASS asphalt normal
+PASS asphalt orm
+PASS asphalt detail
+PASS concrete albedo
+PASS concrete normal
+PASS concrete orm
+PASS concrete detail
+PASS metal albedo
+PASS metal normal
+PASS metal orm
+PASS metal detail
+PASS road normal map bound
+PASS building AO roughness map bound
+PASS vehicle rust map bound
+PASS ACES setting
+PASS Renderer-aware cinematic AO and bloom settings
+PASS high material detail setting
+PASS local reflection probe enabled
+PASS rain puddle state
+PASS camera blur shader assigned
+PASS lite expensive effects off
+PASS lite material setting
+PASS translucent flag shader assigned
+GRAPHICS CHECKS: failures=0 (headless resource and settings tests; GPU not rendered)
+OK

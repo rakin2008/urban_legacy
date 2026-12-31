@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 200 total ordinary shops
+PASS 190 new physical sites, ten preserved counters
+PASS exact five region quotas
+PASS exact ten category quotas
+PASS 600 distinct worker identities including former 30
+PASS all 190 lots pass terrain and exclusion rules
+PASS 288000 daily shop-minute schedule checks
+PASS all categories have at least 15 products
+PASS stable positions and identities across rebuild
+PASS streamed physical storefront dhaka
+PASS walk-up action dhaka
+PASS actual interior and worker dhaka
+PASS map origin inside new shop dhaka
+PASS shop menu opens from physical counter dhaka
+PASS payment animation started
+PASS actual payment inventory and stock commit
+PASS receipt links correct store and worker
+PASS live worker schedule for dhaka
+PASS physical exit and actor cleanup dhaka
+PASS closed shop rejects entry dhaka
+PASS streamed physical storefront madhabdi
+PASS walk-up action madhabdi
+PASS actual interior and worker madhabdi
+PASS map origin inside new shop madhabdi
+PASS shop menu opens from physical counter madhabdi
+PASS live worker schedule for madhabdi
+PASS physical exit and actor cleanup madhabdi
+PASS closed shop rejects entry madhabdi
+PASS streamed physical storefront village
+PASS walk-up action village
+PASS actual interior and worker village
+PASS map origin inside new shop village
+PASS shop menu opens from physical counter village
+PASS live worker schedule for village
+PASS physical exit and actor cleanup village
+PASS closed shop rejects entry village
+PASS streamed physical storefront hill
+PASS walk-up action hill
+PASS actual interior and worker hill
+PASS map origin inside new shop hill
+PASS shop menu opens from physical counter hill
+PASS live worker schedule for hill
+PASS physical exit and actor cleanup hill
+PASS closed shop rejects entry hill
+PASS streamed physical storefront coast
+PASS walk-up action coast
+PASS actual interior and worker coast
+PASS map origin inside new shop coast
+PASS shop menu opens from physical counter coast
+PASS live worker schedule for coast
+PASS physical exit and actor cleanup coast
+PASS closed shop rejects entry coast
+PASS store-specific stock persists on revisit
+PASS same-category branch independent stock
+SHOP200 failures=0
+OK

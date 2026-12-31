@@ -1,0 +1,98 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS rig 0
+PASS body 0 LOD 0 vertices 17762 blended 6437
+PASS body 0 LOD 1 vertices 3597 blended 1329
+PASS body 0 LOD 2 vertices 1329 blended 495
+PASS run jump strike 0
+PASS phone 0
+PASS rig 1
+PASS body 1 LOD 0 vertices 16785 blended 5888
+PASS body 1 LOD 1 vertices 3356 blended 1141
+PASS body 1 LOD 2 vertices 1286 blended 473
+PASS run jump strike 1
+PASS phone 1
+PASS rig 2
+PASS body 2 LOD 0 vertices 16292 blended 6401
+PASS body 2 LOD 1 vertices 3551 blended 1305
+PASS body 2 LOD 2 vertices 1329 blended 495
+PASS run jump strike 2
+PASS phone 2
+PASS rig 3
+PASS body 3 LOD 0 vertices 17530 blended 6822
+PASS body 3 LOD 1 vertices 3676 blended 1433
+PASS body 3 LOD 2 vertices 1336 blended 513
+PASS run jump strike 3
+PASS phone 3
+PASS rig 4
+PASS body 4 LOD 0 vertices 18182 blended 6641
+PASS body 4 LOD 1 vertices 3631 blended 1409
+PASS body 4 LOD 2 vertices 1297 blended 495
+PASS run jump strike 4
+PASS phone 4
+PASS rig 5
+PASS body 5 LOD 0 vertices 15652 blended 6155
+PASS body 5 LOD 1 vertices 3495 blended 1297
+PASS body 5 LOD 2 vertices 1297 blended 495
+PASS run jump strike 5
+PASS phone 5
+PASS rig 6
+PASS body 6 LOD 0 vertices 16925 blended 5888
+PASS body 6 LOD 1 vertices 3356 blended 1141
+PASS body 6 LOD 2 vertices 1286 blended 473
+PASS run jump strike 6
+PASS phone 6
+PASS rig 7
+PASS body 7 LOD 0 vertices 17110 blended 6822
+PASS body 7 LOD 1 vertices 3676 blended 1433
+PASS body 7 LOD 2 vertices 1336 blended 513
+PASS run jump strike 7
+PASS phone 7
+PASS rig 8
+PASS body 8 LOD 0 vertices 16632 blended 6155
+PASS body 8 LOD 1 vertices 3495 blended 1297
+PASS body 8 LOD 2 vertices 1297 blended 495
+PASS run jump strike 8
+PASS phone 8
+PASS rig 9
+PASS body 9 LOD 0 vertices 17416 blended 6522
+PASS body 9 LOD 1 vertices 3681 blended 1369
+PASS body 9 LOD 2 vertices 1341 blended 473
+PASS run jump strike 9
+PASS phone 9
+PASS rig 10
+PASS body 10 LOD 0 vertices 17331 blended 6437
+PASS body 10 LOD 1 vertices 3736 blended 1329
+PASS body 10 LOD 2 vertices 1414 blended 495
+PASS run jump strike 10
+PASS phone 10
+PASS rig 11
+PASS body 11 LOD 0 vertices 17238 blended 6338
+PASS body 11 LOD 1 vertices 3565 blended 1229
+PASS body 11 LOD 2 vertices 1363 blended 473
+PASS run jump strike 11
+PASS phone 11
+PASS rig 12
+PASS run jump strike 12
+PASS rig 13
+PASS run jump strike 13
+PASS rig 14
+PASS run jump strike 14
+PASS rig 15
+PASS run jump strike 15
+PASS rig 16
+PASS run jump strike 16
+PASS rig 17
+PASS run jump strike 17
+PASS rig 18
+PASS run jump strike 18
+PASS rig 19
+PASS run jump strike 19
+PASS rig 20
+PASS run jump strike 20
+PASS rig 21
+PASS run jump strike 21
+PASS drive
+PASS exit
+CAST FAILURES 0
+OK

@@ -1,0 +1,1513 @@
+{
+  "schema_version": 1,
+  "role": "side_missions",
+  "source_campaign": "res://story/campaign_w_runtime.json",
+  "note_bn": "পূর্বের ৫৪টি মিশন মেইন স্টোরি থেকে সরিয়ে ম্যাপের বিভিন্ন স্থানে অপশনাল সাইড মিশন হিসেবে রাখা হয়েছে।",
+  "total_side_missions": 54,
+  "missions": [
+    {
+      "id": "w01_01",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "ক্যাম্পাসের প্রথম সকাল",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "কলেজ গেট",
+      "venue_id": 1,
+      "spawn_pos": [
+        -50,
+        0,
+        -49
+      ],
+      "lead": "RAN",
+      "support": [
+        "Sinha",
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 480,
+        "lb": 8,
+        "xp": 68,
+        "armor_restore": 25
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_02",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "লাইব্রেরির নতুন দল",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "কলেজ লাইব্রেরি",
+      "venue_id": 1,
+      "spawn_pos": [
+        -50,
+        0,
+        -49
+      ],
+      "lead": "Brishty",
+      "support": [
+        "RAN"
+      ],
+      "reward": {
+        "tk": 660,
+        "lb": 8,
+        "xp": 68,
+        "armor_restore": 25
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_03",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "মাঠের সময়সূচি",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "কলেজ মাঠ",
+      "venue_id": 12,
+      "spawn_pos": [
+        -150,
+        0,
+        14
+      ],
+      "lead": "Sinha",
+      "support": [
+        "RAN",
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 770,
+        "lb": 10,
+        "xp": 82,
+        "armor_restore": 30
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_04",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "নোটিশ বোর্ডের দায়িত্ব",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "কলেজ অফিস",
+      "venue_id": 1,
+      "spawn_pos": [
+        -50,
+        0,
+        -49
+      ],
+      "lead": "RAN",
+      "support": [
+        "Sinha"
+      ],
+      "reward": {
+        "tk": 590,
+        "lb": 10,
+        "xp": 82,
+        "armor_restore": 30
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_05",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "হোস্টেলের নতুন বাসিন্দা",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "হোস্টেল",
+      "venue_id": 5,
+      "spawn_pos": [
+        -150,
+        0,
+        -17
+      ],
+      "lead": "Brishty",
+      "support": [
+        "Sinha"
+      ],
+      "reward": {
+        "tk": 590,
+        "lb": 10,
+        "xp": 82,
+        "armor_restore": 30
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_06",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "থিয়েটারের প্রস্তুতি",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "অডিটোরিয়াম",
+      "venue_id": 1,
+      "spawn_pos": [
+        -50,
+        0,
+        -49
+      ],
+      "lead": "Sinha",
+      "support": [
+        "Brishty",
+        "RAN"
+      ],
+      "reward": {
+        "tk": 770,
+        "lb": 10,
+        "xp": 82,
+        "armor_restore": 30
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_07",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "ক্যাম্পাস সংবাদ",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "কলেজ মাঠ",
+      "venue_id": 12,
+      "spawn_pos": [
+        -150,
+        0,
+        14
+      ],
+      "lead": "Brishty",
+      "support": [
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 700,
+        "lb": 12,
+        "xp": 96,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_08",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "প্রথম ক্রিকেট বাছাই",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "ক্রিকেট মাঠ",
+      "venue_id": 12,
+      "spawn_pos": [
+        -150,
+        0,
+        14
+      ],
+      "lead": "RAN",
+      "support": [
+        "Sinha",
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 700,
+        "lb": 12,
+        "xp": 96,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w01_09",
+      "original_chapter": 1,
+      "chapter_title_bn": "নতুন ক্যাম্পাস",
+      "title_bn": "কলেজ উৎসবের দিন",
+      "mission_type": "boss_duel",
+      "category": "side_mission",
+      "venue_bn": "কলেজ অডিটোরিয়াম",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Sinha",
+      "support": [
+        "RAN",
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 1020,
+        "lb": 18,
+        "xp": 146,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_01",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "ট্রাস্টের বিকেলের সাক্ষাৎ",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "ট্রাস্ট আবাসন",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "ALIF",
+      "support": [
+        "RAN",
+        "Tamim",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 700,
+        "lb": 12,
+        "xp": 96,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_02",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "নতুন ক্লাবের অনুমতি",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "কমিউনিটি অফিস",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "ALIF",
+      "support": [
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 700,
+        "lb": 12,
+        "xp": 96,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_03",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "সাইকেলের নতুন সকাল",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "সাইকেল ওয়ার্কশপ",
+      "venue_id": 11,
+      "spawn_pos": [
+        50,
+        0,
+        -117
+      ],
+      "lead": "Tamim",
+      "support": [
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 700,
+        "lb": 12,
+        "xp": 96,
+        "armor_restore": 35
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_04",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "প্রথম প্রশিক্ষণ",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "যুব ক্লাব মাঠ",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "Farabi",
+      "support": [
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 990,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_05",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "পাড়ার হাঁটার পথ",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "আবাসিক এলাকা",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "Tamim",
+      "support": [
+        "RAN"
+      ],
+      "reward": {
+        "tk": 810,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_06",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "বন্ধুর ভর্তি প্রস্তুতি",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "লাইব্রেরি",
+      "venue_id": 16,
+      "spawn_pos": [
+        1550,
+        0,
+        -1817
+      ],
+      "lead": "Tamim",
+      "support": [
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 810,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_07",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "সহযোগী দোকান",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "ক্রীড়াসামগ্রীর দোকান",
+      "venue_id": 2,
+      "spawn_pos": [
+        10,
+        0,
+        -24
+      ],
+      "lead": "Farabi",
+      "support": [
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 810,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_08",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "প্রথম বন্ধুত্বপূর্ণ ম্যাচ",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "ফুটবল মাঠ",
+      "venue_id": 12,
+      "spawn_pos": [
+        -150,
+        0,
+        14
+      ],
+      "lead": "ALIF",
+      "support": [
+        "RAN",
+        "Tamim",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 810,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w02_09",
+      "original_chapter": 2,
+      "chapter_title_bn": "পুরোনো বন্ধুর নতুন পথ",
+      "title_bn": "ক্লাবের উদ্বোধন",
+      "mission_type": "boss_duel",
+      "category": "side_mission",
+      "venue_bn": "কমিউনিটি মাঠ",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "Farabi",
+      "support": [
+        "ALIF",
+        "Tamim",
+        "RAN"
+      ],
+      "reward": {
+        "tk": 1240,
+        "lb": 22,
+        "xp": 174,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_01",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "HPX-এর নতুন ঘর",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "HPX স্টুডিও",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Hyper",
+      "support": [
+        "Arnob",
+        "Jarif",
+        "Hanif"
+      ],
+      "reward": {
+        "tk": 810,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_02",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "প্রথম অনলাইন সম্প্রচার",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "HPX স্টুডিও",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Arnob",
+      "support": [
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 990,
+        "lb": 14,
+        "xp": 110,
+        "armor_restore": 40
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_03",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "অ্যারেনার প্রস্তুতি",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "HPX অ্যারেনা",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Jarif",
+      "support": [
+        "Hanif"
+      ],
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_04",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "রানার লিগ",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "HPX অ্যারেনা",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Hyper",
+      "support": [
+        "RAN"
+      ],
+      "reward": {
+        "tk": 1100,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_05",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "শহরের ছোট ব্যবসা",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "মাধবদী বাজার",
+      "venue_id": 9,
+      "spawn_pos": [
+        5410,
+        0,
+        3976
+      ],
+      "lead": "Hanif",
+      "support": [
+        "Jarif"
+      ],
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_06",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "নদীর পাড়ে তথ্যচিত্র",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "নদীতীর",
+      "venue_id": 23,
+      "spawn_pos": [
+        7050,
+        0,
+        7083
+      ],
+      "lead": "Arnob",
+      "support": [
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_07",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "মিনি গেমস সেমিফাইনাল",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "HPX অ্যারেনা",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Jarif",
+      "support": [
+        "Hyper",
+        "Hanif"
+      ],
+      "reward": {
+        "tk": 1030,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_08",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "মাঠ বাঁচানোর সভা",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "মাধবদী মাঠ",
+      "venue_id": 10,
+      "spawn_pos": [
+        5250,
+        0,
+        4014
+      ],
+      "lead": "Hanif",
+      "support": [
+        "RAN",
+        "Arnob"
+      ],
+      "reward": {
+        "tk": 1030,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w03_09",
+      "original_chapter": 3,
+      "chapter_title_bn": "মাধবদীর দল",
+      "title_bn": "HPX চ্যাম্পিয়নশিপ",
+      "mission_type": "boss_duel",
+      "category": "side_mission",
+      "venue_bn": "HPX অ্যারেনা",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "Hyper",
+      "support": [
+        "Arnob",
+        "Jarif",
+        "Hanif",
+        "RAN"
+      ],
+      "reward": {
+        "tk": 1350,
+        "lb": 24,
+        "xp": 188,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_01",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "বাজারের দিনের তালিকা",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "স্থানীয় বাজার",
+      "venue_id": 2,
+      "spawn_pos": [
+        10,
+        0,
+        -24
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "RAN"
+      ],
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_02",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "পরিবারের আয়োজনের খবর",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "পরিবারের বাসা",
+      "venue_id": 7,
+      "spawn_pos": [
+        5350,
+        0,
+        3983
+      ],
+      "lead": "Ummamma",
+      "support": [
+        "Rashmila"
+      ],
+      "reward": {
+        "tk": 920,
+        "lb": 16,
+        "xp": 124,
+        "armor_restore": 45
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_03",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "চা-দোকানের আয়োজন",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "চায়ের দোকান",
+      "venue_id": 0,
+      "spawn_pos": [
+        -12,
+        0,
+        14
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "Ummamma",
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 1210,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_04",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "বৃষ্টির আগের প্রস্তুতি",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "আবাসিক এলাকা",
+      "venue_id": 6,
+      "spawn_pos": [
+        -2450,
+        0,
+        -1717
+      ],
+      "lead": "Ummamma",
+      "support": [
+        "Rashmila"
+      ],
+      "reward": {
+        "tk": 1030,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_05",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "জল কমার পরে",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "কমিউনিটি কেন্দ্র",
+      "venue_id": 14,
+      "spawn_pos": [
+        2450,
+        0,
+        -114
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "ALIF",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 1210,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_06",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "নতুন কমিউনিটি গ্রন্থাগার",
+      "mission_type": "story_brawl",
+      "category": "side_mission",
+      "venue_bn": "কমিউনিটি গ্রন্থাগার",
+      "venue_id": 1,
+      "spawn_pos": [
+        -50,
+        0,
+        -49
+      ],
+      "lead": "Ummamma",
+      "support": [
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 1030,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_07",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "এলাকার গল্প",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "বাজার",
+      "venue_id": 9,
+      "spawn_pos": [
+        5410,
+        0,
+        3976
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "Arnob"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_08",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "পাড়ার ক্রীড়া উৎসব",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "স্থানীয় পার্ক",
+      "venue_id": 3,
+      "spawn_pos": [
+        -50,
+        0,
+        16
+      ],
+      "lead": "Ummamma",
+      "support": [
+        "RAN",
+        "Sinha"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w04_09",
+      "original_chapter": 4,
+      "chapter_title_bn": "শহরের মানুষ ও পরিবার",
+      "title_bn": "সবার জন্য উন্নয়ন",
+      "mission_type": "boss_duel",
+      "category": "side_mission",
+      "venue_bn": "কমিউনিটি সভা",
+      "venue_id": 14,
+      "spawn_pos": [
+        2450,
+        0,
+        -114
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "Ummamma",
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 1460,
+        "lb": 26,
+        "xp": 202,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_01",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "পাহাড়ের পথে শুরু",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "রাঙামাটি",
+      "venue_id": "rangamati",
+      "spawn_pos": [
+        -4600,
+        0,
+        -5600
+      ],
+      "lead": "RAN",
+      "support": [
+        "Tamim",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 1030,
+        "lb": 18,
+        "xp": 138,
+        "armor_restore": 50
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_02",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "চায়ের দেশের শ্রমজীবন",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "সিলেট",
+      "venue_id": "sylhet",
+      "spawn_pos": [
+        -4200,
+        0,
+        -5200
+      ],
+      "lead": "Arnob",
+      "support": [
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_03",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "হাওরের নৌপথ",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "সুনামগঞ্জ",
+      "venue_id": "sunamganj",
+      "spawn_pos": [
+        -3900,
+        0,
+        -5000
+      ],
+      "lead": "Tamim",
+      "support": [
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_04",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "ঐতিহ্যের দিন",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "বাগেরহাট",
+      "venue_id": "bagerhat",
+      "spawn_pos": [
+        -2800,
+        0,
+        6200
+      ],
+      "lead": "Sinha",
+      "support": [
+        "Brishty"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_05",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "বনের সীমানা",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "খুলনা",
+      "venue_id": "khulna",
+      "spawn_pos": [
+        -2600,
+        0,
+        5800
+      ],
+      "lead": "Farabi",
+      "support": [
+        "Jarif"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_06",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "পদ্মার বিকেল",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "রাজশাহী",
+      "venue_id": "rajshahi",
+      "spawn_pos": [
+        -4900,
+        0,
+        -2800
+      ],
+      "lead": "Hanif",
+      "support": [
+        "RAN"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_07",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "তাঁতের গল্প",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "টাঙ্গাইল",
+      "venue_id": "tangail",
+      "spawn_pos": [
+        3200,
+        0,
+        2600
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "Ummamma"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_08",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "ভ্রমণ প্রতিবেদন",
+      "mission_type": "boss_duel",
+      "category": "side_mission",
+      "venue_bn": "পর্যটন অফিস",
+      "venue_id": 20,
+      "spawn_pos": [
+        -350,
+        0,
+        -217
+      ],
+      "lead": "RAN",
+      "support": [
+        "Arnob",
+        "ALIF"
+      ],
+      "reward": {
+        "tk": 1570,
+        "lb": 28,
+        "xp": 216,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w05_09",
+      "original_chapter": 5,
+      "chapter_title_bn": "বাংলাদেশ অভিযাত্রা",
+      "title_bn": "লক্ষ্য সমুদ্র",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "ঢাকার প্রধান স্টেশন",
+      "venue_id": "dhaka_central",
+      "spawn_pos": [
+        -350,
+        0,
+        -217
+      ],
+      "lead": "RAN",
+      "support": [
+        "Hyper",
+        "Rashmila",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_01",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "কক্সবাজারে পৌঁছানো",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "কক্সবাজার",
+      "venue_id": "coxs_bazar",
+      "spawn_pos": [
+        -2200,
+        0,
+        6600
+      ],
+      "lead": "RAN",
+      "support": [
+        "Hyper",
+        "Rashmila",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_02",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "মূল ভূখণ্ডের ঘাট",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "কক্সবাজার জাহাজ টার্মিনাল",
+      "venue_id": "teknaf_pier",
+      "spawn_pos": [
+        -2300,
+        0,
+        6900
+      ],
+      "lead": "Farabi",
+      "support": [
+        "RAN",
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 1140,
+        "lb": 20,
+        "xp": 152,
+        "armor_restore": 55
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_03",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "খোলা সমুদ্রের দিন",
+      "mission_type": "team_fight",
+      "category": "side_mission",
+      "venue_bn": "যাত্রীবাহী জাহাজ",
+      "venue_id": "teknaf_pier",
+      "spawn_pos": [
+        -2350,
+        0,
+        7150
+      ],
+      "lead": "Hyper",
+      "support": [
+        "RAN",
+        "Rashmila"
+      ],
+      "reward": {
+        "tk": 1430,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_04",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "দ্বীপের সকাল",
+      "mission_type": "travel_raid",
+      "category": "side_mission",
+      "venue_bn": "সেন্ট মার্টিন",
+      "venue_id": "saint_martin_island",
+      "spawn_pos": [
+        -2450,
+        0,
+        7450
+      ],
+      "lead": "Rashmila",
+      "support": [
+        "RAN",
+        "Ummamma"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_05",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "সৈকতের সহযোগিতা",
+      "mission_type": "gang_turf",
+      "category": "side_mission",
+      "venue_bn": "সেন্ট মার্টিন সৈকত",
+      "venue_id": "saint_martin_island",
+      "spawn_pos": [
+        -2420,
+        0,
+        7480
+      ],
+      "lead": "Farabi",
+      "support": [
+        "Hanif",
+        "Jarif"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_06",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "দ্বীপের ছবির গল্প",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "সেন্ট মার্টিন",
+      "venue_id": "saint_martin_island",
+      "spawn_pos": [
+        -2480,
+        0,
+        7440
+      ],
+      "lead": "Arnob",
+      "support": [
+        "Rashmila",
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_07",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "উপকূলীয় বন্ধুত্বপূর্ণ খেলা",
+      "mission_type": "sports_showdown",
+      "category": "side_mission",
+      "venue_bn": "সেন্ট মার্টিন ক্রীড়াস্থল",
+      "venue_id": "saint_martin_island",
+      "spawn_pos": [
+        -2440,
+        0,
+        7510
+      ],
+      "lead": "RAN",
+      "support": [
+        "ALIF",
+        "Sinha",
+        "Hyper"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_08",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "ফেরার জাহাজ",
+      "mission_type": "chase_escort",
+      "category": "side_mission",
+      "venue_bn": "সেন্ট মার্টিন ঘাট",
+      "venue_id": "saint_martin_island",
+      "spawn_pos": [
+        -2460,
+        0,
+        7410
+      ],
+      "lead": "Tamim",
+      "support": [
+        "RAN",
+        "Farabi"
+      ],
+      "reward": {
+        "tk": 1250,
+        "lb": 22,
+        "xp": 166,
+        "armor_restore": 60
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    },
+    {
+      "id": "w06_09",
+      "original_chapter": 6,
+      "chapter_title_bn": "সমুদ্র থেকে নতুন দিগন্ত",
+      "title_bn": "শেষ আলো নতুন শুরু",
+      "mission_type": "finale",
+      "category": "side_mission",
+      "venue_bn": "ঢাকার কমিউনিটি অ্যারেনা",
+      "venue_id": 13,
+      "spawn_pos": [
+        -50,
+        0,
+        -117
+      ],
+      "lead": "RAN",
+      "support": [
+        "ALIF",
+        "Tamim",
+        "Farabi",
+        "Hyper",
+        "Arnob",
+        "Jarif",
+        "Hanif",
+        "Sinha",
+        "Brishty",
+        "Rashmila",
+        "Ummamma"
+      ],
+      "reward": {
+        "tk": 1680,
+        "lb": 34,
+        "xp": 230,
+        "armor_restore": 65
+      },
+      "map_marker_label": "SIDE",
+      "map_marker_color": "#38BDF8"
+    }
+  ]
+}

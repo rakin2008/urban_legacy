@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/e2e/t2_boundaries.gd" id="1_t2b"]
+
+[node name="T2BoundariesTest" type="Node"]
+script = ExtResource("1_t2b")

@@ -1,0 +1,3687 @@
+{
+  "schema_version": 3,
+  "campaign_id": "urban_legacy_red_vs_blue_v3_96",
+  "campaign_role": "main_mission",
+  "title": "URBAN LEGACY — RED VS BLUE: ORIGIN STORY",
+  "tagline": "ONE CITY, TWO SIDES",
+  "save_namespace": "rvb_campaign_v1",
+  "side_missions_registry": "res://story/side_missions_map.json",
+  "side_mission_count": 54,
+  "cast_database": "res://urban_cast/data/factions.json",
+  "profiles_registry": "res://story/rvb_cast_profiles.json",
+  "opening_intro": {
+    "clip_key": "rvb_opening_intro",
+    "clip_path": "res://assets/cinematics/rvb/rvb_opening_intro.ogv",
+    "source_mp4": "handoff/rvb_opening_intro.mp4",
+    "duration_sec": 155.0,
+    "resolution": "1280x720",
+    "plays_before": "rvb_ch01",
+    "skippable": true,
+    "purpose_bn": "মূল গল্প শুরুর আগে Blue Team ও Red Team-এর পরিচয়, বিভাজনের কারণ এবং ভালো-মন্দ ভূমিকা তুলে ধরার পূর্ণাঙ্গ ইন্ট্রো।"
+  },
+  "safety_notice_bn": "সম্পূর্ণ কাল্পনিক ও নন-গ্রাফিক আর্কেড কাহিনি। কোনো বাস্তব ব্যক্তির বিরুদ্ধে অপরাধের দাবি নয়।",
+  "design_rules": {
+    "no_puzzles": true,
+    "big_action_battles": true,
+    "blue_original_12": "9 boys + 3 girls from original game",
+    "villain_pack_17": "ULC_01..ULC_17 (Pixel=RAN hostel roommate ally, Anchor=undercover detective for Blue, Chota=joins Blue in Ch8)",
+    "separation_rule": "ULC_06 (Seven / Red / Twin Field) and ULC_17 (Chota / joins Blue in Ch8) are completely separate characters."
+  },
+  "total_chapters": 8,
+  "total_missions": 96,
+  "mission_type_counts": {
+    "story_clash": 1,
+    "squad_brawl": 9,
+    "stealth_recon": 5,
+    "chase_intercept": 9,
+    "turf_showdown": 12,
+    "rescue_op": 9,
+    "ambush_defense": 10,
+    "tag_team_duel": 8,
+    "route_escort": 9,
+    "mid_boss_clash": 8,
+    "team_rally": 2,
+    "boss_finale": 8,
+    "vehicle_trial": 4,
+    "sports_rivalry": 2
+  },
+  "chapters": [
+    {
+      "id": "rvb_ch01",
+      "index": 1,
+      "title_bn": "ভাঙা বন্ধুত্বের দিন",
+      "subtitle_bn": "Origin: One Circle, Two Sides",
+      "faction_id": "blue",
+      "rival_group_id": "circle",
+      "boss_ids": [],
+      "intro_clip": "res://assets/cinematics/chapter_0.ogv",
+      "summary_bn": "আগে সবাই একই বন্ধু মহলের সদস্য ছিল। ক্ষমতা ও প্রভাবের লোভে পথ আলাদা হয়ে যায়—আর মূল ১২ জন (৯ ছেলে ও ৩ মেয়ে) শান্তি ফেরাতে Blue Team গড়ে তোলে।",
+      "missions": [
+        {
+          "id": "rvb01_01",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "শেষ আড্ডার ঝড়",
+          "mission_type": "story_clash",
+          "intro_clip_key": "rvb_mission1_intro",
+          "intro_clip": "res://assets/cinematics/rvb/rvb_mission1_intro.ogv",
+          "intro_source_mp4": "handoff/rvb_mission1_intro.mp4",
+          "intro_duration_sec": 64.0,
+          "intro_resolution": "1280x720",
+          "difficulty": 1,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Farabi",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "মিরপুর চা-দোকান",
+          "objective_bn": "হঠাৎ শুরু হওয়া আর্কেড ধাক্কাধাক্কি সামলে বন্ধুদের নিরাপদে সরিয়ে আনো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "আগে কোনো লাল-নীল দল ছিল না, শুধু বন্ধুত্বটাই ছিল।"
+            },
+            {
+              "speaker": "Onyx",
+              "text_bn": "সময় বদলেছে র‍্যান—এখন শহর শক্তির ভাষা বোঝে।"
+            }
+          ],
+          "dialogue_close_bn": "প্রথমবার দুই পক্ষের পথ আলাদা হয়ে যায়।",
+          "reward": {
+            "tk": 240,
+            "lb": 4,
+            "xp": 140
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_02",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "রাস্তায় প্রথম মোকাবিলা",
+          "mission_type": "squad_brawl",
+          "difficulty": 1,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Tamim",
+          "support": [
+            "RAN",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "মিরপুর মেইন রোড",
+          "objective_bn": "২টি ওয়েভের আর্কেড লড়াইয়ে মোড়ের রাস্তা খালি করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "কেউ সাধারণ মানুষের পথ আটকাতে পারবে না!"
+            }
+          ],
+          "dialogue_close_bn": "এলাকার মানুষ স্বস্তির নিঃশ্বাস ফেলে।",
+          "reward": {
+            "tk": 260,
+            "lb": 4,
+            "xp": 140
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_03",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "রুমমেটের অ্যালার্ট",
+          "mission_type": "stealth_recon",
+          "difficulty": 1,
+          "enemy_waves": 1,
+          "arena_scale": "standard",
+          "lead": "Farabi",
+          "support": [
+            "RAN",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_12"
+          ],
+          "venue_bn": "কলেজ হোস্টেল",
+          "objective_bn": "Pixel-এর দেওয়া রুট ধরে Red-এর ৩টি জমায়েত পয়েন্ট চিহ্নিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Pixel",
+              "text_bn": "র‍্যান, আমি তোমার রুমমেট—হোস্টেল থেকে সব সিগন্যাল ট্র্যাক করেছি, দেখো কারা জোট গড়ছে!"
+            }
+          ],
+          "dialogue_close_bn": "RAN-এর হোস্টেল রুমমেট Pixel Blue Team-এর প্রযুক্তিগত ভরসা হয়ে ওঠে।",
+          "reward": {
+            "tk": 280,
+            "lb": 5,
+            "xp": 125
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_12 Pixel RAN hostel roommate"
+        },
+        {
+          "id": "rvb01_04",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "অচেনা গোয়েন্দা সংকেত",
+          "mission_type": "stealth_recon",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Ummamma",
+          "support": [
+            "Farabi",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_16"
+          ],
+          "venue_bn": "মিরপুর পার্ক",
+          "objective_bn": "গোয়েন্দা Anchor-এর কাছ থেকে প্রথম গোপন নথি নিয়ে নিরাপদে ফেরো।",
+          "dialogue_open": [
+            {
+              "speaker": "Anchor",
+              "text_bn": "নাম বলো না; আমি Red-এর ভেতরেই আছি—ভেতরের খবর তোমাদের পাঠাব।"
+            }
+          ],
+          "dialogue_close_bn": "Anchor (ULC_16) গোপনে Blue Team-এর গোয়েন্দা হিসেবে কাজ শুরু করে।",
+          "reward": {
+            "tk": 300,
+            "lb": 5,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_16 Anchor undercover detective"
+        },
+        {
+          "id": "rvb01_05",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "বাইক-চেজ ওয়ার্নিং",
+          "mission_type": "chase_intercept",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "ALIF",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "মিরপুর লিংক রোড",
+          "objective_bn": "গতি ধরে রেখে পালিয়ে যাওয়া রাইডারদের ইন্টারসেপ্ট করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "ওরা খুব দ্রুত পালাচ্ছে—আমাকে ধাওয়া করতে দাও!"
+            }
+          ],
+          "dialogue_close_bn": "প্রথম ধাওয়ায় Blue Team-এর গতি প্রমাণিত হয়।",
+          "reward": {
+            "tk": 320,
+            "lb": 6,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_06",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "মাধবদীর বাজারে উত্তাপ",
+          "mission_type": "turf_showdown",
+          "difficulty": 2,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Jarif",
+          "support": [
+            "Hyper",
+            "Arnob",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী বাজার",
+          "objective_bn": "৩টি ওয়েভের দলীয় লড়াইয়ে বাজারের নিরাপত্তা ফিরিয়ে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Jarif",
+              "text_bn": "দোকানদারদের ওপর চাপ দিলে আমরা বসে থাকব না!"
+            }
+          ],
+          "dialogue_close_bn": "মাধবদীর ব্যবসায়ীরা Blue Team-কে ধন্যবাদ জানায়।",
+          "reward": {
+            "tk": 340,
+            "lb": 6,
+            "xp": 185
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_07",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "উদ্ধার অভিযান: বাস স্ট্যান্ড",
+          "mission_type": "rescue_op",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Rashmila",
+          "support": [
+            "Sinha",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "মিরপুর বাস স্ট্যান্ড",
+          "objective_bn": "আর্কেড ডিফেন্স ধরে রেখে যাত্রীদের নিরাপদ জোনে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "সাধারণ যাত্রীরা আটকে পড়েছে—দ্রুত ওদের বের করতে হবে!"
+            }
+          ],
+          "dialogue_close_bn": "কোনো সাধারণ মানুষ ক্ষতিগ্রস্ত হয়নি।",
+          "reward": {
+            "tk": 350,
+            "lb": 6,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_08",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "রাতের অতর্কিত চাপ",
+          "mission_type": "ambush_defense",
+          "difficulty": 2,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Hanif",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_13",
+            "ULC_06"
+          ],
+          "venue_bn": "ট্রাস্ট আবাসন গেট",
+          "objective_bn": "৩টি ওয়েভ শেষ না হওয়া পর্যন্ত গেট রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "চারপাশ থেকে ঘিরে ধরেছে—সবাই পজিশন নাও!"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team প্রথম বড় অ্যামবুশ প্রতিহত করে।",
+          "reward": {
+            "tk": 370,
+            "lb": 7,
+            "xp": 185
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_09",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "ছোট রাকিবের প্রথম দেখা",
+          "mission_type": "tag_team_duel",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "RAN",
+          "support": [
+            "Sinha",
+            "Rashmila"
+          ],
+          "rival_ids": [
+            "ULC_17",
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ মাঠ",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে মাঠের নিয়ন্ত্রণ ধরে রাখো।",
+          "dialogue_open": [
+            {
+              "speaker": "Chota",
+              "text_bn": "আমি এখন Red-এর সাথে আছি, তবে লড়াইটা পরিষ্কার হওয়া চাই।"
+            }
+          ],
+          "dialogue_close_bn": "Chota মনে মনে Blue Team-এর নৈতিকতাকে সম্মান করতে শুরু করে।",
+          "reward": {
+            "tk": 390,
+            "lb": 7,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_17 Chota early conflict"
+        },
+        {
+          "id": "rvb01_10",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "সরবরাহ ভ্যান এসকর্ট",
+          "mission_type": "route_escort",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Arnob",
+          "support": [
+            "Jarif",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মিরপুর-মাধবদী রোড",
+          "objective_bn": "বাধা এড়িয়ে ও প্রতিরোধ ভেঙে ভ্যানটিকে গন্তব্যে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Arnob",
+              "text_bn": "এই গাড়িটা পৌঁছানো খুব জরুরি—পথজুড়ে নজর রাখো।"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team-এর সব সদস্যের যোগাযোগ আরও মজবুত হয়।",
+          "reward": {
+            "tk": 400,
+            "lb": 8,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_11",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "মিরপুর চত্বরের বড় সংঘর্ষ",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 3,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Tamim",
+            "Hyper",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_13",
+            "ULC_17"
+          ],
+          "venue_bn": "মিরপুর প্রধান চত্বর",
+          "objective_bn": "বড় চত্বরের ৩-ওয়েভ সংঘর্ষে Blue Team-এর শক্তি প্রমাণ করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Onyx",
+              "text_bn": "তোমরা বারোজন মিলেও আমাদের জোট থামাতে পারবে না!"
+            }
+          ],
+          "dialogue_close_bn": "পুরো শহর বুঝে যায়—Blue Team মাঠে নেমেছে।",
+          "reward": {
+            "tk": 460,
+            "lb": 9,
+            "xp": 215
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb01_12",
+          "chapter": 1,
+          "chapter_id": "rvb_ch01",
+          "title_bn": "বারোজনের শপথ — প্রথম বিজয়",
+          "mission_type": "team_rally",
+          "difficulty": 3,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Farabi",
+            "Tamim",
+            "Hyper",
+            "Arnob",
+            "Jarif",
+            "Hanif",
+            "Sinha",
+            "Brishty",
+            "Rashmila",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_13",
+            "ULC_04"
+          ],
+          "venue_bn": "মিরপুর ছাদ-অ্যারেনা",
+          "objective_bn": "৪টি ওয়েভের গ্র্যান্ড ডিফেন্স জিতে Blue Team-এর সদরঘাঁটি প্রতিষ্ঠা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "৯ ছেলে আর ৩ মেয়ে—আমরা বারোজন একসাথে, এই শহরের মানুষের ঢাল!"
+            },
+            {
+              "speaker": "Brishty",
+              "text_bn": "আজ থেকে শুরু হলো আসল Red vs Blue!"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ১ সম্পন্ন — Blue Team আনুষ্ঠানিকভাবে প্রতিষ্ঠিত!",
+          "reward": {
+            "tk": 560,
+            "lb": 12,
+            "xp": 230
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch02",
+      "index": 2,
+      "title_bn": "ক্যাম্পাস প্রতিদ্বন্দ্বী",
+      "subtitle_bn": "Campus Rival — Onyx",
+      "faction_id": "red",
+      "rival_group_id": "campus_rival",
+      "boss_ids": [
+        "ULC_13"
+      ],
+      "intro_clip": "res://assets/cinematics/w_ch01.ogv",
+      "summary_bn": "মিরপুরের কলেজে প্রভাব বিস্তারের চেষ্টা করছে Onyx। রুমমেট Pixel-এর সহায়তায় Blue Team পুরো ক্যাম্পাসজুড়ে বড় লড়াইয়ে নামে।",
+      "missions": [
+        {
+          "id": "rvb02_01",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "কলেজ গেটে প্রতিরোধ",
+          "mission_type": "squad_brawl",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Sinha",
+          "support": [
+            "RAN",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ গেট",
+          "objective_bn": "২টি ওয়েভের লড়াইয়ে গেট সবার জন্য উন্মুক্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Sinha",
+              "text_bn": "শিক্ষার্থীদের ভয় দেখিয়ে ঢুকতে বাধা দেওয়া চলবে না!"
+            }
+          ],
+          "dialogue_close_bn": "ছাত্ররা নির্ভয়ে কলেজে প্রবেশ করে।",
+          "reward": {
+            "tk": 380,
+            "lb": 7,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_02",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "হোস্টেল রুমমেটের রেড-অ্যালার্ট",
+          "mission_type": "stealth_recon",
+          "difficulty": 2,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Farabi",
+          "support": [
+            "Ummamma",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_12"
+          ],
+          "venue_bn": "কলেজ হোস্টেল",
+          "objective_bn": "Pixel-এর স্ক্রিন ডেটা সংগ্রহ করে ৩টি স্কোয়াডের অবস্থান জেনে নাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Pixel",
+              "text_bn": "র‍্যানের রুমমেট হিসেবে বলছি—Onyx আজ রাতে ক্যান্টিন ও মাঠে বড় দল নামাচ্ছে!"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team আগেভাগেই পাল্টা প্রস্তুতি নেয়।",
+          "reward": {
+            "tk": 400,
+            "lb": 7,
+            "xp": 170
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_12 Pixel RAN hostel roommate"
+        },
+        {
+          "id": "rvb02_03",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "ক্যান্টিন চত্বরের ঝগড়া",
+          "mission_type": "squad_brawl",
+          "difficulty": 3,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Tamim",
+          "support": [
+            "Hyper",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ ক্যান্টিন",
+          "objective_bn": "৩টি ওয়েভের আর্কেড ব্রলে ক্যান্টিনের শৃঙ্খলা ফেরাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "আজ ক্যান্টিনে কারো দাদাগিরি চলবে না!"
+            }
+          ],
+          "dialogue_close_bn": "ক্যান্টিন আবার বন্ধুদের হাসিতে ভরে ওঠে।",
+          "reward": {
+            "tk": 420,
+            "lb": 8,
+            "xp": 215
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_04",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "লাইব্রেরি ফাইল রেসকিউ",
+          "mission_type": "rescue_op",
+          "difficulty": 3,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Brishty",
+          "support": [
+            "Ummamma",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ লাইব্রেরি",
+          "objective_bn": "ফাইলগুলো উদ্ধার করে অধ্যক্ষের দপ্তরে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Brishty",
+              "text_bn": "ছাত্রদের বৃত্তির ফাইলগুলো ওরা সরিয়ে নিচ্ছে—দ্রুত আটকাও!"
+            }
+          ],
+          "dialogue_close_bn": "সবার নথি নিরাপদে ফিরে আসে।",
+          "reward": {
+            "tk": 440,
+            "lb": 8,
+            "xp": 200
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_05",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "ছাদ-করিডোর অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 3,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Rashmila"
+          ],
+          "rival_ids": [
+            "ULC_13",
+            "ULC_17"
+          ],
+          "venue_bn": "হোস্টেল ছাদ",
+          "objective_bn": "৩টি ওয়েভ প্রতিহত করে ছাদ-করিডোর সুরক্ষিত রাখো।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "সিঁড়ির দিক থেকে আসছে—কভার নাও!"
+            }
+          ],
+          "dialogue_close_bn": "ছাদের ওপর থেকে পুরো ক্যাম্পাস নিরাপদ থাকে।",
+          "reward": {
+            "tk": 460,
+            "lb": 8,
+            "xp": 215
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_06",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "রাতের ক্যাম্পাস চেজ",
+          "mission_type": "chase_intercept",
+          "difficulty": 3,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "Farabi",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "মিরপুর কলেজ রোড",
+          "objective_bn": "দ্রুতগতির চেজে পালিয়ে যাওয়া ভ্যানটিকে থামাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "বাইরে পালাতে দিও না—সবার সামনে ধরতে হবে!"
+            }
+          ],
+          "dialogue_close_bn": "চুরি হওয়া স্পোর্টস কিটগুলো উদ্ধার হয়।",
+          "reward": {
+            "tk": 480,
+            "lb": 9,
+            "xp": 200
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_07",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "মঞ্চ দখল মুক্ত করো",
+          "mission_type": "turf_showdown",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Rashmila",
+          "support": [
+            "Sinha",
+            "Brishty",
+            "RAN"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ অডিটোরিয়াম",
+          "objective_bn": "বড় অডিটোরিয়াম লড়াইয়ে ৩টি ওয়েভ পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "এই মঞ্চ সব শিক্ষার্থীর—এটা কারো একার নয়!"
+            }
+          ],
+          "dialogue_close_bn": "সাধারণ শিক্ষার্থীরা Blue Team-কে সাদরে গ্রহণ করে।",
+          "reward": {
+            "tk": 520,
+            "lb": 10,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_08",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "ফুটবল মাঠের ট্যাগ-ফাইট",
+          "mission_type": "tag_team_duel",
+          "difficulty": 4,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Jarif",
+          "support": [
+            "Hyper",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_13",
+            "ULC_06"
+          ],
+          "venue_bn": "কলেজ মাঠ",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে Onyx-এর সেরা জুটিকে হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Jarif",
+              "text_bn": "এবার দেখা যাক ট্যাগ-টিম লড়াইয়ে কে টিকে থাকে!"
+            }
+          ],
+          "dialogue_close_bn": "মাঠের পরিবেশ আবার শান্ত হয়ে আসে।",
+          "reward": {
+            "tk": 540,
+            "lb": 10,
+            "xp": 230
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_09",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "পিক্সেলের ডেস্ক ডিফেন্স",
+          "mission_type": "ambush_defense",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Ummamma",
+          "support": [
+            "Farabi",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "হোস্টেল ব্লক B",
+          "objective_bn": "Pixel-এর রুম ৩টি ওয়েভ পর্যন্ত রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Pixel",
+              "text_bn": "ওরা আমার রাউটারটা ভাঙতে আসছে—একটু কভার দাও!"
+            }
+          ],
+          "dialogue_close_bn": "ডিজিটাল সংযোগ অক্ষত থাকে।",
+          "reward": {
+            "tk": 560,
+            "lb": 10,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_12 Pixel defense"
+        },
+        {
+          "id": "rvb02_10",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "অনিক্সের ডানহাত",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Sinha",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ কোর্টইয়ার্ড",
+          "objective_bn": "মিড-বস লড়াইয়ে Onyx-এর এলিট স্কোয়াডকে পরাস্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Onyx",
+              "text_bn": "এত সহজে আমি মাঠ ছাড়ব না!"
+            }
+          ],
+          "dialogue_close_bn": "Campus Rival-এর মূল ব্যূহ ভেঙে পড়ে।",
+          "reward": {
+            "tk": 620,
+            "lb": 12,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_11",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "রাস্তার চূড়ান্ত ব্যারিকেড",
+          "mission_type": "route_escort",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Arnob",
+          "support": [
+            "Hanif",
+            "Rashmila",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "মিরপুর স্টেশন রোড",
+          "objective_bn": "শিক্ষার্থীদের বাসটি নিরাপদে কলেজ এলাকা পার করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hanif",
+              "text_bn": "সবাই মিলে ঘিরে থাকো—একটা ছাত্রও যেন আটকে না পড়ে।"
+            }
+          ],
+          "dialogue_close_bn": "পুরো এলাকায় Blue Team-এর জয়ধ্বনি ওঠে।",
+          "reward": {
+            "tk": 640,
+            "lb": 12,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb02_12",
+          "chapter": 2,
+          "chapter_id": "rvb_ch02",
+          "title_bn": "অনিক্স — ক্যাম্পাস শোডাউন",
+          "mission_type": "boss_finale",
+          "difficulty": 5,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Sinha",
+            "Brishty",
+            "ALIF",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_13"
+          ],
+          "venue_bn": "কলেজ গ্র্যান্ড অ্যারেনা",
+          "objective_bn": "মাল্টি-ফেজ বস লড়াইয়ে Onyx-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Onyx",
+              "text_bn": "মঞ্চটা আজ তোমাদের হাতে গেল, র‍্যান—কিন্তু Glass Crown চুপ থাকবে না।"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ২ সম্পন্ন — ক্যাম্পাস এখন সম্পূর্ণ মুক্ত!",
+          "reward": {
+            "tk": 780,
+            "lb": 16,
+            "xp": 290
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch03",
+      "index": 3,
+      "title_bn": "তামার সুতার ছায়া",
+      "subtitle_bn": "Copper Thread — Loom (গোয়েন্দা Anchor-এর অভিযান)",
+      "faction_id": "red",
+      "rival_group_id": "loom",
+      "boss_ids": [
+        "ULC_08"
+      ],
+      "intro_clip": "res://assets/cinematics/w_ch03.ogv",
+      "summary_bn": "মাধবদীর বাজারে Copper Thread-এর নেতা Loom নিজের নিয়ন্ত্রণ চাপিয়ে দিচ্ছে। গোয়েন্দা Anchor (ULC_16) গোপনে Blue Team-কে ভেতরের খবর পৌঁছে দেয়।",
+      "missions": [
+        {
+          "id": "rvb03_01",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "গোয়েন্দার গোপন ব্রিফিং",
+          "mission_type": "stealth_recon",
+          "difficulty": 3,
+          "enemy_waves": 2,
+          "arena_scale": "standard",
+          "lead": "Ummamma",
+          "support": [
+            "Jarif",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_16",
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী পুরাতন ঘাট",
+          "objective_bn": "Anchor-এর দেওয়া ৩টি মার্কেট পয়েন্ট গোপনে স্ক্যান করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Anchor",
+              "text_bn": "আমি Red-এর ভেতরেই আছি—আজ রাতে Loom কোথায় চাপ দেবে, সব লোকেশন নিয়ে নাও।"
+            }
+          ],
+          "dialogue_close_bn": "Copper Thread-এর পুরো প্ল্যান ফাঁস হয়ে যায়।",
+          "reward": {
+            "tk": 480,
+            "lb": 9,
+            "xp": 200
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_16 Anchor undercover intel"
+        },
+        {
+          "id": "rvb03_02",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "তাঁতপল্লীতে ঝড়",
+          "mission_type": "squad_brawl",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Jarif",
+          "support": [
+            "Hyper",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী তাঁতপল্লী",
+          "objective_bn": "৩টি ওয়েভের আর্কেড লড়াইয়ে তাঁতপল্লী মুক্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Jarif",
+              "text_bn": "এই কারিগরদের ঘামের মূল্য আমরা রক্ষা করবই!"
+            }
+          ],
+          "dialogue_close_bn": "স্থানীয় কারিগররা Blue Team-কে বুকে টেনে নেয়।",
+          "reward": {
+            "tk": 500,
+            "lb": 9,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_03",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "গুদাম পথের ধাওয়া",
+          "mission_type": "chase_intercept",
+          "difficulty": 4,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "Jarif",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী হাইওয়ে",
+          "objective_bn": "দ্রুতগতির চেজে ট্রাকটিকে নিরাপদে ফিরিয়ে আনো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "মালবাহী ট্রাকটা থামাও—ওতে বাজারের আসল চালান!"
+            }
+          ],
+          "dialogue_close_bn": "ব্যবসায়ীদের মালামাল অক্ষত থাকে।",
+          "reward": {
+            "tk": 520,
+            "lb": 10,
+            "xp": 230
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_04",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "চায়ের আড্ডায় অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Hanif",
+          "support": [
+            "RAN",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী চা-চত্বর",
+          "objective_bn": "৩টি ওয়েভ পর্যন্ত চায়ের আড্ডা ও বন্ধুদের রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hanif",
+              "text_bn": "ওরা ভাবছিল আমরা একা—চল ওদের ভুল ভেঙে দিই!"
+            }
+          ],
+          "dialogue_close_bn": "হামলাকারীরা পিছু হটতে বাধ্য হয়।",
+          "reward": {
+            "tk": 540,
+            "lb": 10,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_05",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "সুতোর গুদাম দখল",
+          "mission_type": "turf_showdown",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Arnob",
+          "support": [
+            "Hyper",
+            "Tamim",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী গুদাম চত্বর",
+          "objective_bn": "বড় গুদাম চত্বরে ৩-ওয়েভ টার্ফ শোডাউন জয় করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Arnob",
+              "text_bn": "গুদামের গেট বন্ধ করে চাপ দেওয়া আর চলবে না।"
+            }
+          ],
+          "dialogue_close_bn": "গুদামের সব পথ সবার জন্য খুলে যায়।",
+          "reward": {
+            "tk": 580,
+            "lb": 11,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_06",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "আলো জ্বালাও Anchor!",
+          "mission_type": "rescue_op",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "RAN",
+          "support": [
+            "Farabi",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_08",
+            "ULC_16"
+          ],
+          "venue_bn": "মাধবদী ফ্রেইট ইয়ার্ড",
+          "objective_bn": "Anchor-এর গোপন সহায়তায় আটকে পড়া কর্মীদের উদ্ধার করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Anchor",
+              "text_bn": "আমি ইয়ার্ডের ফ্লাডলাইট জ্বালিয়ে দিচ্ছি—এখনই ঢুকে পড়ো!"
+            }
+          ],
+          "dialogue_close_bn": "একটি চমৎকার টিমওয়ার্ক সফল হয়।",
+          "reward": {
+            "tk": 600,
+            "lb": 11,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_16 Anchor covert light switch"
+        },
+        {
+          "id": "rvb03_07",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "বাজারের মিছিল রক্ষা",
+          "mission_type": "route_escort",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Rashmila",
+          "support": [
+            "Sinha",
+            "Hanif",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী প্রধান সড়ক",
+          "objective_bn": "শান্তি র‍্যালিকে নিরাপদে বাজার চত্বরে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "ব্যবসায়ীরা আজ শান্তিপূর্ণভাবে কথা বলবে—আমরাই ওদের নিরাপত্তা।"
+            }
+          ],
+          "dialogue_close_bn": "Loom-এর ভয় দেখানোর কৌশল ব্যর্থ হয়।",
+          "reward": {
+            "tk": 620,
+            "lb": 12,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_08",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "ইয়ার্ডের ট্যাগ-ব্যাটল",
+          "mission_type": "tag_team_duel",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Tamim",
+          "support": [
+            "Hyper",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "নরসিংদী ইয়ার্ড",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে Copper Thread-এর শক্তিশালী জুটিকে হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "শক্তি দিয়ে নয়, সাহস দিয়ে লড়াই জেতা যায়!"
+            }
+          ],
+          "dialogue_close_bn": "ইয়ার্ডে Blue Team-এর প্রভাব বাড়ে।",
+          "reward": {
+            "tk": 640,
+            "lb": 12,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_09",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "সেতুর ওপর ট্রায়াল",
+          "mission_type": "vehicle_trial",
+          "difficulty": 5,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "ALIF",
+          "support": [
+            "Arnob",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মেঘনা লিংক রোড",
+          "objective_bn": "সময়সীমার মধ্যে চেকপয়েন্ট পেরিয়ে সেতুর নিয়ন্ত্রণ নাও।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "সময়ের আগে পৌঁছাতে পারলেই ওদের ব্যাকআপ আটকে দিতে পারব।"
+            }
+          ],
+          "dialogue_close_bn": "Copper Thread-এর ব্যাকআপ পথ বন্ধ হয়ে যায়।",
+          "reward": {
+            "tk": 660,
+            "lb": 12,
+            "xp": 260
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_10",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "লুমের সেনাপতির পতন",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "Jarif",
+            "Tamim",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী সেন্ট্রাল মার্কেট",
+          "objective_bn": "মিড-বস লড়াইয়ে Loom-এর কমান্ডারদের পরাস্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "এবার সরাসরি লুমের সামনে যাওয়ার পথ খুলে যাবে!"
+            }
+          ],
+          "dialogue_close_bn": "বাজারের মানুষ Blue Team-এর পাশে দাঁড়ায়।",
+          "reward": {
+            "tk": 720,
+            "lb": 14,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_11",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "নদীর পাড়ের অবরোধ",
+          "mission_type": "turf_showdown",
+          "difficulty": 5,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Jarif",
+            "Hyper",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী রিভারফ্রন্ট",
+          "objective_bn": "৪টি ওয়েভের বড় আর্কেড যুদ্ধে রিভারফ্রন্ট দখলমুক্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "সুতোর জালটা আজই কেটে ফেলব!"
+            }
+          ],
+          "dialogue_close_bn": "Loom একাই মূল অ্যারেনায় নেমে আসতে বাধ্য হয়।",
+          "reward": {
+            "tk": 760,
+            "lb": 15,
+            "xp": 290
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb03_12",
+          "chapter": 3,
+          "chapter_id": "rvb_ch03",
+          "title_bn": "লুম — তামার সুতার চূড়ান্ত লড়াই",
+          "mission_type": "boss_finale",
+          "difficulty": 6,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Hyper",
+            "Jarif",
+            "Hanif",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_08"
+          ],
+          "venue_bn": "মাধবদী গ্র্যান্ড চত্বর",
+          "objective_bn": "শিল্ড-ব্রেক ও কাউন্টার কম্বো দিয়ে Loom-কে চূড়ান্তভাবে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Loom",
+              "text_bn": "সুতোর টান একবার শুরু হলে পুরো বাজারেই তার ছাপ পড়ে।"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ৩ সম্পন্ন — মাধবদী মুক্ত! পরের গন্তব্য গাজীপুর।",
+          "reward": {
+            "tk": 920,
+            "lb": 18,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch04",
+      "index": 4,
+      "title_bn": "জোড়া লেনের ঝড়",
+      "subtitle_bn": "Northline — Apex & Grid",
+      "faction_id": "red",
+      "rival_group_id": "line",
+      "boss_ids": [
+        "ULC_03",
+        "ULC_07"
+      ],
+      "intro_clip": "res://assets/cinematics/area_intro_5.ogv",
+      "summary_bn": "গাজীপুরের রাইডিং ক্লাব Northline-এর ক্যাপ্টেন Apex ও ওয়ার্কশপ স্পেশালিস্ট Grid-এর সাথে হাইওয়ে চেজ, গ্যারেজ যুদ্ধ ও গ্র্যান্ড শোডাউন।",
+      "missions": [
+        {
+          "id": "rvb04_01",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "হাইওয়ে প্রবেশদ্বার",
+          "mission_type": "squad_brawl",
+          "difficulty": 4,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "ALIF",
+          "support": [
+            "Farabi",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "গাজীপুর গেট",
+          "objective_bn": "৩টি ওয়েভের আর্কেড লড়াইয়ে হাইওয়ে পয়েন্ট খালি করো।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "রাতের রাস্তায় সাধারণ মানুষকে ভয় দেখানো আর চলবে না।"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team গাজীপুরে শক্ত অবস্থান নেয়।",
+          "reward": {
+            "tk": 560,
+            "lb": 10,
+            "xp": 245
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_02",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "গতি বনাম শৃঙ্খলা",
+          "mission_type": "chase_intercept",
+          "difficulty": 4,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "ALIF",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "গাজীপুর বাইপাস",
+          "objective_bn": "Northline-এর স্কাউট বাইকগুলোকে দ্রুত ইন্টারসেপ্ট করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Apex",
+              "text_bn": "লড়াইটা রাস্তায় হোক—দেখি কে শেষ পর্যন্ত টিকে থাকে!"
+            }
+          ],
+          "dialogue_close_bn": "Apex প্রথমবার Blue Team-এর গতি টের পায়।",
+          "reward": {
+            "tk": 590,
+            "lb": 11,
+            "xp": 230
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_03",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "গ্রিডের গ্যারেজ অভিযান",
+          "mission_type": "turf_showdown",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Farabi",
+          "support": [
+            "Arnob",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_07"
+          ],
+          "venue_bn": "গাজীপুর ওয়ার্কশপ",
+          "objective_bn": "গ্যারেজ চত্বরে ৩-ওয়েভের লড়াইয়ে ওদের মেরামত ঘাঁটি থামিয়ে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Grid",
+              "text_bn": "ইঞ্জিন আর পরিকল্পনা দুটোই নিখুঁত না হলে রেসে টিকে থাকা যায় না।"
+            }
+          ],
+          "dialogue_close_bn": "Northline-এর গাড়ি সরবরাহে ভাটা পড়ে।",
+          "reward": {
+            "tk": 620,
+            "lb": 11,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_04",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "যাত্রীবাহী বাস উদ্ধার",
+          "mission_type": "rescue_op",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Tamim",
+          "support": [
+            "Rashmila",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_03",
+            "ULC_07"
+          ],
+          "venue_bn": "গাজীপুর চৌরাস্তা",
+          "objective_bn": "ডিফেন্স ধরে রেখে যাত্রীদের নিরাপদে বের করে আনো।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "রাস্তা বন্ধ থাকায় সাধারণ যাত্রীরা আটকে আছে—দ্রুত বের করো!"
+            }
+          ],
+          "dialogue_close_bn": "স্থানীয় মানুষ Blue Team-কে স্বাগত জানায়।",
+          "reward": {
+            "tk": 640,
+            "lb": 12,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_05",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "নাইট টাইম-ট্রায়াল",
+          "mission_type": "vehicle_trial",
+          "difficulty": 5,
+          "enemy_waves": 2,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "ALIF",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "টঙ্গী-গাজীপুর ফ্লাইওভার",
+          "objective_bn": "নির্ধারিত সময়ের মধ্যে সবকটি হাইওয়ে চেকপয়েন্ট অতিক্রম করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "এই ফ্লাইওভারের রেকর্ডটা আজ আমাদের নামেই লেখা থাকবে!"
+            }
+          ],
+          "dialogue_close_bn": "নর্থলাইন রাইডাররা চমকে যায়।",
+          "reward": {
+            "tk": 660,
+            "lb": 12,
+            "xp": 260
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_06",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "ওয়ার্কশপে অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Arnob",
+          "support": [
+            "Jarif",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_07"
+          ],
+          "venue_bn": "গাজীপুর শিল্পাঞ্চল",
+          "objective_bn": "৩টি ওয়েভ শেষ হওয়া পর্যন্ত অস্থায়ী ঘাঁটি রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Arnob",
+              "text_bn": "সবাই গোল হয়ে দাঁড়াও—পিছন দিক খোলা রাখো না!"
+            }
+          ],
+          "dialogue_close_bn": "শিল্পাঞ্চলের শ্রমিকরাও Blue Team-কে সমর্থন দেয়।",
+          "reward": {
+            "tk": 680,
+            "lb": 13,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_07",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "জোড়া লেনের স্কোয়াড ফাইট",
+          "mission_type": "tag_team_duel",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "RAN",
+          "support": [
+            "Tamim",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_03",
+            "ULC_07"
+          ],
+          "venue_bn": "গাজীপুর স্পোর্টস পার্ক",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে Apex ও Grid-এর সহযোগীদের হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Brishty",
+              "text_bn": "একসাথে খেললে কোনো দলই আমাদের ভাঙতে পারবে না!"
+            }
+          ],
+          "dialogue_close_bn": "Northline-এর আত্মবিশ্বাস ভেঙে পড়ে।",
+          "reward": {
+            "tk": 700,
+            "lb": 13,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_08",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "কনভয় এসকর্ট",
+          "mission_type": "route_escort",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Tamim",
+          "support": [
+            "Arnob",
+            "Ummamma",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "গাজীপুর পাইন রোড",
+          "objective_bn": "বাইপাস জুড়ে কনভয়টিকে ৩টি ওয়েভের হাত থেকে রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Ummamma",
+              "text_bn": "সব নথি ও চিকিৎসা সামগ্রী নিরাপদে পৌঁছানো দরকার।"
+            }
+          ],
+          "dialogue_close_bn": "কনভয় অক্ষতভাবে গন্তব্যে পৌঁছায়।",
+          "reward": {
+            "tk": 720,
+            "lb": 14,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_09",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "গ্রিডের রিপিয়ার কনভয় চেজ",
+          "mission_type": "chase_intercept",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Farabi",
+          "support": [
+            "Hyper",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_07"
+          ],
+          "venue_bn": "গাজীপুর উত্তর রিং",
+          "objective_bn": "হাই-স্পিড ইন্টারসেপ্টে ভ্যানটিকে থামিয়ে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Farabi",
+              "text_bn": "গ্রিডের মূল যন্ত্রপাতি ভ্যান পালাচ্ছে—আটকাও!"
+            }
+          ],
+          "dialogue_close_bn": "Grid সরাসরি ময়দানে নামতে বাধ্য হয়।",
+          "reward": {
+            "tk": 740,
+            "lb": 14,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_10",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "গ্রিড — গ্যারেজ বস ফাইট",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "Farabi",
+            "Arnob",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_07"
+          ],
+          "venue_bn": "নর্থলাইন হ্যাঙ্গার",
+          "objective_bn": "হ্যাঙ্গারের বড় মিড-বস লড়াইয়ে Grid-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Grid",
+              "text_bn": "দেখি তোমাদের কৌশল আমার যন্ত্রের সামনে কতক্ষণ টেকে!"
+            }
+          ],
+          "dialogue_close_bn": "Grid পরাজয় স্বীকার করে সরে দাঁড়ায়।",
+          "reward": {
+            "tk": 820,
+            "lb": 16,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_11",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "রাইডিং সার্কেল ক্ল্যাশ",
+          "mission_type": "turf_showdown",
+          "difficulty": 6,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Hyper",
+            "ALIF",
+            "Tamim",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_03"
+          ],
+          "venue_bn": "গাজীপুর রিং অ্যারেনা",
+          "objective_bn": "৪টি ওয়েভের বিশাল টার্ফ যুদ্ধে রিং অ্যারেনা জয় করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "এখন শেষ ধাপ—সবাই প্রস্তুত থাকো!"
+            }
+          ],
+          "dialogue_close_bn": "Apex একা হয়ে পড়ে এবং চূড়ান্ত ডুয়েল চায়।",
+          "reward": {
+            "tk": 860,
+            "lb": 17,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb04_12",
+          "chapter": 4,
+          "chapter_id": "rvb_ch04",
+          "title_bn": "অ্যাপেক্স — জোড়া লেনের চূড়ান্ত যুদ্ধ",
+          "mission_type": "boss_finale",
+          "difficulty": 7,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "Hyper",
+            "Farabi",
+            "RAN",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_03",
+            "ULC_07"
+          ],
+          "venue_bn": "নর্থলাইন গ্র্যান্ড অ্যারেনা",
+          "objective_bn": "গ্র্যান্ড আর্কেড শোডাউনে Apex-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Apex",
+              "text_bn": "তোমরা শুধু দ্রুত নও—তোমাদের লক্ষ্যটাও পরিষ্কার!"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ৪ সম্পন্ন — Northline শান্তিচুক্তি করে!",
+          "reward": {
+            "tk": 1050,
+            "lb": 20,
+            "xp": 350
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch05",
+      "index": 5,
+      "title_bn": "ঢেউয়ের রাস্তায়",
+      "subtitle_bn": "Delta Riders — Tide & Bend",
+      "faction_id": "red",
+      "rival_group_id": "tide",
+      "boss_ids": [
+        "ULC_02",
+        "ULC_14"
+      ],
+      "intro_clip": "res://assets/cinematics/area_intro_19.ogv",
+      "summary_bn": "নোয়াখালীর গ্রামীণ ও উপকূলীয় পথে Delta Riders-এর নেতা Tide ও রুট গাইড Bend-এর সাথে বড় চেজ, এসকর্ট ও ঘাট-অ্যারেনা যুদ্ধ।",
+      "missions": [
+        {
+          "id": "rvb05_01",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "বাঁকের ওপারে স্কোয়াড ফাইট",
+          "mission_type": "squad_brawl",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Arnob",
+          "support": [
+            "RAN",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_14"
+          ],
+          "venue_bn": "নোয়াখালী গ্রামের মোড়",
+          "objective_bn": "৩টি ওয়েভের লড়াইয়ে গ্রামের প্রবেশপথ খালি করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Bend",
+              "text_bn": "নদীর বাঁক আর গ্রামের রাস্তা—দুটোই আমাকে চেনে!"
+            }
+          ],
+          "dialogue_close_bn": "গ্রামবাসীরা নিরাপদে চলাচল করতে পারে।",
+          "reward": {
+            "tk": 640,
+            "lb": 12,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_02",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "ত্রাণ কনভয় এসকর্ট",
+          "mission_type": "route_escort",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Hanif",
+          "support": [
+            "Rashmila",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_02",
+            "ULC_14"
+          ],
+          "venue_bn": "উপকূলীয় সড়ক",
+          "objective_bn": "উপকূলীয় সড়কে কনভয়টিকে ৩টি ওয়েভ থেকে রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hanif",
+              "text_bn": "এই ত্রাণ ও বাজারের পণ্য গ্রামের মানুষের খুব দরকার।"
+            }
+          ],
+          "dialogue_close_bn": "কমিউনিটি সেন্টারে সব সামগ্রী পৌঁছে যায়।",
+          "reward": {
+            "tk": 660,
+            "lb": 12,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_03",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "নদী-বাঁকের ধাওয়া",
+          "mission_type": "chase_intercept",
+          "difficulty": 5,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Farabi",
+          "support": [
+            "Hyper",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_14"
+          ],
+          "venue_bn": "নদীর বাঁক পথ",
+          "objective_bn": "গ্রামীণ বাঁকে Bend-এর রাইডারদের ইন্টারসেপ্ট করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Farabi",
+              "text_bn": "বেন্ড পালাচ্ছে—সব বাঁকের হিসাব আমার কাছেও আছে!"
+            }
+          ],
+          "dialogue_close_bn": "Bend বুঝতে পারে Blue Team হাল ছাড়ার পাত্র নয়।",
+          "reward": {
+            "tk": 690,
+            "lb": 13,
+            "xp": 275
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_04",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "ঘাট-বাজারে অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Tamim",
+          "support": [
+            "Jarif",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_02"
+          ],
+          "venue_bn": "নোয়াখালী ঘাট বাজার",
+          "objective_bn": "৩টি ওয়েভ পর্যন্ত ঘাট-বাজার রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Ummamma",
+              "text_bn": "ঘাটের দিক থেকে ওরা ঘিরে ধরছে—সতর্ক থাকো!"
+            }
+          ],
+          "dialogue_close_bn": "বাজারের মানুষ নির্ভয়ে কাজ শুরু করে।",
+          "reward": {
+            "tk": 710,
+            "lb": 13,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_05",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "জেলেনৌকা উদ্ধার",
+          "mission_type": "rescue_op",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Brishty",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_02",
+            "ULC_14"
+          ],
+          "venue_bn": "চর এলাকা ঘাট",
+          "objective_bn": "প্রতিরোধ ভেঙে জেলেদের নিরাপদে তীরে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Brishty",
+              "text_bn": "ঘাটে আটকে থাকা জেলেরা সাহায্যের অপেক্ষায়!"
+            }
+          ],
+          "dialogue_close_bn": "গোটা গ্রাম Blue Team-এর পাশে দাঁড়ায়।",
+          "reward": {
+            "tk": 740,
+            "lb": 14,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_06",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "উপকূলীয় টাইম-ট্রায়াল",
+          "mission_type": "vehicle_trial",
+          "difficulty": 6,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "Arnob",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_14"
+          ],
+          "venue_bn": "সোনাদিয়া লিংক রোড",
+          "objective_bn": "উপকূলীয় রুটে সবকটি চেকপয়েন্ট সময়ের আগেই পেরোও।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "ঝড় আসার আগেই ওদের মূল ঘাঁটিতে পৌঁছাতে হবে!"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team অতর্কিত পাল্টা আক্রমণের সুবিধা পায়।",
+          "reward": {
+            "tk": 760,
+            "lb": 14,
+            "xp": 290
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_07",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "ডেল্টা ক্যাম্প শোডাউন",
+          "mission_type": "turf_showdown",
+          "difficulty": 6,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Tamim",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_02"
+          ],
+          "venue_bn": "ডেল্টা ক্যাম্প চত্বর",
+          "objective_bn": "৪টি ওয়েভের বড় ক্যাম্প লড়াই জিতে নাও।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "একসাথে এগিয়ে চলো—আজ ক্যাম্পটা খালি করে ছাড়ব!"
+            }
+          ],
+          "dialogue_close_bn": "Delta Riders-এর অবরোধ ভেঙে যায়।",
+          "reward": {
+            "tk": 800,
+            "lb": 15,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_08",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "বেন্ড — ট্যাগ-টিম চ্যালেঞ্জ",
+          "mission_type": "tag_team_duel",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Jarif",
+          "support": [
+            "Hyper",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_14"
+          ],
+          "venue_bn": "ব্রীজ মোড় অ্যারেনা",
+          "objective_bn": "ট্যাগ-টিম লড়াইয়ে Bend-এর সেরা সঙ্গীদের পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Sinha",
+              "text_bn": "দলীয় সমন্বয়ের কাছে একার দম্ভ টিকে না।"
+            }
+          ],
+          "dialogue_close_bn": "গ্রামীণ রুটগুলোতে শান্তি ফিরতে শুরু করে।",
+          "reward": {
+            "tk": 820,
+            "lb": 15,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_09",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "ঘাটের পথ সুরক্ষা",
+          "mission_type": "route_escort",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Rashmila",
+          "support": [
+            "Hanif",
+            "Brishty",
+            "Tamim"
+          ],
+          "rival_ids": [
+            "ULC_02"
+          ],
+          "venue_bn": "উপকূলীয় প্রধান ঘাট",
+          "objective_bn": "ঘাটের পুরো পথজুড়ে ৩টি ওয়েভের চাপ সামলাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "সাধারণ মানুষের নৌকা ও গাড়ি যেন নির্বিঘ্নে ছাড়ে।"
+            }
+          ],
+          "dialogue_close_bn": "উপকূলের যোগাযোগ সম্পূর্ণ স্বাভাবিক হয়।",
+          "reward": {
+            "tk": 850,
+            "lb": 16,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_10",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "বেন্ড — মিড-বস ফাইট",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Farabi",
+            "Arnob",
+            "Hyper"
+          ],
+          "rival_ids": [
+            "ULC_14"
+          ],
+          "venue_bn": "নদীর বাঁক অ্যারেনা",
+          "objective_bn": "মিড-বস লড়াইয়ে Bend-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Bend",
+              "text_bn": "তোমরা সত্যিই এই রাস্তার চেয়েও দৃঢ়!"
+            }
+          ],
+          "dialogue_close_bn": "Bend পথ ছেড়ে দেয় এবং Tide-এর অবস্থান জানায়।",
+          "reward": {
+            "tk": 900,
+            "lb": 17,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_11",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "টাইডের গার্ড বাহিনী",
+          "mission_type": "turf_showdown",
+          "difficulty": 7,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Tamim",
+          "support": [
+            "ALIF",
+            "RAN",
+            "Jarif",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_02"
+          ],
+          "venue_bn": "ডেল্টা ঘাট প্রবেশদ্বার",
+          "objective_bn": "৪টি ওয়েভের বিশাল আর্কেড লড়াইয়ে প্রবেশদ্বার দখল করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "টাইডের শেষ লাইনটাও আজ ভেঙে ফেলব!"
+            }
+          ],
+          "dialogue_close_bn": "এবার সরাসরি Tide-এর মুখোমুখি।",
+          "reward": {
+            "tk": 950,
+            "lb": 18,
+            "xp": 350
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb05_12",
+          "chapter": 5,
+          "chapter_id": "rvb_ch05",
+          "title_bn": "টাইড — ঢেউয়ের চূড়ান্ত যুদ্ধ",
+          "mission_type": "boss_finale",
+          "difficulty": 8,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Tamim",
+            "Arnob",
+            "ALIF",
+            "Rashmila"
+          ],
+          "rival_ids": [
+            "ULC_02",
+            "ULC_14"
+          ],
+          "venue_bn": "ডেল্টা ঘাট গ্র্যান্ড অ্যারেনা",
+          "objective_bn": "দুই-ফেজ বস লড়াইয়ে Tide-কে চূড়ান্তভাবে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Tide",
+              "text_bn": "দেখি তোমাদের ঐক্য এই ঢেউ সামলাতে পারে কি না!"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ৫ সম্পন্ন — নোয়াখালীর রুট এখন মুক্ত!",
+          "reward": {
+            "tk": 1180,
+            "lb": 22,
+            "xp": 380
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch06",
+      "index": 6,
+      "title_bn": "দুই মাঠের লড়াই",
+      "subtitle_bn": "Twin Field — Derby, Seven, Blue & Bridge",
+      "faction_id": "red",
+      "rival_group_id": "sport",
+      "boss_ids": [
+        "ULC_05",
+        "ULC_06"
+      ],
+      "intro_clip": "res://assets/cinematics/area_intro_9.ogv",
+      "summary_bn": "বগুড়া ও মিরপুরের Twin Field ক্লাবে খেলার প্রতিদ্বন্দ্বিতা থেকে বড় দলীয় সংঘর্ষ। Seven (ULC_06) ও Chota (ULC_17) সম্পূর্ণ আলাদা চরিত্র।",
+      "missions": [
+        {
+          "id": "rvb06_01",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "ক্লাব হাউসে প্রথম সংঘর্ষ",
+          "mission_type": "squad_brawl",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_10",
+            "ULC_06"
+          ],
+          "venue_bn": "মিরপুর ক্লাব হাউস",
+          "objective_bn": "৩টি ওয়েভের লড়াইয়ে ক্লাব হাউসের মাঠ রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Blue",
+              "text_bn": "চাবি আমার হাতে থাকলে পথটা আমার মতোই ঠিক হয়!"
+            }
+          ],
+          "dialogue_close_bn": "Twin Field বুঝে যায়—Blue Team দুর্বল নয়।",
+          "reward": {
+            "tk": 760,
+            "lb": 14,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_02",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "সাত নম্বরের ফুটবল চ্যালেঞ্জ",
+          "mission_type": "sports_rivalry",
+          "difficulty": 6,
+          "enemy_waves": 2,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "Tamim",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_06"
+          ],
+          "venue_bn": "মিরপুর ফুটবল মাঠ",
+          "objective_bn": "ন্যায্য ফুটবল প্রতিদ্বন্দ্বিতায় Seven-এর দলকে হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Seven",
+              "text_bn": "আমি সাত নম্বর—মাঠে নামলে পুরোনো বন্ধুত্বও পেছনে পড়ে যায়!"
+            }
+          ],
+          "dialogue_close_bn": "দর্শকরা খেলার আসল স্পিরিট ফিরে পায়।",
+          "reward": {
+            "tk": 790,
+            "lb": 15,
+            "xp": 290
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_03",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "দুই এলাকার সেতু রক্ষা",
+          "mission_type": "route_escort",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "ALIF",
+          "support": [
+            "Farabi",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_11"
+          ],
+          "venue_bn": "মিরপুর-বগুড়া লিংক রোড",
+          "objective_bn": "Bridge-কে নিরাপদে মূল স্টেডিয়ামে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Bridge",
+              "text_bn": "দুই এলাকার মাঝের সেতু ভাঙলে ক্ষতিটা সবারই হবে।"
+            }
+          ],
+          "dialogue_close_bn": "Bridge সত্য তথ্য Blue Team-কে জানিয়ে দেয়।",
+          "reward": {
+            "tk": 810,
+            "lb": 15,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_04",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "বগুড়া রোড চেজ",
+          "mission_type": "chase_intercept",
+          "difficulty": 6,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Hyper",
+          "support": [
+            "ALIF",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_10"
+          ],
+          "venue_bn": "বগুড়া হাইওয়ে",
+          "objective_bn": "দ্রুতগতির চেজে Blue-এর ক্লাব কারটিকে ইন্টারসেপ্ট করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Blue",
+              "text_bn": "আমাকে ধরে দেখাও—চাবিটা কে জেতে!"
+            }
+          ],
+          "dialogue_close_bn": "হাইওয়ের দাপট কমে আসে।",
+          "reward": {
+            "tk": 840,
+            "lb": 16,
+            "xp": 305
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_05",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "স্টেডিয়াম গেটে অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Tamim",
+          "support": [
+            "Hanif",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_05",
+            "ULC_06"
+          ],
+          "venue_bn": "বগুড়া স্টেডিয়াম গেট",
+          "objective_bn": "৩টি ওয়েভ শেষ না হওয়া পর্যন্ত স্টেডিয়াম গেট রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "গেট ছাড়া যাবে না—সবাই লাইন ধরে থাকো!"
+            }
+          ],
+          "dialogue_close_bn": "দর্শকরা নিরাপদে গ্যালারিতে বসে।",
+          "reward": {
+            "tk": 860,
+            "lb": 16,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_06",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "ক্রিকেট ও আর্কেড ডার্বি",
+          "mission_type": "sports_rivalry",
+          "difficulty": 7,
+          "enemy_waves": 2,
+          "arena_scale": "grand",
+          "lead": "Jarif",
+          "support": [
+            "Arnob",
+            "RAN"
+          ],
+          "rival_ids": [
+            "ULC_05"
+          ],
+          "venue_bn": "বগুড়া ক্রিকেট মাঠ",
+          "objective_bn": "উত্তেজনাপূর্ণ ক্রিকেট চ্যালেঞ্জে Twin Field-কে পরাস্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Derby",
+              "text_bn": "মাঠের জয় শুধু স্কোরবোর্ডে নয়, প্রভাবেও লেখা থাকে!"
+            }
+          ],
+          "dialogue_close_bn": "খেলার মাঠে ন্যায়বিচার প্রতিষ্ঠিত হয়।",
+          "reward": {
+            "tk": 890,
+            "lb": 17,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_07",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "গ্যালারি উদ্ধার অভিযান",
+          "mission_type": "rescue_op",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Rashmila",
+          "support": [
+            "Ummamma",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_05",
+            "ULC_10"
+          ],
+          "venue_bn": "স্টেডিয়াম গ্যালারি",
+          "objective_bn": "প্রতিরোধ সামলে দর্শকদের নিরাপদ প্রস্থান নিশ্চিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "ভিড়ের মাঝে ছোটরা ও দর্শকরা আটকে গেছে—পথ করে দাও!"
+            }
+          ],
+          "dialogue_close_bn": "পুরো গ্যালারি Blue Team-এর প্রতি কৃতজ্ঞ থাকে।",
+          "reward": {
+            "tk": 910,
+            "lb": 17,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_08",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "ব্রিজের পাশে ট্যাগ-ডুয়েল",
+          "mission_type": "tag_team_duel",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Sinha",
+          "support": [
+            "Brishty",
+            "RAN"
+          ],
+          "rival_ids": [
+            "ULC_11",
+            "ULC_06"
+          ],
+          "venue_bn": "বগুড়া লিংক চত্বর",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে Twin Field-এর জুটিকে হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Brishty",
+              "text_bn": "আনুগত্য মানে অন্যায়কে মেনে নেওয়া নয়!"
+            }
+          ],
+          "dialogue_close_bn": "Bridge ও Seven দুজনই ভাবনায় পড়ে যায়।",
+          "reward": {
+            "tk": 940,
+            "lb": 18,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_09",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "সাত নম্বরের পুনঃমোকাবিলা",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "Tamim",
+            "RAN"
+          ],
+          "rival_ids": [
+            "ULC_06"
+          ],
+          "venue_bn": "মিরপুর সেন্ট্রাল টার্ফ",
+          "objective_bn": "তীব্র মিড-বস আর্কেড লড়াইয়ে Seven-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Seven",
+              "text_bn": "এবার কোনো অজুহাত নয়—মাঠেই ফয়সালা!"
+            }
+          ],
+          "dialogue_close_bn": "লড়াই শেষে Seven শ্রদ্ধার সাথে হাত মেলায়।",
+          "reward": {
+            "tk": 980,
+            "lb": 18,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_10",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "ব্লু-এর হাই-স্পিড ট্রায়াল",
+          "mission_type": "vehicle_trial",
+          "difficulty": 7,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "ALIF",
+          "support": [
+            "Arnob",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_10"
+          ],
+          "venue_bn": "টুইন ফিল্ড রিং",
+          "objective_bn": "সময়সীমার ভেতরে রিং ট্র্যাকের সব চেকপয়েন্ট পেরোও।",
+          "dialogue_open": [
+            {
+              "speaker": "ALIF",
+              "text_bn": "নিখুঁত ড্রাইভিং ছাড়া এই ট্র্যাক জেতা অসম্ভব!"
+            }
+          ],
+          "dialogue_close_bn": "Blue-এর ক্লাব রুট অকার্যকর হয়ে পড়ে।",
+          "reward": {
+            "tk": 1000,
+            "lb": 19,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_11",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "দুই মাঠের মহা-সংঘর্ষ",
+          "mission_type": "turf_showdown",
+          "difficulty": 8,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Hyper",
+            "Tamim",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_05",
+            "ULC_11"
+          ],
+          "venue_bn": "বগুড়া গ্র্যান্ড টার্ফ",
+          "objective_bn": "৪টি ওয়েভের মহা-সংঘর্ষে গ্র্যান্ড টার্ফ জয় করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "আজ প্রমাণ হবে—মাঠ সবার, কোনো এক দলের নয়!"
+            }
+          ],
+          "dialogue_close_bn": "Derby চূড়ান্ত শোডাউনের জন্য এগিয়ে আসে।",
+          "reward": {
+            "tk": 1080,
+            "lb": 20,
+            "xp": 380
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb06_12",
+          "chapter": 6,
+          "chapter_id": "rvb_ch06",
+          "title_bn": "ডার্বি — টুইন ফিল্ড ফাইনাল",
+          "mission_type": "boss_finale",
+          "difficulty": 8,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Hyper",
+            "Brishty",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_05",
+            "ULC_06"
+          ],
+          "venue_bn": "টুইন ফিল্ড গ্র্যান্ড অ্যারেনা",
+          "objective_bn": "গ্র্যান্ড বস লড়াইয়ে Derby-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Derby",
+              "text_bn": "তোমরা প্রমাণ করেছ—খেলা কখনো প্রতিহিংসার হাতিয়ার হতে পারে না।"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ৬ সম্পন্ন — Twin Field জোট থেকে সরে দাঁড়ায়!",
+          "reward": {
+            "tk": 1300,
+            "lb": 24,
+            "xp": 380
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch07",
+      "index": 7,
+      "title_bn": "ভাঙা খিলানের ছায়া",
+      "subtitle_bn": "Red Arch — Arch & Ink",
+      "faction_id": "red",
+      "rival_group_id": "arch",
+      "boss_ids": [
+        "ULC_01",
+        "ULC_04"
+      ],
+      "intro_clip": "res://assets/cinematics/area_intro_7.ogv",
+      "summary_bn": "পুরান ঢাকার শক্তিশালী দল Red Arch-এর নেতা Arch ও Ink। গোয়েন্দা Anchor-এর দেওয়া তথ্যে গুরুতর বিপদ ঠেকাতে বিশাল লড়াইয়ে নামে Blue Team।",
+      "missions": [
+        {
+          "id": "rvb07_01",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "পুরান ঢাকার সতর্কবার্তা",
+          "mission_type": "stealth_recon",
+          "difficulty": 7,
+          "enemy_waves": 2,
+          "arena_scale": "large",
+          "lead": "Farabi",
+          "support": [
+            "RAN",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_04",
+            "ULC_16"
+          ],
+          "venue_bn": "পুরান ঢাকা",
+          "objective_bn": "Anchor-এর গোপন রুট ধরে Red Arch-এর ৩টি ঘাঁটি চিহ্নিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Anchor",
+              "text_bn": "সতর্ক থাকো র‍্যান! Red Arch আজ রাতেই বড় কিছু ঘটাতে যাচ্ছে।"
+            }
+          ],
+          "dialogue_close_bn": "পুরান ঢাকার মূল নকশা Blue Team-এর হাতে আসে।",
+          "reward": {
+            "tk": 880,
+            "lb": 16,
+            "xp": 320
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_16 Anchor critical tip"
+        },
+        {
+          "id": "rvb07_02",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "গলির ভেতর প্রথম ঝড়",
+          "mission_type": "squad_brawl",
+          "difficulty": 7,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Tamim",
+          "support": [
+            "Hyper",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "সদরঘাট গলি",
+          "objective_bn": "৩টি ওয়েভের ঘনিষ্ঠ লড়াইয়ে গলিপথ নিরাপদ করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Ink",
+              "text_bn": "রেড আর্কের নামের পেছনে যারা আছে, তাদের হালকাভাবে নিও না!"
+            }
+          ],
+          "dialogue_close_bn": "স্থানীয় দোকানদাররা Blue Team-কে পথ দেখিয়ে দেয়।",
+          "reward": {
+            "tk": 910,
+            "lb": 17,
+            "xp": 335
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_03",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "গুরুতর মোড় — হল উদ্ধার",
+          "mission_type": "rescue_op",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Sinha",
+            "Hanif",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_01",
+            "ULC_04"
+          ],
+          "venue_bn": "পুরান ঢাকা কমিউনিটি হল",
+          "objective_bn": "অবরুদ্ধ মানুষকে নিরাপদে সরিয়ে নিয়ে হল মুক্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Ummamma",
+              "text_bn": "র‍্যান, সাধারণ মানুষের অনুষ্ঠানস্থল অবরুদ্ধ করা হয়েছে!"
+            },
+            {
+              "speaker": "RAN",
+              "text_bn": "আর নীরব থাকা যাবে না—আজ সবাইকে রক্ষা করব!"
+            }
+          ],
+          "dialogue_close_bn": "এই ঘটনা পুরো শহরের বিবেক নাড়িয়ে দেয়।",
+          "reward": {
+            "tk": 950,
+            "lb": 18,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_04",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "সদরঘাট হাই-স্পিড চেজ",
+          "mission_type": "chase_intercept",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "Farabi",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "বুড়িগঙ্গা লিংক রোড",
+          "objective_bn": "ঘাট রোডে পালিয়ে যাওয়া Red Arch কনভয় ইন্টারসেপ্ট করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "ওরা ঘাট দিয়ে বেরিয়ে যাওয়ার আগেই থামাতে হবে!"
+            }
+          ],
+          "dialogue_close_bn": "Red Arch-এর যোগাযোগ ভেঙে পড়ে।",
+          "reward": {
+            "tk": 980,
+            "lb": 18,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_05",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "খিলান চত্বরে অ্যামবুশ",
+          "mission_type": "ambush_defense",
+          "difficulty": 8,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Rashmila",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_01",
+            "ULC_04"
+          ],
+          "venue_bn": "ভাঙা খিলান চত্বর",
+          "objective_bn": "৪টি ওয়েভের বড় অ্যামবুশ প্রতিহত করে চত্বর ধরে রাখো।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "কোনোভাবেই পিছু হটা যাবে না—সবাই একসাথে থাকো!"
+            }
+          ],
+          "dialogue_close_bn": "Blue Team-এর সাহস দেখে সবাই মুগ্ধ হয়।",
+          "reward": {
+            "tk": 1020,
+            "lb": 19,
+            "xp": 380
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_06",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "রাতের বাজার এসকর্ট",
+          "mission_type": "route_escort",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Jarif",
+          "support": [
+            "Hanif",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "চকবাজার সড়ক",
+          "objective_bn": "বাজারের পণ্যবাহী গাড়িটিকে নিরাপদে পার করে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Jarif",
+              "text_bn": "রাতের বাজারে সাধারণ মানুষের গাড়ি নিরাপদ রাখাই আমাদের কাজ।"
+            }
+          ],
+          "dialogue_close_bn": "ব্যবসায়ীরা প্রকাশ্যে Blue Team-কে সমর্থন দেয়।",
+          "reward": {
+            "tk": 1050,
+            "lb": 20,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_07",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "ভাঙা খিলান ট্যাগ-ডুয়েল",
+          "mission_type": "tag_team_duel",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Tamim",
+          "support": [
+            "Hyper",
+            "Sinha"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "পুরান ঢাকা কোর্টইয়ার্ড",
+          "objective_bn": "ট্যাগ-টিম আর্কেড ডুয়েলে Ink-এর সেরা স্কোয়াডকে হারাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Sinha",
+              "text_bn": "তোমাদের অহংকার আর টিকবে না!"
+            }
+          ],
+          "dialogue_close_bn": "Ink-এর মূল রিজার্ভ বাহিনী ভেঙে পড়ে।",
+          "reward": {
+            "tk": 1090,
+            "lb": 20,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_08",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "ইঙ্ক — লেফটেন্যান্ট শোডাউন",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 8,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "Tamim",
+            "Hyper",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_04"
+          ],
+          "venue_bn": "রেড আর্ক ইনার কোর্ট",
+          "objective_bn": "৪-ওয়েভ মিড-বস লড়াইয়ে Ink-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Ink",
+              "text_bn": "আমার ওপর দিয়ে না গিয়ে আর্চ পর্যন্ত পৌঁছানো যাবে না!"
+            }
+          ],
+          "dialogue_close_bn": "Ink পরাজিত হয়ে পথ ছেড়ে দেয়।",
+          "reward": {
+            "tk": 1160,
+            "lb": 22,
+            "xp": 380
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_09",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "অ্যাঙ্করের নিরাপদ প্রস্থান",
+          "mission_type": "rescue_op",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "RAN",
+          "support": [
+            "Ummamma",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_01",
+            "ULC_16"
+          ],
+          "venue_bn": "পুরান ঢাকা ছাদপথ",
+          "objective_bn": "গোয়েন্দা Anchor-কে নিরাপদে Blue Team-এর আস্তানায় নিয়ে আসো।",
+          "dialogue_open": [
+            {
+              "speaker": "Anchor",
+              "text_bn": "ওরা মনে হয় আমার ওপর সন্দেহ করেছে—একটু কভার দাও!"
+            }
+          ],
+          "dialogue_close_bn": "Anchor অক্ষতভাবে ফিরে আসে—সব গোপন তথ্য এখন Blue-এর হাতে।",
+          "reward": {
+            "tk": 1200,
+            "lb": 22,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_16 Anchor cover blown rescue"
+        },
+        {
+          "id": "rvb07_10",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "খিলান বারান্দায় ঝড়",
+          "mission_type": "turf_showdown",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Tamim",
+            "Brishty",
+            "Rashmila"
+          ],
+          "rival_ids": [
+            "ULC_01"
+          ],
+          "venue_bn": "খিলান বারান্দা",
+          "objective_bn": "৪টি ওয়েভের বিশাল টার্ফ যুদ্ধে বারান্দা জয় করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Brishty",
+              "text_bn": "একসাথে এগোলে কোনো প্রাচীরই আমাদের আটকাতে পারবে না!"
+            }
+          ],
+          "dialogue_close_bn": "Arch একাই গ্র্যান্ড কোর্টে দাঁড়িয়ে থাকে।",
+          "reward": {
+            "tk": 1260,
+            "lb": 24,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_11",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "শেষ প্রাচীর ভাঙো",
+          "mission_type": "ambush_defense",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "Jarif",
+            "Arnob",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_01",
+            "ULC_04"
+          ],
+          "venue_bn": "গ্র্যান্ড কোর্ট গেট",
+          "objective_bn": "৪টি ওয়েভের তীব্র ডিফেন্স জিতে মূল অ্যারেনায় প্রবেশ করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "শেষ ওয়েভটাও সামলে নাও—ভোর হতে আর দেরি নেই!"
+            }
+          ],
+          "dialogue_close_bn": "Red Arch-এর শেষ প্রতিরক্ষা ভেঙে যায়।",
+          "reward": {
+            "tk": 1320,
+            "lb": 25,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb07_12",
+          "chapter": 7,
+          "chapter_id": "rvb_ch07",
+          "title_bn": "আর্চ — ভাঙা খিলানের চূড়ান্ত যুদ্ধ",
+          "mission_type": "boss_finale",
+          "difficulty": 9,
+          "enemy_waves": 5,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Tamim",
+            "Sinha",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_01",
+            "ULC_04"
+          ],
+          "venue_bn": "রেড আর্ক গ্র্যান্ড কোর্ট",
+          "objective_bn": "৩-ফেজের বিশাল বস লড়াইয়ে Arch-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Arch",
+              "text_bn": "যদি সত্যিই শহরের শান্তি চাও, আমাকে থামিয়ে দেখাও!"
+            }
+          ],
+          "dialogue_close_bn": "অধ্যায় ৭ সম্পন্ন — Red Arch পিছু হটে! সামনে শুধু Glass Crown।",
+          "reward": {
+            "tk": 1550,
+            "lb": 30,
+            "xp": 425
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    },
+    {
+      "id": "rvb_ch08",
+      "index": 8,
+      "title_bn": "কাচের মুকুট",
+      "subtitle_bn": "Glass Crown Finale — Regent, Mosaic & Chota's Return",
+      "faction_id": "red",
+      "rival_group_id": "crown",
+      "boss_ids": [
+        "ULC_09",
+        "ULC_15"
+      ],
+      "intro_clip": "res://assets/cinematics/w_ch06.ogv",
+      "summary_bn": "সব দলকে এক সুতোয় বাঁধছিল ঢাকার Glass Crown (Regent & Mosaic)। গোয়েন্দা Anchor প্রকাশ্যে পাশে দাঁড়ায় এবং Chota (ULC_17) Red ছেড়ে Blue Team-এ যোগ দেয়!",
+      "missions": [
+        {
+          "id": "rvb08_01",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "মোজাইকের প্রথম প্রতিরোধ",
+          "mission_type": "squad_brawl",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "large",
+          "lead": "Sinha",
+          "support": [
+            "RAN",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_15"
+          ],
+          "venue_bn": "ঢাকা প্লাজা",
+          "objective_bn": "৩টি ওয়েভের আর্কেড লড়াইয়ে প্লাজার প্রবেশপথ দখল করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Mosaic",
+              "text_bn": "আলোচনার দরজা খোলা আছে—যদি তোমরা শর্তগুলো বুঝতে পারো।"
+            },
+            {
+              "speaker": "Sinha",
+              "text_bn": "শহরের মানুষের অধিকার নিয়ে কোনো আপস হবে না!"
+            }
+          ],
+          "dialogue_close_bn": "Glass Crown বুঝে যায়—এবার শেষ লড়াই।",
+          "reward": {
+            "tk": 1150,
+            "lb": 22,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_02",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "ছোট রাকিবের ফিরে আসা",
+          "mission_type": "team_rally",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Farabi",
+            "Brishty",
+            "Rashmila",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_17",
+            "ULC_16"
+          ],
+          "venue_bn": "মিরপুর প্রধান সদর",
+          "objective_bn": "Chota ও Anchor-কে নিয়ে সদরঘাঁটিতে আসা হামলা প্রতিহত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Chota",
+              "text_bn": "অনেকদিন ভুল পাশে ছিলাম... এবার শেষ লড়াইয়ে আমি Blue Team-এর সাথে!"
+            },
+            {
+              "speaker": "Anchor",
+              "text_bn": "আমার গোয়েন্দা কাজ শেষ—এখন আমিও প্রকাশ্যে তোমাদের পাশে।"
+            }
+          ],
+          "dialogue_close_bn": "মূল ১২ জন Blue Team-এর সাথে যুক্ত হলো Anchor ও Chota!",
+          "reward": {
+            "tk": 1250,
+            "lb": 24,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_17 Chota joins Blue; ULC_16 Anchor joins openly"
+        },
+        {
+          "id": "rvb08_03",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "ঢাকা স্কাইলাইন চেজ",
+          "mission_type": "chase_intercept",
+          "difficulty": 8,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Hyper",
+          "support": [
+            "ALIF",
+            "Farabi"
+          ],
+          "rival_ids": [
+            "ULC_15"
+          ],
+          "venue_bn": "ঢাকা এলিভেটেড রোড",
+          "objective_bn": "হাই-স্পিড চেজে Mosaic-এর কমান্ড কারটি থামিয়ে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Hyper",
+              "text_bn": "এলিভেটেড রোডে ওদের পালাতে দেব না!"
+            }
+          ],
+          "dialogue_close_bn": "Glass Crown-এর বাইরের যোগাযোগ বিচ্ছিন্ন হয়।",
+          "reward": {
+            "tk": 1300,
+            "lb": 24,
+            "xp": 365
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_04",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "শহরের মানুষ রক্ষা",
+          "mission_type": "rescue_op",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Rashmila",
+          "support": [
+            "Ummamma",
+            "Hanif",
+            "Jarif"
+          ],
+          "rival_ids": [
+            "ULC_09",
+            "ULC_15"
+          ],
+          "venue_bn": "ঢাকা সেন্ট্রাল পার্ক",
+          "objective_bn": "৪টি ওয়েভের চাপ সামলে পার্কের মানুষকে নিরাপদে সরিয়ে নাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Rashmila",
+              "text_bn": "আজ কোনো নিরীহ মানুষকে ভয় পেতে দেব না!"
+            }
+          ],
+          "dialogue_close_bn": "পুরো ঢাকা শহর Blue Team-এর পক্ষে জেগে ওঠে।",
+          "reward": {
+            "tk": 1350,
+            "lb": 25,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_05",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "পিক্সেলের লাইভ সিগন্যাল",
+          "mission_type": "ambush_defense",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Farabi",
+          "support": [
+            "Ummamma",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_15",
+            "ULC_12"
+          ],
+          "venue_bn": "ঢাকা টাওয়ার রিজ",
+          "objective_bn": "সম্প্রচার শেষ না হওয়া পর্যন্ত ৪টি ওয়েভ ধরে টাওয়ার রক্ষা করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Pixel",
+              "text_bn": "আমি পুরো শহরে সত্য খবরটা লাইভ সম্প্রচার করছি—আমাকে কভার দাও!"
+            }
+          ],
+          "dialogue_close_bn": "সারা শহর Glass Crown-এর আসল চেহারা দেখে ফেলে।",
+          "reward": {
+            "tk": 1400,
+            "lb": 26,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_12 Pixel live broadcast"
+        },
+        {
+          "id": "rvb08_06",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "কাচের দেয়াল ভাঙো",
+          "mission_type": "turf_showdown",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Tamim",
+          "support": [
+            "Hyper",
+            "Jarif",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_15"
+          ],
+          "venue_bn": "গ্লাস ক্রাউন প্লাজা",
+          "objective_bn": "৪টি ওয়েভের বিশাল প্লাজা যুদ্ধে জয়লাভ করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Tamim",
+              "text_bn": "কাচের দেয়াল যতই উঁচু হোক, আজ ভেঙে ফেলব!"
+            }
+          ],
+          "dialogue_close_bn": "মূল ভবনের দরজা খুলে যায়।",
+          "reward": {
+            "tk": 1450,
+            "lb": 27,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_07",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "সদরঘাঁটি কনভয় ফাইনাল",
+          "mission_type": "route_escort",
+          "difficulty": 9,
+          "enemy_waves": 3,
+          "arena_scale": "grand",
+          "lead": "Arnob",
+          "support": [
+            "ALIF",
+            "Sinha",
+            "Brishty"
+          ],
+          "rival_ids": [
+            "ULC_09"
+          ],
+          "venue_bn": "ঢাকা গ্র্যান্ড অ্যাভিনিউ",
+          "objective_bn": "সকল বাধা পেরিয়ে Blue Team-এর কনভয়টিকে গ্র্যান্ড হলে পৌঁছে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Arnob",
+              "text_bn": "সবাই মিলে ফাইনাল অ্যারেনায় পৌঁছাতে হবে!"
+            }
+          ],
+          "dialogue_close_bn": "সকল সদস্য একসাথে চূড়ান্ত মঞ্চে পৌঁছায়।",
+          "reward": {
+            "tk": 1500,
+            "lb": 28,
+            "xp": 395
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_08",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "মোজাইক — মিড-বস শোডাউন",
+          "mission_type": "mid_boss_clash",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "Sinha",
+          "support": [
+            "Brishty",
+            "Rashmila",
+            "ALIF"
+          ],
+          "rival_ids": [
+            "ULC_15"
+          ],
+          "venue_bn": "গ্লাস ক্রাউন লবি",
+          "objective_bn": "৪-ওয়েভের বড় মিড-বস লড়াইয়ে Mosaic-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Mosaic",
+              "text_bn": "দেখি তোমাদের ঐক্য এই শেষ পরীক্ষাটা পাস করতে পারে কি না!"
+            }
+          ],
+          "dialogue_close_bn": "Mosaic সরে দাঁড়ায় এবং Regent-এর মুখোমুখি হওয়ার পথ খোলে।",
+          "reward": {
+            "tk": 1600,
+            "lb": 30,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_09",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "রিজেন্টের এলিট গার্ড",
+          "mission_type": "turf_showdown",
+          "difficulty": 9,
+          "enemy_waves": 5,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "Tamim",
+            "Hyper",
+            "Jarif",
+            "Arnob"
+          ],
+          "rival_ids": [
+            "ULC_09"
+          ],
+          "venue_bn": "ঢাকা গ্র্যান্ড হল",
+          "objective_bn": "৫টি ওয়েভের মহাযুদ্ধে Regent-এর শেষ গার্ড বাহিনী পরাস্ত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "এবার আর কোনো বাধা নেই—এলিট গার্ড ভেঙে এগিয়ে চলো!"
+            }
+          ],
+          "dialogue_close_bn": "হলরুম শান্ত হয়; Regent নিজেই সামনে আসে।",
+          "reward": {
+            "tk": 1700,
+            "lb": 32,
+            "xp": 425
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_10",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "ছোট রাকিব ও অ্যাঙ্করের প্রতিদান",
+          "mission_type": "tag_team_duel",
+          "difficulty": 9,
+          "enemy_waves": 4,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Farabi",
+            "Hanif"
+          ],
+          "rival_ids": [
+            "ULC_17",
+            "ULC_16",
+            "ULC_09"
+          ],
+          "venue_bn": "রিজেন্ট হল ডেক",
+          "objective_bn": "Chota ও Anchor-এর সহায়তায় ৪-ওয়েভের ট্যাগ-ফাইট জয় করো।",
+          "dialogue_open": [
+            {
+              "speaker": "Chota",
+              "text_bn": "র‍্যান, এবার আমি তোমার পাশেই লড়ছি!"
+            },
+            {
+              "speaker": "Anchor",
+              "text_bn": "সব দিক সামলে নিচ্ছি—রিজেন্টকে আটকাও!"
+            }
+          ],
+          "dialogue_close_bn": "Regent-এর শেষ শিল্ড দুর্বল হয়ে পড়ে।",
+          "reward": {
+            "tk": 1800,
+            "lb": 34,
+            "xp": 410
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true,
+          "special_role_note": "ULC_17 & ULC_16 fight alongside Blue"
+        },
+        {
+          "id": "rvb08_11",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "রিজেন্টের নকশা ভেঙে দাও",
+          "mission_type": "boss_finale",
+          "difficulty": 10,
+          "enemy_waves": 5,
+          "arena_scale": "grand",
+          "lead": "ALIF",
+          "support": [
+            "RAN",
+            "Sinha",
+            "Brishty",
+            "Rashmila",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_09"
+          ],
+          "venue_bn": "ক্রাউন স্কাই ডেক",
+          "objective_bn": "প্রথম চূড়ান্ত শোডাউনে Regent-এর কৌশলগত শিল্ড ভেঙে দাও।",
+          "dialogue_open": [
+            {
+              "speaker": "Regent",
+              "text_bn": "বন্ধুত্ব আবেগের ব্যাপার; আমি শহরটাকে নকশার মতো সাজাই!"
+            },
+            {
+              "speaker": "RAN",
+              "text_bn": "শহর কোনো দাবাঘর নয়—এটা মানুষের ঘর!"
+            }
+          ],
+          "dialogue_close_bn": "Regent-এর জোট সম্পূর্ণ ভেঙে পড়ে।",
+          "reward": {
+            "tk": 2000,
+            "lb": 40,
+            "xp": 455
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        },
+        {
+          "id": "rvb08_12",
+          "chapter": 8,
+          "chapter_id": "rvb_ch08",
+          "title_bn": "এক শহর, দুই পক্ষ — মহা-সমাপ্তি",
+          "mission_type": "boss_finale",
+          "difficulty": 10,
+          "enemy_waves": 6,
+          "arena_scale": "grand",
+          "lead": "RAN",
+          "support": [
+            "ALIF",
+            "Farabi",
+            "Tamim",
+            "Hyper",
+            "Arnob",
+            "Jarif",
+            "Hanif",
+            "Sinha",
+            "Brishty",
+            "Rashmila",
+            "Ummamma"
+          ],
+          "rival_ids": [
+            "ULC_09",
+            "ULC_15"
+          ],
+          "venue_bn": "ঢাকা গ্র্যান্ড ফাইনাল অ্যারেনা",
+          "objective_bn": "৬টি ওয়েভের মহা-বস যুদ্ধে মূল ১২ জন Blue + Pixel + Anchor + Chota মিলে Regent-কে পরাজিত করো।",
+          "dialogue_open": [
+            {
+              "speaker": "RAN",
+              "text_bn": "আজকের জয় শুধু Blue Team-এর নয়—এই শহরের প্রতিটা মানুষের!"
+            },
+            {
+              "speaker": "Regent",
+              "text_bn": "স্বীকার করছি... ভয়ের ওপর দাঁড়ানো প্রাসাদ বেশিদিন টিকে না।"
+            }
+          ],
+          "dialogue_close_bn": "URBAN LEGACY — শহরে শান্তি ফিরে আসে; One City, One Dawn!",
+          "reward": {
+            "tk": 3200,
+            "lb": 65,
+            "xp": 470
+          },
+          "arcade_mode": true,
+          "non_graphic": true,
+          "no_puzzle": true
+        }
+      ]
+    }
+  ]
+}

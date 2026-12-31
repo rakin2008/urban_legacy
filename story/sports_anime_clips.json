@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "base_dir": "res://assets/cinematics/sports",
+  "source_drop_dir": "handoff/sports_videos",
+  "conversion_script": "tools/build_sports_cinematics.sh",
+  "recommended_spec": {
+    "format": "ogv (Ogg Theora + Vorbis)",
+    "resolution": "960x540 (16:9)",
+    "fps": 24,
+    "target_duration_s": "4-12s for live highlights, 10-20s for match/club intros",
+    "variant_naming": "<slot>.ogv or <slot>_01.ogv, <slot>_02.ogv, ... (auto-rotated)"
+  },
+  "honesty_note": "No binary .ogv sports anime files are included yet. Drop your finished .mp4 clips into handoff/sports_videos/ matching the slot IDs below and run bash tools/build_sports_cinematics.sh.",
+  "slots": {
+    "cricket_match_intro": {
+      "category": "stadium_cricket",
+      "label_bn": "মিরপুর ক্রিকেট স্টেডিয়াম ম্যাচ ইন্ট্রো",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "cricket_national_intro": {
+      "category": "stadium_cricket",
+      "label_bn": "বাংলাদেশ জাতীয় ক্রিকেট দল মাঠে প্রবেশ",
+      "fallback_slot": "cricket_match_intro",
+      "max_variants": 6
+    },
+    "cricket_boundary": {
+      "category": "stadium_cricket",
+      "label_bn": "চার / ছক্কা অ্যানিমে হাইলাইট",
+      "fallback_slot": "",
+      "max_variants": 8
+    },
+    "cricket_wicket": {
+      "category": "stadium_cricket",
+      "label_bn": "উইকেট পতন ও গ্যালারির গর্জন",
+      "fallback_slot": "",
+      "max_variants": 8
+    },
+    "cricket_match_end": {
+      "category": "stadium_cricket",
+      "label_bn": "ক্রিকেট ম্যাচ সমাপ্তি ও উদযাপন",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "football_match_intro": {
+      "category": "stadium_football",
+      "label_bn": "গুলিস্তান জাতীয় স্টেডিয়াম ম্যাচ ইন্ট্রো",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "football_national_intro": {
+      "category": "stadium_football",
+      "label_bn": "বাংলাদেশ জাতীয় ফুটবল দল মাঠে প্রবেশ",
+      "fallback_slot": "football_match_intro",
+      "max_variants": 6
+    },
+    "football_goal": {
+      "category": "stadium_football",
+      "label_bn": "গোল ও উদযাপন অ্যানিমে হাইলাইট",
+      "fallback_slot": "",
+      "max_variants": 8
+    },
+    "football_save": {
+      "category": "stadium_football",
+      "label_bn": "পাসিং ও গোলকিপার সেভ হাইলাইট",
+      "fallback_slot": "",
+      "max_variants": 8
+    },
+    "football_match_end": {
+      "category": "stadium_football",
+      "label_bn": "ফুটবল ফুল-টাইম উদযাপন",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "club_cricket_join": {
+      "category": "club_cricket",
+      "label_bn": "ক্রিকেট ক্লাবে ভর্তি ও জার্সি গ্রহণ",
+      "fallback_slot": "cricket_match_intro",
+      "max_variants": 4
+    },
+    "club_football_join": {
+      "category": "club_football",
+      "label_bn": "ফুটবল ক্লাবে ভর্তি ও জার্সি গ্রহণ",
+      "fallback_slot": "football_match_intro",
+      "max_variants": 4
+    },
+    "club_cricket_train": {
+      "category": "club_cricket",
+      "label_bn": "ক্রিকেট নেট প্র্যাকটিস ও ট্রেনিং",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "club_football_train": {
+      "category": "club_football",
+      "label_bn": "ফুটবল ট্রেনিং ও ড্রিল সেশন",
+      "fallback_slot": "",
+      "max_variants": 6
+    },
+    "club_cricket_match": {
+      "category": "club_cricket",
+      "label_bn": "ক্লাব ক্রিকেট ম্যাচ হাইলাইট",
+      "fallback_slot": "cricket_boundary",
+      "max_variants": 6
+    },
+    "club_football_match": {
+      "category": "club_football",
+      "label_bn": "ক্লাব ফুটবল ম্যাচ হাইলাইট",
+      "fallback_slot": "football_goal",
+      "max_variants": 6
+    },
+    "national_team_callup": {
+      "category": "national_career",
+      "label_bn": "বাংলাদেশ জাতীয় দলে ডাক পাওয়ার দৃশ্য",
+      "fallback_slot": "",
+      "max_variants": 4
+    },
+    "national_match_debut": {
+      "category": "national_career",
+      "label_bn": "জাতীয় দলে প্রথম ম্যাচ অভিষেক",
+      "fallback_slot": "national_team_callup",
+      "max_variants": 4
+    },
+    "stadium_enter_gate": {
+      "category": "stadium_mood",
+      "label_bn": "উচ্ছ্বসিত দর্শকদের সাথে স্টেডিয়ামে প্রবেশ",
+      "fallback_slot": "",
+      "max_variants": 4
+    },
+    "stadium_exit_happy": {
+      "category": "stadium_mood",
+      "label_bn": "সমর্থিত দল জেতায় খুশি মনে স্টেডিয়াম ত্যাগ",
+      "fallback_slot": "",
+      "max_variants": 4
+    },
+    "stadium_exit_sad": {
+      "category": "stadium_mood",
+      "label_bn": "সমর্থিত দল হারায় মন খারাপ করে স্টেডিয়াম ত্যাগ",
+      "fallback_slot": "",
+      "max_variants": 4
+    },
+    "stadium_exit_draw": {
+      "category": "stadium_mood",
+      "label_bn": "ড্র ম্যাচ শেষে দুই দলকে করতালি দিয়ে বিদায়",
+      "fallback_slot": "",
+      "max_variants": 4
+    }
+  }
+}

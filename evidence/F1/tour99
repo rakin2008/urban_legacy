@@ -1,0 +1,45 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS destination 0
+PASS food purchase 0
+PASS local memory
+PASS reaction
+PASS penalty
+PASS crossed deck
+TRAIL 0 8 (14.79766, 44.81245, -118.7865)
+PASS hiked 0
+PASS storm
+PASS flood
+PASS dry shelter
+PASS return
+PASS destination 1
+PASS food purchase 1
+PASS local memory
+TRAIL 1 11 (-14.90234, 75.9257, -109.116)
+PASS hiked 1
+PASS storm
+PASS flood
+PASS dry shelter
+PASS return
+PASS destination 2
+PASS food purchase 2
+PASS local memory
+PASS tea haul
+TRAIL 2 11 (-14.91745, 48.49168, -108.853)
+PASS hiked 2
+PASS storm
+PASS flood
+PASS dry shelter
+PASS return
+PASS destination 3
+PASS food purchase 3
+PASS local memory
+PASS ocean swimming
+PASS surf reward
+PASS boat
+PASS storm
+PASS flood
+PASS dry shelter
+PASS return
+FAILURES 0
+OK

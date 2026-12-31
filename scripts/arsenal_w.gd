@@ -1,0 +1,263 @@
+extends RefCounted
+## Fictional Arcade Arsenal & Tactical Throwables System (PG-13 / non-graphic).
+## 34 distinct weapons across 7 categories:
+##   PISTOL (5), SMG (5), AR (6), MARKSMAN (5, with Scope), SNIPER (5, with Scope), SHOTGUN (5), TACTICAL (3).
+## Persisted via services11 flag "arsenal_v1".
+
+const SAVE_KEY := "arsenal_v1"
+const CATEGORIES := ["PISTOL", "SMG", "AR", "MARKSMAN", "SNIPER", "SHOTGUN", "TACTICAL"]
+
+const WEAPONS := [
+	# --- PISTOL (5) ---
+	{"id":"pistol_kestrel9","name":"Kestrel-9 Compact","cat":"PISTOL","tier":"COMMON","damage":28,"fire_rate":66,"range_m":45,"mag":15,"accuracy":76,"reload_s":1.3,"scope_zoom":1.0,"price_tk":0,"starter":true,"video_slot":"guide_weapon_pistol_9mm","desc_bn":"হালকা ও দ্রুত সাইডআর্ম — কাছের লড়াই ও শুরুর মিশনের জন্য সেরা।"},
+	{"id":"pistol_phantomx","name":"Phantom-X Tac","cat":"PISTOL","tier":"NORMAL","damage":36,"fire_rate":62,"range_m":56,"mag":18,"accuracy":82,"reload_s":1.4,"scope_zoom":1.2,"price_tk":2200,"starter":false,"video_slot":"guide_weapon_pistol_tac","desc_bn":"ট্যাকটিক্যাল পিস্তল — স্থির গ্রিপ ও উন্নত নিশানা।"},
+	{"id":"pistol_nova45","name":"Nova .45 Enforcer","cat":"PISTOL","tier":"RARE","damage":44,"fire_rate":54,"range_m":62,"mag":12,"accuracy":80,"reload_s":1.5,"scope_zoom":1.2,"price_tk":4100,"starter":false,"video_slot":"guide_weapon_pistol_tac","desc_bn":"উচ্চ ইমপ্যাক্ট রিভলভড সাইডআর্ম — শিল্ডে ভালো ড্যামেজ।"},
+	{"id":"pistol_cobalt","name":"Cobalt Dual-18","cat":"PISTOL","tier":"EPIC","damage":40,"fire_rate":82,"range_m":50,"mag":28,"accuracy":74,"reload_s":1.8,"scope_zoom":1.0,"price_tk":6800,"starter":false,"video_slot":"guide_weapon_pistol_9mm","desc_bn":"দ্রুত অটো-ফিড পিস্তল — দ্রুত আর্কেড কম্বো তৈরি করে।"},
+	{"id":"pistol_sovereign","name":"Sovereign Gold-9","cat":"PISTOL","tier":"LEGENDARY","damage":52,"fire_rate":72,"range_m":68,"mag":20,"accuracy":89,"reload_s":1.3,"scope_zoom":1.5,"price_tk":12000,"starter":false,"video_slot":"guide_weapon_pistol_tac","desc_bn":"লেজেন্ডারি গোল্ড-ফিনিশ সাইডআর্ম — দ্রুত রিলোড ও হাই একিউরেসি।"},
+
+	# --- SMG (5) ---
+	{"id":"smg_viper9","name":"Apex Viper-9","cat":"SMG","tier":"COMMON","damage":24,"fire_rate":92,"range_m":52,"mag":32,"accuracy":68,"reload_s":1.7,"scope_zoom":1.25,"price_tk":0,"starter":true,"video_slot":"guide_weapon_smg_viper","desc_bn":"দ্রুত ফায়ার-রেট SMG — সরু গলি ও রানিং ফাইটে দারুণ কার্যকর।"},
+	{"id":"smg_monsoon","name":"Monsoon MPX","cat":"SMG","tier":"NORMAL","damage":29,"fire_rate":94,"range_m":60,"mag":35,"accuracy":74,"reload_s":1.6,"scope_zoom":1.5,"price_tk":4800,"starter":false,"video_slot":"guide_weapon_smg_pulse","desc_bn":"কম রিকয়েল ও স্মুথ হ্যান্ডলিংসহ আধুনিক SMG।"},
+	{"id":"smg_vector","name":"Volt Vector-X","cat":"SMG","tier":"RARE","damage":32,"fire_rate":98,"range_m":58,"mag":30,"accuracy":76,"reload_s":1.5,"scope_zoom":1.5,"price_tk":7600,"starter":false,"video_slot":"guide_weapon_smg_pulse","desc_bn":"বিস্ময়কর ফায়ার-রেট — ক্লোজ-কোয়ার্টার বস শিল্ড ব্রেকার।"},
+	{"id":"smg_scorpion","name":"Scorpion Evo-4","cat":"SMG","tier":"GREAT","damage":35,"fire_rate":95,"range_m":68,"mag":40,"accuracy":79,"reload_s":1.6,"scope_zoom":1.5,"price_tk":10400,"starter":false,"video_slot":"guide_weapon_smg_viper","desc_bn":"বড় ম্যাগাজিন ও হাই মোবিলিটিসহ প্রো SMG।"},
+	{"id":"smg_eclipse","name":"Eclipse P90-Myth","cat":"SMG","tier":"MYTHIC","damage":42,"fire_rate":99,"range_m":76,"mag":50,"accuracy":86,"reload_s":1.5,"scope_zoom":2.0,"price_tk":22000,"starter":false,"video_slot":"guide_weapon_smg_pulse","desc_bn":"মিথিক ৫০-রাউন্ড হাই-টেক SMG — সায়ান-গোল্ড পালস ইফেক্টসহ!"},
+
+	# --- AR (6) ---
+	{"id":"ar_titanak","name":"Titan AK-M","cat":"AR","tier":"COMMON","damage":48,"fire_rate":76,"range_m":122,"mag":30,"accuracy":78,"reload_s":2.1,"scope_zoom":2.0,"price_tk":0,"starter":true,"video_slot":"guide_weapon_ar_dhaka","desc_bn":"শক্তিশালী ব্যালান্সড রাইফেল — সব ধরনের মিশনের ভরসা।"},
+	{"id":"ar_valourm4","name":"Valour M416","cat":"AR","tier":"NORMAL","damage":46,"fire_rate":82,"range_m":140,"mag":32,"accuracy":86,"reload_s":1.9,"scope_zoom":2.0,"price_tk":7200,"starter":false,"video_slot":"guide_weapon_ar_vanguard","desc_bn":"অসাধারণ স্টেবিলিটি ও দ্রুত রিলোড — প্রিয় অ্যাসল্ট রাইফেল।"},
+	{"id":"ar_scarh","name":"Vanguard SCAR-H","cat":"AR","tier":"RARE","damage":56,"fire_rate":72,"range_m":155,"mag":28,"accuracy":84,"reload_s":2.1,"scope_zoom":2.5,"price_tk":10800,"starter":false,"video_slot":"guide_weapon_ar_vanguard","desc_bn":"হেভি-ড্যামেজ AR — মাঝারি ও দূরপাল্লার লড়াইয়ে শক্তিশালী।"},
+	{"id":"ar_tempest","name":"Tempest AUG-A3","cat":"AR","tier":"GREAT","damage":52,"fire_rate":84,"range_m":160,"mag":35,"accuracy":88,"reload_s":1.9,"scope_zoom":2.5,"price_tk":13500,"starter":false,"video_slot":"guide_weapon_ar_dhaka","desc_bn":"ইনবিল্ট অপটিক ও স্মার্ট স্টেবিলাইজারসহ ট্যাকটিক্যাল AR।"},
+	{"id":"ar_groza","name":"Crimson Groza-X","cat":"AR","tier":"LEGENDARY","damage":60,"fire_rate":86,"range_m":150,"mag":36,"accuracy":85,"reload_s":2.0,"scope_zoom":2.5,"price_tk":19500,"starter":false,"video_slot":"guide_weapon_ar_vanguard","desc_bn":"লেজেন্ডারি হাই-পাওয়ার AR — বস ওয়েভে দুর্দান্ত কম্বো।"},
+	{"id":"ar_aurora","name":"Aurora Pulse-AR","cat":"AR","tier":"MYTHIC","damage":66,"fire_rate":89,"range_m":175,"mag":42,"accuracy":92,"reload_s":1.7,"scope_zoom":3.0,"price_tk":29000,"starter":false,"video_slot":"guide_weapon_ar_vanguard","desc_bn":"মিথিক প্রিমিয়াম রাইফেল — নিখুঁত একিউরেসি ও গ্লোয়িং ট্রেইল!"},
+
+	# --- MARKSMAN (DMR with Optical Scope! - 5) ---
+	{"id":"dmr_falcon","name":"Falcon DMR-4x","cat":"MARKSMAN","tier":"NORMAL","damage":62,"fire_rate":52,"range_m":240,"mag":16,"accuracy":90,"reload_s":2.2,"scope_zoom":4.0,"price_tk":0,"starter":true,"video_slot":"guide_weapon_sniper_hawk","desc_bn":"4× স্কোপসহ দ্রুত মার্কসম্যান রাইফেল — মাঝারি-দূরপাল্লায় নিখুঁত!"},
+	{"id":"dmr_mk14","name":"Tempest MK14-4x","cat":"MARKSMAN","tier":"RARE","damage":68,"fire_rate":58,"range_m":260,"mag":18,"accuracy":91,"reload_s":2.3,"scope_zoom":4.0,"price_tk":9400,"starter":false,"video_slot":"guide_weapon_sniper_hawk","desc_bn":"সেমি-অটো মার্কসম্যান রাইফেল — দ্রুত ফলো-আপ শটের জন্য সেরা।"},
+	{"id":"dmr_sks","name":"Sentinel SKS-6x","cat":"MARKSMAN","tier":"GREAT","damage":70,"fire_rate":50,"range_m":285,"mag":20,"accuracy":93,"reload_s":2.1,"scope_zoom":6.0,"price_tk":12800,"starter":false,"video_slot":"guide_weapon_sniper_apex","desc_bn":"6× অপটিক স্কোপসহ ব্যালান্সড DMR — ওপেন এরিয়ায় অপ্রতিরোধ্য।"},
+	{"id":"dmr_mini","name":"Striker Mini-14","cat":"MARKSMAN","tier":"EPIC","damage":66,"fire_rate":64,"range_m":275,"mag":22,"accuracy":94,"reload_s":1.9,"scope_zoom":6.0,"price_tk":16500,"starter":false,"video_slot":"guide_weapon_sniper_hawk","desc_bn":"অতি হালকা রিকয়েল ও দ্রুত শট-সাইকেলযুক্ত এপিক DMR।"},
+	{"id":"dmr_dragunov","name":"Mirpur Dragon-6x","cat":"MARKSMAN","tier":"LEGENDARY","damage":78,"fire_rate":54,"range_m":310,"mag":15,"accuracy":96,"reload_s":2.1,"scope_zoom":6.0,"price_tk":24000,"starter":false,"video_slot":"guide_weapon_sniper_apex","desc_bn":"লেজেন্ডারি মার্কসম্যান — হাই-জুম 6× স্কোপ ও গোল্ড ট্রেইল!"},
+
+	# --- SNIPER (with High-Zoom Optical Scope! - 5) ---
+	{"id":"snp_hawk6","name":"Padma Hawk-6x","cat":"SNIPER","tier":"COMMON","damage":88,"fire_rate":24,"range_m":320,"mag":8,"accuracy":95,"reload_s":2.7,"scope_zoom":6.0,"price_tk":0,"starter":true,"video_slot":"guide_weapon_sniper_hawk","desc_bn":"6× অপটিক্যাল স্কোপসহ স্নাইপার রাইফেল — দূর থেকে নিখুঁত লক!"},
+	{"id":"snp_apex8","name":"Eclipse AWM-8x","cat":"SNIPER","tier":"RARE","damage":96,"fire_rate":26,"range_m":400,"mag":10,"accuracy":98,"reload_s":2.5,"scope_zoom":8.0,"price_tk":14500,"starter":false,"video_slot":"guide_weapon_sniper_apex","desc_bn":"8× হাই-জুম স্কোপ ও ডিজিটাল রেঞ্জফাইন্ডারসহ প্রো স্নাইপার।"},
+	{"id":"snp_kar98","name":"Legacy Kar98-8x","cat":"SNIPER","tier":"GREAT","damage":92,"fire_rate":30,"range_m":370,"mag":7,"accuracy":97,"reload_s":2.3,"scope_zoom":8.0,"price_tk":17000,"starter":false,"video_slot":"guide_weapon_sniper_hawk","desc_bn":"ক্লাসিক বোল্ট-অ্যাকশন লুক ও দ্রুত অ্যাডজাস্টেবল 8× স্কোপ।"},
+	{"id":"snp_m24","name":"Horizon M24-10x","cat":"SNIPER","tier":"LEGENDARY","damage":98,"fire_rate":28,"range_m":440,"mag":9,"accuracy":99,"reload_s":2.4,"scope_zoom":10.0,"price_tk":25000,"starter":false,"video_slot":"guide_weapon_sniper_apex","desc_bn":"10× আল্ট্রা স্কোপ — পাহাড় ও শহরের দূরপাল্লায় অবিশ্বাস্য স্পষ্টতা।"},
+	{"id":"snp_barrett","name":"Sovereign AMR-12x","cat":"SNIPER","tier":"MYTHIC","damage":100,"fire_rate":24,"range_m":520,"mag":10,"accuracy":100,"reload_s":2.6,"scope_zoom":12.0,"price_tk":38000,"starter":false,"video_slot":"guide_weapon_sniper_apex","desc_bn":"মিথিক 12× রেঞ্জমাস্টার — সর্বোচ্চ স্কোপ জুম ও এনার্জি শক!"},
+
+	# --- SHOTGUN (5) ---
+	{"id":"shg_s12","name":"Thunderbolt S12","cat":"SHOTGUN","tier":"COMMON","damage":90,"fire_rate":38,"range_m":24,"mag":8,"accuracy":62,"reload_s":2.5,"scope_zoom":1.0,"price_tk":0,"starter":true,"video_slot":"guide_weapon_shotgun_ramp","desc_bn":"শক্তিশালী ক্লোজ-রেঞ্জ শটগান — কাছে এক শটেই বড় আর্কেড নকব্যাক!"},
+	{"id":"shg_breach","name":"Northline Breacher","cat":"SHOTGUN","tier":"NORMAL","damage":92,"fire_rate":46,"range_m":28,"mag":10,"accuracy":68,"reload_s":2.3,"scope_zoom":1.0,"price_tk":6800,"starter":false,"video_slot":"guide_weapon_shotgun_breach","desc_bn":"দ্রুত অটো-ফিড শটগান — ভিড় ও ওয়েভ ফাইটে দারুণ কার্যকর।"},
+	{"id":"shg_valkyrie","name":"Valkyrie M88","cat":"SHOTGUN","tier":"RARE","damage":95,"fire_rate":42,"range_m":30,"mag":8,"accuracy":72,"reload_s":2.2,"scope_zoom":1.0,"price_tk":10200,"starter":false,"video_slot":"guide_weapon_shotgun_ramp","desc_bn":"টাইট স্প্রেড ও প্রিমিয়াম রিডাকশন গ্রিপসহ রেয়ার শটগান।"},
+	{"id":"shg_striker","name":"Storm Striker-12","cat":"SHOTGUN","tier":"EPIC","damage":94,"fire_rate":56,"range_m":29,"mag":14,"accuracy":71,"reload_s":2.4,"scope_zoom":1.0,"price_tk":15800,"starter":false,"video_slot":"guide_weapon_shotgun_breach","desc_bn":"ড্রাম-ম্যাগ অটো শটগান — বড় বস শিল্ড মুহূর্তেই দুর্বল করে।"},
+	{"id":"shg_hydra","name":"Hydra Pulse-SG","cat":"SHOTGUN","tier":"MYTHIC","damage":100,"fire_rate":52,"range_m":34,"mag":12,"accuracy":78,"reload_s":2.0,"scope_zoom":1.2,"price_tk":27500,"starter":false,"video_slot":"guide_weapon_shotgun_breach","desc_bn":"মিথিক সায়ান-পালস শটগান — ক্লোজ ফাইটে চূড়ান্ত পাওয়ার!"},
+
+	# --- TACTICAL THROWABLES (3, non-graphic arcade effects!) ---
+	{"id":"grenade_arc","name":"Pulse Grenade","cat":"TACTICAL","tier":"NORMAL","damage":82,"fire_rate":30,"range_m":40,"mag":3,"accuracy":78,"reload_s":1.2,"scope_zoom":1.0,"price_tk":350,"starter":true,"video_slot":"guide_weapon_grenade_arc","desc_bn":"কাল্পনিক আর্কেড গ্রেনেড — শকওয়েভে শত্রুদের শিল্ড দুর্বল করে (নন-গ্রাফিক)।"},
+	{"id":"flashbang_arc","name":"Flashbang Pulse","cat":"TACTICAL","tier":"NORMAL","damage":12,"fire_rate":36,"range_m":36,"mag":4,"accuracy":82,"reload_s":1.0,"scope_zoom":1.0,"price_tk":220,"starter":true,"video_slot":"guide_weapon_flashbang_arc","desc_bn":"ফ্ল্যাশব্যাং — উজ্জ্বল আলোর ঝলকানিতে শত্রুদের সাময়িকভাবে থামিয়ে দেয়!"},
+	{"id":"smoke_decoy","name":"Aero Smoke Decoy","cat":"TACTICAL","tier":"RARE","damage":0,"fire_rate":40,"range_m":38,"mag":3,"accuracy":85,"reload_s":1.0,"scope_zoom":1.0,"price_tk":280,"starter":true,"video_slot":"guide_weapon_flashbang_arc","desc_bn":"স্মোক কভার পড — কৌশলী পজিশন বদল ও নিরাপদ রিট্রিটের জন্য!"}
+]
+
+var world = null
+var services = null
+var scope_active := false
+var scope_zoom_level := 1.0
+var scope_preview_only := false
+var flash_stun_timer := 0.0
+
+func bind(w, svc) -> void:
+	world = w
+	services = svc
+	_ensure_defaults()
+
+func ready() -> bool:
+	return services != null
+
+func _state() -> Dictionary:
+	if not ready():
+		return _default_state()
+	var raw = services.read_flag(SAVE_KEY, {})
+	if typeof(raw) != TYPE_DICTIONARY or raw.is_empty():
+		var ds := _default_state()
+		services.set_flag(SAVE_KEY, ds)
+		return ds
+	return raw
+
+func _default_state() -> Dictionary:
+	var owned: Array = []
+	for wp in WEAPONS:
+		if bool(wp.starter):
+			owned.append(str(wp.id))
+	return {
+		"owned": owned,
+		"equipped": {
+			"PISTOL": "pistol_kestrel9",
+			"SMG": "smg_viper9",
+			"AR": "ar_titanak",
+			"MARKSMAN": "dmr_falcon",
+			"SNIPER": "snp_hawk6",
+			"SHOTGUN": "shg_s12",
+			"TACTICAL": "grenade_arc"
+		},
+		"active_cat": "AR",
+		"ammo": {"grenade_arc": 4, "flashbang_arc": 5, "smoke_decoy": 3}
+	}
+
+func _ensure_defaults() -> void:
+	if not ready():
+		return
+	var st := _state()
+	if not st.has("owned"): st["owned"] = []
+	var owned: Array = st["owned"]
+	for wp in WEAPONS:
+		if bool(wp.starter) and not owned.has(str(wp.id)):
+			owned.append(str(wp.id))
+	if not st.has("equipped"): st["equipped"] = _default_state()["equipped"]
+	var eq: Dictionary = st["equipped"]
+	for cat in _default_state()["equipped"].keys():
+		if not eq.has(cat) or spec(str(eq[cat])).is_empty():
+			eq[cat] = _default_state()["equipped"][cat]
+	if not st.has("ammo"): st["ammo"] = _default_state()["ammo"]
+	var am: Dictionary = st["ammo"]
+	if not am.has("smoke_decoy"): am["smoke_decoy"] = 3
+	services.set_flag(SAVE_KEY, st)
+
+func by_category(cat: String) -> Array:
+	var out: Array = []
+	for wp in WEAPONS:
+		if str(wp.cat) == cat:
+			out.append(wp)
+	return out
+
+func spec(weapon_id: String) -> Dictionary:
+	for wp in WEAPONS:
+		if str(wp.id) == weapon_id:
+			return wp
+	return {}
+
+func is_owned(weapon_id: String) -> bool:
+	return (_state().get("owned", []) as Array).has(weapon_id)
+
+func active_category() -> String:
+	return str(_state().get("active_cat", "AR"))
+
+func select_category(cat: String) -> void:
+	if cat not in CATEGORIES: return
+	var st := _state()
+	st["active_cat"] = cat
+	if ready(): services.set_flag(SAVE_KEY, st)
+	if cat not in ["SNIPER", "MARKSMAN"] and scope_active:
+		scope_active = false
+		scope_zoom_level = 1.0
+
+func equipped_id(cat: String = "") -> String:
+	var c := active_category() if cat.is_empty() else cat
+	return str((_state().get("equipped", {}) as Dictionary).get(c, ""))
+
+func equipped_spec(cat: String = "") -> Dictionary:
+	return spec(equipped_id(cat))
+
+func throwable_count(item_id: String) -> int:
+	return maxi(0, int((_state().get("ammo", {}) as Dictionary).get(item_id, 0)))
+
+func equip(weapon_id: String) -> bool:
+	var wp := spec(weapon_id)
+	if wp.is_empty() or not is_owned(weapon_id): return false
+	var st := _state()
+	var eq: Dictionary = st.get("equipped", {})
+	eq[str(wp.cat)] = weapon_id
+	st["equipped"] = eq
+	st["active_cat"] = str(wp.cat)
+	if ready(): services.set_flag(SAVE_KEY, st)
+	if world != null and world.has_method("toast"):
+		world.toast("Equipped: " + str(wp.name))
+	return true
+
+func buy(weapon_id: String) -> Dictionary:
+	var wp := spec(weapon_id)
+	if wp.is_empty(): return {"ok": false, "reason": "Unknown weapon"}
+	var price := int(wp.price_tk)
+	var st := _state()
+	if str(wp.cat) == "TACTICAL" and is_owned(weapon_id):
+		if price > 0 and (not ready() or not services.spend(price)):
+			return {"ok": false, "reason": "Insufficient TAKA"}
+		var ammo: Dictionary = st.get("ammo", {})
+		ammo[weapon_id] = mini(25, int(ammo.get(weapon_id, 0)) + 2)
+		st["ammo"] = ammo
+		if ready(): services.set_flag(SAVE_KEY, st)
+		if world != null and world.has_method("toast"): world.toast("+2 " + str(wp.name))
+		return {"ok": true, "refill": true, "ammo": int(ammo[weapon_id])}
+	if is_owned(weapon_id):
+		equip(weapon_id)
+		return {"ok": true, "already_owned": true}
+	if price > 0 and (not ready() or not services.spend(price)):
+		return {"ok": false, "reason": "Insufficient TAKA"}
+	var owned: Array = st.get("owned", [])
+	owned.append(weapon_id)
+	st["owned"] = owned
+	var eq: Dictionary = st.get("equipped", {})
+	eq[str(wp.cat)] = weapon_id
+	st["equipped"] = eq
+	st["active_cat"] = str(wp.cat)
+	if ready(): services.set_flag(SAVE_KEY, st)
+	if world != null and world.has_method("toast"):
+		world.toast("Unlocked & Equipped: " + str(wp.name))
+	return {"ok": true, "weapon_id": weapon_id}
+
+func has_scope() -> bool:
+	var c := active_category()
+	return c in ["SNIPER", "MARKSMAN"]
+
+func is_sniper_equipped() -> bool:
+	return has_scope()
+
+func toggle_scope(preview_mode: bool = false) -> bool:
+	if scope_active:
+		scope_active = false
+		scope_zoom_level = 1.0
+		scope_preview_only = false
+		return false
+	var wp := equipped_spec()
+	if not has_scope() or wp.is_empty() or float(wp.get("scope_zoom", 1.0)) < 4.0:
+		wp = equipped_spec("SNIPER")
+	if wp.is_empty():
+		wp = spec("snp_hawk6")
+	scope_active = true
+	scope_zoom_level = float(wp.get("scope_zoom", 6.0))
+	scope_preview_only = preview_mode
+	return true
+
+func cycle_scope_zoom() -> float:
+	if not scope_active: return 1.0
+	var wp := equipped_spec() if has_scope() else equipped_spec("SNIPER")
+	if wp.is_empty():
+		wp = spec("snp_hawk6")
+	var max_z := maxf(4.0, float(wp.get("scope_zoom", 8.0)))
+	if scope_zoom_level < 3.5:
+		scope_zoom_level = 4.0
+	elif scope_zoom_level < max_z - 0.1:
+		scope_zoom_level = minf(max_z, scope_zoom_level + 2.0)
+	else:
+		scope_zoom_level = 2.0
+	return scope_zoom_level
+
+func use_throwable(item_id: String) -> Dictionary:
+	var wp := spec(item_id)
+	if wp.is_empty() or str(wp.cat) != "TACTICAL": return {"ok": false, "reason": "Not a throwable"}
+	var cnt := throwable_count(item_id)
+	if cnt <= 0: return {"ok": false, "reason": "Out of " + str(wp.name)}
+	var st := _state()
+	var ammo: Dictionary = st.get("ammo", {})
+	ammo[item_id] = cnt - 1
+	st["ammo"] = ammo
+	if ready(): services.set_flag(SAVE_KEY, st)
+	if item_id == "flashbang_arc": flash_stun_timer = 0.65
+	if world != null:
+		if world.get("sound") != null:
+			world.sound.play("pulse" if item_id == "grenade_arc" else "camera_shutter")
+		if world.has_method("toast"):
+			world.toast(str(wp.name) + " deployed! (Arcade Pulse)")
+	return {"ok": true, "remaining": cnt - 1, "id": item_id}
+
+func tick(dt: float) -> void:
+	if flash_stun_timer > 0.0:
+		flash_stun_timer = maxf(0.0, flash_stun_timer - dt)

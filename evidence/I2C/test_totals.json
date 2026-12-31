@@ -1,0 +1,20 @@
+{
+  "suites": {
+    "interaction_g": 39,
+    "character_effects_f": 25,
+    "hostel_group_i": 13,
+    "social_i": 27,
+    "cinematic_g": 49,
+    "venue_i": 37,
+    "student15": 40,
+    "group_study_i": 21,
+    "street_ai19": 49,
+    "video_h": 28,
+    "shop23": 33,
+    "student_ai18": 15,
+    "navigation_h": 43,
+    "campus14": 38,
+    "worker_i": 23
+  },
+  "total": 480
+}

@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS new 12-tile texture atlas: world_albedo
+PASS new 12-tile texture atlas: world_normal_map
+PASS new 12-tile texture atlas: world_orm
+PASS dedicated water surface mode
+PASS terrain quality preset 1
+PASS render scale preset 1
+PASS streaming window preset 1
+PASS renderer-compatible AO setting 1
+Preset 1 streamed world-material triangles: 43385
+PASS streamed triangle budget preset 1
+PASS terrain quality preset 0
+PASS render scale preset 0
+PASS streaming window preset 0
+PASS renderer-compatible AO setting 0
+Preset 0 streamed world-material triangles: 111349
+PASS streamed triangle budget preset 0
+PASS terrain quality preset 2
+PASS render scale preset 2
+PASS streaming window preset 2
+PASS renderer-compatible AO setting 2
+Preset 2 streamed world-material triangles: 170331
+PASS streamed triangle budget preset 2
+PASS finite indexed mesh data and multiple assigned material slots
+PASS upward terrain normals and actual glazed facade meshes
+PASS building collision shapes retained
+PASS dry daylight materials
+PASS rain and night linked to environment
+PASS day-night directional brightness
+PASS nearby night street lights actually assigned
+PASS street lights turn off in daylight
+PASS actual woodland trunk and crown mesh slots
+PASS textured alpha-cutout canopy batches
+PASS coastal water uses new material
+PASS rural horizon suppresses city panorama skyline
+FAILURES 0
+OK

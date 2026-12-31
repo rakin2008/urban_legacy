@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "title": "URBAN LEGACY — Master Game Guide Encyclopedia",
+  "status_bn": "চলমান আপডেটযোগ্য গাইড — নতুন ফিচার ও ভিডিও যোগ করার সাথে সাথে স্বয়ংক্রিয়ভাবে বড় হবে।",
+  "video_folder": "res://assets/guide_videos/",
+  "blue_characters": [
+    {
+      "index": 0,
+      "name": "RAN",
+      "team": "BLUE",
+      "role": "Main Hero / Team Leader",
+      "skill_name": "Focus",
+      "skill_how_bn": "স্লো-মোশন ফোকাস দিয়ে মেমোরি ও টার্গেট নিখুঁত করে।",
+      "power": 94,
+      "details_bn": "শহরের সাধারণ মানুষের পাশে দাঁড়ানো নৈতিক নেতা — বাইক ও ক্লোজ ফাইটে অপ্রতিরোধ্য।",
+      "lifestyle_bn": "সব সময় চুপচাপ পর্যবেক্ষণ করে, কিন্তু অন্যায়ের বিরুদ্ধে সবার আগে দাঁড়ায়।",
+      "video_slot": "guide_char_0"
+    },
+    {
+      "index": 1,
+      "name": "ALIF",
+      "team": "BLUE",
+      "role": "Strategist & Floor Support",
+      "skill_name": "Team Support",
+      "skill_how_bn": "টিম ও ফ্লোর হেল্প মিশনে অতিরিক্ত +20 TK ও সাপোর্ট বোনাস।",
+      "power": 86,
+      "details_bn": "RAN-এর বিশ্বস্ত বন্ধু — পরিকল্পনা ও কঠিন সময়ে টিমকে এক রাখে।",
+      "lifestyle_bn": "শান্ত, দায়িত্বশীল ও দ্রুত সিদ্ধান্ত নেওয়ার ক্ষমতা আছে।",
+      "video_slot": "guide_char_1"
+    },
+    {
+      "index": 2,
+      "name": "Tamim",
+      "team": "BLUE",
+      "role": "Roommate / Study & Mind",
+      "skill_name": "Knowledge",
+      "skill_how_bn": "ক্লাস/স্টাডি ও তথ্য সংগ্রহে অতিরিক্ত +1 নলেজ পয়েন্ট।",
+      "power": 83,
+      "details_bn": "টিমের বুদ্ধিদীপ্ত বিশ্লেষক — দ্রুত পরিস্থিতি বুঝে পরিকল্পনায় সাহায্য করে।",
+      "lifestyle_bn": "স্থির ও নির্ভরযোগ্য, বিপদের সময় মাথা ঠান্ডা রাখে।",
+      "video_slot": "guide_char_2"
+    },
+    {
+      "index": 3,
+      "name": "Farabi",
+      "team": "BLUE",
+      "role": "Viral Star & Driving Lead",
+      "skill_name": "Driving",
+      "skill_how_bn": "সম্পন্ন ডেলিভারি ও ড্রাইভিং মিশনে অতিরিক্ত +25 TK ও গতি নিয়ন্ত্রণ।",
+      "power": 88,
+      "details_bn": "TikTok 7.5M, IG 3M, FB 2M — শহরের গতি ও স্টান্টে দারুণ পারদর্শী।",
+      "lifestyle_bn": "সবাইকে এনার্জি দেয়, নতুন চ্যালেঞ্জে কখনো পিছিয়ে যায় না।",
+      "video_slot": "guide_char_3"
+    },
+    {
+      "index": 4,
+      "name": "Hyper (Sohan)",
+      "team": "BLUE",
+      "role": "Mega Idol #1 & Cyclist",
+      "skill_name": "Cycling",
+      "skill_how_bn": "সাইকেল ও দ্রুত ভ্রমণ মিশনে +20 TK ও এনার্জি বুস্ট।",
+      "power": 90,
+      "details_bn": "সোহান (হাইপার) — TikTok 20M, IG 15M, FB 10M! শহরের সবচেয়ে বড় ইনফ্লুয়েন্সার।",
+      "lifestyle_bn": "সব সময় ভ্লগ বানায়, ফ্যানদের সাথে সেলফি ও আড্ডা দিতে ভালোবাসে।",
+      "video_slot": "guide_char_4"
+    },
+    {
+      "index": 5,
+      "name": "Arnob",
+      "team": "BLUE",
+      "role": "Creative Media Lead",
+      "skill_name": "Creativity",
+      "skill_how_bn": "ফটো/রিল পোস্টে অতিরিক্ত +5 ক্রিয়েটিভ পয়েন্ট।",
+      "power": 81,
+      "details_bn": "টিমের ফটোগ্রাফি, সোশ্যাল ফিড ও মিডিয়া কভারেজের মূল কারিগর।",
+      "lifestyle_bn": "আর্টিস্টিক মন, প্রতিটি জায়গার সেরা ফ্রেম খুঁজে নেয়।",
+      "video_slot": "guide_char_5"
+    },
+    {
+      "index": 6,
+      "name": "Jarif",
+      "team": "BLUE",
+      "role": "Viral Tech & Mechanic",
+      "skill_name": "Repair",
+      "skill_how_bn": "ওয়ার্কশপে গাড়ি/বাইক মেরামতে -10 TK ডিসকাউন্ট ও দ্রুত সার্ভিস।",
+      "power": 87,
+      "details_bn": "TikTok 7M, IG 2.5M, FB 4M — টেক, গ্যারেজ ও ইঞ্জিন টিউনিংয়ে সেরা।",
+      "lifestyle_bn": "হাসিখুশি, যেকোনো নষ্ট মেশিন ঠিক করার অদ্ভুত দক্ষতা আছে।",
+      "video_slot": "guide_char_6"
+    },
+    {
+      "index": 7,
+      "name": "Hanif",
+      "team": "BLUE",
+      "role": "Sports & Powerhouse",
+      "skill_name": "Sports",
+      "skill_how_bn": "টেনিস/স্পোর্টস মিনি-গেমে অতিরিক্ত +0.10s রিটার্ন উইন্ডো।",
+      "power": 85,
+      "details_bn": "মিরপুর ও গুলিস্তান স্টেডিয়ামের নিয়মিত খেলোয়াড় — টিমের শক্তি।",
+      "lifestyle_bn": "খেলোয়াড়সুলভ মানসিকতা, চাপের মধ্যেও মাথা ঠান্ডা রাখে।",
+      "video_slot": "guide_char_7"
+    },
+    {
+      "index": 8,
+      "name": "Sinha",
+      "team": "BLUE",
+      "role": "Tactical & Strategy Lead",
+      "skill_name": "Gaming",
+      "skill_how_bn": "দাবা ও স্ট্র্যাটেজি চ্যালেঞ্জে সেরা মুভ হাইলাইট করে।",
+      "power": 84,
+      "details_bn": "টিমের কৌশল ও দ্রুত গেমিং রিফ্লেক্স এক্সপার্ট।",
+      "lifestyle_bn": "গভীর চিন্তাবিদ, আড়ালে থেকে বড় পরিকল্পনা সাজায়।",
+      "video_slot": "guide_char_8"
+    },
+    {
+      "index": 9,
+      "name": "Brishty",
+      "team": "BLUE",
+      "role": "Rhythm & Morale Lead",
+      "skill_name": "Rhythm",
+      "skill_how_bn": "রিদম/টাইমিং চ্যালেঞ্জে +0.05s সহজ উইন্ডো।",
+      "power": 78,
+      "details_bn": "সংঘাতমুক্ত চরিত্র — টিমের মানসিক শক্তি ও মিউজিক/ইভেন্ট লিডার।",
+      "lifestyle_bn": "আত্মবিশ্বাসী, বন্ধুত্বপূর্ণ ও সবাইকে উৎসাহ দেয়।",
+      "video_slot": "guide_char_9"
+    },
+    {
+      "index": 10,
+      "name": "Rashmila",
+      "team": "BLUE",
+      "role": "Research & Knowledge",
+      "skill_name": "Study",
+      "skill_how_bn": "লাইব্রেরি/পড়াশোনায় +1 নলেজ ও দ্রুত অগ্রগতি।",
+      "power": 79,
+      "details_bn": "সংঘাতমুক্ত চরিত্র — শহরের ইতিহাস, ডকুমেন্ট ও গাইডলাইনে দক্ষ।",
+      "lifestyle_bn": "বুদ্ধিমতী, নম্র ও সব তথ্য নিখুঁতভাবে সাজিয়ে রাখে।",
+      "video_slot": "guide_char_10"
+    },
+    {
+      "index": 11,
+      "name": "Ummamma",
+      "team": "BLUE",
+      "role": "Social & Diplomacy",
+      "skill_name": "Social",
+      "skill_how_bn": "বন্ধুত্বপূর্ণ কথোপকথনে অতিরিক্ত +1 বন্ড পয়েন্ট।",
+      "power": 80,
+      "details_bn": "সংঘাতমুক্ত চরিত্র — শহরবাসীর সাথে সম্পর্ক ও যোগাযোগে সেরা।",
+      "lifestyle_bn": "সদয়, সবাইকে সহজেই বন্ধু বানিয়ে ফেলতে পারে।",
+      "video_slot": "guide_char_11"
+    }
+  ],
+  "red_characters": [
+    {
+      "id": "ULC_01",
+      "name": "Arch",
+      "team": "RED",
+      "faction": "red",
+      "area": "old_dhaka",
+      "role": "Area Boss",
+      "power": 96,
+      "background_bn": "পুরান ঢাকার এই খিলান কার কথায় চলে, আজ তা বুঝে যাবে।",
+      "personality_bn": "দৃঢ়চেতা, কৌশলগত এবং এলাকা নিয়ন্ত্রণের প্রশ্নে কঠোর।",
+      "outfit_bn": "গাঢ় লাল কলার ও পিতলের বোতাম",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_01"
+    },
+    {
+      "id": "ULC_02",
+      "name": "Tide",
+      "team": "RED",
+      "faction": "red",
+      "area": "noakhali_rural",
+      "role": "Regional Gang Boss",
+      "power": 91,
+      "background_bn": "এই পথগুলোর হিসাব আমার কাছে থাকে—অনুমতি ছাড়া ঢুকো না।",
+      "personality_bn": "আত্মবিশ্বাসী, নির্ভীক এবং গ্রামীণ রুটগুলোতে নিজের প্রভাব খাটাতে চায়।",
+      "outfit_bn": "ধূসর রাইডিং জ্যাকেট ও লাল হেলমেট",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_02"
+    },
+    {
+      "id": "ULC_03",
+      "name": "Apex",
+      "team": "RED",
+      "faction": "red",
+      "area": "gazipur",
+      "role": "Rider Captain",
+      "power": 84,
+      "background_bn": "লড়াইটা রাস্তায় হোক—দেখি কে শেষ পর্যন্ত টিকে থাকে।",
+      "personality_bn": "প্রতিযোগিতাপূর্ণ, গতিপ্রেমী এবং ক্লাবের নেতৃত্ব হাতছাড়া করতে নারাজ।",
+      "outfit_bn": "মেরুন রাইডিং জার্সি ও কালো গ্লাভস",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_03"
+    },
+    {
+      "id": "ULC_04",
+      "name": "Ink",
+      "team": "RED",
+      "faction": "red",
+      "area": "dhaka",
+      "role": "Gang Lieutenant",
+      "power": 85,
+      "background_bn": "রেড আর্কের নামের পেছনে যারা আছে, তাদের হালকাভাবে নিও না।",
+      "personality_bn": "আনুগত্যপরায়ণ, তীক্ষ্ণ এবং দলের পরিচয় রক্ষায় সদা প্রস্তুত।",
+      "outfit_bn": "নিজস্ব ভাঙা খিলানের ছাপসহ কালো টি-শার্ট",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_04"
+    },
+    {
+      "id": "ULC_05",
+      "name": "Derby",
+      "team": "RED",
+      "faction": "red",
+      "area": "bogura",
+      "role": "Sports Boss",
+      "power": 91,
+      "background_bn": "মাঠের জয় শুধু স্কোরবোর্ডে নয়, প্রভাবেও লেখা থাকে।",
+      "personality_bn": "উচ্চাকাঙ্ক্ষী, শৃঙ্খলাবদ্ধ কিন্তু মাঠের সম্মান নিয়ে জেদি।",
+      "outfit_bn": "খয়েরি ট্র্যাক টপ ও দুই রঙের আর্মব্যান্ড",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_05"
+    },
+    {
+      "id": "ULC_06",
+      "name": "Seven",
+      "team": "RED",
+      "faction": "red",
+      "area": "mirpur",
+      "role": "Football Rival",
+      "power": 84,
+      "background_bn": "আমি সাত নম্বর—মাঠে নামলে পুরোনো বন্ধুত্বও পেছনে পড়ে যায়।",
+      "personality_bn": "আবেগপ্রবণ, লড়াকু এবং নিজের ক্লাবের আনুগত্যে অটল।",
+      "outfit_bn": "ক্রিম জার্সিতে নিজস্ব ৭ নম্বর",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_06"
+    },
+    {
+      "id": "ULC_07",
+      "name": "Grid",
+      "team": "RED",
+      "faction": "red",
+      "area": "gazipur",
+      "role": "Garage Specialist",
+      "power": 84,
+      "background_bn": "ইঞ্জিন আর পরিকল্পনা দুটোই নিখুঁত না হলে রেসে টিকে থাকা যায় না।",
+      "personality_bn": "বাস্তববাদী, কারিগরি দক্ষতাসম্পন্ন এবং দলের গাড়ি-সরঞ্জামের কারিগর।",
+      "outfit_bn": "হালকা নীল ওভারশার্ট ও টুল পাউচ",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_07"
+    },
+    {
+      "id": "ULC_08",
+      "name": "Loom",
+      "team": "RED",
+      "faction": "red",
+      "area": "madhabdi",
+      "role": "Area Boss",
+      "power": 96,
+      "background_bn": "সুতোর টান একবার শুরু হলে পুরো বাজারেই তার ছাপ পড়ে।",
+      "personality_bn": "হিসেবি, প্রভাবশালী এবং বাজারের শৃঙ্খলার নামে নিজের নিয়ন্ত্রণ চায়।",
+      "outfit_bn": "কালো শার্টে তামার রঙের বোনা পাড়",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_08"
+    },
+    {
+      "id": "ULC_09",
+      "name": "Regent",
+      "team": "RED",
+      "faction": "red",
+      "area": "dhaka",
+      "role": "Main Villain Candidate",
+      "power": 96,
+      "background_bn": "বন্ধুত্ব আবেগের ব্যাপার; আমি শহরটাকে নকশার মতো সাজাই।",
+      "personality_bn": "শীতল মাথা, উচ্চাকাঙ্ক্ষী এবং পর্দার আড়াল থেকে সব দলকে যুক্ত করার কারিগর।",
+      "outfit_bn": "সাদা শার্ট, নেভি কোট ও রুপালি পিন",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_09"
+    },
+    {
+      "id": "ULC_10",
+      "name": "Blue",
+      "team": "RED",
+      "faction": "red",
+      "area": "mirpur",
+      "role": "Driver",
+      "power": 84,
+      "background_bn": "চাবি আমার হাতে থাকলে পথটা আমার মতোই ঠিক হয়।",
+      "personality_bn": "দ্রুতগামী, চুপচাপ এবং নিজের রুমমেট ও ক্লাবের পাশে থাকে।",
+      "outfit_bn": "নীল বর্ডার দেওয়া পোলো ও গাড়ির চাবি",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_10"
+    },
+    {
+      "id": "ULC_11",
+      "name": "Bridge",
+      "team": "RED",
+      "faction": "red",
+      "area": "mirpur_bogura",
+      "role": "Club Liaison",
+      "power": 84,
+      "background_bn": "দুই এলাকার মাঝের সেতু ভাঙলে ক্ষতিটা সবারই হবে।",
+      "personality_bn": "কূটনৈতিক, দ্বিধাগ্রস্ত—পারিবারিক টান আর বন্ধুত্বের মাঝে দাঁড়িয়ে।",
+      "outfit_bn": "অফ-হোয়াইট পাঞ্জাবি ও সবুজ কবজিবন্ধ",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_11"
+    },
+    {
+      "id": "ULC_12",
+      "name": "Pixel",
+      "team": "BLUE",
+      "faction": "blue",
+      "area": "fictional_hostel",
+      "role": "Hostel Ally",
+      "power": 86,
+      "background_bn": "র‍্যান, হোস্টেল থেকে সব লাইভ আপডেট আমার স্ক্রিনে আছে—এগিয়ে যাও!",
+      "personality_bn": "RAN-এর হোস্টেল রুমমেট; গেমিং ও ডিজিটাল ডেটা বিশ্লেষণে পটু। ছবি না থাকায় মৌলিক 3D অবতার ব্যবহার হবে।",
+      "outfit_bn": "মৌলিক 3D অবতার, টিল হুডি ও হেডসেট",
+      "special_note_bn": "বিশেষ নোট: Red Team-এ থেকে Blue Team-এর হয়ে গোয়েন্দা হিসেবে কাজ করে!",
+      "video_slot": "guide_boss_ulc_12"
+    },
+    {
+      "id": "ULC_13",
+      "name": "Onyx",
+      "team": "RED",
+      "faction": "red",
+      "area": "mirpur",
+      "role": "Campus Rival",
+      "power": 84,
+      "background_bn": "মঞ্চটা কার হবে, তা যুক্তি নয়—প্রভাবই ঠিক করে।",
+      "personality_bn": "বিতর্কে ধারালো, ক্যাম্পাস রাজনীতিতে প্রভাব বিস্তারে আগ্রহী।",
+      "outfit_bn": "কালো শার্ট, সরু ডোরাকাটা টাই ও কালো ফ্রেম",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_13"
+    },
+    {
+      "id": "ULC_14",
+      "name": "Bend",
+      "team": "RED",
+      "faction": "red",
+      "area": "noakhali_rural",
+      "role": "Rural Route Guide",
+      "power": 84,
+      "background_bn": "নদীর বাঁক আর গ্রামের রাস্তা—দুটোই আমাকে চেনে।",
+      "personality_bn": "স্থানীয় রাস্তার চেনামুখ, পরিস্থিতি বুঝে দ্রুত দিক বদলায়।",
+      "outfit_bn": "নীল নকশা করা শার্টের গোটানো হাতা ও কালো ট্রাউজার",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_14"
+    },
+    {
+      "id": "ULC_15",
+      "name": "Mosaic",
+      "team": "RED",
+      "faction": "red",
+      "area": "dhaka",
+      "role": "Faction Envoy",
+      "power": 84,
+      "background_bn": "আলোচনার দরজা খোলা আছে—যদি তোমরা শর্তগুলো বুঝতে পারো।",
+      "personality_bn": "ভদ্র, সুভাষী এবং গ্লাস ক্রাউনের হয়ে কঠিন শর্ত নিয়ে আসে।",
+      "outfit_bn": "সাদা পাঞ্জাবির কাফে সূক্ষ্ম জ্যামিতিক নকশা ও রুপালি ঘড়ি",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_15"
+    },
+    {
+      "id": "ULC_16",
+      "name": "Anchor",
+      "team": "RED",
+      "faction": "blue",
+      "area": "madhabdi",
+      "role": "Childhood Ally",
+      "power": 84,
+      "background_bn": "আমি Red-এর ভেতরেই আছি—কিন্তু আমার রিপোর্ট সরাসরি Blue Team-এর কাছে যায়।",
+      "personality_bn": "বাইরে থেকে চুপচাপ কিন্তু গোপনে গোয়েন্দার মতো Red-এর ভেতরের তথ্য সংগ্রহ করে Blue Team-কে দেয়।",
+      "outfit_bn": "কালো জ্যাকেট, সাদা শার্ট ও সাদামাটা ল্যানিয়ার্ড। মুখের জন্য মৌলিক ডিজাইন",
+      "special_note_bn": "",
+      "video_slot": "guide_boss_ulc_16"
+    },
+    {
+      "id": "ULC_17",
+      "name": "Chota",
+      "team": "RED",
+      "faction": "blue",
+      "area": "mirpur",
+      "role": "Core Friend & Squad Coordinator",
+      "power": 82,
+      "background_bn": "অনেকদিন ভুল পাশে ছিলাম... এবার শেষ লড়াইয়ে আমি Blue Team-এর সাথে!",
+      "personality_bn": "শুরুতে Red-এর সাথে থাকলেও শেষে সত্য বুঝে Blue Team-এ যোগ দেয়।",
+      "outfit_bn": "হালকা আকাশি পাঞ্জাবি, কলার ও বুকজুড়ে নেভি নকশা। দৈনন্দিন পোশাকে একই রঙের ওভারশার্ট।",
+      "special_note_bn": "বিশেষ নোট: শেষে Blue Team-এ যোগ দেয়! (Rakib থেকে সম্পূর্ণ আলাদা চরিত্র)",
+      "video_slot": "guide_boss_ulc_17"
+    }
+  ],
+  "map_areas": [
+    {
+      "zone": "Mirpur Core & Tea Stall",
+      "style": "Busy Residential / Hero Hub",
+      "gang": "Blue Team Safe Zone",
+      "danger": 1,
+      "tasks_bn": "চা আড্ডা, সাইড মিশন, ফ্ল্যাট, ক্যারেক্টার মিটআপ ও স্টার্ট পয়েন্ট।"
+    },
+    {
+      "zone": "Mirpur SBNCS Stadium",
+      "style": "National Cricket Arena",
+      "gang": "Civic Neutral",
+      "danger": 1,
+      "tasks_bn": "ক্রিকেট ম্যাচ দেখা (টিকিট), ক্লাব ট্রেনিং, লাকি LB ড্রপ।"
+    },
+    {
+      "zone": "Gulistan National Stadium",
+      "style": "National Football Arena",
+      "gang": "Civic Neutral",
+      "danger": 1,
+      "tasks_bn": "বাংলাদেশ ও আন্তর্জাতিক ফুটবল ম্যাচ দেখা, ফুটবল ক্লাব ক্যারিয়ার।"
+    },
+    {
+      "zone": "Old Dhaka (Puran Dhaka)",
+      "style": "Heritage Lanes & Markets",
+      "gang": "Red Arch",
+      "danger": 4,
+      "tasks_bn": "Fuad ও Mahmud-এর এলাকা — বড় অ্যাকশন মিশন ও ঐতিহাসিক রাস্তা।"
+    },
+    {
+      "zone": "Mirpur & Bogura Corridor",
+      "style": "Twin Urban-Field Zone",
+      "gang": "Twin Field",
+      "danger": 4,
+      "tasks_bn": "Talha, Rakib, Tanvir ও Abid-এর এলাকা — মাল্টি-ওয়েভ ফাইট।"
+    },
+    {
+      "zone": "Noakhali / Delta Strip",
+      "style": "Highway & Rider Zone",
+      "gang": "Delta Riders",
+      "danger": 3,
+      "tasks_bn": "Jihad ও Tanjil-এর এলাকা — বাইক ও স্পিড মিশন।"
+    },
+    {
+      "zone": "Gazipur Industrial Belt",
+      "style": "Garments & Factory Zone",
+      "gang": "Northline",
+      "danger": 4,
+      "tasks_bn": "Mahfuj ও Maruf-এর এলাকা — ফ্যাক্টরি সাপ্লাই ও শিল্প কনফ্লিক্ট।"
+    },
+    {
+      "zone": "Madhabdi Textile Hub",
+      "style": "Weaving & Trade District",
+      "gang": "Copper Thread",
+      "danger": 3,
+      "tasks_bn": "Akash-এর এলাকা — কাপড় ও ট্রেড কনট্রাক্ট মিশন।"
+    },
+    {
+      "zone": "Campus Rival District",
+      "style": "College & Youth Avenue",
+      "gang": "Campus Rival",
+      "danger": 2,
+      "tasks_bn": "Irfan-এর এলাকা — স্টুডেন্ট চ্যালেঞ্জ ও ক্যাম্পাস স্টোরি।"
+    },
+    {
+      "zone": "Dhaka Skyline / Glass Tower",
+      "style": "Luxury High-Rise HQ",
+      "gang": "Glass Crown",
+      "danger": 5,
+      "tasks_bn": "Muntasir ও Elfan-এর প্রধান ঘাঁটি — ফাইনাল বস ফাইট জোন!"
+    },
+    {
+      "zone": "Restricted Sector 04",
+      "style": "High-Security Zone",
+      "gang": "City Police Patrol",
+      "danger": 5,
+      "tasks_bn": "অনুমতি ছাড়া ঢুকলে ওয়ান্টেড অ্যালার্ট ও নন-গ্রাফিক পুলিশ এসকর্ট।"
+    },
+    {
+      "zone": "Cox's Bazar & Saint Martin",
+      "style": "Coastal Tour & Ferry",
+      "gang": "Tourism Safe Zone",
+      "danger": 1,
+      "tasks_bn": "সিনিক ট্রেন ও ফেরি ভ্রমণ, ১৫ সেকেন্ড ভিউ ভিডিও ও রিল শুট।"
+    }
+  ],
+  "items": [
+    {
+      "name": "Medicine",
+      "price": "TK 120",
+      "effect_bn": "+45 HP, +20 Stamina — দ্রুত প্রাথমিক চিকিৎসা (ম্যাপের পাশে MED বাটন)।"
+    },
+    {
+      "name": "Vaccine",
+      "price": "TK 320",
+      "effect_bn": "+100 HP, +100 Stamina, +25 Armor, অসুস্থতা সারিয়ে তোলে (VAC বাটন)।"
+    },
+    {
+      "name": "Light Vest",
+      "price": "TK 180",
+      "effect_bn": "আর্মার +50% — শহরের প্রাথমিক শিল্ড সুরক্ষা।"
+    },
+    {
+      "name": "Tactical Vest",
+      "price": "TK 360",
+      "effect_bn": "আর্মার +100% — বস ফাইটের জন্য পূর্ণ শিল্ড।"
+    },
+    {
+      "name": "Field Armor Kit",
+      "price": "Pickup / Shop",
+      "effect_bn": "তাৎক্ষণিক +25% আর্মার রিফিল।"
+    },
+    {
+      "name": "Fresh Fruit",
+      "price": "City Mall",
+      "effect_bn": "+35 Food, +8 HP — দৈনন্দিন এনার্জি খাবার।"
+    },
+    {
+      "name": "Tactical Light / Torch",
+      "price": "Arcade / Shop",
+      "effect_bn": "Aim চ্যালেঞ্জে টার্গেট এরিয়া বাড়ায়।"
+    },
+    {
+      "name": "LB Exclusives",
+      "price": "Legacy Bond (LB)",
+      "effect_bn": "Legacy Jacket, Armor Pack, Garage Kit ও Tour Pass!"
+    }
+  ],
+  "currency": {
+    "taka": {
+      "symbol": "TK",
+      "look_bn": "৪টি কাস্টম SVG নোট ডিজাইন (লাল/সবুজ/বেগুনি/সোনালি বাংলা ও ডিজিটাল ব্যাংক ব্যালান্স)।",
+      "uses_bn": "গাড়ি-বাইক, বাড়ি, ফ্যাক্টরি, শপ, অস্ত্র, মেডিসিন, ভ্যাকসিন, হেয়ারস্টাইল ও স্টাফ স্যালারি।",
+      "income_bn": "মেইন/সাইড মিশন, ডেলিভারি জব, ব্যবসা/ফ্যাক্টরি লাভ, হ্যাপি নিউ ইয়ার গিফট (50,000 TK), ডেইলি লগইন ও ব্যাংক রিওয়ার্ড।"
+    },
+    "lb": {
+      "symbol": "LB (Legacy Bond)",
+      "look_bn": "নীল-সোনালি প্রিমিয়াম ডিজিটাল ক্রেস্ট ব্যাজ — টাকা থেকে সম্পূর্ণ আলাদা রেয়ার কারেন্সি।",
+      "uses_bn": "LB Exclusive Store-এ স্পেশাল জ্যাকেট, প্রিমিয়াম আর্মার প্যাক, গ্যারেজ কিট ও ট্যুর পাস।",
+      "income_bn": "হ্যাপি নিউ ইয়ার (500 LB), ৩০ দিনের ডেইলি লগইন (Day 7/14/21/28/30), স্টেডিয়াম লাকি ড্রপ, সাপ্তাহিক পরিচ্ছন্নতা (+2 LB) ও মিশন অ্যাচিভমেন্ট!"
+    }
+  },
+  "hotlines": [
+    {
+      "num": "999",
+      "name": "National Emergency",
+      "desc_bn": "কেন্দ্রীয় জরুরি হেল্পলাইন — পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিসের গাইড দেয়।"
+    },
+    {
+      "num": "199",
+      "name": "Ambulance Rescue",
+      "desc_bn": "দুর্ঘটনায় আহত হলে অ্যাম্বুলেন্স ও চিকিৎসা টিম ঘটনাস্থলে পাঠায়।"
+    },
+    {
+      "num": "102",
+      "name": "Fire Service",
+      "desc_bn": "আগুন নেভাতে ও উদ্ধারে ফায়ার ট্রাক এবং ওয়াটার স্প্রে টিম পাঠায়।"
+    },
+    {
+      "num": "100",
+      "name": "City Patrol / Police",
+      "desc_bn": "টহল পুলিশ ডেকে বিপদ বা অপরাধী পরিস্থিতি নন-গ্রাফিকভাবে নিয়ন্ত্রণ করে।"
+    },
+    {
+      "num": "16163",
+      "name": "Waste / Clean Truck",
+      "desc_bn": "সাপ্তাহিক ময়লার গাড়ি ডাকে (+50 TK ও +2 LB বোনাস!)।"
+    },
+    {
+      "num": "109",
+      "name": "Civic Help Desk",
+      "desc_bn": "শহরের সেফ জোন, রুট ও নাগরিক সহায়তা তথ্য দেয়।"
+    },
+    {
+      "num": "16263",
+      "name": "Health & Pharmacy",
+      "desc_bn": "মেডিসিন ও ভ্যাকসিন কেনা ও ব্যবহারের পরামর্শ দেয়।"
+    }
+  ],
+  "empire_dressup": [
+    {
+      "title": "120 Commercial Venues",
+      "video_slot": "guide_empire_overview",
+      "desc_bn": "১৪ গার্মেন্টস, ১২ ম্যানুফ্যাকচারিং, ১২ ফুড প্ল্যান্ট, ১০ কার/১০ বাইক ডিলারশিপ, ১৪ রেস্টুরেন্ট, ১২ শোরুম, ১২ শপ, ৮ লজিস্টিকস ও ৬ HQ!"
+    },
+    {
+      "title": "7-Day Weekly Supply Chain",
+      "video_slot": "guide_supply_chain",
+      "desc_bn": "ফ্যাক্টরি থেকে মাল তৈরি হয়ে প্রতি ৭ দিনে দোকানে সরবরাহ হয় — স্টক শেষ হলে SOLD OUT দেখায়।"
+    },
+    {
+      "title": "Staff HR & Dual Payroll",
+      "video_slot": "guide_hr_payroll",
+      "desc_bn": "ম্যানেজার ও স্টাফ নিয়োগ, স্যালারি দরদাম, এবং মাস শেষে ক্যাশ বা ব্যাংক অ্যাকাউন্টে বেতন!"
+    },
+    {
+      "title": "Car & Bike Showroom",
+      "video_slot": "guide_showroom_tour",
+      "desc_bn": "২৪টি যানবাহনের শোরুম, টেস্ট ড্রাইভ ও প্রিমিয়াম সুপারকার/বাইক।"
+    },
+    {
+      "title": "Workshop & Custom Garage",
+      "video_slot": "guide_workshop_garage",
+      "desc_bn": "রিপেয়ার, কালার, রিস্প্রে ও পারসোনাল গ্যারেজ অ্যানিমেশন।"
+    },
+    {
+      "title": "Dress Up & 6 Salon Hairstyles",
+      "video_slot": "guide_dressup_salon",
+      "desc_bn": "৩টি ফুল আউটফিট/কিট (Street Classic, Blue Vanguard, Night Ops) ও ৬টি হেয়ারস্টাইল!"
+    }
+  ]
+}

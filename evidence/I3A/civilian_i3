@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS live scheduled staff in room 1
+PASS deduplicated actual actor count 1
+VISIBLE CENSUS 1 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":3,"lifestyle":3},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":3,"percent":100.0,"visible":3}
+PASS live scheduled staff in room 2
+PASS deduplicated actual actor count 2
+VISIBLE CENSUS 2 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":3,"lifestyle":3},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":3,"lifestyle":3},"venue_workers":{"count":3,"lifestyle":3}},"lifestyle":9,"percent":100.0,"visible":9}
+PASS live scheduled staff in room 4
+PASS deduplicated actual actor count 4
+VISIBLE CENSUS 4 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":1,"lifestyle":1},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":1,"percent":100.0,"visible":1}
+PASS live scheduled staff in room 5
+PASS deduplicated actual actor count 5
+VISIBLE CENSUS 5 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":1,"lifestyle":1},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":1,"percent":100.0,"visible":1}
+PASS live scheduled staff in room 6
+PASS deduplicated actual actor count 6
+VISIBLE CENSUS 6 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":2,"lifestyle":2},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":2,"percent":100.0,"visible":2}
+PASS live scheduled staff in room 7
+PASS deduplicated actual actor count 7
+VISIBLE CENSUS 7 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":2,"lifestyle":2},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":2,"percent":100.0,"visible":2}
+PASS live scheduled staff in room 11
+PASS deduplicated actual actor count 11
+VISIBLE CENSUS 11 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":1,"lifestyle":1},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":1,"percent":100.0,"visible":1}
+PASS live scheduled staff in room 13
+PASS deduplicated actual actor count 13
+VISIBLE CENSUS 13 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":1,"lifestyle":1},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":1,"percent":100.0,"visible":1}
+PASS live scheduled staff in room 16
+PASS deduplicated actual actor count 16
+VISIBLE CENSUS 16 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":1,"lifestyle":1},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":1,"percent":100.0,"visible":1}
+PASS live scheduled staff in room 17
+PASS deduplicated actual actor count 17
+VISIBLE CENSUS 17 {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":3,"lifestyle":3},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":0,"lifestyle":0},"traffic":{"count":0,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":3,"percent":100.0,"visible":3}
+PASS home family meal visible prop
+PASS home family independently reads
+PASS home conversation gesture
+PASS outdoor vendor meal routine
+PASS customer proximity prioritizes service
+PASS independent same-sidewalk city residents generated
+PASS daily meeting at shared walkable sidewalk
+PASS both real pooled actors loaded at meeting
+PASS reciprocal conversation started
+PASS alternate speaker and listener
+PASS completed peer conversation recorded
+PASS peer memory included in save-backed service
+PASS peer relationship actually saved to disk
+PASS conversation ends and returns to schedule
+PASS peer relationship restored by initialization
+PASS outdoor real actors census
+OUTDOOR CENSUS {"categories":{"campus":{"count":0,"lifestyle":0},"civic":{"count":0,"lifestyle":0},"companions":{"count":0,"lifestyle":0},"expanded_worker":{"count":0,"lifestyle":0},"legacy_campus":{"count":0,"lifestyle":0},"legacy_lifestyle":{"count":0,"lifestyle":0},"legacy_static":{"count":0,"lifestyle":0},"platform_passengers":{"count":0,"lifestyle":0},"street":{"count":4,"lifestyle":4},"traffic":{"count":2,"lifestyle":0},"vendor_lifestyle":{"count":0,"lifestyle":0},"vendor_static":{"count":0,"lifestyle":0},"venue_unbound":{"count":0,"lifestyle":0},"venue_visitors":{"count":0,"lifestyle":0},"venue_workers":{"count":0,"lifestyle":0}},"lifestyle":4,"percent":66.6666666666667,"visible":6}
+PASS pool reset clears live conversation
+CIVILIAN I3 failures=0
+OK

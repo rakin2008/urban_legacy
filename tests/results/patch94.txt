@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Salon menu
+PASS Haircut and payment
+PASS Two days of growth
+PASS Outfit keeps length
+PASS Save written
+PASS Study
+PASS Tea cleanup
+PASS Park bench
+PASS Tree harvest
+PASS College closed
+PASS Train passengers
+PASS Arrival inside opposite station
+PASS Taxi arrival
+PASS Friday crowd
+PASS Medium trim
+PASS Solo mission
+PASS Collect envelope
+PASS Reload actual save
+Failures 0

@@ -1,0 +1,54 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS all twenty exterior pedestrian slots use resident controller
+PASS walkable resident routes around Dhaka
+PASS walkable resident routes around Madhabdi
+PASS walkable resident routes around Sonargaon
+PASS walkable resident routes around Cumilla
+PASS walkable resident routes around Chattogram
+PASS walkable resident routes around Cox's Bazar
+PASS walkable resident routes around Teknaf
+PASS walkable resident routes around Saint Martin
+PASS walkable resident routes around Bandarban
+PASS walkable resident routes around Rangamati
+PASS walkable resident routes around Khagrachhari
+PASS walkable resident routes around Sajek
+PASS walkable resident routes around Sylhet
+PASS walkable resident routes around Sreemangal
+PASS walkable resident routes around Jaflong
+PASS walkable resident routes around Sunamganj
+PASS walkable resident routes around Sundarbans
+PASS walkable resident routes around Kuakata
+PASS walkable resident routes around Rajshahi
+PASS walkable resident routes around Panchagarh
+Destination anchor coverage: 20/20; sampled stable IDs: 540
+PASS city village hills woodland coast represented
+PASS real model pool assigned in zone 0
+PASS real model pool assigned in zone 1
+PASS real model pool assigned in zone 2
+PASS real model pool assigned in zone 3
+PASS real model pool assigned in zone 4
+PASS independent stable identities
+PASS daily availability and offscreen home schedule
+PASS deterministic offscreen state
+PASS world time changes activity or destination
+PASS bounded visible pedestrian pool
+PASS resident within active simulation radius
+PASS actual named 3D actor bound
+PASS phone use animation and visible prop
+PASS reading animation and visible book
+PASS eating animation and visible food
+PASS walk toward destination and hide activity prop
+PASS proximity selects actual resident
+PASS world interaction opens street conversation
+PASS reply increases individual relationship
+PASS close returns to gameplay
+PASS old region unloaded and route cache bounded
+PASS same resident identity returns on revisit
+PASS appearance and name remain stable
+PASS relationship survives streaming
+PASS saved resident memory reloads
+PASS save valid
+PASS relationship saved in persistent inventory
+FAILURES 0
+OK

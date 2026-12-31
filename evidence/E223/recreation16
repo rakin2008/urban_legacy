@@ -1,0 +1,68 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS remote college payment blocked
+PASS physical college fee office
+PASS insufficient funds blocked
+PASS HUD u_college_pay
+PASS 2500 college fee / thirty days
+PASS first college receipt
+PASS HUD u_college_pay
+PASS prepayment extends
+PASS independent hostel account
+PASS college due reminder
+PASS college overdue reminder
+PASS HUD u_college_pay
+PASS late college payment
+PASS college students instantiated
+PASS student scheduled movement
+PASS afternoon classroom arrival
+PASS lunch canteen arrival
+PASS hostel still 5000
+PASS lift to fifth floor
+PASS arrive recreation floor
+PASS task prop and animation
+PASS cancel activity no reward
+PASS activity completion reward
+PASS local recreation prompt
+PASS game menu opens
+PASS HUD rec_opponent
+PASS invite different NPC
+PASS HUD rec_difficulty
+PASS hard difficulty
+PASS HUD rec_difficulty
+PASS HUD rec_difficulty
+PASS normal difficulty restored
+PASS HUD rec_tennis
+PASS tennis selected
+PASS in-world table camera
+PASS two actual 3D avatars
+PASS 3D ball and no duplicate original avatar
+PASS miss scores opponent
+PASS tennis match scored
+PASS HUD rec_menu
+PASS HUD rec_chess
+PASS chess board
+PASS 3D chess geometry
+PASS pawn legal movement
+PASS HUD sq_52
+PASS HUD sq_36
+PASS chess touch and opponent move
+PASS king safety prevents pinned move
+PASS legal kingside castling
+PASS castle moves king and rook
+PASS castling through check rejected
+PASS en passant legal
+PASS en passant captured pawn removed
+PASS HUD rec_menu
+PASS HUD rec_carrom
+PASS carrom rack
+PASS 3D carrom tokens
+PASS HUD rec_hit
+PASS carrom strike
+PASS carrom turns
+PASS pocket scored
+PASS return to physical hostel / camera restored
+PASS save persisted
+PASS college ledger and game record saved
+FAILURES 0
+OK
