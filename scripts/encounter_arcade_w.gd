@@ -77,8 +77,124 @@ var perk_pulse_timer := 3.5
 # Optional live 3D actor bindings (keyed by "boss", "ally_0", "enemy_0", ...)
 var actor_nodes: Dictionary = {}
 
+signal banter_line(speaker_id: String, speaker_name: String, is_enemy: bool, text_bn: String)
+
 # Fallback armor storage if services11 is unbound in isolated tests
 var _local_armor := 0.0
+
+# Boss Fight Auto-Banter state (character <-> boss/villain/gang back-and-forth)
+const _BOSS_TO_ULC := {
+	"boss_mahir": "ULC_01",
+	"boss_rifat": "ULC_03",
+	"boss_nabil": "ULC_08",
+	"boss_tanvir": "ULC_06",
+	"boss_sayem": "ULC_13",
+	"boss_nil": "ULC_09",
+}
+const _BANTER_BOSS_START := [
+	"এই এলাকায় ঢুকে বড় ভুল করেছিস! আজ তোদের খেলা শেষ!",
+	"ব্লু টিমের বাচ্চারা এসেছে আমাকে থামাতে? হাসালি!",
+	"আমার গ্যাংয়ের সামনে দাঁড়ানোর সাহস হলো কীভাবে?",
+]
+const _BANTER_HERO_REPLY := [
+	"কথা কম বলো, মাঠেই ফয়সালা হবে! ব্লু টিম কখনো পিছু হটে না!",
+	"তোমার দাদাগিরি আজ এখানেই শেষ করব!",
+	"বন্ধুরা, সবাই রেডি থাকো—ওর শিল্ড ভেঙে দাও!",
+]
+const _BANTER_BOSS_HP := {
+	75: ["ভালোই মারলি দেখছি... কিন্তু আমি এখনো শুরুই করিনি!", "গ্যাং! ওদের ঘিরে ফেল, এক ইঞ্চিও ছাড়বি না!"],
+	50: ["এতটুকুতেই খুশি হয়ে গেলি? এবার আসল শক্তি দেখ!", "তোদের এই জোট আজ ভেঙে গুঁড়িয়ে দেব!"],
+	25: ["অসম্ভব! তুই এখনো দাঁড়িয়ে আছিস কীভাবে?!", "শেষ চাল বাকি আছে—দেখি এবার কীভাবে টিকিস!"],
+}
+const _BANTER_HERO_HP := {
+	75: ["ওর গার্ড নড়ে গেছে! চাপ ধরে রাখো!", "শুরুটা দারুণ হয়েছে, এখন থামা যাবে না!"],
+	50: ["অর্ধেক শক্তি শেষ! আর একটু হলেই ও হার মানবে!", "চোখ খোলা রাখো—ওর বড় অ্যাটাক আসছে!"],
+	25: ["আর মাত্র একটু! শেষ ধাক্কা দাও!", "এই শহর আর তোমার দখলে থাকবে না!"],
+}
+const _BANTER_BOSS_HIT := [
+	"হাহা! লাগল তো? এটা তো সবে ট্রেলার!",
+	"মাথা নিচু করে থাক, না হলে আরেকটা খাবি!",
+	"আমার স্পিড ধরতে পারবি না!",
+]
+const _BANTER_PERIODIC_BOSS := [
+	"তোরা যতই চেষ্টা কর, এই শহরের নিয়ন্ত্রণ আমারই থাকবে!",
+	"দেখ, আমার দল চারপাশ থেকে ঘিরে ফেলেছে!",
+	"দম শেষ হয়ে আসছে নাকি? এখনো সময় আছে, ফিরে যা!",
+]
+const _BANTER_PERIODIC_HERO := [
+	"স্বপ্ন দেখা বন্ধ করো! মানুষ এখন আমাদের পাশে!",
+	"আমরা একসাথে আছি—ভয় দেখিয়ে লাভ নেই!",
+	"দম তো তোমার শেষ হচ্ছে, বস্‌! হেরে যাওয়ার জন্য রেডি হও!",
+]
+const _BANTER_VICTORY := [
+	"বস পরাজিত! ব্লু টিম জিতেছে—এলাকা এখন নিরাপদ!",
+	"খেলা শেষ! অন্যায়ের দিন ফুরিয়েছে!",
+]
+const _BANTER_DEFEAT := [
+	"হাহা! বলেছিলাম না, আমার সাথে পারবি না!",
+	"আবার শক্তি সঞ্চয় করে এসো, ব্লু টিম!",
+]
+
+var banter_speaker := ""
+var banter_text := ""
+var banter_is_enemy := false
+var banter_timer := 0.0
+var banter_cd := 0.0
+var banter_turn_enemy := false
+var banter_pending_reply := false
+var banter_pending_timer := 0.0
+var banter_pending_tag := ""
+var banter_hp_fired: Dictionary = {}
+var banter_hit_cd := 0.0
+var banter_history: Array = []
+
+func _boss_ulc_id() -> String:
+	return str(_BOSS_TO_ULC.get(boss_id, "ULC_01"))
+
+func _hero_cast_id() -> String:
+	var pid := _player_identity()
+	var codes := ["CORE_RAN", "CORE_ALIF", "CORE_TAMIM", "CORE_FARABI", "CORE_HYPER", "CORE_ARNOB", "CORE_JARIF", "CORE_HANIF", "CORE_SINHA", "CORE_BRISHTY", "CORE_RASHMILA", "CORE_UMMAMMA"]
+	return codes[clampi(pid, 0, codes.size() - 1)]
+
+func _hero_display_name() -> String:
+	var pid := _player_identity()
+	if pid >= 0 and pid < CharacterProfiles.NAMES.size():
+		return str(CharacterProfiles.NAMES[pid])
+	return "RAN"
+
+func _emit_banter(is_enemy: bool, text_bn: String, prefer_ally: bool = false) -> void:
+	if text_bn.is_empty():
+		return
+	var sp_id := _boss_ulc_id()
+	var sp_name := boss_name_bn if not boss_name_bn.is_empty() else "বস"
+	if not is_enemy:
+		if prefer_ally and not allies.is_empty():
+			var alive_allies: Array = []
+			for a in allies:
+				if not bool(a.get("ko", false)):
+					alive_allies.append(a)
+			if not alive_allies.is_empty():
+				var pick: Dictionary = alive_allies[banter_history.size() % alive_allies.size()]
+				var cid := clampi(int(pick.get("char_id", 0)), 0, 11)
+				var codes := ["CORE_RAN", "CORE_ALIF", "CORE_TAMIM", "CORE_FARABI", "CORE_HYPER", "CORE_ARNOB", "CORE_JARIF", "CORE_HANIF", "CORE_SINHA", "CORE_BRISHTY", "CORE_RASHMILA", "CORE_UMMAMMA"]
+				sp_id = codes[cid]
+				sp_name = str(pick.get("name", _hero_display_name()))
+			else:
+				sp_id = _hero_cast_id()
+				sp_name = _hero_display_name()
+		else:
+			sp_id = _hero_cast_id()
+			sp_name = _hero_display_name()
+	banter_speaker = sp_name
+	banter_text = text_bn
+	banter_is_enemy = is_enemy
+	banter_timer = 4.6
+	banter_history.append({"speaker_id": sp_id, "speaker": sp_name, "is_enemy": is_enemy, "text": text_bn, "t": elapsed_s})
+	if banter_history.size() > 24:
+		banter_history.pop_front()
+	if world != null and "sound" in world and world.sound != null and world.sound.has_method("say_cast"):
+		world.sound.say_cast(sp_id, "", text_bn)
+	banter_line.emit(sp_id, sp_name, is_enemy, text_bn)
 
 func bind(world_node: Node, manager_node, services_adapter = null) -> void:
 	world = world_node
@@ -320,6 +436,9 @@ func _apply_player_damage(raw_amount: float, player_crouching: bool) -> float:
 		armor_absorbed += absorb
 		amt -= absorb
 	damage_taken += amt
+	if amt >= 5.0 and banter_hit_cd <= 0.0 and active:
+		banter_hit_cd = 7.5
+		_emit_banter(true, _BANTER_BOSS_HIT[banter_history.size() % _BANTER_BOSS_HIT.size()])
 	if world != null and "player" in world and world.player != null and "health" in world.player:
 		world.player.health = maxf(0.0, float(world.player.health) - amt)
 		if world.player.health <= 0.0:
@@ -352,8 +471,18 @@ func _damage_boss(raw_dmg: float, is_beam: bool, is_counter: bool = false) -> Di
 	damage_dealt += shield_hit + hp_hit
 	_sync_actor_combat("boss", "hit_react", 0.9, "hit_react")
 
-	# Check boss phase transitions
+	# Check boss phase transitions & 75/50/25% HP banter triggers
 	var ratio := boss_hp / maxf(1.0, boss_max_hp)
+	for pct in [75, 50, 25]:
+		if ratio <= float(pct) / 100.0 and boss_hp > 0.0 and not banter_hp_fired.has(pct):
+			banter_hp_fired[pct] = true
+			var b_lines: Array = _BANTER_BOSS_HP.get(pct, [])
+			if not b_lines.is_empty():
+				_emit_banter(true, str(b_lines[banter_history.size() % b_lines.size()]))
+				banter_pending_reply = true
+				banter_pending_timer = 2.8
+				banter_pending_tag = "hp_" + str(pct)
+			break
 	var expected_phase := 1
 	for th in boss_phase_thresholds:
 		if ratio <= float(th):
@@ -555,6 +684,28 @@ func tick(dt: float, player_pos: Vector3, player_crouching: bool = false) -> Dic
 	beam_cooldown = maxf(0.0, beam_cooldown - dt)
 	melee_cooldown = maxf(0.0, melee_cooldown - dt)
 	counter_window_s = maxf(0.0, counter_window_s - dt)
+	banter_timer = maxf(0.0, banter_timer - dt)
+	banter_hit_cd = maxf(0.0, banter_hit_cd - dt)
+	if banter_pending_reply:
+		banter_pending_timer -= dt
+		if banter_pending_timer <= 0.0:
+			banter_pending_reply = false
+			if banter_pending_tag == "start":
+				_emit_banter(false, _BANTER_HERO_REPLY[banter_history.size() % _BANTER_HERO_REPLY.size()], false)
+			elif banter_pending_tag.begins_with("hp_"):
+				var pct_key := int(banter_pending_tag.substr(3))
+				var h_lines: Array = _BANTER_HERO_HP.get(pct_key, _BANTER_HERO_REPLY)
+				_emit_banter(false, str(h_lines[banter_history.size() % h_lines.size()]), true)
+			banter_pending_tag = ""
+	else:
+		banter_cd -= dt
+		if banter_cd <= 0.0:
+			banter_cd = 8.5
+			if banter_turn_enemy:
+				_emit_banter(true, _BANTER_PERIODIC_BOSS[banter_history.size() % _BANTER_PERIODIC_BOSS.size()])
+			else:
+				_emit_banter(false, _BANTER_PERIODIC_HERO[banter_history.size() % _BANTER_PERIODIC_HERO.size()], (banter_history.size() % 2 == 1))
+			banter_turn_enemy = not banter_turn_enemy
 	if combo_timer > 0.0:
 		combo_timer = maxf(0.0, combo_timer - dt)
 		if combo_timer <= 0.0:
@@ -735,6 +886,11 @@ func get_hud_state() -> Dictionary:
 		"damage_dealt": roundf(damage_dealt),
 		"armor_absorbed": roundf(armor_absorbed),
 		"last_hit_summary": last_hit_summary,
+		"banter_speaker": banter_speaker,
+		"banter_text": banter_text,
+		"banter_is_enemy": banter_is_enemy,
+		"banter_timer": banter_timer,
+		"banter_count": banter_history.size(),
 	}
 
 func end_encounter(did_win: bool) -> Dictionary:
@@ -758,6 +914,10 @@ func end_encounter(did_win: bool) -> Dictionary:
 	defeated = not did_win
 	telegraph_active = false
 	attack_tokens_held.clear()
+	if did_win:
+		_emit_banter(false, _BANTER_VICTORY[banter_history.size() % _BANTER_VICTORY.size()], false)
+	else:
+		_emit_banter(true, _BANTER_DEFEAT[banter_history.size() % _BANTER_DEFEAT.size()])
 	for i in enemies.size():
 		if not bool(enemies[i].ko) and str(enemies[i].state) == "attack":
 			enemies[i]["state"] = "circle"

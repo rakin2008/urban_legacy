@@ -1201,6 +1201,14 @@ func draw_rvb_and_boss_hud():
 				txt("COMBO ×%d"%combo,bx+bw-12,38,13,Color("38bdf8"),FONT,2)
 			rect(bx+14,50,bw-28,8,Color("1e293b"))
 			rect(bx+14,50,(bw-28)*clampf(bhp/bmhp,0.0,1.0),8,Color("ef4444"))
+			var btxt:String=str(snap.get("banter_text",""))
+			var btim:float=float(snap.get("banter_timer",0.0))
+			if not btxt.is_empty() and btim>0.0:
+				var bsp:String=str(snap.get("banter_speaker",""))
+				var benemy:bool=bool(snap.get("banter_is_enemy",false))
+				var bcol:Color=Color("ef4444") if benemy else Color("38bdf8")
+				panel(bx,90,bw,44,Color("09111ce8"),8,bcol)
+				txt(("%s: "%bsp if not bsp.is_empty() else "")+btxt,bx+12,115,13,Color("f8fafc"),bn,0,bw-24)
 			rect(bx+14,61,bw-28,5,Color("1e293b"))
 			rect(bx+14,61,(bw-28)*clampf(bsh/bmsh,0.0,1.0),5,Color("38bdf8"))
 			if bool(snap.get("telegraph_active",false)):
