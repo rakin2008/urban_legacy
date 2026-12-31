@@ -245,85 +245,115 @@ func sync_road_lamps(day: float):
 		lamp.visible = lit
 		root.add_child(lamp)
 
+var _street_plane:PlaneMesh=null
+
 func stream(pos:Vector3,force:bool=false):
 	var cur:=Vector2(pos.x,pos.z)
 	if not force and cur.distance_squared_to(last)<144.0:return
-	last=cur
 	var center:=layout.cell(cur)
 	var needed:={}
+	var pending:Array=[]
+	var max_dist:float=335.0 if high else (201.0 if lite else 252.0)
+	var near_in:float=133.0 if high else (94.0 if lite else 107.0)
+	var near_out:float=near_in+18.0
 	for x in range(maxi(-75,center.x-3),mini(75,center.x+4)):
 		for z in range(maxi(-75,center.y-3),mini(75,center.y+4)):
 			var k:=Vector2i(x,z)
 			var dist:float=layout.warp(Vector2(k)*100+Vector2(50,50)).distance_to(cur)
-			if dist>(335.0 if high else (201.0 if lite else 252.0)):continue
-			var near:bool=dist<(133.0 if high else (94.0 if lite else 107.0))
-			needed[k]=near
+			if dist>max_dist:continue
+			var near:bool=dist<near_in
 			if chunks.has(k):
 				var old:Node3D=chunks[k]
-				if near==old.get_meta("near") and lite==old.get_meta("lite"): continue
-				_detach_lamp_from(old)
-				remove_child(old)
-				old.queue_free()
-			var root:=StaticBody3D.new()
-			root.position=Vector3(x*100,0,z*100) if layout.legacy(k) else Vector3.ZERO
-			root.set_meta("near",near)
-			root.set_meta("lite",lite)
-			var idx:=district(k)
-			add_child(root)
-			if not layout.legacy(k):
-				terrain11.make(root,k,near)
-				parcel_map[k]=terrain11.parcels.duplicate(true)
-				chunks[k]=root
-				continue
-			var street:=MeshInstance3D.new()
-			var plane:=PlaneMesh.new()
-			plane.size=Vector2(100,100)
-			street.mesh=plane
-			street.position=Vector3(50,-.02,50)
-			street.material_override=asphalt
-			street.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			root.add_child(street)
-			if k==Vector2i(4,-2):
-				preload("res://scripts/property23.gd").exterior(self,root)
-				chunks[k]=root
-				continue
-			var geo:=model(root,("near_" if near else "far_")+str(idx))
-			geo.material_override=walls
-			if near and not lite and idx in [0,1,14,19,23]:
-				var plants:=MultiMeshInstance3D.new()
-				plants.multimesh=grass
-				plants.material_override=grass_mat
-				plants.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				root.add_child(plants)
-			if geo.mesh.has_meta("leaves"):
-				var canopy:=MeshInstance3D.new()
-				canopy.mesh=geo.mesh.get_meta("leaves")
-				canopy.material_override=foliage
-				if not near or lite:canopy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				root.add_child(canopy)
-			if near:
-				for entry in geo.mesh.get_meta("solids"):
-					if entry[1].y>6. and minf(entry[1].x,entry[1].z)>7. and not lite:
-						var occ:=OccluderInstance3D.new()
-						var interior:=BoxOccluder3D.new()
-						interior.size=entry[1]-Vector3(3.,.3,3.)
-						occ.occluder=interior
-						occ.position=entry[0]
-						root.add_child(occ)
-					var owner_id:=root.create_shape_owner(root)
-					var shape:=BoxShape3D.new()
-					shape.size=entry[1]
-					root.shape_owner_set_transform(owner_id,Transform3D(Basis.IDENTITY,entry[0]))
-					root.shape_owner_add_shape(owner_id,shape)
-			else:geo.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				var was_near:bool=bool(old.get_meta("near"))
+				if not force and was_near and dist<near_out:
+					near=true
+				needed[k]=near
+				if near==was_near and lite==bool(old.get_meta("lite")):
+					continue
+			else:
+				needed[k]=near
+			pending.append({"k":k,"dist":dist,"near":near})
+	if pending.size()>1 and not force:
+		pending.sort_custom(func(a,b): return float(a.dist)<float(b.dist))
+	if _street_plane==null:
+		_street_plane=PlaneMesh.new()
+		_street_plane.size=Vector2(100,100)
+	var budget:int=999 if force else 2
+	var built:int=0
+	for item in pending:
+		if built>=budget:break
+		var k:Vector2i=item.k
+		var near:bool=bool(item.near)
+		if chunks.has(k):
+			var old:Node3D=chunks[k]
+			_detach_lamp_from(old)
+			remove_child(old)
+			old.queue_free()
+		var root:=StaticBody3D.new()
+		root.position=Vector3(k.x*100,0,k.y*100) if layout.legacy(k) else Vector3.ZERO
+		root.set_meta("near",near)
+		root.set_meta("lite",lite)
+		var idx:=district(k)
+		add_child(root)
+		built+=1
+		if not layout.legacy(k):
+			terrain11.make(root,k,near)
+			parcel_map[k]=terrain11.parcels.duplicate(true)
 			chunks[k]=root
+			continue
+		var street:=MeshInstance3D.new()
+		street.mesh=_street_plane
+		street.position=Vector3(50,-.02,50)
+		street.material_override=asphalt
+		street.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(street)
+		if k==Vector2i(4,-2):
+			preload("res://scripts/property23.gd").exterior(self,root)
+			chunks[k]=root
+			continue
+		var geo:=model(root,("near_" if near else "far_")+str(idx))
+		geo.material_override=walls
+		if near and not lite and idx in [0,1,14,19,23]:
+			var plants:=MultiMeshInstance3D.new()
+			plants.multimesh=grass
+			plants.material_override=grass_mat
+			plants.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(plants)
+		if geo.mesh.has_meta("leaves"):
+			var canopy:=MeshInstance3D.new()
+			canopy.mesh=geo.mesh.get_meta("leaves")
+			canopy.material_override=foliage
+			if not near or lite:canopy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(canopy)
+		if near:
+			for entry in geo.mesh.get_meta("solids"):
+				if entry[1].y>6. and minf(entry[1].x,entry[1].z)>7. and not lite:
+					var occ:=OccluderInstance3D.new()
+					var interior:=BoxOccluder3D.new()
+					interior.size=entry[1]-Vector3(3.,.3,3.)
+					occ.occluder=interior
+					occ.position=entry[0]
+					root.add_child(occ)
+				var owner_id:=root.create_shape_owner(root)
+				var shape:=BoxShape3D.new()
+				shape.size=entry[1]
+				root.shape_owner_set_transform(owner_id,Transform3D(Basis.IDENTITY,entry[0]))
+				root.shape_owner_add_shape(owner_id,shape)
+		else:geo.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		chunks[k]=root
+	var freed:int=0
+	var max_free:int=999 if force else 2
 	for k in chunks.keys():
 		if not needed.has(k):
+			if freed>=max_free:break
 			_detach_lamp_from(chunks[k])
 			remove_child(chunks[k])
 			chunks[k].queue_free()
 			chunks.erase(k)
 			parcel_map.erase(k)
+			freed+=1
+	if pending.size()<=budget and freed<max_free:
+		last=cur
 	sync_road_lamps(terrain11.daylight)
 
 const LANDMARKS={

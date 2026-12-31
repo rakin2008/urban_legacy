@@ -49,9 +49,9 @@ func _build_channel_stream(ch: String, idx: int) -> AudioStreamWAV:
 		return _synth_cache[key]
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
-	var rate := 11025
+	var rate := 8000
 	w.mix_rate = rate
-	var seconds := 4.0
+	var seconds := 2.0
 	var n := int(seconds * rate)
 	var arr := PackedByteArray()
 	arr.resize(n * 2)
