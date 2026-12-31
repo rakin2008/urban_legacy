@@ -64,6 +64,7 @@ var scope_active := false
 var ads_active := false
 var scope_zoom_level := 1.0
 var scope_preview_only := false
+var scope_mode := ""
 var flash_stun_timer := 0.0
 var smoke_cloud_timer := 0.0
 var grenade_blast_timer := 0.0
@@ -285,6 +286,8 @@ func toggle_scope(preview_mode: bool = false) -> bool:
 	scope_active = true
 	scope_zoom_level = float(wp.get("scope_zoom", 6.0))
 	scope_preview_only = preview_mode
+	if world != null:
+		scope_mode = str(world.mode)
 	_apply_camera_fov()
 	return true
 

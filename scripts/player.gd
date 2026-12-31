@@ -3,6 +3,7 @@ const Human=preload("res://scripts/human.gd")
 var hero:=Human.new()
 var identity:=0
 var camera:=Camera3D.new()
+var shoulder:float=0.0
 var yaw:=0.0
 var pitch:=-0.19
 var dist:=4.15
@@ -117,8 +118,28 @@ func view(dt:float,instant:bool=false):
 	camera.position.y=maxf(0.36,camera.position.y)
 	if world.shock>0:camera.position+=Vector3(sin(world.elapsed*94),cos(world.elapsed*131),0)*world.shock*.17
 	camera.look_at(aim,Vector3.UP)
+	# Gun camera: over-the-shoulder when armed, eye view through the scope.
+	var ars=world.get("arsenal_w")
+	var scoped:bool=ars!=null and bool(ars.scope_active)
+	var armed:bool=ars!=null and ride==null and world.mode=="play" and ars.active_category() in ["PISTOL","SMG","AR","SHOTGUN","SNIPER","MARKSMAN"]
+	var right:Vector3=camera.basis.x
+	var want:float=0.0
+	if armed and not scoped:
+		want=0.62
+		var sq:=PhysicsRayQueryParameters3D.create(aim,aim+right*0.85,1)
+		var side_hit:Dictionary=get_world_3d().direct_space_state.intersect_ray(sq)
+		if side_hit:want=clampf(aim.distance_to(side_hit.position)-0.23,0.0,0.62)
+	shoulder=want if instant else lerpf(shoulder,want,minf(1,dt*8))
+	camera.position+=right*shoulder
+	if scoped:
+		camera.position=aim+Vector3(0,0.3,0)-direction*0.45
+		camera.look_at(camera.position-direction,Vector3.UP)
+		fov=clampf(60.0/maxf(1.0,float(ars.scope_zoom_level)),8.0,42.0)
+	elif armed and bool(ars.ads_active):
+		fov=40.0
 	camera.fov=lerpf(camera.fov,fov,minf(1,dt*5)) if not instant else fov
 	hero.visible=dist>.82 if ride==null else dist>1.12
+	if scoped:hero.visible=false
 
 func near_vehicle():
 	if world.indoor>=0:return null
