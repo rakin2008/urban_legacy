@@ -10,7 +10,7 @@
 ## 1. Live Measured Repository Snapshot (Verified on Disk)
 - **GDScript files (`scripts/`):** `112` (including `scripts/ul_sports/` 9 scripts + `modular_mesh_builder_v.gd`)
 - **GLES3 Shaders (`scripts/*.gdshader`):** `15`
-- **Test Scenes (`tests/*.tscn`):** `78`
+- **Test Scenes (`tests/`):** `78` total (`71` in `tests/` + `7` in `tests/e2e/`)
 - **Story Data (`story/`):** `14` JSON catalogs + `4` legacy TXT files
 - **Total `.ogv` Video Clips in `assets/`:** **`615`**
   - `assets/cinematics/rvb/`: `202` (original 155s opening + 64s M1 intro + 192 mission intros/fights + 8 chapter outros)
@@ -50,7 +50,7 @@
 | **N** | Local urban Metro Rail (physical stations, routes on map, no menu-only teleport) | **DONE (Verified)** | `scripts/map_overlay_h.gd` (Metro polylines), `scripts/world.gd`, `assets/cinematics/metro_intro_*.ogv` |
 | **O** | Tour Railway + Saint Martin ship + 3D Railway Crossings (gates, bells, beacons) + Bus System | **DONE (Verified)** | `scripts/tour_rail_o.gd`, `scripts/transport_bus_o.gd` (10 bus routes + 5 train schedules + online booking + GET OFF), `tests/rail_crossing_3d.tscn` (22/22) |
 | **P** | 23 Bangladesh destinations + 22 scenic travel clips (`travel_scenic/`) | **DONE (Verified)** | `scripts/tourism_p.gd`, `scripts/travel_scenic_pack.gd`, `assets/travel_scenic/` (22 OGVs) |
-| **Q** | Day/night, monsoon rain, storms, volumetric fog, power/storm recovery | **DONE (Verified)** | `scripts/weather_recovery_q.gd`, `scripts/graphics_env_v.gd` |
+| **Q** | Day/night, monsoon rain, storms, power/storm recovery (`volumetric_fog` OFF in `gl_compatibility`; 3D sun-shafts/mist used instead) | **DONE (Source; GPU pending)** | `scripts/weather_recovery_q.gd`, `scripts/graphics_env_v.gd` |
 | **R** | Fictional PG-13 arcade combat, armor (70% absorb), wanted stars (1–5), police pursuit/court, military zone | **DONE (Headless)** | `scripts/encounter_arcade_w.gd`, `scripts/arsenal_w.gd` (34 weapons + throwables), `t2_boundaries` (104/104) |
 | **S** | HPX Esports League, Arcade Runner, NPC Relationships (12 NPCs, car ride, proposal) | **DONE (Verified)** | `scripts/esports_league.gd`, `scripts/arcade_runner.gd`, `scripts/npc_relationship_s.gd` |
 | **T** | 3D Cricket + Sher-e-Bangla Mirpur Stadium + Clubs/National Career + Sports Pack v4 | **DONE (Verified)** | `scripts/stadium_sports_t.gd`, `scripts/stadium_view_t.gd`, `scripts/ul_sports/cricket_match.gd`, `tests/sports_pack_test.tscn` (47/47) |
@@ -58,8 +58,8 @@
 | **V** | Realistic Smartphone OS (27 apps, App Store, ringtone/notif, 7 emergency hotlines, Device Media Picker), Social Feed & Reels | **DONE (Verified)** | `scripts/phone_ui_v.gd`, `scripts/social_feed_v.gd`, `scripts/device_media_v.gd`, `scripts/car_radio_v.gd` |
 | **W** | **Red vs Blue Main Campaign (8 Chapters × 12 = 96 Action Missions, 0 Puzzles)** + **54 Map Side Missions** + 29 Cast | **DONE (Verified)** | `scripts/red_vs_blue_w.gd`, `story/campaign_rvb_runtime.json`, `story/side_missions_map.json`, `urban_cast/CastDatabase.gd`, `tests/campaign_w_test.tscn` (80/80) |
 | **X** | Optimization backlog (X.1 HUD/map, X.2 physical travel, X.3 armor, X.4 LB store, X.5 social feed, X.6 LOD/culling) | **DONE (Source); X.6 HW pending** | Distance culling (`120m` avatars, `280m` venues, `420m` stadiums), `grass` 160, `MAX_ROAD_LAMPS` 5; Vivo Y17s hardware profiling pending |
-| **Y** | Full regression & **Real Android ARM64 / Vivo Y17s acceptance** (FPS, RAM, thermal, touch, APK install) | **PENDING (Real Android HW)** | Headless Godot 4.8 passed (`820 PASS / 0 FAIL`); real Android device test NOT possible on Linux VM |
-| **Z** | Final cumulative signed APK, real-device screenshots & gameplay trailer | **PENDING (Real Android HW)** | GitHub source repo live & synced; APK export + real-device media pending Android SDK/device |
+| **Y** | Full regression & **Real Android ARM64 / Vivo Y17s acceptance** (FPS, RAM, thermal, touch, APK install) | **PENDING (Real Android HW)** | Headless Godot 4.8 passed (`320` new_systems + `358` E2E + `47` sports); real Android device test NOT possible on Linux VM |
+| **Z** | Final cumulative signed APK, real-device screenshots & gameplay trailer | **PENDING (Real Android HW)** | GitHub source repo live & synced; APK export + real-device media pending Android device test |
 
 ---
 
@@ -75,7 +75,7 @@
 | 6 | **28-Buyer Fictional Underground Market (7 Gold/Diamond, 7 Antique, 7 Unreg Bike, 7 Unreg Car + lucky LB)** | **DONE** | `scripts/underground_market_x.gd` |
 | 7 | **Device Media Picker (set phone wallpaper, ringtone, songs from user's phone)** | **DONE** | `scripts/device_media_v.gd`, `scripts/phone_ui_v.gd` |
 | 8 | **In-Car Radio (`OFF`, `DESHI FM`, `BIDESHI FM`, `HINDI FM`, `MY PHONE MUSIC`)** | **DONE** | `scripts/car_radio_v.gd`, `scripts/mobile_hud.gd` |
-| 9 | **Graphics Overhaul (Bevels, modular building props, PBR/roughness/normal, AO, soft shadows, weathering, haze, volumetric fog/clouds, Gerstner water, splat map, Poisson scatter, wind shader, Rider IK, 3D rain, 4 LUTs)** | **DONE (Headless)** | `scripts/graphics_env_v.gd`, `poisson_scatter_v.gd`, `rider_ik_v.gd`, 15 shaders |
+| 9 | **Graphics Overhaul (Bevels, modular building props, PBR/roughness/normal, AO, soft shadows, weathering, haze, 3D sun-shafts/mist, Gerstner water, splat map, Poisson scatter, wind shader, Rider IK, 3D rain, 4 LUTs; volumetric fog & SSR OFF in `gl_compatibility`)** | **DONE (Source; GPU pending)** | `scripts/graphics_env_v.gd`, `poisson_scatter_v.gd`, `rider_ik_v.gd`, 15 shaders |
 | 10 | **Happy New Year Event (`50K TK + 500 LB`), 30-Day Daily Login, Medicine & Vaccine Healing** | **DONE** | `scripts/events_login_v.gd`, `scripts/mobile_hud.gd` |
 | 11 | **39 Distinct Bengali Voices (29 Cast + 2 AI Narrators + 8 NPCs) + 423 Enriched Cinematic Voiceovers** | **DONE** | `scripts/voice_cast_f.gd`, `scripts/sfx.gd`, `assets/lines/` (574 `.ogg`), `story/cinematics_narration_bn.json` |
 | 12 | **Boss Fight Auto-Banter (back-and-forth Bengali taunts + cast voice + HUD bubble)** | **DONE** | `scripts/encounter_arcade_w.gd`, `scripts/mobile_hud.gd` |
