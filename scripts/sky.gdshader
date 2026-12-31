@@ -11,16 +11,16 @@ vec3 safe_norm(vec3 v) {
 	return len2 > 0.000001 ? v * inversesqrt(len2) : vec3(0.0, 1.0, 0.0);
 }
 
-float hash21(vec2 p) {
-	p = fract(p * vec2(123.34, 456.21));
-	p += dot(p, p + 45.32);
-	return fract(p.x * p.y);
+float hash21(highp vec2 p) {
+	highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
 }
 
-float vnoise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
+float vnoise(highp vec2 p) {
+	highp vec2 i = mod(floor(p), 289.0);
+	highp vec2 f = fract(p);
+	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
 	float a = hash21(i);
 	float b = hash21(i + vec2(1.0, 0.0));
 	float c = hash21(i + vec2(0.0, 1.0));
@@ -28,9 +28,9 @@ float vnoise(vec2 p) {
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
-float fbm2(vec2 p) {
+float fbm2(highp vec2 p) {
 	float v = 0.62 * vnoise(p);
-	v += 0.38 * vnoise(p * 2.13 + vec2(3.7, -2.1));
+	v += 0.38 * vnoise(mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p * 2.13 + vec2(3.7, -2.1));
 	return v;
 }
 
@@ -86,8 +86,8 @@ void sky() {
 	float c_blend = 0.0;
 	vec3 cloud_final = vec3(0.0);
 	if (cloud_vis > 0.005 && lightness > 0.028) {
-		vec2 wind_off = vec2(0.0028, 0.0013) * TIME;
-		vec2 cp = (dir.xz * (0.90 / (h + 0.14)) + wind_off) * 1.45 + vec2(4.27, 8.62);
+		highp vec2 wind_off = vec2(0.0028, 0.0013) * TIME;
+		highp vec2 cp = (dir.xz * (0.90 / (h + 0.14)) + wind_off) * 1.45 + vec2(4.27, 8.62);
 		float coverage = mix(0.49, 0.26, clamp(clouds, 0.0, 1.0));
 		float field = fbm2(cp);
 		float detail = fbm2(cp * 5.3 + vec2(1.7, 4.1)) - 0.5;
