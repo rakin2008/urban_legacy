@@ -799,16 +799,16 @@ func handle_command(h, k: String) -> bool:
 		g.events_login_v.use_item("medicine", g.player); return true
 	if k == "lobby_use_vac" and g.get("events_login_v") != null:
 		g.events_login_v.use_item("vaccine", g.player); return true
-	if k in ["lobby_events", "lobby_social", "lobby_missions", "lobby_open_armor", "lobby_open_lb"]:
+	if k == "lobby_social":
+		drawer = ""; return_to_title = true
+		g.open_phone(); return true
+	if k in ["lobby_events", "lobby_missions", "lobby_open_armor", "lobby_open_lb"]:
 		drawer = ""; return_to_title = true
 		var page := "events"
 		match k:
-			"lobby_social": page = "social"
 			"lobby_missions": page = "missions"
 			"lobby_open_armor": page = "armor"
 			"lobby_open_lb": page = "lb_store"
-		if page == "social" and g.get("social_feed_v") != null:
-			g.social_feed_v.seed_ambient_feed(); g.social_feed_v.seed_football_reels()
 		g.plus.open(page); return true
 	if k == "lobby_crew":
 		drawer = ""; return_to_title = true

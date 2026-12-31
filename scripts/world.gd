@@ -464,8 +464,9 @@ func quality_mode(value:int):
 	sun.shadow_blur=[1.25,.85,1.45,1.65][quality]
 	graphics_env_v.apply_quality(quality)
 	blur_rect.visible=false
-	get_viewport().scaling_3d_scale=[0.84,0.68,1.0,1.0][quality]
-	Engine.max_fps=60 if quality>=2 else 30
+	var on_android:=OS.get_name()=="Android"
+	get_viewport().scaling_3d_scale=[0.74,0.64,0.90,1.0][quality] if on_android else [0.84,0.68,1.0,1.0][quality]
+	Engine.max_fps=60 if (quality!=1) else 45
 	lighting()
 	if indoor<0:city.stream(player.position if player.is_inside_tree() else SPAWN,true)
 
@@ -552,24 +553,28 @@ func make_marker():
 	marker.add_child(ring)
 	marker.visible=false
 
+const LOBBY_SPOT:=Vector3(-12.4,0.0,21.2)
+
 func title_camera():
 	var dress_open:bool=hud!=null and hud.get("lobby_ui_v")!=null and hud.lobby_ui_v.drawer=="dress"
 	var yaw_off:float=float(hud.lobby_ui_v.hero_yaw_offset) if (hud!=null and hud.get("lobby_ui_v")!=null) else 0.0
-	if player!=null and player.hero!=null:
-		player.hero.rotation.y=PI+0.15+yaw_off
+	if player!=null:
+		player.position=LOBBY_SPOT
+		if player.hero!=null:
+			player.hero.rotation.y=PI+0.18+yaw_off
 	if dress_open:
-		var focus:=player.position+Vector3(0.45,1.02,0.0) if player!=null else Vector3(-7.0,1.02,22.8)
-		var cam_pos:=player.position+Vector3(0.9+sin(elapsed*0.28)*0.12,1.38,3.25) if player!=null else Vector3(-7.2,1.45,26.2)
+		var focus:=LOBBY_SPOT+Vector3(0.45,1.02,0.0)
+		var cam_pos:=LOBBY_SPOT+Vector3(0.85+sin(elapsed*0.28)*0.10,1.38,3.25)
 		player.camera.position=player.camera.position.lerp(cam_pos,0.12)
 		player.camera.fov=lerpf(player.camera.fov,42.0,0.12)
 		player.camera.look_at(focus,Vector3.UP)
 	else:
-		var orbit_x:float=-8.0+sin(elapsed*0.22)*1.05
-		var orbit_y:float=1.88+sin(elapsed*0.31)*0.14
-		var orbit_z:float=29.2+cos(elapsed*0.18)*0.55
+		var orbit_x:float=LOBBY_SPOT.x-0.6+sin(elapsed*0.22)*0.85
+		var orbit_y:float=1.82+sin(elapsed*0.31)*0.12
+		var orbit_z:float=LOBBY_SPOT.z+4.4+cos(elapsed*0.18)*0.45
 		player.camera.position=Vector3(orbit_x,orbit_y,orbit_z)
-		player.camera.fov=49.0+sin(elapsed*0.24)*1.5
-		player.camera.look_at(Vector3(-7.05,1.12,22.6),Vector3.UP)
+		player.camera.fov=46.0+sin(elapsed*0.24)*1.2
+		player.camera.look_at(LOBBY_SPOT+Vector3(0.1,1.12,0.0),Vector3.UP)
 
 func toast(txt:String):
 	hint=txt

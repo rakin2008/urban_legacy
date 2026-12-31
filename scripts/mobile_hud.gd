@@ -60,6 +60,8 @@ var bn:=FontVariation.new()
 var layout_drive:=false
 var moving:=""
 var edit_selected_btn:="use"
+var edit_slider_rect:=Rect2()
+var nav_refresh_t:=0.0
 var old_layout:={}
 var drag_start:=Vector2.ZERO
 var background:=GradientTexture2D.new()
@@ -271,6 +273,10 @@ func press(index:int,p:Vector2):
 		phone_swipe_moved_h=false
 		phone_ui_v.begin_swipe(p)
 		return
+	if g.mode=="edit" and edit_slider_rect.grow(10.0).has_point(p):
+		_apply_edit_slider(p.x)
+		owners[index]="edit_slider"
+		return
 	if g.mode=="edit" and button_places.has(k):
 		moving=k
 		edit_selected_btn=k
@@ -375,6 +381,8 @@ func drag(index:int,p:Vector2,rel:Vector2):
 	if k=="look" and g.mode in ["play","camera"]:
 		g.player.look(rel)
 		if g.mode=="camera":g.update_phone_camera()
+	elif k=="edit_slider":
+		_apply_edit_slider(p.x)
 	elif k=="drag" and moving!="" and button_places.has(moving):
 		var rad:float=pieces[moving].size.x*0.5
 		var center:Vector2=(p-drag_start).clamp(Vector2(rad+16,rad+109),Vector2(W-rad-16,H-rad-13))
@@ -535,7 +543,14 @@ func place(k:String,pos:Vector2,r:float)->Vector2:
 
 func btn_scale_h(k:String)->float:
 	var sizes:Dictionary=g.auto_hud.get("sizes",{})
-	return clampf(float(sizes.get(k,1.0)),0.60,1.65)
+	return clampf(float(sizes.get(k,1.0)),0.25,2.00)
+
+func _apply_edit_slider(px:float)->void:
+	if edit_slider_rect.size.x<=1.0:return
+	var t:float=clampf((px-edit_slider_rect.position.x)/edit_slider_rect.size.x,0.0,1.0)
+	var sizes:Dictionary=g.auto_hud.get("sizes",{})
+	sizes[edit_selected_btn]=snappedf(lerpf(0.25,2.00,t),0.01)
+	g.auto_hud["sizes"]=sizes
 
 func orb(k:String,pos:Vector2,r:float,word:String,on:bool=false,col:Color=SEA):
 	r*=control_scale_h*btn_scale_h(k)
@@ -648,23 +663,34 @@ func header(title_text:String,sub:String,w:float=820,h:float=510):
 
 func customize():
 	rect(0,0,W,H,Color("06122188"))
-	panel(20,18,W-40,86,GLASS)
-	txt("CUSTOM HUD",42,48,26,SUN,ITALIC)
-	txt("টেনে বোতাম সরাও • সিলেক্ট: "+edit_selected_btn.to_upper(),42,80,14,PAPER,bn)
+	panel(20,18,W-40,92,GLASS)
+	txt("CUSTOM HUD",42,46,24,SUN,ITALIC)
+	txt("বোতাম সিলেক্ট করে স্লাইডার টেনে সাইজ বদলাও (25%-200%) • "+edit_selected_btn.to_upper(),42,80,13,PAPER,bn)
 	var cur_sz:float=btn_scale_h(edit_selected_btn)
-	btn("edit_sz_dn","SIZE -",W-862,32,84,48,false,16)
-	txt("%d%%"%roundi(cur_sz*100.0),W-742,56,16,SEA,FONT,1)
-	btn("edit_sz_up","SIZE +",W-706,32,84,48,false,16)
-	btn("edit_sens_dn","SENS -",W-612,32,82,48,false,15)
-	txt("%.2f"%float(g.sensitivity),W-496,56,15,SUN,FONT,1)
-	btn("edit_sens_up","SENS +",W-462,32,82,48,false,15)
-	btn("flip","DRIVE" if layout_drive else "FOOT",W-370,32,102,48,false,17)
-	btn("reset","RESET",W-260,32,106,48,false,18)
-	btn("done","SAVE",W-146,32,118,48,true,19)
+	var sx:float=W-885.0
+	var sy:float=56.0
+	var sw:float=240.0
+	edit_slider_rect=Rect2(sx,sy-16.0,sw,32.0)
+	var frac:float=clampf((cur_sz-0.25)/1.75,0.0,1.0)
+	txt("SIZE  %d%%"%roundi(cur_sz*100.0),sx+sw*0.5,33,15,SEA,FONT,1)
+	panel(sx,sy-5.0,sw,10.0,Color("0f172a"),5,Color("ffffff33"))
+	panel(sx,sy-5.0,maxf(10.0,sw*frac),10.0,SUN,5)
+	draw_circle(Vector2(sx+sw*frac,sy),13.0,PAPER,true,-1,true)
+	draw_arc(Vector2(sx+sw*frac,sy),13.0,0,TAU,24,SUN,2.5,true)
+	txt("25%",sx-6.0,sy+22.0,11,SKY,FONT,0)
+	txt("200%",sx+sw+4.0,sy+22.0,11,SKY,FONT,2)
+	btn("edit_sens_dn","SENS -",W-612,34,82,48,false,15)
+	txt("%.2f"%float(g.sensitivity),W-496,58,15,SUN,FONT,1)
+	btn("edit_sens_up","SENS +",W-462,34,82,48,false,15)
+	btn("flip","DRIVE" if layout_drive else "FOOT",W-370,34,102,48,false,17)
+	btn("reset","RESET",W-260,34,106,48,false,18)
+	btn("done","SAVE",W-146,34,118,48,true,19)
 	controls(layout_drive,true)
 
 
 func back():
+	if g.mode!="cinema98" and g.film!=null and g.film.is_video_playing():
+		g.film.stop_video();return
 	if g.mode=="vehicle_g":g.switch("play");return
 	if g.mode=="controls_h":g.switch("settings");return
 	if g.mode=="quick_h":g.switch("play");return
@@ -675,6 +701,9 @@ func back():
 	if g.mode=="recreation16":g.recreation.close();return
 	if g.mode=="profiles":
 		if phone_ui_v.screen!="home":phone_ui_v.screen="home"
+		elif lobby_ui_v.return_to_title:
+			lobby_ui_v.return_to_title=false
+			g.switch("title")
 		else:g.switch("play")
 		return
 	if g.mode=="city10":g.plus.back();return
@@ -728,10 +757,13 @@ func command(k:String):
 	if k=="radio_next_h" and g.get("car_radio_v")!=null:g.car_radio_v.next_track();return
 	if k=="bounty_engage_h" and g.get("bounty_system_v")!=null:g.bounty_system_v.engage_active_bounty();return
 	if k=="bus_off_h" and g.get("transport_bus_o")!=null:g.transport_bus_o.get_off_bus();return
+	if k=="stop_video_h":
+		if g.film!=null:g.film.stop_video()
+		return
 	if k=="edit_sz_dn" or k=="edit_sz_up":
 		var sizes:Dictionary=g.auto_hud.get("sizes",{})
 		var delta:float=0.10 if k=="edit_sz_up" else -0.10
-		sizes[edit_selected_btn]=clampf(float(sizes.get(edit_selected_btn,1.0))+delta,0.60,1.65)
+		sizes[edit_selected_btn]=clampf(float(sizes.get(edit_selected_btn,1.0))+delta,0.25,2.00)
 		g.auto_hud["sizes"]=sizes
 		return
 	if k=="edit_sens_dn" or k=="edit_sens_up":
@@ -1132,6 +1164,9 @@ func _draw():
 	if g.mode=="campus_chat18":g.campus.activity_ai.draw(self);return
 	if g.mode=="venue_chat_i":g.interiors20.venue_ai.draw(self);return
 	if g.mode=="street_chat19":g.traffic.residents.draw(self);return
+	if g.mode!="cinema98" and g.film!=null and g.film.is_video_playing():
+		_draw_video_overlay()
+		return
 	if g.mode=="recreation16":g.recreation.draw(self);return
 	if g.mode=="city10":g.plus.draw(self);return
 	if g.mode=="journey99":g.trip.draw(self);return
@@ -1179,6 +1214,14 @@ func _draw():
 			draw_rect(Rect2(0,0,W,H),Color(1.0,1.0,0.95,clampf(float(g.arsenal_w.flash_stun_timer)*1.1,0.0,0.78)))
 		if bool(g.arsenal_w.scope_active):
 			lobby_ui_v.draw_sniper_scope(self)
+
+func _draw_video_overlay():
+	rect(0,0,W,58,Color(0.02,0.04,0.07,0.72))
+	btn("stop_video_h","SKIP  ✕",W-154,10,134,40,true,17)
+	var sub:String=str(g.film.video_subtitle) if (g.film!=null and not str(g.film.video_subtitle).is_empty()) else g.hint
+	if not sub.is_empty():
+		rect(0,H-78,W,78,Color(0.02,0.04,0.07,0.82))
+		txt(sub,C.x,H-39,20,PAPER,bn,1,W-80)
 
 func art_frame(pic:Texture2D)->Rect2:
 	rect(0,0,W,H,Color("07121e"))
@@ -1322,12 +1365,9 @@ func play():
 			panel(208,28,210,55,GLASS)
 			txt("FREE ROAM",225,55,24,SEA,ITALIC)
 			txt("%d TK"%g.coins,403,55,19,SUN,FONT,2)
-			btn("jobs","JOBS",426,28,101,55,true,22)
 			if g.character_f.eligible():
 				var active:int=g.character_f.abilities.seconds_left(g.character_f.seconds())
-				var rem:int=g.character_f.roster.remaining(p.identity,g.character_f.seconds())
 				btn("characters_f",CP.NAMES[p.identity]+("  %ds"%active if active>0 else ""),208,91,148,47,active>0,18)
-				btn("skill_quick_h","ON %ds"%active if active>0 else ("%ds"%rem if rem>0 else "SKILL"),362,91,92,47,active==0 and rem==0,17)
 	var light_x:=W-431
 	panel(light_x,28,150,55,GLASS)
 	txt("%02d:%02d"%[int(g.clock),int(fmod(g.clock*60,60))],light_x+14,55,26)
@@ -1335,16 +1375,14 @@ func play():
 	btn("phone","PHONE",W-271,28,80,55,false,21)
 	btn("quick","•••",W-181,28,66,55,false,22)
 	btn("pause","",W-105,28,64,55)
-	btn("camera_reset_h","CAM ↻",W-344,98,82,48,false,18)
+	btn("camera_reset_h","CAM ↻",W-252,98,88,48,false,18)
 	for i in 2:rect(W-82+12*i,44,6,22,PAPER)
-	btn("jobs" if g.jobs.active() else "fleet","JOBS" if g.jobs.active() else "FLEET",W-138,98,97,48,false,20)
-	if not g.story and not g.tracking() and not g.cases.active() and not g.jobs.active() and not g.local98.danger() and g.caller<0:
-		btn("services10","CITY",W-252,98,102,48,true,21)
+	if g.jobs.active():
+		btn("jobs","JOBS",W-152,98,110,48,true,20)
+	elif not g.story and not g.tracking() and not g.cases.active() and not g.local98.danger() and g.caller<0:
+		btn("services10","CITY",W-152,98,110,48,true,21)
 	if g.indoor>=0 and g.indoor!=g.shop200.ROOM_ID:
-		btn("visit","VISIT",W-138,155,97,48,false,20)
-	elif not car and g.can_talk():
-		var nearby=p.near_vehicle()
-		if nearby:btn("board","RIDE" if nearby.bike else "DRIVE",W-138,155,97,48,false,20)
+		btn("visit","VISIT",W-152,155,110,48,false,20)
 	if car:
 		panel(C.x-106,H-112,212,85,GLASS)
 		txt("%03d"%int(absf(car.speed)*3.6),C.x-51,H-80,47,PAPER,ITALIC,1)
@@ -1365,9 +1403,6 @@ func play():
 		var hy:float=256.0 if (g.indoor<0 and g.police_ai.wanted_stars>0) else (204.0 if g.indoor>=0 else 240.0)
 		btn("heal_med_h","MED ×%d"%med_n,32,hy,78,36,med_n>0 and p.health<99.0,14)
 		btn("heal_vac_h","VAC ×%d"%vac_n,116,hy,78,36,vac_n>0 and p.health<60.0,14)
-		if not g.story and not g.jobs.active() and (g.events_login_v.can_claim_new_year() or g.events_login_v.can_claim_daily()):
-			var ny_on:bool=g.events_login_v.can_claim_new_year()
-			btn("events_quick_h","★ NEW YEAR" if ny_on else "DAILY GIFT",208,145,134,34,true,13)
 	if g.civic_tv_v!=null:
 		if not g.civic_tv_v.pending_fan_req.is_empty():
 			var fr:Dictionary=g.civic_tv_v.pending_fan_req
@@ -1376,11 +1411,9 @@ func play():
 			btn("fan_decline_h","NO THANKS",C.x+92,H-168,104,40,false,12)
 		elif not g.civic_tv_v.active_incident.is_empty():
 			var ai:Dictionary=g.civic_tv_v.active_incident
-			btn("civic_open_h",str(ai.kind).to_upper()+" • "+str(ai.location),352,145,204,34,false,12)
+			btn("civic_open_h",str(ai.kind).to_upper()+" • "+str(ai.location),208,145,204,34,false,12)
 	controls(car!=null,false)
 	if not g.story and g.indoor<0 and not g.jobs.active() and not g.tracking() and not car and g.caller<0:
-		btn("files98","CASES",W-138,212,97,48,false,20)
-		if not g.cases.active():btn("tour99","TRAVEL",W-266,212,120,48,true,20)
 		g.cases.overlay(self)
 		if g.local98.danger():
 			panel(C.x-266,155,532,69,NIGHT)
@@ -1658,13 +1691,16 @@ func map_view():
 	var center:=area.get_center()
 	var p:=coord(g.player.position) if g.indoor<0 else coord(g.entry_pos if g.indoor==g.shop200.ROOM_ID else DB.SPOTS[g.indoor])
 	var focus:=Vector2.ZERO if verbose_map else map_focus_h
-	var scale_factor:=(.028 if verbose_map else 1.11)*map_overlay_h.zoom_factor
+	var full_base:float=minf(map_w,460.0)/14800.0
+	var scale_factor:=(full_base if verbose_map else 1.11)*map_overlay_h.zoom_factor
 	map_area_h=area;map_scale_h=scale_factor;map_focus_h=focus
 	pieces["map_canvas_h"]=area
 	panel(x,y,map_w,460,Color("0b151e"),12)
 	if verbose_map:
-		var extent:=Vector2.ONE*7500.*scale_factor
-		draw_texture_rect(OVERVIEW_H,Rect2(center-extent,extent*2.),false)
+		var ext_w:float=minf(map_w*0.5,7500.0*scale_factor)
+		var ext_h:float=minf(230.0,7500.0*scale_factor)
+		var map_rect:=Rect2(center-Vector2(ext_w,ext_h),Vector2(ext_w*2.0,ext_h*2.0))
+		draw_texture_rect(OVERVIEW_H,map_rect,false)
 	else:
 		draw_local_map(focus,center,scale_factor,area)
 	map_overlay_h.draw_territories(self,focus,center,scale_factor,area)
@@ -1672,16 +1708,18 @@ func map_view():
 		var plotted:=[]
 		for a in DB.SPOTS.size():
 			var pt:=center+coord(DB.SPOTS[a])*scale_factor
+			if not area.grow(-10).has_point(pt):continue
 			var overlap:=false
 			for other in plotted:
-				if pt.distance_to(other)<12.:overlap=true;break
+				if pt.distance_to(other)<14.:overlap=true;break
 			if overlap:continue
 			plotted.append(pt)
 			map_overlay_h.draw_poi_icon(self,pt,a,map_overlay_h.selected_spot==a,true)
 		for a in [0,6,7,16]:
 			var pt:=center+coord(DB.SPOTS[a])*scale_factor
 			if a==0:pt+=Vector2(-14,34)
-			txt({0:"MIRPUR",6:"TRUST",7:"MADHABDI",16:"CAMPUS"}[a],pt.x,pt.y-11,15,PAPER,FONT,1)
+			if area.grow(-10).has_point(pt):
+				txt({0:"MIRPUR",6:"TRUST",7:"MADHABDI",16:"CAMPUS"}[a],pt.x,pt.y-11,15,PAPER,FONT,1)
 	else:
 		for i in DB.SPOTS.size():
 			var spot:=center+(coord(DB.SPOTS[i])-focus)*scale_factor
@@ -1694,12 +1732,15 @@ func map_view():
 	map_overlay_h.draw_bounty_icons(self,g,focus,center,scale_factor,area)
 	panel(area.position.x+10,area.position.y+44,116,24,Color("07131ecc"),6,Color("38bdf866"))
 	txt(map_overlay_h.zoom_tier_name(),area.position.x+68,area.position.y+56,11,SEA,FONT,1)
-	for id in g.city.shop_registry.anchors:
-		var pt:=center+(coord(g.city.shop_registry.anchors[id])-focus)*scale_factor
-		if area.grow(-8).has_point(pt):
-			draw_circle(pt,3.5 if verbose_map else 8.,Color("b47430"))
-			if not verbose_map:txt("S",pt.x,pt.y,13,PAPER,FONT,1)
-	nav_h.refresh()
+	if not verbose_map:
+		for id in g.city.shop_registry.anchors:
+			var pt:=center+(coord(g.city.shop_registry.anchors[id])-focus)*scale_factor
+			if area.grow(-8).has_point(pt):
+				draw_circle(pt,8.,Color("b47430"))
+				txt("S",pt.x,pt.y,13,PAPER,FONT,1)
+	if ui_t-nav_refresh_t>0.35:
+		nav_refresh_t=ui_t
+		nav_h.refresh()
 	if nav_h.current_target!=nav_h.INVALID:
 		var offset:Vector2=(nav_h.current_target-focus)*scale_factor
 		var end:=center+offset/clampf(maxf(absf(offset.x)/(map_w*.46),absf(offset.y)/212),1,10000)

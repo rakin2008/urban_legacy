@@ -154,15 +154,20 @@ const ClubCinematicsMedia=preload("res://scripts/club_cinematics_media.gd")
 const FootballStarsMedia=preload("res://scripts/football_stars_media.gd")
 const FootballSocialMedia=preload("res://scripts/football_social_media.gd")
 var video_muted:=false
+var video_subtitle:=""
+
+func is_video_playing()->bool:
+	return video!=null and is_instance_valid(video) and video.is_playing()
 
 func _play_verified_ogv(key:String, path:String, subtitle:String="", node_name:String="PackAnimeVideo")->bool:
 	# Always stop previous video first so only one stream decodes at a time (Vivo Y17s friendly).
 	stop_video()
 	if video_test_disabled:return false
 	if path.is_empty() or not path.begins_with("res://assets/") or not path.ends_with(".ogv"):return false
-	if not FileAccess.file_exists(path) or not ResourceLoader.exists(path,"VideoStream"):
+	if not ResourceLoader.exists(path,"VideoStream") and not FileAccess.file_exists(path):
 		if not subtitle.is_empty() and g!=null:g.toast(subtitle)
 		return false
+	video_subtitle=subtitle
 	var media:=load(path) as VideoStream
 	if media==null:return false
 	video=VideoStreamPlayer.new()
@@ -229,7 +234,7 @@ const CIVIC_CLIP_ALLOWLIST:=[
 func play_civic_clip(slot:String, subtitle:String="")->bool:
 	if not (slot in CIVIC_CLIP_ALLOWLIST):return false
 	var path:="res://assets/cinematics/civic/"+slot+".ogv"
-	if FileAccess.file_exists(path) and ResourceLoader.exists(path,"VideoStream"):
+	if ResourceLoader.exists(path,"VideoStream") or FileAccess.file_exists(path):
 		return _play_verified_ogv("civic:"+slot,path,subtitle,"CivicAnimeVideo")
 	_narrate_clip("civic:"+slot,subtitle)
 	return false

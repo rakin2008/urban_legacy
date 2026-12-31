@@ -6,7 +6,7 @@ extends RefCounted
 ## player-owned MY HOME / MY BIZ badges, and live Sector/Town crossing banner helper.
 ## Preserves SPOT_CATEGORIES (0..27 = 28 landmarks) untouched.
 
-const MIN_ZOOM := 0.45
+const MIN_ZOOM := 0.80
 const MAX_ZOOM := 6.0
 
 # 15x15 km² Hierarchical Region Definitions (real names across 5 zoom tiers)

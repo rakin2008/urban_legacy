@@ -308,9 +308,10 @@ func _ready() -> void:
 	check(g.social_feed_v.delete_reel_comment(test_pid, 0) and g.social_feed_v.reel_comments(test_pid).is_empty(), "Legacy Reel comment deletion works cleanly")
 	check(g.social_feed_v.share_reel(test_pid) == 1 and g.social_feed_v.toggle_follow_npc("legacy_sports"), "Legacy Reel share counter & NPC follow toggle work")
 
-	# 8e. Smartphone OS (phone_ui_v: 27 apps, 3 pages, offline App Store) & Map Pinch-Zoom
+	# 8e. Smartphone OS (phone_ui_v: 32 apps, 4 pages incl. Events/Jobs/Travel/Cases/Skills, offline App Store) & Map Pinch-Zoom
 	var ph = g.hud.phone_ui_v
-	check(ph != null and ph.APPS.size() == 27 and ph.total_pages() == 3, "phone_ui_v exposes 27 apps across 3 clean 3x3 pages")
+	check(ph != null and ph.APPS.size() == 32 and ph.total_pages() == 4, "phone_ui_v exposes 32 apps across 4 clean 3x3 pages")
+	check(ph.is_installed(g, "events_app") and ph.is_installed(g, "jobs_app") and ph.is_installed(g, "travel_app") and ph.is_installed(g, "cases_app") and ph.is_installed(g, "skills_app"), "Phone pre-installs Events, Jobs, Travel, Cases & Skills apps")
 	check(ph.is_installed(g, "fb") and ph.is_installed(g, "ig") and ph.is_installed(g, "store"), "Phone pre-installs fb, ig, and core App Store")
 	check(not ph.is_installed(g, "bank") and not ph.is_installed(g, "salary"), "Bank & Salary apps start downloadable from App Store")
 	check(ph.start_download(g, "bank"), "Downloading Bank app starts cleanly")
