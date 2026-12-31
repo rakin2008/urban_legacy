@@ -1,19 +1,196 @@
 {
-  "schema_version": 1,
-  "description": "Plug-and-play anime/cinematic slots for City Emergency Services, Factory/Garments Operations, Legacy TV News, and Fan Selfie moments.",
+  "schema_version": 2,
+  "description": "44 integrated City Services, Factory/Company, Legacy TV, Fan Interaction & Influencer Vlog anime cinematics (OGV + neural Bengali voiceovers).",
   "folder": "res://assets/cinematics/civic/",
   "format": "OGV (Theora video + Vorbis audio, 960x540, 24fps)",
   "slots": {
-    "service_ambulance_rescue":   {"file": "service_ambulance_rescue.ogv",   "title_bn": "সড়ক দুর্ঘটনা ও অ্যাম্বুলেন্স উদ্ধার অভিযান"},
-    "service_fire_extinguish":    {"file": "service_fire_extinguish.ogv",    "title_bn": "ফায়ার সার্ভিসের আগুন নেভানোর অভিযান"},
-    "service_waste_truck":        {"file": "service_waste_truck.ogv",        "title_bn": "সাপ্তাহিক ময়লা সংগ্রহ ও পরিচ্ছন্ন শহর"},
-    "factory_garments_work":      {"file": "factory_garments_work.ogv",      "title_bn": "গার্মেন্টস ফ্যাক্টরিতে কাজ ও এক্সপোর্ট প্যাকিং"},
-    "factory_manufacturing_work": {"file": "factory_manufacturing_work.ogv", "title_bn": "ম্যানুফ্যাকচারিং প্ল্যান্ট প্রোডাকশন"},
-    "factory_food_work":          {"file": "factory_food_work.ogv",          "title_bn": "ফুড ফ্যাক্টরি প্যাকেজিং লাইন"},
-    "factory_logistics_work":     {"file": "factory_logistics_work.ogv",     "title_bn": "লজিস্টিকস ডিপো ও সাপ্লাই ট্রাক লোডিং"},
-    "factory_office_work":        {"file": "factory_office_work.ogv",        "title_bn": "কোম্পানি অফিস মিটিং ও পেরোল পরিচালনা"},
-    "tv_breaking_news_intro":     {"file": "tv_breaking_news_intro.ogv",     "title_bn": "লেগ্যাসি টিভি ব্রেকিং নিউজ ইন্ট্রো"},
-    "fan_selfie_moment":          {"file": "fan_selfie_moment.ogv",          "title_bn": "ফ্যান সেলফি ও পোজ মুহূর্ত"},
-    "fan_autograph_moment":       {"file": "fan_autograph_moment.ogv",       "title_bn": "ফ্যান অটোগ্রাফ ও সিগনেচার মুহূর্ত"}
+    "factory_food_work": {
+      "file": "factory_food_work.ogv",
+      "title_bn": "ফুড ফ্যাক্টরিতে স্বাস্থ্যসম্মত পরিবেশে খাদ্য প্রক্রিয়াকরণ ও প্যাকেজিং চলছে।"
+    },
+    "factory_food_work_02": {
+      "file": "factory_food_work_02.ogv",
+      "title_bn": "নতুন ব্যাচ প্রস্তুত—শহরের সুপারশপগুলোতে সরবরাহের জন্য লোড করা হচ্ছে।"
+    },
+    "factory_garments_work": {
+      "file": "factory_garments_work.ogv",
+      "title_bn": "গার্মেন্টস ফ্যাক্টরিতে কর্মীরা নিখুঁতভাবে পোশাক সেলাই ও কোয়ালিটি চেক করছেন।"
+    },
+    "factory_garments_work_02": {
+      "file": "factory_garments_work_02.ogv",
+      "title_bn": "তৈরি পোশাকের মান পরীক্ষা করা হচ্ছে। কাপড় সেলাই ও পোশাক তৈরি চলছে।"
+    },
+    "factory_logistics_work": {
+      "file": "factory_logistics_work.ogv",
+      "title_bn": "পণ্য গুছিয়ে গন্তব্যের জন্য প্রস্তুত করা হচ্ছে। দলটি গুদামে পণ্য গ্রহণ করছে।"
+    },
+    "factory_logistics_work_02": {
+      "file": "factory_logistics_work_02.ogv",
+      "title_bn": "দলটি গুদামে পণ্য গ্রহণ করছে। পণ্য গুছিয়ে গন্তব্যের জন্য প্রস্তুত করা হচ্ছে।"
+    },
+    "factory_manufacturing_work": {
+      "file": "factory_manufacturing_work.ogv",
+      "title_bn": "ম্যানুফ্যাকচারিং প্ল্যান্টে আধুনিক মেশিনে উৎপাদন কাজ দ্রুত এগিয়ে চলছে।"
+    },
+    "factory_manufacturing_work_02": {
+      "file": "factory_manufacturing_work_02.ogv",
+      "title_bn": "কর্মীরা প্রস্তুত পণ্য পরীক্ষা করছেন। কারখানায় পণ্য তৈরির কাজ চলছে।"
+    },
+    "factory_office_work": {
+      "file": "factory_office_work.ogv",
+      "title_bn": "কোম্পানির কর্মীরা পরিকল্পনা নিয়ে কাজ করছেন। দলের সঙ্গে আজকের কাজের অগ্রগতি আলোচনা চলছে।"
+    },
+    "factory_office_work_02": {
+      "file": "factory_office_work_02.ogv",
+      "title_bn": "দলের সঙ্গে আজকের কাজের অগ্রগতি আলোচনা চলছে। কোম্পানির কর্মীরা পরিকল্পনা নিয়ে কাজ করছেন।"
+    },
+    "fan_autograph_jersey": {
+      "file": "fan_autograph_jersey.ogv",
+      "title_bn": "ভাইয়া, আমার জার্সিটায় প্লিজ একটা অটোগ্রাফ দিয়ে দিন! আমি আপনার অনেক বড় ফ্যান!"
+    },
+    "fan_autograph_notebook": {
+      "file": "fan_autograph_notebook.ogv",
+      "title_bn": "নোটবুকটায় একটা সিগনেচার দেবেন প্লিজ? বন্ধুদের দেখালে ওরা বিশ্বাসই করবে না!"
+    },
+    "fan_cafe_autograph": {
+      "file": "fan_cafe_autograph.ogv",
+      "title_bn": "ক্যাফেতে আড্ডার মাঝে প্রিয় তারকা! একটা অটোগ্রাফ আর ছোট্ট সেলফি হয়ে যাক!"
+    },
+    "fan_group_autograph_market": {
+      "file": "fan_group_autograph_market.ogv",
+      "title_bn": "মার্কেটে সবাই ভিড় করে ফেলেছে—ভাইয়া, সবার জন্য একটা করে অটোগ্রাফ প্লিজ!"
+    },
+    "fan_group_selfie_mall": {
+      "file": "fan_group_selfie_mall.ogv",
+      "title_bn": "সবাই এদিকে তাকাও! মলের ভেতরে আমাদের প্রিয় তারকাকে পেয়ে গেছি—চলো গ্রুপ সেলফি!"
+    },
+    "fan_jersey_queue": {
+      "file": "fan_jersey_queue.ogv",
+      "title_bn": "স্টেডিয়ামের বাইরে ফ্যানদের লম্বা লাইন—সবাই জার্সিতে অটোগ্রাফ নিতে অপেক্ষা করছে!"
+    },
+    "fan_metro_request": {
+      "file": "fan_metro_request.ogv",
+      "title_bn": "মেট্রো স্টেশনে আপনাকে দেখে চিনে ফেলেছি! ট্রেন আসার আগে একটা ফটো প্লিজ!"
+    },
+    "fan_selfie_park": {
+      "file": "fan_selfie_park.ogv",
+      "title_bn": "পার্কের সুন্দর পরিবেশে আপনার সাথে দেখা হয়ে গেল—একটা সেলফি তুলি ভাইয়া!"
+    },
+    "fan_selfie_street": {
+      "file": "fan_selfie_street.ogv",
+      "title_bn": "ভাইয়া, আপনি কি একটু থামবেন? আপনার সাথে একটা সেলফি তুলতে চাই!"
+    },
+    "fan_shy_friend_group": {
+      "file": "fan_shy_friend_group.ogv",
+      "title_bn": "আমরা সবাই আপনার ভিডিও আর কাজ ফলো করি—আমাদের সাথে একটা গ্রুপ ফটো তুলবেন?"
+    },
+    "fan_shy_wave": {
+      "file": "fan_shy_wave.ogv",
+      "title_bn": "আসসালামু আলাইকুম ভাইয়া... আপনাকে সামনে দেখে খুব ভালো লাগছে, একটা ছবি তোলা যাবে?"
+    },
+    "fan_street_crowd": {
+      "file": "fan_street_crowd.ogv",
+      "title_bn": "রাস্তায় ফ্যানদের উচ্ছ্বাস! সবাই হাত নেড়ে প্রিয় হিরোকে শুভেচ্ছা জানাচ্ছে!"
+    },
+    "influencer_farabi_vlog": {
+      "file": "influencer_farabi_vlog.ogv",
+      "title_bn": "হ্যালো সবাই! আজ শহরের নতুন জায়গায় এসেছি। আজকের ভ্লগ এখানেই, আবার দেখা হবে!"
+    },
+    "influencer_jarif_vlog": {
+      "file": "influencer_jarif_vlog.ogv",
+      "title_bn": "হ্যালো সবাই! আজ শহরের নতুন জায়গায় এসেছি। আজকের ভ্লগ এখানেই, আবার দেখা হবে!"
+    },
+    "influencer_ran_vlog": {
+      "file": "influencer_ran_vlog.ogv",
+      "title_bn": "হ্যালো সবাই! আজ শহরের নতুন জায়গায় এসেছি। আজকের ভ্লগ এখানেই, আবার দেখা হবে!"
+    },
+    "influencer_sohan_hyper_record_edit_upload": {
+      "file": "influencer_sohan_hyper_record_edit_upload.ogv",
+      "title_bn": "আজ মিরপুরের মার্কেটে নতুন ভ্লগ ধারণ করব! এই দোকান আর শহরের দৃশ্যগুলো ভিডিও করি। এবার ক্লিপগুলো গুছিয়ে ক্যাপশন দিই। টিকটক, আইজি ও ফেসবুক — তিনটিতেই পোস্ট হয়ে গেছে!"
+    },
+    "influencer_sohan_vlog": {
+      "file": "influencer_sohan_vlog.ogv",
+      "title_bn": "ইয়ো গাইজ! হাইপার সোহান ব্যাক উইথ অ্যানাদার এপিক ঢাকা ভ্লগ—লাইক আর সাবস্ক্রাইব করে দাও!"
+    },
+    "legacy_tv_accident_report": {
+      "file": "legacy_tv_accident_report.ogv",
+      "title_bn": "লিগ্যাসি টিভি আপডেট: সড়ক দুর্ঘটনায় অ্যাম্বুলেন্স ও ট্রাফিক টিম উদ্ধার কাজ চালাচ্ছে।"
+    },
+    "legacy_tv_field_ambulance": {
+      "file": "legacy_tv_field_ambulance.ogv",
+      "title_bn": "আমি তানভীর হাসান, ঘটনাস্থল থেকে বলছি। অ্যাম্বুলেন্স ও সিটি সার্ভিস এসে পৌঁছেছে। সড়ক খালি করে সবাইকে সহযোগিতা করতে বলা হচ্ছে।"
+    },
+    "legacy_tv_field_clean_city": {
+      "file": "legacy_tv_field_clean_city.ogv",
+      "title_bn": "আমি নাদিয়া রহমান, পরিচ্ছন্ন শহর কার্যক্রম থেকে। বর্জ্য সংগ্রহের গাড়ি এলাকায় এসে পৌঁছেছে। স্থানীয় বাসিন্দারা পরিষ্কার-পরিচ্ছন্নতায় সহযোগিতা করছেন।"
+    },
+    "legacy_tv_field_dispute": {
+      "file": "legacy_tv_field_dispute.ogv",
+      "title_bn": "আমি কামরুল ইসলাম, এলাকায় একটি বিবাদের খবর এসেছে। কর্তৃপক্ষ শান্তিপূর্ণভাবে পরিস্থিতি সামলাচ্ছে। সবাইকে স্বাভাবিক পরিস্থিতি বজায় রাখার অনুরোধ।"
+    },
+    "legacy_tv_field_event": {
+      "file": "legacy_tv_field_event.ogv",
+      "title_bn": "আমি নাদিয়া রহমান, আজকের শহরের ইভেন্টে। নাগরিকরা বন্ধুদের সঙ্গে উৎসবে যোগ দিয়েছেন। লিগ্যাসি টিভির পক্ষ থেকে সবাইকে শুভেচ্ছা।"
+    },
+    "legacy_tv_field_fire": {
+      "file": "legacy_tv_field_fire.ogv",
+      "title_bn": "আমি রিয়া চৌধুরী, মার্কেট থেকে সরাসরি বলছি। দমকল বাহিনী আগুন নিয়ন্ত্রণে কাজ করছে। নাগরিকদের নিরাপদ দূরত্বে থাকতে বলা হয়েছে।"
+    },
+    "legacy_tv_field_theft": {
+      "file": "legacy_tv_field_theft.ogv",
+      "title_bn": "আমি রিয়া চৌধুরী, একটি চুরির অভিযোগের খবর পেয়েছি। কর্তৃপক্ষ তথ্য সংগ্রহ ও তদন্ত করছে। নতুন তথ্য পাওয়া গেলে আবার জানাব।"
+    },
+    "legacy_tv_fire_report": {
+      "file": "legacy_tv_fire_report.ogv",
+      "title_bn": "লিগ্যাসি টিভি জরুরি সংবাদ: অগ্নিকাণ্ডের খবর পেয়ে ফায়ার সার্ভিস দ্রুত কাজ শুরু করেছে!"
+    },
+    "legacy_tv_kamrul_islam": {
+      "file": "legacy_tv_kamrul_islam.ogv",
+      "title_bn": "আমি কামরুল ইসলাম—লিগ্যাসি টিভির বিশেষ প্রতিবেদনে দেখে নিন শহরের আইনশৃঙ্খলা ও জরুরি সেবার হালচাল।"
+    },
+    "legacy_tv_nadia_rahman": {
+      "file": "legacy_tv_nadia_rahman.ogv",
+      "title_bn": "আমি নাদিয়া রহমান, লিগ্যাসি টিভি নিউজরুম থেকে—শহরের গুরুত্বপূর্ণ কমিউনিটি ও ট্রাফিক আপডেট নিয়ে আছি আপনাদের সাথে।"
+    },
+    "legacy_tv_neighborhood_dispute": {
+      "file": "legacy_tv_neighborhood_dispute.ogv",
+      "title_bn": "লিগ্যাসি টিভি লাইভ: এলাকায় স্থানীয় মতবিরোধের খবর পাওয়া গেছে—সবার শান্ত থাকার আহ্বান জানানো হচ্ছে।"
+    },
+    "legacy_tv_riya_chowdhury": {
+      "file": "legacy_tv_riya_chowdhury.ogv",
+      "title_bn": "স্বাগতম লিগ্যাসি টিভিতে, আমি রিয়া চৌধুরী—জেনে নিন ঢাকা শহরের এই মুহূর্তের ব্রেকিং নিউজ!"
+    },
+    "legacy_tv_tanvir_hasan": {
+      "file": "legacy_tv_tanvir_hasan.ogv",
+      "title_bn": "লিগ্যাসি টিভির লাইভ আপডেটে আমি তানভীর হাসান—সরাসরি ঘটনাস্থল থেকে জানাচ্ছি সর্বশেষ খবর!"
+    },
+    "legacy_tv_theft_report": {
+      "file": "legacy_tv_theft_report.ogv",
+      "title_bn": "লিগ্যাসি টিভি ব্রেকিং: শহরের বাণিজ্যিক এলাকায় চুরির ঘটনার তদন্ত চলছে—সিসিটিভি ফুটেজ খতিয়ে দেখা হচ্ছে।"
+    },
+    "service_ambulance_rescue": {
+      "file": "service_ambulance_rescue.ogv",
+      "title_bn": "জরুরি অ্যাম্বুলেন্স ঘটনাস্থলে পৌঁছে গেছে! আহত ব্যক্তিকে নিরাপদে হাসপাতালে নেওয়া হচ্ছে।"
+    },
+    "service_fire_extinguish": {
+      "file": "service_fire_extinguish.ogv",
+      "title_bn": "ফায়ার সার্ভিসের দল দ্রুত পানি ছিটিয়ে আগুন নিয়ন্ত্রণে আনছে—এলাকা এখন নিরাপদ!"
+    },
+    "service_waste_truck": {
+      "file": "service_waste_truck.ogv",
+      "title_bn": "পরিচ্ছন্নতা ট্রাক আবাসিক ও বাণিজ্যিক এলাকা পরিষ্কার করছে—পরিচ্ছন্ন ঢাকা আমাদের গর্ব!"
+    },
+    "tv_breaking_news_intro": {
+      "file": "legacy_tv_riya_chowdhury.ogv",
+      "title_bn": "লেগ্যাসি টিভি ব্রেকিং নিউজ ইন্ট্রো"
+    },
+    "fan_selfie_moment": {
+      "file": "fan_selfie_street.ogv",
+      "title_bn": "ফ্যান সেলফি ও পোজ মুহূর্ত"
+    },
+    "fan_autograph_moment": {
+      "file": "fan_autograph_jersey.ogv",
+      "title_bn": "ফ্যান অটোগ্রাফ ও সিগনেচার মুহূর্ত"
+    }
   }
 }

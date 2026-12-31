@@ -1372,7 +1372,8 @@ func play():
 		if not g.civic_tv_v.pending_fan_req.is_empty():
 			var fr:Dictionary=g.civic_tv_v.pending_fan_req
 			var f_lbl:String=("SHY FAN: "+str(fr.fan_name)+" (WAVE)") if bool(fr.get("is_shy",false)) else ("FAN "+str(fr.kind).to_upper()+": "+str(fr.fan_name))
-			btn("fan_accept_h",f_lbl,C.x-150,H-168,300,40,true,14)
+			btn("fan_accept_h",f_lbl,C.x-195,H-168,280,40,true,13)
+			btn("fan_decline_h","NO THANKS",C.x+92,H-168,104,40,false,12)
 		elif not g.civic_tv_v.active_incident.is_empty():
 			var ai:Dictionary=g.civic_tv_v.active_incident
 			btn("civic_open_h",str(ai.kind).to_upper()+" • "+str(ai.location),352,145,204,34,false,12)

@@ -327,20 +327,59 @@ func dial_emergency(num_str: String, location: String = "Mirpur City Center") ->
 		"dispatch": dispatch_res,
 	}
 
-# --- B. FACTORY / GARMENTS / COMPANY WORK ANIME ---
+var last_civic_clip := ""
+
+func _pick_non_repeat(pool: Array) -> String:
+	if pool.is_empty():
+		return ""
+	if pool.size() == 1:
+		last_civic_clip = str(pool[0])
+		return last_civic_clip
+	var cands: Array = []
+	for item in pool:
+		if str(item) != last_civic_clip:
+			cands.append(str(item))
+	if cands.is_empty():
+		cands = pool
+	last_civic_clip = str(cands[rng.randi_range(0, cands.size() - 1)])
+	return last_civic_clip
+
+const FACTORY_WORK_VARIANTS := {
+	"garment_factory":       ["factory_garments_work", "factory_garments_work_02"],
+	"manufacturing_factory": ["factory_manufacturing_work", "factory_manufacturing_work_02"],
+	"food_factory":          ["factory_food_work", "factory_food_work_02"],
+	"logistics":             ["factory_logistics_work", "factory_logistics_work_02"],
+	"company_hq":            ["factory_office_work", "factory_office_work_02"],
+}
+
+const TV_EVENT_CLIPS := {
+	"accident":   ["legacy_tv_accident_report", "legacy_tv_field_ambulance", "legacy_tv_tanvir_hasan"],
+	"ambulance":  ["legacy_tv_field_ambulance", "legacy_tv_accident_report", "legacy_tv_riya_chowdhury"],
+	"fire":       ["legacy_tv_fire_report", "legacy_tv_field_fire", "legacy_tv_kamrul_islam"],
+	"waste":      ["legacy_tv_field_clean_city", "legacy_tv_nadia_rahman"],
+	"clean_city": ["legacy_tv_field_clean_city", "legacy_tv_nadia_rahman"],
+	"dispute":    ["legacy_tv_neighborhood_dispute", "legacy_tv_field_dispute", "legacy_tv_riya_chowdhury"],
+	"clash":      ["legacy_tv_neighborhood_dispute", "legacy_tv_field_dispute", "legacy_tv_kamrul_islam"],
+	"theft":      ["legacy_tv_theft_report", "legacy_tv_field_theft", "legacy_tv_tanvir_hasan"],
+	"robbery":    ["legacy_tv_theft_report", "legacy_tv_field_theft", "legacy_tv_tanvir_hasan"],
+	"event":      ["legacy_tv_field_event", "legacy_tv_riya_chowdhury", "legacy_tv_nadia_rahman"],
+}
+
+# --- B. FACTORY / GARMENTS / COMPANY WORK ANIME (10 clips across 5 workplace types) ---
 func watch_factory_ops(venue_type: String, venue_name: String = "Factory") -> Dictionary:
 	var spec: Dictionary = FACTORY_WORK_CLIPS.get(venue_type, FACTORY_WORK_CLIPS["garment_factory"])
-	var slot := str(spec.slot)
+	var variants: Array = FACTORY_WORK_VARIANTS.get(venue_type, [str(spec.slot)])
+	var slot := _pick_non_repeat(variants)
 	var line := "%s: %s" % [venue_name, str(spec.desc_bn)]
 	if world != null:
-		if world.sound != null:
-			world.sound.say_narrator(slot, line, true)
 		if world.film != null:
 			world.film.play_civic_clip(slot, line)
+		elif world.sound != null:
+			world.sound.say_narrator(slot, line, true)
 		world.toast("🏭 " + str(spec.desc_bn))
 	return {"ok": true, "slot": slot, "line": line}
 
-# --- C. LEGACY TV CHANNEL & LIVE REPORTERS (AUTO-POSTS TO FB/IG) ---
+# --- C. LEGACY TV CHANNEL & LIVE REPORTERS (14 clips, AUTO-POSTS TO FB/IG + PHONE NOTIF) ---
 func reports() -> Array:
 	return _civic_state().get("reports", []).duplicate(true)
 
@@ -350,6 +389,8 @@ func publish_tv_report(kind: String, location: String, headline_bn: String, cros
 	var st := _civic_state()
 	var rep_list: Array = st.get("reports", [])
 	var r_info: Dictionary = REPORTERS[rep_list.size() % REPORTERS.size()]
+	var clip_pool: Array = TV_EVENT_CLIPS.get(kind.to_lower(), ["legacy_tv_riya_chowdhury", "legacy_tv_tanvir_hasan", "legacy_tv_nadia_rahman", "legacy_tv_kamrul_islam"])
+	var tv_clip := _pick_non_repeat(clip_pool)
 	var entry := {
 		"id": "tv_%d_%d" % [rep_list.size() + 1, Time.get_ticks_msec() % 10000],
 		"channel": "LEGACY TV",
@@ -358,6 +399,7 @@ func publish_tv_report(kind: String, location: String, headline_bn: String, cros
 		"reporter": str(r_info.name),
 		"headline_bn": headline_bn,
 		"female": bool(r_info.female),
+		"clip": tv_clip,
 	}
 	rep_list.append(entry)
 	st["reports"] = rep_list
@@ -368,20 +410,20 @@ func publish_tv_report(kind: String, location: String, headline_bn: String, cros
 
 func generate_random_tv_report() -> Dictionary:
 	var pool := [
-		["clash", "Old Dhaka", "কাল্পনিক রেড বনাম ব্লু দলের তীব্র সংঘর্ষ—পুলিশ পরিস্থিতি নিয়ন্ত্রণে এনেছে!"],
-		["theft", "Mirpur-2", "এলাকায় একটি কাল্পনিক চুরির অভিযোগ পাওয়া গেছে—সতর্ক থাকার আহ্বান!"],
-		["robbery", "Madhabdi Yard", "কাল্পনিক ডাকাতি চেষ্টার ঘটনা ব্যর্থ—সিসিটিভি দেখে তদন্ত চলছে।"],
-		["accident", "Airport Road", "হালকা যানবাহন দুর্ঘটনায় অ্যাম্বুলেন্স দ্রুত পৌঁছে সাহায্য করেছে।"],
-		["fire", "Textile Lane", "গার্মেন্টস গুদামের বাইরে ধোঁয়া—ফায়ার সার্ভিস দ্রুত নিয়ন্ত্রণে এনেছে।"],
-		["event", "City Center", "নতুন ইভেন্ট ও ডেইলি লগইন পুরস্কারে শহরজুড়ে উৎসাহ!"],
+		["dispute", "Old Dhaka", "এলাকায় স্থানীয় মতবিরোধ—লিগ্যাসি টিভির লাইভ রিপোর্টে শান্তির আহ্বান!"],
+		["theft", "Mirpur-2", "বাণিজ্যিক এলাকায় কাল্পনিক চুরির ঘটনা—সিসিটিভি ফুটেজ খতিয়ে দেখা হচ্ছে।"],
+		["accident", "Airport Road", "সড়ক দুর্ঘটনায় অ্যাম্বুলেন্স দ্রুত পৌঁছে আহত ব্যক্তিকে উদ্ধার করেছে।"],
+		["fire", "Textile Lane", "গার্মেন্টস গুদামের বাইরে অগ্নিকাণ্ড—ফায়ার সার্ভিস দ্রুত নিয়ন্ত্রণে এনেছে।"],
+		["clean_city", "Dhanmondi", "সিটি কর্পোরেশনের পরিচ্ছন্নতা অভিযানে এলাকা এখন ঝকঝকে!"],
+		["event", "City Center", "নতুন কমিউনিটি ইভেন্ট ও উৎসবে শহরজুড়ে দারুণ আনন্দ!"],
 	]
 	var pick: Array = pool[rng.randi_range(0, pool.size() - 1)]
 	var rep := publish_tv_report(str(pick[0]), str(pick[1]), str(pick[2]), true)
+	var tv_clip := str(rep.get("clip", "legacy_tv_riya_chowdhury"))
 	if world != null and world.sound != null:
 		world.sound.play("crowd_shout")
-		world.sound.say_narrator("tv_news_" + str(pick[0]), "লেগ্যাসি টিভি ব্রেকিং নিউজ: " + str(pick[2]), bool(rep.get("female", false)))
 	if world != null and world.film != null:
-		world.film.play_civic_clip("tv_breaking_news_intro", str(pick[2]))
+		world.film.play_civic_clip(tv_clip, str(pick[2]))
 	return rep
 
 # --- D. INFLUENCERS, EXACT FOLLOWERS, SOHAN VLOGS & FAN SELFIES / AUTOGRAPHS ---
@@ -439,16 +481,31 @@ func trigger_sohan_vlog() -> Dictionary:
 		profs["sohan"]["fb"] = int(profs["sohan"]["fb"]) + 12000
 	st["profiles"] = profs
 	_save_inf_state(st)
+	var vlog_clip := _pick_non_repeat(["influencer_sohan_hyper_record_edit_upload", "influencer_sohan_vlog"])
 	var post_d := {}
 	if social != null:
-		post_d = social.add_post("Sohan (Hyper • 20M)", "[%s] %s" % [str(spot.loc), str(spot.caption)], "viral_vlog", "city_vlog")
+		post_d = social.add_post("Sohan (Hyper • 20M)", "[TikTok/IG/FB • %s] %s" % [str(spot.loc), str(spot.caption)], "viral_vlog", "city_vlog")
 	if world != null:
 		if world.sound != null:
 			world.sound.play("camera_shutter")
 			world.sound.play("crowd_cheer")
-			world.sound.say_cast("CORE_HYPER", "intro", str(spot.caption))
-		world.toast("🔥 সোহান (হাইপার)-এর নতুন ভিডিও ভাইরাল: " + str(spot.loc))
-	return {"ok": true, "spot": spot, "post": post_d}
+		if world.film != null:
+			world.film.play_civic_clip(vlog_clip, str(spot.caption))
+		world.toast("🔥 সোহান (হাইপার)-এর নতুন ভ্লগ আপলোড (TT/IG/FB): " + str(spot.loc))
+	return {"ok": true, "spot": spot, "post": post_d, "clip": vlog_clip}
+
+func trigger_influencer_vlog(key: String) -> Dictionary:
+	if key == "sohan":
+		return trigger_sohan_vlog()
+	var clip_map := {"farabi": "influencer_farabi_vlog", "jarif": "influencer_jarif_vlog", "ran": "influencer_ran_vlog"}
+	var clip_id: String = str(clip_map.get(key, "influencer_ran_vlog"))
+	var prof := influencer_profile(key)
+	var cap := "%s-এর নতুন লোকেশন ভ্লগ এখন লাইভ!" % str(prof.get("name", key))
+	if social != null:
+		social.add_post(str(prof.get("name", key)), cap, "viral_vlog", "city_vlog")
+	if world != null and world.film != null:
+		world.film.play_civic_clip(clip_id, cap)
+	return {"ok": true, "key": key, "clip": clip_id}
 
 func _clear_fan_node() -> void:
 	if is_instance_valid(_fan_node):
@@ -649,6 +706,44 @@ func spawn_fan_request(char_idx: int = -1, force_kind: String = "") -> Dictionar
 		world.toast(str(pending_fan_req.prompt_bn))
 	return pending_fan_req.duplicate(true)
 
+const FAN_CLIPS_BY_LOC := {
+	"stadium": ["fan_jersey_queue", "fan_autograph_jersey", "fan_street_crowd"],
+	"college": ["fan_autograph_notebook", "fan_shy_friend_group", "fan_shy_wave"],
+	"market":  ["fan_group_autograph_market", "fan_street_crowd", "fan_selfie_street"],
+	"mall":    ["fan_group_selfie_mall", "fan_cafe_autograph", "fan_selfie_street"],
+	"park":    ["fan_selfie_park", "fan_shy_wave", "fan_shy_friend_group"],
+	"metro":   ["fan_metro_request", "fan_selfie_street", "fan_street_crowd"],
+	"cafe":    ["fan_cafe_autograph", "fan_autograph_notebook", "fan_selfie_park"],
+	"street":  ["fan_selfie_street", "fan_street_crowd", "fan_shy_wave", "fan_autograph_jersey"],
+}
+
+func pick_fan_clip(loc_hint: String, kind: String, is_shy: bool, is_group: bool) -> String:
+	var pool: Array = []
+	var lk := loc_hint.to_lower()
+	for k in FAN_CLIPS_BY_LOC.keys():
+		if lk.contains(k):
+			pool.append_array(FAN_CLIPS_BY_LOC[k])
+			break
+	if pool.is_empty():
+		if is_shy:
+			pool = ["fan_shy_friend_group", "fan_shy_wave"] if is_group else ["fan_shy_wave", "fan_selfie_park"]
+		elif kind == "autograph":
+			pool = ["fan_group_autograph_market", "fan_jersey_queue", "fan_autograph_jersey", "fan_autograph_notebook", "fan_cafe_autograph"]
+		else:
+			pool = ["fan_group_selfie_mall", "fan_street_crowd", "fan_selfie_street", "fan_selfie_park", "fan_metro_request"]
+	return _pick_non_repeat(pool)
+
+func decline_fan_request() -> Dictionary:
+	if pending_fan_req.is_empty() or not bool(pending_fan_req.get("active", false)):
+		return {"ok": false, "reason": "no_fan_request"}
+	var fname := str(pending_fan_req.get("fan_name", "ফ্যান"))
+	pending_fan_req = {}
+	fan_anim_state = "IDLE"
+	_clear_fan_node()
+	if world != null and world.has_method("toast"):
+		world.toast("🙏 %s-কে বিনয়ের সাথে জানানো হলো: \"এখন একটু তাড়া আছে, আরেকদিন অবশ্যই ছবি তুলব!\"" % fname)
+	return {"ok": true, "declined": true, "fan_name": fname}
+
 func fulfill_fan_request() -> Dictionary:
 	if pending_fan_req.is_empty() or not bool(pending_fan_req.get("active", false)):
 		return {"ok": false, "reason": "no_fan_request"}
@@ -680,20 +775,20 @@ func fulfill_fan_request() -> Dictionary:
 	fan_celebrate_timer = 3.2
 	if is_selfie:
 		selfie_flash = 1.0
+	var loc_hint: String = str(world.sector_banner_text) if (world != null and "sector_banner_text" in world) else "street"
+	var fan_clip := pick_fan_clip(loc_hint, str(req.kind), bool(req.get("is_shy", false)), (int(st.fan_moments) % 2 == 0))
 	if world != null:
 		if world.player != null and world.player.hero != null:
 			world.player.hero.begin_interaction("greet", 2.2)
 		if world.sound != null:
 			world.sound.play("camera_shutter" if is_selfie else "click")
 			world.sound.play("crowd_cheer")
-			world.sound.say_npc("commuter", thanks_line, absi(str(req.fan_name).hash()))
 		if world.film != null:
-			var slot := "fan_selfie_moment" if is_selfie else "fan_autograph_moment"
-			world.film.play_civic_clip(slot, "%s ও %s — %s" % [str(req.char_name), str(req.fan_name), thanks_line])
+			world.film.play_civic_clip(fan_clip, "%s ও %s — %s" % [str(req.char_name), str(req.fan_name), thanks_line])
 		world.toast("✨ %s: \"%s\"" % [str(req.fan_name), thanks_line])
 	if social != null:
 		social.add_post(str(req.fan_name) + " (Fan)", "আজ %s-এর সাথে %s পেলাম! %s" % [str(req.char_name), ("সেলফি" if is_selfie else "অটোগ্রাফ"), thanks_line], "fan_post", "dance_wave")
-	return {"ok": true, "kind": str(req.kind), "key": key, "fan_moments": int(st.fan_moments), "thanks_line": thanks_line, "anim_state": fan_anim_state}
+	return {"ok": true, "kind": str(req.kind), "key": key, "fan_moments": int(st.fan_moments), "thanks_line": thanks_line, "anim_state": fan_anim_state, "clip": fan_clip}
 
 func tick(dt: float, day_num: int = 1) -> void:
 	if not ready() or dt <= 0.0:

@@ -624,6 +624,26 @@ func _ready() -> void:
 	g.switch("play")
 	amb_sys.tick(3.8)
 	check(not amb_sys.is_enemy and amb_sys.history.size() >= 3, "Ambient dialogue auto-replies from hero after villain chatter")
+	# City Services, Factory (10), Legacy TV (14), Fans (12 + decline) & Hyper Vlog (5) = 44 OGVs + 44 Voices
+	var ctv2 = g.civic_tv_v
+	check(FileAccess.file_exists("res://assets/cinematics/civic/service_ambulance_rescue.ogv") and FileAccess.file_exists("res://assets/cinematics/civic/service_fire_extinguish.ogv") and FileAccess.file_exists("res://assets/cinematics/civic/service_waste_truck.ogv"), "44-pack: all 3 City Service OGVs exist")
+	check(FileAccess.file_exists("res://assets/cinematics/civic/factory_garments_work_02.ogv") and FileAccess.file_exists("res://assets/cinematics/civic/factory_office_work_02.ogv"), "44-pack: 10 workplace OGV variants exist")
+	check(FileAccess.file_exists("res://assets/cinematics/civic/legacy_tv_riya_chowdhury.ogv") and FileAccess.file_exists("res://assets/cinematics/civic/legacy_tv_field_event.ogv"), "44-pack: Legacy TV anchor & field OGVs exist")
+	check(FileAccess.file_exists("res://assets/cinematics/civic/influencer_sohan_hyper_record_edit_upload.ogv") and FileAccess.file_exists("res://assets/cinematics/civic/fan_metro_request.ogv"), "44-pack: Hyper vlog & fan interaction OGVs exist")
+	check(FileAccess.file_exists("res://assets/lines/cinematics/legacy_tv_riya_chowdhury.ogg") and FileAccess.file_exists("res://assets/lines/cinematics/influencer_sohan_hyper_record_edit_upload.ogg"), "44-pack: generated Bengali neural voice OGGs exist")
+	var fw1: Dictionary = ctv2.watch_factory_ops("garment_factory", "Dhaka Garments")
+	var fw2: Dictionary = ctv2.watch_factory_ops("garment_factory", "Dhaka Garments")
+	check(str(fw1.get("slot", "")) != str(fw2.get("slot", "")), "44-pack: factory ops alternates variants without repeating")
+	var tv_r: Dictionary = ctv2.generate_random_tv_report()
+	check(str(tv_r.get("clip", "")).begins_with("legacy_tv_"), "44-pack: Legacy TV selects dynamic reporter/event clip")
+	var sv_r: Dictionary = ctv2.trigger_sohan_vlog()
+	check(str(sv_r.get("clip", "")).begins_with("influencer_sohan"), "44-pack: Hyper auto-vlog plays dedicated vlog clip")
+	ctv2.spawn_fan_request(0, "selfie")
+	var dec_r: Dictionary = ctv2.decline_fan_request()
+	check(bool(dec_r.get("ok", false)) and ctv2.pending_fan_req.is_empty(), "44-pack: player can politely decline fan request")
+	ctv2.spawn_fan_request(4, "autograph")
+	var acc_r: Dictionary = ctv2.fulfill_fan_request()
+	check(bool(acc_r.get("ok", false)) and str(acc_r.get("clip", "")).begins_with("fan_"), "44-pack: accepting fan request plays dynamic location/type fan clip")
 
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")
