@@ -1215,7 +1215,7 @@ func draw_rvb_and_boss_hud():
 		txt("🎯 %s (%s) • %dm"%[str(binfo.get("name_bn","বস")),str(binfo.get("vehicle","")),bdist],bx0+12,41,13,Color("fef08a"),bn,0,bw0-112)
 		txt("+%d TK  +%d LB"%[int(binfo.get("tk",0)),int(binfo.get("lb",0))],bx0+12,59,11,Color("fbbf24"),FONT,0,bw0-112)
 		if bdist<=45:
-			button("bounty_engage_h",bx0+bw0-96,28,88,36,"FIGHT",Color("dc2626"),13)
+			btn("bounty_engage_h","FIGHT",bx0+bw0-96,28,88,36,true,13)
 	if not enc_active and g.get("ambient_dialogue_v")!=null:
 		var amb:Dictionary=g.ambient_dialogue_v.get_hud_state()
 		if bool(amb.get("active",false)):
