@@ -312,8 +312,8 @@ func draw_popup_card(h, px: float, py: float, pw: float, ph: float, fallback_tex
 		var tx_x: float = px + 54.0
 		if is_terr and h.has_method("portrait"):
 			var pid: int = int(selected_info.get("portrait_id", 12))
-			h.portrait(pid, px + 28.0, py + ph * 0.5, minf(ph * 0.42, 22.0), Color("ef4444"))
-			tx_x = px + 58.0
+			h.portrait(pid % 12, Rect2(px + 8.0, py + ph * 0.5 - 20.0, 40.0, 40.0))
+			tx_x = px + 56.0
 		else:
 			h.draw_circle(Vector2(px + 26.0, py + ph * 0.5), 16.0, col)
 			h.txt(str(selected_info.get("glyph", "★")), px + 26.0, py + ph * 0.5, 13, Color("ffffff"), h.FONT, 1)

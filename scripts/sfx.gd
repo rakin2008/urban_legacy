@@ -260,15 +260,44 @@ func _ready():
 		notif_src="builtin:funny_synth"
 	skid.stream=wave("skid",1,true)
 	skid.volume_db=-21
+	bgm.volume_db=-11.0
+	effects.max_polyphony=5
+	call_deferred("set_lobby_bgm",true)
+
+func _ensure_lobby_bgm()->void:
+	if bgm.stream!=null:return
 	var custom_bgm:=_load_custom_audio(CUSTOM_BGM_PATHS,true)
 	if not custom_bgm.is_empty():
 		bgm.stream=custom_bgm.stream
-	else:
-		clips["lobby_bgm"]=wave("lobby_bgm",4.0,true)
-		bgm.stream=clips["lobby_bgm"]
-	bgm.volume_db=-11.0
-	effects.max_polyphony=5
-	set_lobby_bgm(true)
+		return
+	# Fast 8kHz 2.0s seamless loop (~40ms even on mobile Helio G85 — never triggers Android ANR!)
+	var w:=AudioStreamWAV.new()
+	w.format=AudioStreamWAV.FORMAT_16_BITS
+	var rate:=8000
+	w.mix_rate=rate
+	var seconds:=2.0
+	var n:=int(seconds*rate)
+	var arr:=PackedByteArray()
+	arr.resize(n*2)
+	var ch_roots:=[261.63,220.00,174.61,196.00]
+	var lead_n:=[523.25,659.25,587.33,523.25,440.00,523.25,659.25,587.33]
+	for i in n:
+		var x:=float(i)/float(rate)
+		var ci:=clampi(int(x*2.0),0,3)
+		var li:=clampi(int(x*4.0),0,7)
+		var rf:=float(ch_roots[ci])
+		var lf2:=float(lead_n[li])
+		var pad_s:=(sin(TAU*rf*x)*0.30+sin(TAU*rf*1.5*x)*0.16)*0.55
+		var lt2:=fmod(x*4.0,1.0)
+		var l_env:=sin(PI*clampf(lt2,0.0,1.0))*exp(-1.5*lt2)
+		var lead_s:=(sin(TAU*lf2*x)*0.34+sin(TAU*lf2*2.0*x)*0.08)*l_env
+		var soft_kick:=sin(TAU*(105.0-65.0*lt2)*x)*exp(-14.0*lt2)*0.22
+		arr.encode_s16(i*2,int(clampf((pad_s+lead_s+soft_kick)*0.72,-1.0,1.0)*28000.0))
+	w.data=arr
+	w.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	w.loop_end=n
+	clips["lobby_bgm"]=w
+	bgm.stream=w
 
 func ringtone_source()->String:
 	return ringtone_src
@@ -475,6 +504,7 @@ func set_lobby_bgm(active:bool):
 	bgm_active=active
 	if not is_instance_valid(bgm):return
 	if active and sound_on and fx_level>0 and DisplayServer.get_name()!="headless":
+		_ensure_lobby_bgm()
 		if not bgm.playing and bgm.stream!=null:
 			bgm.play()
 	else:

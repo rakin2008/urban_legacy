@@ -499,38 +499,68 @@ func _draw_profile_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 func _draw_dress_drawer(h, dx: float, dy: float, dw: float, dh: float):
 	var g = h.g
 	var mr = g.get("modular_rig_v")
-	h.txt("DRESS UP  /  210 ITEMS (30/TIER × 7 TIERS)", dx + 18, dy + 25, 17, h.SUN, h.ITALIC)
+	# Subtle "Drag to turn" hint below the live 3D character on the left
+	h.txt("⟲ Drag to turn character", 36, h.H - 118, 12, Color(0.92, 0.96, 1.0, 0.78), h.FONT)
+	h.txt("OUTFITS & WARDROBE  /  210 ITEMS", dx + 18, dy + 25, 17, h.SUN, h.ITALIC)
 	var buffs: Dictionary = mr.total_buffs() if mr != null else {"hp_bonus":0,"speed_bonus":0,"auras":[]}
-	h.txt("BUFF: +%d HP • +%d SPD • AURA: %d" % [int(buffs.hp_bonus), int(buffs.speed_bonus), (buffs.auras as Array).size()], dx + 18, dy + 46, 12, h.SEA, h.FONT)
+	h.txt("BUFF: +%d HP • +%d SPD • AURA: %d" % [int(buffs.hp_bonus), int(buffs.speed_bonus), (buffs.auras as Array).size()], dx + 18, dy + 46, 11, h.SEA, h.FONT)
 	if mr == null: return
 
-	# Independent Part Tabs: CAP, GLASSES, BODY, PANTS, SHOES (+ HAIR from salon_j)
-	var slots := ["CAP", "GLASSES", "BODY", "PANTS", "SHOES", "HAIR"]
-	var sw := (dw - 36.0 - 25.0) / 6.0
+	# Vertical Category Icon Rail (Outfits/Body, Cap, Glasses, Pants, Shoes, Hair — matches reference screenshot)
+	var rail_x := dx + 14.0
+	var rail_y := dy + 64.0
+	var rail_w := 56.0
+	var rail_h := dh - 84.0
+	h.panel(rail_x, rail_y, rail_w, rail_h, Color("121629e8"), 24, Color("a855f788"))
+	var slots := [
+		["BODY", "👕", "Tops"],
+		["PANTS", "👖", "Pants"],
+		["SHOES", "👟", "Shoes"],
+		["CAP", "🧢", "Cap"],
+		["GLASSES", "🕶", "Glass"],
+		["HAIR", "💈", "Hair"],
+	]
+	var slot_h := minf(56.0, (rail_h - 16.0) / float(slots.size()))
 	for i in slots.size():
-		var sl := str(slots[i])
-		h.btn("lobby_dslot_" + sl, sl, dx + 18.0 + float(i) * (sw + 5.0), dy + 60, sw, 32, mr.active_slot == sl, 11)
+		var sl: Array = slots[i]
+		var sid := str(sl[0])
+		var sy := rail_y + 8.0 + float(i) * slot_h
+		var active: bool = (mr.active_slot == sid)
+		if active:
+			h.panel(rail_x + 5.0, sy + 2.0, rail_w - 10.0, slot_h - 6.0, Color("7c3aed"), 16, Color("e9d5ff"))
+		h.txt(str(sl[1]), rail_x + rail_w * 0.5, sy + slot_h * 0.36, 16, Color("ffffff"), h.FONT, 1)
+		h.txt(str(sl[2]), rail_x + rail_w * 0.5, sy + slot_h * 0.72, 9, Color("ffffff") if active else Color("cbd5e1"), h.FONT, 1)
+		h.pieces["lobby_dslot_" + sid] = Rect2(rail_x + 4.0, sy, rail_w - 8.0, slot_h - 4.0)
 
+	# Right Side: 3-Column Visual Outfit Card Grid
+	var gx := dx + 82.0
+	var gw := dw - 98.0
+	var gy := dy + 64.0
 	if mr.active_slot == "HAIR":
 		var pid: int = clampi(int(g.player.identity), 0, 11)
 		var cur_style: String = str(g.salon_j.hair_style(pid)) if g.get("salon_j") != null else "classic"
 		var styles: Array = g.salon_j.STYLES if g.get("salon_j") != null else []
-		var hw := (dw - 44.0) * 0.5
+		var cw := (gw - 16.0) / 3.0
+		var ch := 118.0
 		for i in mini(styles.size(), 6):
 			var st: Dictionary = styles[i]
-			var sx := dx + 18.0 + float(i % 2) * (hw + 8.0)
-			var sy := dy + 106.0 + float(int(i / 2)) * 58.0
+			var sx := gx + float(i % 3) * (cw + 8.0)
+			var sy := gy + float(int(i / 3)) * (ch + 10.0)
 			var active := str(st.id) == cur_style
-			h.panel(sx, sy, hw, 48, Color("ffbb43") if active else Color("142838"), 9, h.PAPER if active else Color("ffffff30"))
-			h.txt(str(st.name), sx + 12, sy + 18, 14, h.NIGHT if active else h.PAPER, h.FONT)
-			h.txt("ACTIVE" if active else ("APPLY • TK %d" % int(st.price)), sx + 12, sy + 35, 11, h.NIGHT if active else h.SEA, h.FONT)
-			h.pieces["lobby_hair_" + str(st.id)] = Rect2(sx, sy, hw, 48)
+			h.panel(sx, sy, cw, ch, Color("1e1b4b") if active else Color("111b2a"), 11, Color("c084fc") if active else Color("334155aa"))
+			h.draw_circle(Vector2(sx + cw * 0.5, sy + 36.0), 20.0, Color("d8a47f"))
+			h.draw_arc(Vector2(sx + cw * 0.5, sy + 30.0), 20.0, PI, TAU, 20, Color("1e293b"), 7.0, true)
+			h.txt(str(st.name), sx + cw * 0.5, sy + 72.0, 12, h.PAPER, h.FONT, 1, cw - 12.0)
+			h.txt("ACTIVE" if active else ("TK %d" % int(st.price)), sx + cw * 0.5, sy + 96.0, 11, Color("a855f7") if active else h.SUN, h.FONT, 1)
+			h.pieces["lobby_hair_" + str(st.id)] = Rect2(sx, sy, cw, ch)
 	else:
 		var list: Array = mr.by_slot(mr.active_slot)
-		var per_page := 4
+		var per_page := 6
 		var pages := maxi(1, int(ceil(float(list.size()) / float(per_page))))
 		dress_page = posmod(dress_page, pages)
 		var eq_id: String = mr.equipped_id(mr.active_slot)
+		var cw := (gw - 16.0) / 3.0
+		var ch := minf(152.0, (dh - 134.0) * 0.5)
 		for row_i in per_page:
 			var idx := dress_page * per_page + row_i
 			if idx >= list.size(): break
@@ -539,21 +569,39 @@ func _draw_dress_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var owned: bool = mr.is_owned(iid)
 			var eq := (eq_id == iid)
 			var tc := _tier_color(str(it.tier))
-			var cy := dy + 104.0 + float(row_i) * 74.0
-			h.panel(dx + 18, cy, dw - 36, 66, Color("102436") if eq else Color("0a1826"), 9, tc)
-			h.draw_circle(Vector2(dx + 44, cy + 33), 15.0, Color(str(it.color)) if str(it.color) != "000000" else Color("334155"))
-			h.txt("%s  [%s • %s]" % [str(it.name), str(it.tier), str(it.zone)], dx + 68, cy + 22, 14, tc, h.FONT, 0, dw - 240)
-			var aura_s := " • ✨" + str(it.aura) if not str(it.aura).is_empty() else ""
-			h.txt("+%d HP  +%d SPD%s" % [int(it.buff_hp), int(it.buff_spd), aura_s], dx + 68, cy + 44, 11, h.PAPER, h.FONT, 0, dw - 240)
-			var ax := dx + dw - 158.0
+			var col_i := row_i % 3
+			var r_i := int(row_i / 3)
+			var cx := gx + float(col_i) * (cw + 8.0)
+			var cy := gy + float(r_i) * (ch + 8.0)
+			var item_col: Color = Color(str(it.color)) if str(it.color) != "000000" else Color("475569")
+			h.panel(cx, cy, cw, ch, Color("1a2438") if eq else Color("0d1624"), 11, Color("a855f7") if eq else tc)
+			# Mini Full-Body Outfit Preview Silhouette inside each card
+			var mx := cx + cw * 0.5
+			var my := cy + 16.0
+			h.draw_circle(Vector2(mx, my + 12.0), 8.5, Color("d8a47f"))
+			if mr.active_slot == "CAP":
+				h.draw_rect(Rect2(mx - 10.0, my + 2.0, 20.0, 6.0), item_col, true)
+			elif mr.active_slot == "GLASSES":
+				h.draw_rect(Rect2(mx - 8.0, my + 10.0, 16.0, 4.0), item_col, true)
+			var top_c: Color = item_col if mr.active_slot == "BODY" else Color("334155")
+			var pant_c: Color = item_col if mr.active_slot == "PANTS" else Color("1e293b")
+			var shoe_c: Color = item_col if mr.active_slot == "SHOES" else Color("e2e8f0")
+			h.draw_rect(Rect2(mx - 12.0, my + 22.0, 24.0, 26.0), top_c, true)
+			h.draw_rect(Rect2(mx - 10.0, my + 49.0, 8.5, 24.0), pant_c, true)
+			h.draw_rect(Rect2(mx + 1.5, my + 49.0, 8.5, 24.0), pant_c, true)
+			h.draw_rect(Rect2(mx - 11.0, my + 74.0, 9.5, 5.0), shoe_c, true)
+			h.draw_rect(Rect2(mx + 1.5, my + 74.0, 9.5, 5.0), shoe_c, true)
+			if not owned:
+				_draw_lock_icon(h, cx + cw - 16.0, cy + 16.0, Color("94a3b8"))
+			h.txt(str(it.name), mx, cy + ch - 42.0, 11, tc if owned else h.PAPER, h.FONT, 1, cw - 10.0)
 			if owned:
-				h.btn("lobby_deq_" + iid, "EQUIPPED" if eq else "EQUIP", ax, cy + 16, 128, 34, eq, 12)
+				h.btn("lobby_deq_" + iid, "EQUIPPED" if eq else "EQUIP", cx + 8.0, cy + ch - 30.0, cw - 16.0, 24.0, eq, 10)
 			else:
-				h.btn("lobby_dbuy_" + iid, "BUY %s %d" % [str(it.curr), int(it.price)], ax, cy + 16, 128, 34, true, 11)
-		var py := dy + dh - 52.0
-		h.btn("lobby_dp_prev", "‹ PREV", dx + 18, py, 86, 34, false, 12)
-		h.txt("PAGE %d / %d" % [dress_page + 1, pages], dx + dw * 0.5, py + 17, 12, h.SEA, h.FONT, 1)
-		h.btn("lobby_dp_next", "NEXT ›", dx + dw - 104, py, 86, 34, false, 12)
+				h.btn("lobby_dbuy_" + iid, "%s %d" % [str(it.curr), int(it.price)], cx + 8.0, cy + ch - 30.0, cw - 16.0, 24.0, true, 10)
+		var py := dy + dh - 44.0
+		h.btn("lobby_dp_prev", "‹ PREV", gx, py, 86, 30, false, 11)
+		h.txt("PAGE %d / %d" % [dress_page + 1, pages], gx + gw * 0.5, py + 15, 11, h.SEA, h.FONT, 1)
+		h.btn("lobby_dp_next", "NEXT ›", gx + gw - 86, py, 86, 30, false, 11)
 
 func _draw_inventory_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 	var g = h.g
@@ -709,10 +757,10 @@ func _draw_vehicles_drawer(h, dx: float, dy: float, dw: float, dh: float):
 		var per_page := 3
 		var pages := maxi(1, int(ceil(float(list.size()) / float(per_page))))
 		vehicle_page = posmod(vehicle_page, pages)
-		# 360-degree interactive vehicle preview stage
-		guide._draw_vehicle_preview(h, dx + 18, dy + 120, dw - 140, 72.0, vr.active_type, h.ui_t * 0.7 + preview_yaw, Color("38bdf8"))
-		h.btn("lobby_prev_rot_l", "⟲ 360°", dx + dw - 114, dy + 120, 96, 33, false, 11)
-		h.btn("lobby_prev_rot_r", "360° ⟳", dx + dw - 114, dy + 158, 96, 33, false, 11)
+		# Showroom 360-degree interactive vehicle stage (sleek spotlight + blue Get in Car pill)
+		guide._draw_vehicle_preview(h, dx + 18, dy + 120, dw - 140, 82.0, vr.active_type, h.ui_t * 0.7 + preview_yaw, Color("38bdf8"))
+		h.btn("lobby_prev_rot_l", "⟲ 360°", dx + dw - 114, dy + 120, 96, 36, false, 11)
+		h.btn("lobby_prev_rot_r", "360° ⟳", dx + dw - 114, dy + 162, 96, 36, false, 11)
 		for row_i in per_page:
 			var idx := vehicle_page * per_page + row_i
 			if idx >= list.size(): break
@@ -721,23 +769,26 @@ func _draw_vehicles_drawer(h, dx: float, dy: float, dw: float, dh: float):
 			var owned: bool = vr.is_owned(vid)
 			var sel: bool = (str(vr.selected_vehicle_id) == vid)
 			var tc := _tier_color(str(v.tier))
-			var cy := dy + 200.0 + float(row_i) * 72.0
+			var cy := dy + 210.0 + float(row_i) * 70.0
 			var vbg: Color = Color("102436") if sel else (Color("0a1826") if owned else Color("060d14"))
-			var vedge: Color = tc if owned else Color("47556988")
-			h.panel(dx + 18, cy, dw - 36, 64, vbg, 9, vedge)
+			var vedge: Color = Color("3b82f6") if sel else (tc if owned else Color("47556988"))
+			h.panel(dx + 18, cy, dw - 36, 62, vbg, 10, vedge)
 			var vx_txt := dx + 30.0
 			if not owned:
-				_draw_lock_icon(h, dx + 34.0, cy + 24.0, Color("94a3b8"))
+				_draw_lock_icon(h, dx + 34.0, cy + 23.0, Color("94a3b8"))
 				vx_txt = dx + 50.0
 			var vstat := " [UNLOCKED]" if owned else " [LOCKED]"
-			h.txt("%s [%s • %s]%s" % [str(v.name), str(v.tier), str(v.zone), vstat], vx_txt, cy + 20, 13, tc if owned else Color("94a3b8"), h.FONT, 0, dw - 220)
+			h.txt("%s [%s • %s]%s" % [str(v.name), str(v.tier), str(v.zone), vstat], vx_txt, cy + 19, 13, tc if owned else Color("94a3b8"), h.FONT, 0, dw - 220)
 			var aura := " • ✨" + str(v.aura) if not str(v.aura).is_empty() else ""
-			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], vx_txt, cy + 43, 11, h.PAPER if owned else Color("64748b"), h.FONT, 0, dw - 220)
-			var ax := dx + dw - 158.0
+			h.txt("~%d KM/H • BOOST ×%.2f%s" % [int(v.top_kmh), float(v.boost), aura], vx_txt, cy + 41, 11, h.PAPER if owned else Color("64748b"), h.FONT, 0, dw - 220)
+			var ax := dx + dw - 160.0
 			if owned:
-				h.btn("lobby_vsel_" + vid, "SELECTED" if sel else "SELECT", ax, cy + 15, 128, 34, sel, 12)
+				# Sleek blue "Get in / Selected" pill button matching showroom screenshot
+				h.panel(ax, cy + 14, 132, 34, Color("2563eb") if not sel else Color("0ea5e9"), 16, Color("93c5fd"))
+				h.txt("🚗 READY" if sel else "🚗 GET IN", ax + 66, cy + 31, 12, Color("ffffff"), h.FONT, 1)
+				h.pieces["lobby_vsel_" + vid] = Rect2(ax, cy + 14, 132, 34)
 			else:
-				h.btn("lobby_vbuy_" + vid, "UNLOCK %s %d" % [str(v.curr), int(v.price)], ax, cy + 15, 128, 34, false, 10)
+				h.btn("lobby_vbuy_" + vid, "BUY %s %d" % [str(v.curr), int(v.price)], ax, cy + 14, 132, 34, false, 11)
 		var py := dy + dh - 48.0
 		h.btn("lobby_vp_prev", "‹ PREV", dx + 18, py, 86, 32, false, 12)
 		h.txt("PAGE %d / %d" % [vehicle_page + 1, pages], dx + dw * 0.5, py + 16, 12, h.SEA, h.FONT, 1)
