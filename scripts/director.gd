@@ -50,27 +50,71 @@ func sports_clip_path(slot:String, variant_seed:int=0, depth:int=0)->String:
 		return sports_clip_path(fb,variant_seed,depth+1)
 	return ""
 
+const NARRATION_DB_PATH:="res://story/cinematics_narration_bn.json"
+var narration_db:Dictionary={}
+
+func _ensure_narration_db()->Dictionary:
+	if narration_db.is_empty() and FileAccess.file_exists(NARRATION_DB_PATH):
+		var parsed=JSON.parse_string(FileAccess.get_file_as_string(NARRATION_DB_PATH))
+		if parsed is Dictionary:
+			narration_db=parsed.get("clips",{})
+	return narration_db
+
+func narration_for_stem(stem:String)->Dictionary:
+	var db:Dictionary=_ensure_narration_db()
+	if db.has(stem):
+		return db[stem]
+	return {}
+
 func _narrate_clip(key:String, subtitle:String=""):
 	if g==null or g.sound==null:return
+	var stem:String=key
+	if stem.contains(":"):stem=stem.get_slice(":",1)
+	stem=stem.get_file().get_basename()
+	var ninfo:Dictionary=narration_for_stem(stem)
+	var rich_sub:String=str(ninfo.get("subtitle_bn",""))
+	var final_sub:String=rich_sub if not rich_sub.is_empty() else subtitle
+	if not final_sub.is_empty() and g!=null:
+		g.toast(final_sub)
+	var audio_p:String=str(ninfo.get("audio",""))
+	if not audio_p.is_empty() and g.sound.has_method("play_cinematic_voice") and g.sound.play_cinematic_voice(audio_p):
+		return
 	var k:=key.to_lower()
 	var use_female:bool=(k.contains("travel_") or k.contains("clubcin:") or k.contains("fstar:") or k.contains("fsocial:") or k.contains("reel") or k.contains("exit_draw") or k.contains("exit_sad") or k.begins_with("side:") or k.begins_with("task:"))
-	g.sound.say_narrator(key,subtitle,use_female)
+	g.sound.say_narrator(key,final_sub,use_female)
 
-func mission_clip_path(mission_id:String, kind:String="mission")->String:
+func mission_clip_path(mission_id:String, kind:String="mission", phase:String="intro")->String:
 	var safe_id:=mission_id.strip_edges().replace("..","").replace("/","").replace("\\","")
 	if safe_id.is_empty():return ""
-	var subdirs:Array[String]=["missions","side_missions","tasks"]
-	if kind=="side":subdirs=["side_missions","missions","tasks"]
-	elif kind=="task":subdirs=["tasks","side_missions","missions"]
-	for sd in subdirs:
-		var p:="res://assets/cinematics/%s/%s.ogv"%[sd,safe_id]
+	var candidates:Array[String]=[]
+	if kind=="side":
+		var sid_base:=safe_id if safe_id.begins_with("side_") else ("side_"+safe_id)
+		candidates=[
+			"res://assets/cinematics/side/%s_%s.ogv"%[sid_base,phase],
+			"res://assets/cinematics/side/%s_intro.ogv"%sid_base,
+			"res://assets/cinematics/side/%s.ogv"%safe_id,
+		]
+	elif kind=="task":
+		candidates=[
+			"res://assets/cinematics/tasks/%s.ogv"%safe_id,
+			"res://assets/cinematics/sports/%s.ogv"%safe_id,
+		]
+	else:
+		candidates=[
+			"res://assets/cinematics/rvb/%s_%s.ogv"%[safe_id,phase],
+			"res://assets/cinematics/rvb/%s_intro.ogv"%safe_id,
+			"res://assets/cinematics/rvb/%s.ogv"%safe_id,
+			"res://assets/cinematics/missions/%s.ogv"%safe_id,
+		]
+	for p in candidates:
 		if FileAccess.file_exists(p):return p
 	return ""
 
-func play_mission_clip(mission_id:String, subtitle:String="", kind:String="mission")->bool:
+func play_mission_clip(mission_id:String, subtitle:String="", kind:String="mission", phase:String="intro")->bool:
 	var prefix:String=("side:" if kind=="side" else ("task:" if kind=="task" else "mission:"))
-	var clip_key:String=prefix+mission_id
-	var path:String=mission_clip_path(mission_id,kind)
+	var path:String=mission_clip_path(mission_id,kind,phase)
+	var stem:String=path.get_file().get_basename() if not path.is_empty() else mission_id
+	var clip_key:String=prefix+stem
 	if path.is_empty():
 		if not subtitle.is_empty() and g!=null:g.toast(subtitle)
 		if not video_muted:_narrate_clip(clip_key,subtitle)

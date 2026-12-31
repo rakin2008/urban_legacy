@@ -368,6 +368,18 @@ func say_narrator(clip_key:String,words:String,alt_female:bool=false):
 				if DisplayServer.get_name()!="headless":
 					speech.play()
 
+func play_cinematic_voice(audio_path:String)->bool:
+	stop_talk()
+	if voice_level<=0 or not sound_on or audio_path.is_empty():return false
+	if not ResourceLoader.exists(audio_path):return false
+	var st = load(audio_path)
+	if not (st is AudioStream):return false
+	speech.stream=st
+	speech.volume_db=2 if voice_level==2 else -6
+	if DisplayServer.get_name()!="headless":
+		speech.play()
+	return true
+
 func say_npc(role_hint:String,words:String,seed_int:int=0):
 	stop_talk()
 	if voice_level<=0 or not sound_on or words.is_empty():return

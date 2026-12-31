@@ -564,6 +564,12 @@ func _ready() -> void:
 	check(FileAccess.file_exists("res://assets/cinematics/rvb/rvb_mission1_intro.ogv"), "M2 rvb_mission1_intro.ogv exists")
 	check(FileAccess.file_exists("res://assets/lines/cast/CORE_RAN/intro.ogg") and FileAccess.file_exists("res://assets/lines/cast/ULC_09/intro.ogg"), "M3 neural cast voice OGGs exist")
 	check(FileAccess.file_exists("res://assets/lines/narrators/NARRATOR_A.ogg") and FileAccess.file_exists("res://assets/lines/narrators/NARRATOR_B.ogg"), "M3 dual narrator OGGs exist")
+	check(FileAccess.file_exists("res://story/cinematics_narration_bn.json"), "M3 cinematics_narration_bn.json exists")
+	check(g.film.mission_clip_path("rvb01_02", "mission", "intro") == "res://assets/cinematics/rvb/rvb01_02_intro.ogv", "M3 main mission OGV resolves from rvb/")
+	check(g.film.mission_clip_path("w01_01", "side", "intro") == "res://assets/cinematics/side/side_w01_01_intro.ogv", "M3 side mission OGV resolves from side/")
+	check(g.film.mission_clip_path("club_cricket_join", "task") == "res://assets/cinematics/sports/club_cricket_join.ogv", "M3 task/sports OGV resolves cleanly")
+	check(not g.film.narration_for_stem("rvb01_02_intro").is_empty(), "M3 enriched Bengali narration loaded for rvb01_02_intro")
+	check(FileAccess.file_exists("res://assets/lines/cinematics/rvb01_02_intro.ogg") and FileAccess.file_exists("res://assets/lines/cinematics/side_w01_01_intro.ogg"), "M3 generated neural Bengali cinematic voice OGGs exist")
 	check(g.film.has_method("play_mission_clip") and not g.film.play_mission_clip("rvb_nonexistent_clip", "টেস্ট ন্যারেশন", "side"), "M3 play_mission_clip falls back gracefully when clip missing")
 	# M4 Boss Fight Auto-Banter
 	var enc_b = g.encounter_w

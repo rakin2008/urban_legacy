@@ -1,8 +1,8 @@
 # URBAN LEGACY — Development Progress & Handover Checkpoint
 
-Updated: 2026-12-31 (M2–M9 Complete: RVB OGVs, BUG-07 Fix, Neural Bengali Voices, Boss Auto-Banter, Free-Roam Bounty, FF Lobby Icons & Locked/Unlocked Views, Usable Throwables, FF Journal Guide Book)
-Verified Baseline (Godot 4.8.stable headless): **E2E 7/7 suites `358 PASS / 0 FAIL / 0 SKIP / 0 SCRIPT_ERRORS` + `new_systems_test` `287 PASS / 0 FAIL / 0 ObjectDB leaks` + `campaign_w_test` `80 PASS / 0 FAIL` + `rail_crossing_3d` `22 PASS / 0 FAIL`**
-Current Status: **M2–M9 ALL COMPLETE and synced to GitHub (`rakin2008/urban_legacy`, branch `main`).**
+Updated: 2026-12-31 (M2–M9 + 379 Mission/Side/Task/Sports Anime Cinematics & Neural Bengali Voiceovers Complete)
+Verified Baseline (Godot 4.8.stable headless): **E2E 7/7 suites `358 PASS / 0 FAIL / 0 SKIP / 0 SCRIPT_ERRORS` + `new_systems_test` `292 PASS / 0 FAIL / 0 ObjectDB leaks` + `campaign_w_test` `80 PASS / 0 FAIL` + `rail_crossing_3d` `22 PASS / 0 FAIL`**
+Current Status: **M2–M9 + ALL 379 Mission/Side-Mission/Task/Sports `.ogv` Cinematics & 379 Enriched Neural Bengali `.ogg` Voiceovers COMPLETE and synced to GitHub (`rakin2008/urban_legacy`, branch `main`).**
 Honest Verification Note: **Godot 4.8 headless tests, `ffmpeg` MP4→OGV conversion, and `edge-tts` neural Bengali `.ogg` generation ARE verified in this Linux VM; real Android ARM64 hardware tests (Vivo Y17s FPS/RAM/thermal/GPU/APK) remain pending real device hardware.**
 
 ## Completed Today (M6 + Red vs Blue Origin Story)

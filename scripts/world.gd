@@ -1927,6 +1927,9 @@ func complete_active_rvb_mission()->Dictionary:
 		encounter_w.end_encounter(true)
 	var res:Dictionary=red_vs_blue_w.complete_mission(mid)
 	if bool(res.get("ok",false)):
+		if film!=null and mid.ends_with("_12") and mid.begins_with("rvb"):
+			var ch_tag:String="rvb_ch"+mid.substr(3,2)+"_outro"
+			film.play_mission_clip(ch_tag,"অধ্যায় সম্পন্ন!","mission","outro")
 		toast("মিশন সম্পন্ন! +%d TK, +%d LB"%[int(res.get("tk_awarded",0)),int(res.get("lb_awarded",0))])
 	return res
 

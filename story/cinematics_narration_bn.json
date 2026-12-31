@@ -1,0 +1,2659 @@
+{
+  "schema_version": 1,
+  "total_clips": 379,
+  "clips": {
+    "rvb01_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শেষ আড্ডার ঝড়-এর মূল লড়াই শুরু! পুরোনো বন্ধুত্বে ফাটল। নীল ও লাল শক্তির প্রতীকী ক্ল্যাশ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: শেষ আড্ডার ঝড়। মিরপুরের এক বৃষ্টিভেজা সন্ধ্যা। একসময় এই চা-দোকানেই বসত বন্ধুদের আড্ডা। RAN, ALIF ও Farabi—পুরোনো দিনের স্মৃতি। RAN: আগে কোনো লাল-নীল দল ছিল না, শুধু বন্ধুত্বটাই ছিল। Onyx এসে দাঁড়াল। আড্ডার মেজাজ বদলে গেল। Onyx: সময় বদলেছে র‍্যান—এখন শহর শক্তির ভাষা বোঝে। RAN ও ALIF বুঝল, আগের মতো আর কিছু নেই। বন্ধুদের পথ আলাদা হয়ে যাচ্ছে। এক শহর, দুই পক্ষ। গল্পের শুরু। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাস্তায় প্রথম মোকাবিলা-এর মূল লড়াই শুরু! সাধারণ মানুষের পথ সবার জন্য। নীল শিল্ডে আর্কেড প্রতিরোধ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: রাস্তায় প্রথম মোকাবিলা। মিরপুর মেইন রোড Tamim: কেউ সাধারণ মানুষের পথ আটকাতে পারবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রুমমেটের অ্যালার্ট-এর মূল লড়াই শুরু! Pixel শত্রু নয়—সে Blue-এর সহযোগী। ভার্চুয়াল স্কোর-রিংয়ের অনুশীলন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: রুমমেটের অ্যালার্ট। কলেজ হোস্টেল Pixel: র‍্যান, আমি তোমার রুমমেট—হোস্টেল থেকে সব সিগন্যাল ট্র্যাক করেছি, দেখো কারা জোট গড়ছে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অচেনা গোয়েন্দা সংকেত-এর মূল লড়াই শুরু! Anchor-এর গোপন সহযোগিতার সংকেত। প্রতীকী নিরাপদ শিল্ড সিমুলেশন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_04_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: অচেনা গোয়েন্দা সংকেত। মিরপুর পার্ক Anchor: নাম বলো না; আমি Red-এর ভেতরেই আছি—ভেতরের খবর তোমাদের পাঠাব। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বাইক-চেজ ওয়ার্নিং-এর মূল লড়াই শুরু! বন্ধ আর্কেড ট্র্যাকে গতি ও দক্ষতার পরীক্ষা। স্কোর-রিং পার করে নিরাপদ সমাপ্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: বাইক-চেজ ওয়ার্নিং। মিরপুর লিংক রোড Hyper: ওরা খুব দ্রুত পালাচ্ছে—আমাকে ধাওয়া করতে দাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মাধবদীর বাজারে উত্তাপ-এর মূল লড়াই শুরু! বাজারের শান্তিই Blue-এর লক্ষ্য। লাল ও নীল স্কোর-শিল্ডের ক্ল্যাশ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: মাধবদীর বাজারে উত্তাপ। মাধবদী বাজার Jarif: দোকানদারদের ওপর চাপ দিলে আমরা বসে থাকব না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "উদ্ধার অভিযান: বাস স্ট্যান্ড-এর মূল লড়াই শুরু! নিরাপদ অপেক্ষার জায়গায় যাত্রীরা। Sinha ও Tamim-এর প্রতীকী শিল্ড ডিফেন্স। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: উদ্ধার অভিযান: বাস স্ট্যান্ড। মিরপুর বাস স্ট্যান্ড Rashmila: সাধারণ যাত্রীরা আটকে পড়েছে—দ্রুত ওদের বের করতে হবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাতের অতর্কিত চাপ-এর মূল লড়াই শুরু! রাতের গেটে নীল প্রতিরক্ষা। ভার্চুয়াল শিল্ডের শক্তি পরীক্ষা। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: রাতের অতর্কিত চাপ। ট্রাস্ট আবাসন গেট ALIF: চারপাশ থেকে ঘিরে ধরেছে—সবাই পজিশন নাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ছোট রাকিবের প্রথম দেখা-এর মূল লড়াই শুরু! Chota এবং RAN: পরিষ্কার প্রতিযোগিতা। সম্মান ও ন্যায়ের প্রতীকী পরীক্ষা। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: ছোট রাকিবের প্রথম দেখা। কলেজ মাঠ Chota: আমি এখন Red-এর সাথে আছি, তবে লড়াইটা পরিষ্কার হওয়া চাই। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সরবরাহ ভ্যান এসকর্ট-এর মূল লড়াই শুরু! সরবরাহ ভ্যানের নিরাপদ যাত্রা। ভার্চুয়াল পথের বাধা সরে যায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: সরবরাহ ভ্যান এসকর্ট। মিরপুর-মাধবদী রোড Arnob: এই গাড়িটা পৌঁছানো খুব জরুরি—পথজুড়ে নজর রাখো। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মিরপুর চত্বরের বড় সংঘর্ষ-এর মূল লড়াই শুরু! মিরপুর চত্বরে নীল ও লাল স্কোর-রিং। শিল্ডের আলোয় আর্কেড সমাপ্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: মিরপুর চত্বরের বড় সংঘর্ষ। মিরপুর প্রধান চত্বর Onyx: তোমরা বারোজন মিলেও আমাদের জোট থামাতে পারবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb01_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বারোজনের শপথ — প্রথম বিজয়-এর মূল লড়াই শুরু! নীল দলের ঐক্যই তাদের শক্তি। সূর্যোদয়ের আলোয় নতুন অধ্যায়ের সূচনা। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb01_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb01_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb01_12_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা বন্ধুত্বের দিন—মিশন শুরু: বারোজনের শপথ — প্রথম বিজয়। মিরপুর ছাদ-অ্যারেনা RAN: ৯ ছেলে আর ৩ মেয়ে—আমরা বারোজন একসাথে, এই শহরের মানুষের ঢাল! Brishty: আজ থেকে শুরু হলো আসল Red vs Blue! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "কলেজ গেটে প্রতিরোধ-এর মূল লড়াই শুরু! কলেজের গেট সবার জন্য উন্মুক্ত। আর্কেড স্কোর-শিল্ডে নীল আলোর প্রতীকী জয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: কলেজ গেটে প্রতিরোধ। কলেজ গেট Sinha: শিক্ষার্থীদের ভয় দেখিয়ে ঢুকতে বাধা দেওয়া চলবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "হোস্টেল রুমমেটের রেড-অ্যালার্ট-এর মূল লড়াই শুরু! Pixel হলো Blue-এর প্রযুক্তিগত সহযোগী। হোস্টেলে ভার্চুয়াল শিল্ড অনুশীলন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: হোস্টেল রুমমেটের রেড-অ্যালার্ট। কলেজ হোস্টেল Pixel: র‍্যানের রুমমেট হিসেবে বলছি—Onyx আজ রাতে ক্যান্টিন ও মাঠে বড় দল নামাচ্ছে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্যান্টিন চত্বরের ঝগড়া-এর মূল লড়াই শুরু! ক্যান্টিন আবার বন্ধুদের মিলনস্থল। প্রতীকী নীল-লাল স্কোর-রিং ক্ল্যাশ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: ক্যান্টিন চত্বরের ঝগড়া। কলেজ ক্যান্টিন Tamim: আজ ক্যান্টিনে কারো দাদাগিরি চলবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "লাইব্রেরি ফাইল রেসকিউ-এর মূল লড়াই শুরু! শিক্ষার্থীদের বৃত্তির নথি সবার কাছে গুরুত্বপূর্ণ। ভার্চুয়াল শিল্ডে নিরাপদ ফাইল। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: লাইব্রেরি ফাইল রেসকিউ। কলেজ লাইব্রেরি Brishty: ছাত্রদের বৃত্তির ফাইলগুলো ওরা সরিয়ে নিচ্ছে—দ্রুত আটকাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ছাদ-করিডোর অ্যামবুশ-এর মূল লড়াই শুরু! হোস্টেলের ছাদে নীল আলো। কাল্পনিক প্রতিরক্ষা স্কোর-রিং। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: ছাদ-করিডোর অ্যামবুশ। হোস্টেল ছাদ ALIF: সিঁড়ির দিক থেকে আসছে—কভার নাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাতের ক্যাম্পাস চেজ-এর মূল লড়াই শুরু! বন্ধ ভার্চুয়াল ট্র্যাকে আর্কেড চ্যালেঞ্জ। স্পোর্টস কিটগুলো নিরাপদে ফিরে এসেছে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: রাতের ক্যাম্পাস চেজ। মিরপুর কলেজ রোড Hyper: বাইরে পালাতে দিও না—সবার সামনে ধরতে হবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মঞ্চ দখল মুক্ত করো-এর মূল লড়াই শুরু! মঞ্চ সব শিক্ষার্থীর। প্রতীকী স্কোর-রিংয়ের নীল আলো। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: মঞ্চ দখল মুক্ত করো। কলেজ অডিটোরিয়াম Rashmila: এই মঞ্চ সব শিক্ষার্থীর—এটা কারো একার নয়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ফুটবল মাঠের ট্যাগ-ফাইট-এর মূল লড়াই শুরু! মাঠে নিরাপদ আর্কেড প্রতিযোগিতা। নীল রিংয়ের স্কোর আলো জ্বলে উঠল। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: ফুটবল মাঠের ট্যাগ-ফাইট। কলেজ মাঠ Jarif: এবার দেখা যাক ট্যাগ-টিম লড়াইয়ে কে টিকে থাকে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পিক্সেলের ডেস্ক ডিফেন্স-এর মূল লড়াই শুরু! Pixel-এর সংযোগের জন্য ভার্চুয়াল শিল্ড। ডিজিটাল সংযোগ অক্ষত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: পিক্সেলের ডেস্ক ডিফেন্স। হোস্টেল ব্লক B Pixel: ওরা আমার রাউটারটা ভাঙতে আসছে—একটু কভার দাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অনিক্সের ডানহাত-এর মূল লড়াই শুরু! কোর্টইয়ার্ডে নীল ও লাল স্কোর-শিল্ড। প্রতীকী স্কোর ক্ল্যাশের সমাপ্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: অনিক্সের ডানহাত। কলেজ কোর্টইয়ার্ড Onyx: এত সহজে আমি মাঠ ছাড়ব না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাস্তার চূড়ান্ত ব্যারিকেড-এর মূল লড়াই শুরু! স্টেশন রোডের পথ সবার জন্য। ভার্চুয়াল রুট সুরক্ষার আলোকসংকেত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: রাস্তার চূড়ান্ত ব্যারিকেড। মিরপুর স্টেশন রোড Hanif: সবাই মিলে ঘিরে থাকো—একটা ছাত্রও যেন আটকে না পড়ে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb02_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অনিক্স — ক্যাম্পাস শোডাউন-এর মূল লড়াই শুরু! Onyx ও RAN-এর শেষ ক্যাম্পাস আর্কেড ক্ল্যাশ। ক্যাম্পাসে শান্তির নতুন সকাল। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb02_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb02_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb02_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ক্যাম্পাস প্রতিদ্বন্দ্বী—মিশন শুরু: অনিক্স — ক্যাম্পাস শোডাউন। কলেজ গ্র্যান্ড অ্যারেনা Onyx: মঞ্চটা আজ তোমাদের হাতে গেল, র‍্যান—কিন্তু Glass Crown চুপ থাকবে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গোয়েন্দার গোপন ব্রিফিং-এর মূল লড়াই শুরু! Anchor গোপনে Blue-এর সহযোগী। নথির প্রতীকী বিনিময় ও নীল আলোর সংকেত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: গোয়েন্দার গোপন ব্রিফিং। মাধবদী পুরাতন ঘাট Anchor: আমি Red-এর ভেতরেই আছি—আজ রাতে Loom কোথায় চাপ দেবে, সব লোকেশন নিয়ে নাও। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "তাঁতপল্লীতে ঝড়-এর মূল লড়াই শুরু! তাঁতপল্লীর কারিগরদের পাশে Blue। নিরাপদ আর্কেড স্কোর-রিং ক্ল্যাশ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: তাঁতপল্লীতে ঝড়। মাধবদী তাঁতপল্লী Jarif: এই কারিগরদের ঘামের মূল্য আমরা রক্ষা করবই! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গুদাম পথের ধাওয়া-এর মূল লড়াই শুরু! ব্যবসায়ীদের চালানের নিরাপদ যাত্রা। ভার্চুয়াল রুট চ্যালেঞ্জের সমাপ্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: গুদাম পথের ধাওয়া। মাধবদী হাইওয়ে Hyper: মালবাহী ট্রাকটা থামাও—ওতে বাজারের আসল চালান! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "চায়ের আড্ডায় অ্যামবুশ-এর মূল লড়াই শুরু! চা-চত্বরে বন্ধুদের ঐক্য। নীল ও তামাটে স্কোর-শিল্ডের প্রতীকী ক্ল্যাশ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_04_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: চায়ের আড্ডায় অ্যামবুশ। মাধবদী চা-চত্বর Hanif: ওরা ভাবছিল আমরা একা—চল ওদের ভুল ভেঙে দিই! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সুতোর গুদাম দখল-এর মূল লড়াই শুরু! সুতোর গুদামের দরজা সবার জন্য। ভার্চুয়াল শিল্ড প্রতিযোগিতার নীল আলো। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: সুতোর গুদাম দখল। মাধবদী গুদাম চত্বর Arnob: গুদামের গেট বন্ধ করে চাপ দেওয়া আর চলবে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "আলো জ্বালাও Anchor!-এর মূল লড়াই শুরু! ফ্রেইট ইয়ার্ডে Anchor-এর সহায়তা। নীল আলোয় নিরাপদ টিমওয়ার্কের সমাপ্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: আলো জ্বালাও Anchor!। মাধবদী ফ্রেইট ইয়ার্ড Anchor: আমি ইয়ার্ডের ফ্লাডলাইট জ্বালিয়ে দিচ্ছি—এখনই ঢুকে পড়ো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বাজারের মিছিল রক্ষা-এর মূল লড়াই শুরু! ব্যবসায়ীদের শান্তিপূর্ণ সমাবেশ। ভার্চুয়াল শিল্ডে সুরক্ষার প্রতীক। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: বাজারের মিছিল রক্ষা। মাধবদী প্রধান সড়ক Rashmila: ব্যবসায়ীরা আজ শান্তিপূর্ণভাবে কথা বলবে—আমরাই ওদের নিরাপত্তা। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ইয়ার্ডের ট্যাগ-ব্যাটল-এর মূল লড়াই শুরু! ইয়ার্ডে আর্কেড ট্যাগ-প্রতিযোগিতা। নীল স্কোর-রিংয়ের আলো জ্বলে ওঠে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: ইয়ার্ডের ট্যাগ-ব্যাটল। নরসিংদী ইয়ার্ড Tamim: শক্তি দিয়ে নয়, সাহস দিয়ে লড়াই জেতা যায়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সেতুর ওপর ট্রায়াল-এর মূল লড়াই শুরু! মেঘনার ভার্চুয়াল টাইম ট্রায়াল। প্রতীকী নীল ফিনিশ রিং। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: সেতুর ওপর ট্রায়াল। মেঘনা লিংক রোড ALIF: সময়ের আগে পৌঁছাতে পারলেই ওদের ব্যাকআপ আটকে দিতে পারব। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "লুমের সেনাপতির পতন-এর মূল লড়াই শুরু! মাধবদীর বাজারে নীল ও তামাটে স্কোর-শিল্ড। গেমের প্রতীকী ফলাফলে নীল আলো। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: লুমের সেনাপতির পতন। মাধবদী সেন্ট্রাল মার্কেট Hyper: এবার সরাসরি লুমের সামনে যাওয়ার পথ খুলে যাবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নদীর পাড়ের অবরোধ-এর মূল লড়াই শুরু! নদীর পাড়ে ভার্চুয়াল স্কোর চ্যালেঞ্জ। শান্ত রিভারফ্রন্টে নীল আলোর ঢেউ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: নদীর পাড়ের অবরোধ। মাধবদী রিভারফ্রন্ট RAN: সুতোর জালটা আজই কেটে ফেলব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb03_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "লুম — তামার সুতার চূড়ান্ত লড়াই-এর মূল লড়াই শুরু! RAN ও Loom-এর চূড়ান্ত স্কোর-শিল্ড ক্ল্যাশ। মাধবদীর বাজারে শান্তি ফিরে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb03_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb03_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb03_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় তামার সুতার ছায়া—মিশন শুরু: লুম — তামার সুতার চূড়ান্ত লড়াই। মাধবদী গ্র্যান্ড চত্বর Loom: সুতোর টান একবার শুরু হলে পুরো বাজারেই তার ছাপ পড়ে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "হাইওয়ে প্রবেশদ্বার-এর মূল লড়াই শুরু! গাজীপুর গেটে আর্কেড স্কোর-শিল্ড চ্যালেঞ্জ। নীল আলোয় Blue Team-এর অগ্রগতি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: হাইওয়ে প্রবেশদ্বার। গাজীপুর গেট ALIF: রাতের রাস্তায় সাধারণ মানুষকে ভয় দেখানো আর চলবে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গতি বনাম শৃঙ্খলা-এর মূল লড়াই শুরু! ভার্চুয়াল সিমুলেটরে গতি ও শৃঙ্খলার পরীক্ষা। Hyper-এর নীল ফিনিশ সংকেত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: গতি বনাম শৃঙ্খলা। গাজীপুর বাইপাস ভার্চুয়াল সিমুলেটর — Apex: লড়াইটা রাস্তায় হোক—দেখি কে শেষ পর্যন্ত টিকে থাকে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গ্রিডের গ্যারেজ অভিযান-এর মূল লড়াই শুরু! Grid-এর গ্যারেজে ভার্চুয়াল টিম স্কোর। Blue Team-এর সমন্বয়ে চ্যালেঞ্জ শেষ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: গ্রিডের গ্যারেজ অভিযান। গাজীপুর ওয়ার্কশপ Grid: ইঞ্জিন আর পরিকল্পনা দুটোই নিখুঁত না হলে রেসে টিকে থাকা যায় না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "যাত্রীবাহী বাস উদ্ধার-এর মূল লড়াই শুরু! যাত্রীদের জন্য নিরাপদ অপেক্ষার স্থান। Tamim ও Hanif-এর সহায়তায় সবাই স্বস্তিতে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: যাত্রীবাহী বাস উদ্ধার। গাজীপুর চৌরাস্তা Rashmila: রাস্তা বন্ধ থাকায় সাধারণ যাত্রীরা আটকে আছে—দ্রুত বের করো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নাইট টাইম-ট্রায়াল-এর মূল লড়াই শুরু! ভার্চুয়াল টাইম-ট্রায়ালে নীল আলোর পথ। Hyper-এর স্কোরে নতুন রেকর্ড। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: নাইট টাইম-ট্রায়াল। টঙ্গী-গাজীপুর ফ্লাইওভার ভার্চুয়াল সিমুলেটর — Hyper: এই ফ্লাইওভারের রেকর্ডটা আজ আমাদের নামেই লেখা থাকবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ওয়ার্কশপে অ্যামবুশ-এর মূল লড়াই শুরু! শিল্পাঞ্চলে প্রতীকী স্কোর-শিল্ড প্রতিযোগিতা। শ্রমিকদের মুখে আবার স্বস্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: ওয়ার্কশপে অ্যামবুশ। গাজীপুর শিল্পাঞ্চল Arnob: সবাই গোল হয়ে দাঁড়াও—পিছন দিক খোলা রাখো না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "জোড়া লেনের স্কোয়াড ফাইট-এর মূল লড়াই শুরু! স্পোর্টস পার্কে নীল ও লাল স্কোর রিং। RAN-এর দল আর্কেড চ্যালেঞ্জে জয়ী। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: জোড়া লেনের স্কোয়াড ফাইট। গাজীপুর স্পোর্টস পার্ক Brishty: একসাথে খেললে কোনো দলই আমাদের ভাঙতে পারবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "কনভয় এসকর্ট-এর মূল লড়াই শুরু! ভার্চুয়াল রুট-এসকর্ট চ্যালেঞ্জ। চিকিৎসা সামগ্রী নিরাপদে পৌঁছায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: কনভয় এসকর্ট। গাজীপুর পাইন রোড Ummamma: সব নথি ও চিকিৎসা সামগ্রী নিরাপদে পৌঁছানো দরকার। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গ্রিডের রিপিয়ার কনভয় চেজ-এর মূল লড়াই শুরু! সিমুলেটরে Grid-এর ভ্যান আইকনের স্কোর চ্যালেঞ্জ। নীল ফিনিশ সংকেতের পর নতুন প্রতিযোগিতা। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: গ্রিডের রিপিয়ার কনভয় চেজ। গাজীপুর উত্তর রিং ভার্চুয়াল সিমুলেটর — Farabi: গ্রিডের মূল যন্ত্রপাতি ভ্যান পালাচ্ছে—আটকাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গ্রিড — গ্যারেজ বস ফাইট-এর মূল লড়াই শুরু! Grid-এর যান্ত্রিক স্কোর-শিল্ড বনাম Blue। Grid আর্কেড ফল মেনে নেয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: গ্রিড — গ্যারেজ বস ফাইট। নর্থলাইন হ্যাঙ্গার Grid: দেখি তোমাদের কৌশল আমার যন্ত্রের সামনে কতক্ষণ টেকে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাইডিং সার্কেল ক্ল্যাশ-এর মূল লড়াই শুরু! চার ধাপের রিং অ্যারেনা স্কোর চ্যালেঞ্জ। Apex চূড়ান্ত দ্বৈরথের প্রস্তুতি নেয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: রাইডিং সার্কেল ক্ল্যাশ। গাজীপুর রিং অ্যারেনা RAN: এখন শেষ ধাপ—সবাই প্রস্তুত থাকো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb04_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অ্যাপেক্স — জোড়া লেনের চূড়ান্ত যুদ্ধ-এর মূল লড়াই শুরু! Apex ও ALIF-এর চূড়ান্ত ভার্চুয়াল স্কোর-শিল্ড। Northline শান্তিচুক্তিতে সম্মত হয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb04_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb04_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb04_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় জোড়া লেনের ঝড়—মিশন শুরু: অ্যাপেক্স — জোড়া লেনের চূড়ান্ত যুদ্ধ। নর্থলাইন গ্র্যান্ড অ্যারেনা Apex: তোমরা শুধু দ্রুত নও—তোমাদের লক্ষ্যটাও পরিষ্কার! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বাঁকের ওপারে স্কোয়াড ফাইট-এর মূল লড়াই শুরু! গ্রামের মোড়ে ভার্চুয়াল স্কোর-রিং চ্যালেঞ্জ। গ্রামবাসীদের চলাচলে আবার স্বস্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: বাঁকের ওপারে স্কোয়াড ফাইট। নোয়াখালী গ্রামের মোড় Bend: নদীর বাঁক আর গ্রামের রাস্তা—দুটোই আমাকে চেনে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ত্রাণ কনভয় এসকর্ট-এর মূল লড়াই শুরু! ত্রাণ পরিবহনের প্রতীকী রুট-শিল্ড। কমিউনিটি সেন্টারে সামগ্রী পৌঁছেছে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: ত্রাণ কনভয় এসকর্ট। উপকূলীয় সড়ক Hanif: এই ত্রাণ ও বাজারের পণ্য গ্রামের মানুষের খুব দরকার। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নদী-বাঁকের ধাওয়া-এর মূল লড়াই শুরু! সিমুলেটরে নদীর বাঁকের স্কোর চ্যালেঞ্জ। Bend বুঝতে পারে Blue Team ঐক্যবদ্ধ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: নদী-বাঁকের ধাওয়া। নদীর বাঁক পথ ভার্চুয়াল সিমুলেটর — Farabi: বেন্ড পালাচ্ছে—সব বাঁকের হিসাব আমার কাছেও আছে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ঘাট-বাজারে অ্যামবুশ-এর মূল লড়াই শুরু! ঘাট বাজারে প্রতীকী নীল স্কোর-শিল্ড। বাজারের মানুষ নির্ভয়ে কাজে ফেরে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: ঘাট-বাজারে অ্যামবুশ। নোয়াখালী ঘাট বাজার Ummamma: ঘাটের দিক থেকে ওরা ঘিরে ধরছে—সতর্ক থাকো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "জেলেনৌকা উদ্ধার-এর মূল লড়াই শুরু! জেলেদের সাহায্যের প্রতীকী নীল নৌকা-শিল্ড। ঘাটে সবার মুখে স্বস্তি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: জেলেনৌকা উদ্ধার। চর এলাকা ঘাট Brishty: ঘাটে আটকে থাকা জেলেরা সাহায্যের অপেক্ষায়! Hanif ঘাটে জেলেদের সহায়তায় প্রস্তুত। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "উপকূলীয় টাইম-ট্রায়াল-এর মূল লড়াই শুরু! উপকূলের ভার্চুয়াল টাইম-ট্রায়াল। Hyper-এর নীল ফিনিশ সংকেত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: উপকূলীয় টাইম-ট্রায়াল। সোনাদিয়া লিংক রোড ভার্চুয়াল সিমুলেটর — Hyper: ঝড় আসার আগেই ওদের মূল ঘাঁটিতে পৌঁছাতে হবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ডেল্টা ক্যাম্প শোডাউন-এর মূল লড়াই শুরু! ডেল্টা ক্যাম্পের ভার্চুয়াল টিম স্কোর। Blue Team-এর চ্যালেঞ্জ সম্পন্ন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_07_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: ডেল্টা ক্যাম্প শোডাউন। ডেল্টা ক্যাম্প চত্বর ভার্চুয়াল সিমুলেটর — ALIF: একসাথে এগিয়ে চলো—আজ ক্যাম্পটা খালি করে ছাড়ব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বেন্ড — ট্যাগ-টিম চ্যালেঞ্জ-এর মূল লড়াই শুরু! ব্রিজ মোড়ে ভার্চুয়াল ট্যাগ-টিম চ্যালেঞ্জ। গ্রামীণ রুটে শান্তি ফিরছে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: বেন্ড — ট্যাগ-টিম চ্যালেঞ্জ। ব্রীজ মোড় অ্যারেনা Sinha: দলীয় সমন্বয়ের কাছে একার দম্ভ টিকে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ঘাটের পথ সুরক্ষা-এর মূল লড়াই শুরু! যাত্রীদের নিরাপদ যাত্রার প্রতীকী স্কোর-শিল্ড। ঘাটের যোগাযোগ স্বাভাবিক হয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: ঘাটের পথ সুরক্ষা। উপকূলীয় প্রধান ঘাট Rashmila: সাধারণ মানুষের নৌকা ও গাড়ি যেন নির্বিঘ্নে ছাড়ে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বেন্ড — মিড-বস ফাইট-এর মূল লড়াই শুরু! Bend ও RAN-এর ভার্চুয়াল স্কোর-শিল্ড। Bend ফল মেনে Tide-এর কথা জানায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: বেন্ড — মিড-বস ফাইট। নদীর বাঁক অ্যারেনা Bend: তোমরা সত্যিই এই রাস্তার চেয়েও দৃঢ়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "টাইডের গার্ড বাহিনী-এর মূল লড়াই শুরু! চার ধাপের প্রতীকী ডেল্টা স্কোর রিং। Tide-এর চূড়ান্ত আর্কেড চ্যালেঞ্জের প্রস্তুতি। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: টাইডের গার্ড বাহিনী। ডেল্টা ঘাট প্রবেশদ্বার ভার্চুয়াল সিমুলেটর — Tamim: টাইডের শেষ লাইনটাও আজ ভেঙে ফেলব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb05_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "টাইড — ঢেউয়ের চূড়ান্ত যুদ্ধ-এর মূল লড়াই শুরু! Tide ও RAN-এর চূড়ান্ত ভার্চুয়াল স্কোর-শিল্ড। নোয়াখালীর রুটে আবার শান্তি ফিরে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb05_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb05_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb05_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ঢেউয়ের রাস্তায়—মিশন শুরু: টাইড — ঢেউয়ের চূড়ান্ত যুদ্ধ। ডেল্টা ঘাট গ্র্যান্ড অ্যারেনা Tide: দেখি তোমাদের ঐক্য এই ঢেউ সামলাতে পারে কি না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্লাব হাউসে প্রথম সংঘর্ষ-এর মূল লড়াই শুরু! ক্লাব হাউসে নীল ও লাল ভার্চুয়াল স্কোর-শিল্ড। Twin Field Blue Team-এর ঐক্য বুঝতে পারে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: ক্লাব হাউসে প্রথম সংঘর্ষ। মিরপুর ক্লাব হাউস Blue: চাবি আমার হাতে থাকলে পথটা আমার মতোই ঠিক হয়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সাত নম্বরের ফুটবল চ্যালেঞ্জ-এর মূল লড়াই শুরু! Seven ও Hyper-এর ফুটবল চ্যালেঞ্জ। দর্শকদের কাছে খেলার আসল স্পিরিট ফিরে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: সাত নম্বরের ফুটবল চ্যালেঞ্জ। মিরপুর ফুটবল মাঠ Seven: আমি সাত নম্বর—মাঠে নামলে পুরোনো বন্ধুত্বও পেছনে পড়ে যায়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "দুই এলাকার সেতু রক্ষা-এর মূল লড়াই শুরু! দুই এলাকার সেতুর প্রতীকী স্কোর-শিল্ড। Bridge সত্য তথ্য জানায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: দুই এলাকার সেতু রক্ষা। মিরপুর-বগুড়া লিংক রোড Bridge: দুই এলাকার মাঝের সেতু ভাঙলে ক্ষতিটা সবারই হবে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বগুড়া রোড চেজ-এর মূল লড়াই শুরু! বগুড়ার ভার্চুয়াল ড্রাইভিং সিমুলেটর। নীল ফিনিশ সংকেতে চ্যালেঞ্জ সম্পন্ন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_04_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: বগুড়া রোড চেজ। বগুড়া হাইওয়ে ভার্চুয়াল সিমুলেটর — Blue: আমাকে ধরে দেখাও—চাবিটা কে জেতে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "স্টেডিয়াম গেটে অ্যামবুশ-এর মূল লড়াই শুরু! স্টেডিয়াম গেটে নিরাপত্তার প্রতীকী স্কোর। দর্শকেরা শান্তিতে গ্যালারিতে বসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: স্টেডিয়াম গেটে অ্যামবুশ। বগুড়া স্টেডিয়াম গেট Tamim: গেট ছাড়া যাবে না—সবাই লাইন ধরে থাকো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্রিকেট ও আর্কেড ডার্বি-এর মূল লড়াই শুরু! বগুড়ার ক্রিকেট মাঠে ন্যায্য প্রতিযোগিতা। খেলার সম্মান ও ন্যায়বিচার ফিরে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: ক্রিকেট ও আর্কেড ডার্বি। বগুড়া ক্রিকেট মাঠ Derby: মাঠের জয় শুধু স্কোরবোর্ডে নয়, প্রভাবেও লেখা থাকে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গ্যালারি উদ্ধার অভিযান-এর মূল লড়াই শুরু! গ্যালারি সহায়তার প্রতীকী নীল শিল্ড। দর্শকেরা Blue Team-এর প্রতি কৃতজ্ঞ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: গ্যালারি উদ্ধার অভিযান। স্টেডিয়াম গ্যালারি Rashmila: ভিড়ের মাঝে ছোটরা ও দর্শকরা আটকে গেছে—পথ করে দাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ব্রিজের পাশে ট্যাগ-ডুয়েল-এর মূল লড়াই শুরু! ব্রিজ চত্বরে ভার্চুয়াল ট্যাগ-টিম স্কোর। Bridge ও Seven নিজেদের সিদ্ধান্ত নিয়ে ভাবতে থাকে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: ব্রিজের পাশে ট্যাগ-ডুয়েল। বগুড়া লিংক চত্বর Brishty: আনুগত্য মানে অন্যায়কে মেনে নেওয়া নয়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সাত নম্বরের পুনঃমোকাবিলা-এর মূল লড়াই শুরু! মিরপুর টার্ফে Seven-এর ফুটবল চ্যালেঞ্জ। শেষে Seven শ্রদ্ধার সাথে হাত মেলায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: সাত নম্বরের পুনঃমোকাবিলা। মিরপুর সেন্ট্রাল টার্ফ Seven: এবার কোনো অজুহাত নয়—মাঠেই ফয়সালা! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ব্লু-এর হাই-স্পিড ট্রায়াল-এর মূল লড়াই শুরু! Twin Field-এর ভার্চুয়াল টাইম-ট্রায়াল। ALIF-এর দল স্কোর চ্যালেঞ্জে জয়ী। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: ব্লু-এর হাই-স্পিড ট্রায়াল। টুইন ফিল্ড রিং ভার্চুয়াল সিমুলেটর — ALIF: নিখুঁত ড্রাইভিং ছাড়া এই ট্র্যাক জেতা অসম্ভব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "দুই মাঠের মহা-সংঘর্ষ-এর মূল লড়াই শুরু! বগুড়া টার্ফে দুই দলের প্রতীকী স্কোর-শিল্ড। Derby চূড়ান্ত প্রতিযোগিতার জন্য প্রস্তুত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: দুই মাঠের মহা-সংঘর্ষ। বগুড়া গ্র্যান্ড টার্ফ RAN: আজ প্রমাণ হবে—মাঠ সবার, কোনো এক দলের নয়! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb06_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ডার্বি — টুইন ফিল্ড ফাইনাল-এর মূল লড়াই শুরু! Derby ও RAN-এর শেষ ভার্চুয়াল স্কোর চ্যালেঞ্জ। Twin Field জোট থেকে সরে দাঁড়ায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb06_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb06_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb06_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় দুই মাঠের লড়াই—মিশন শুরু: ডার্বি — টুইন ফিল্ড ফাইনাল। টুইন ফিল্ড গ্র্যান্ড অ্যারেনা Derby: তোমরা প্রমাণ করেছ—খেলা কখনো প্রতিহিংসার হাতিয়ার হতে পারে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পুরান ঢাকার সতর্কবার্তা-এর মূল লড়াই শুরু! Anchor-এর বার্তা — Blue Team-এর বিশ্বস্ত সহযোগী। রহস্যময় তথ্য Blue Team-এর হাতে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: পুরান ঢাকার সতর্কবার্তা। পুরান ঢাকা Anchor: সতর্ক থাকো র‍্যান! Red Arch আজ রাতেই বড় কিছু ঘটাতে যাচ্ছে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গলির ভেতর প্রথম ঝড়-এর মূল লড়াই শুরু! সদরঘাটের ভার্চুয়াল স্কোর-রিং চ্যালেঞ্জ। স্থানীয় দোকানদারদের মাঝে স্বস্তি ফিরে আসে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: গলির ভেতর প্রথম ঝড়। সদরঘাট গলি Ink: রেড আর্কের নামের পেছনে যারা আছে, তাদের হালকাভাবে নিও না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গুরুতর মোড় — হল উদ্ধার-এর মূল লড়াই শুরু! কমিউনিটি হলের সুরক্ষার প্রতীকী নীল শিল্ড। অনুষ্ঠানের অতিথিরা নিরাপদে একত্র হয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: গুরুতর মোড় — হল উদ্ধার। পুরান ঢাকা কমিউনিটি হল Ummamma: র‍্যান, সাধারণ মানুষের অনুষ্ঠানস্থল অবরুদ্ধ করা হয়েছে! RAN: আর নীরব থাকা যাবে না—আজ সবাইকে রক্ষা করব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সদরঘাট হাই-স্পিড চেজ-এর মূল লড়াই শুরু! বুড়িগঙ্গার ভার্চুয়াল সিমুলেটর চ্যালেঞ্জ। নীল ফিনিশ সংকেতে Red Arch পিছিয়ে যায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_04_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: সদরঘাট হাই-স্পিড চেজ। বুড়িগঙ্গা লিংক রোড ভার্চুয়াল সিমুলেটর — Hyper: ওরা ঘাট দিয়ে বেরিয়ে যাওয়ার আগেই থামাতে হবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "খিলান চত্বরে অ্যামবুশ-এর মূল লড়াই শুরু! খিলান চত্বরে প্রতীকী স্কোর-শিল্ড। Blue Team-এর ঐক্যে মানুষ আশ্বস্ত হয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: খিলান চত্বরে অ্যামবুশ। ভাঙা খিলান চত্বর Rashmila: কোনোভাবেই পিছু হটা যাবে না—সবাই একসাথে থাকো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রাতের বাজার এসকর্ট-এর মূল লড়াই শুরু! নিরাপদ বাজার যাত্রার ভার্চুয়াল রুট-শিল্ড। ব্যবসায়ীরা Blue Team-কে সমর্থন দেয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: রাতের বাজার এসকর্ট। চকবাজার সড়ক Jarif: রাতের বাজারে সাধারণ মানুষের গাড়ি নিরাপদ রাখাই আমাদের কাজ। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ভাঙা খিলান ট্যাগ-ডুয়েল-এর মূল লড়াই শুরু! পুরান ঢাকার ভার্চুয়াল ট্যাগ-টিম স্কোর। Ink-এর দল আর্কেড ফল মেনে নেয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_07_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: ভাঙা খিলান ট্যাগ-ডুয়েল। পুরান ঢাকা কোর্টইয়ার্ড Sinha: তোমাদের অহংকার আর টিকবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ইঙ্ক — লেফটেন্যান্ট শোডাউন-এর মূল লড়াই শুরু! Ink ও ALIF-এর ভার্চুয়াল স্কোর-শিল্ড। Ink প্রতিযোগিতার ফল মেনে সরে দাঁড়ায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: ইঙ্ক — লেফটেন্যান্ট শোডাউন। রেড আর্ক ইনার কোর্ট Ink: আমার ওপর দিয়ে না গিয়ে আর্চ পর্যন্ত পৌঁছানো যাবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অ্যাঙ্করের নিরাপদ প্রস্থান-এর মূল লড়াই শুরু! Anchor-এর নিরাপদ প্রত্যাবর্তনের প্রতীকী সংকেত। বন্ধুরা আবার একত্র হয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: অ্যাঙ্করের নিরাপদ প্রস্থান। পুরান ঢাকা ছাদপথ Anchor: ওরা মনে হয় আমার ওপর সন্দেহ করেছে—একটু কভার দাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "খিলান বারান্দায় ঝড়-এর মূল লড়াই শুরু! খিলান বারান্দায় নীল ও লাল স্কোর-শিল্ড। Arch চূড়ান্ত আর্কেড চ্যালেঞ্জের অপেক্ষায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_10_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: খিলান বারান্দায় ঝড়। খিলান বারান্দা Brishty: একসাথে এগোলে কোনো প্রাচীরই আমাদের আটকাতে পারবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শেষ প্রাচীর ভাঙো-এর মূল লড়াই শুরু! চার ধাপের প্রতীকী স্কোর রিং। Red Arch-এর শেষ চ্যালেঞ্জ সম্পন্ন। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: শেষ প্রাচীর ভাঙো। গ্র্যান্ড কোর্ট গেট Hyper: শেষ ওয়েভটাও সামলে নাও—ভোর হতে আর দেরি নেই! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb07_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "আর্চ — ভাঙা খিলানের চূড়ান্ত যুদ্ধ-এর মূল লড়াই শুরু! Arch ও RAN-এর চূড়ান্ত ভার্চুয়াল স্কোর-শিল্ড। Red Arch পিছু হটে। সামনে Glass Crown। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb07_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb07_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb07_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় ভাঙা খিলানের ছায়া—মিশন শুরু: আর্চ — ভাঙা খিলানের চূড়ান্ত যুদ্ধ। রেড আর্ক গ্র্যান্ড কোর্ট Arch: যদি সত্যিই শহরের শান্তি চাও, আমাকে থামিয়ে দেখাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_01_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মোজাইকের প্রথম প্রতিরোধ-এর মূল লড়াই শুরু! ঢাকা প্লাজায় আলোচনার প্রতীকী স্কোর-শিল্ড। Sinha শহরের মানুষের অধিকারের কথা বলে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_01_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_01_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: মোজাইকের প্রথম প্রতিরোধ। ঢাকা প্লাজা Mosaic: আলোচনার দরজা খোলা আছে—যদি তোমরা শর্তগুলো বুঝতে পারো। Sinha: শহরের মানুষের অধিকার নিয়ে কোনো আপস হবে না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_02_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ছোট রাকিবের ফিরে আসা-এর মূল লড়াই শুরু! Chota ও Anchor এখন প্রকাশ্যে Blue-এর পাশে। বন্ধুরা আবার একত্রিত। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_02_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_02_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: ছোট রাকিবের ফিরে আসা। মিরপুর প্রধান সদর Chota: অনেকদিন ভুল পাশে ছিলাম... এবার শেষ লড়াইয়ে আমি Blue Team-এর সাথে! Anchor: আমার গোয়েন্দা কাজ শেষ—এখন আমিও প্রকাশ্যে তোমাদের পাশে। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_03_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ঢাকা স্কাইলাইন চেজ-এর মূল লড়াই শুরু! ঢাকা স্কাইলাইনের ভার্চুয়াল সিমুলেটর। নীল ফিনিশ সংকেতে চ্যালেঞ্জ শেষ। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_03_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_03_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: ঢাকা স্কাইলাইন চেজ। ঢাকা এলিভেটেড রোড ভার্চুয়াল সিমুলেটর — Hyper: এলিভেটেড রোডে ওদের পালাতে দেব না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_04_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শহরের মানুষ রক্ষা-এর মূল লড়াই শুরু! পার্কে মানুষের নিরাপত্তার প্রতীকী শিল্ড। শহর Blue Team-এর পাশে দাঁড়ায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_04_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: শহরের মানুষ রক্ষা। ঢাকা সেন্ট্রাল পার্ক Rashmila: আজ কোনো নিরীহ মানুষকে ভয় পেতে দেব না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_05_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পিক্সেলের লাইভ সিগন্যাল-এর মূল লড়াই শুরু! Pixel Blue Team-এর বিশ্বস্ত প্রযুক্তিগত বন্ধু। সত্যের বার্তা শহরে ছড়িয়ে পড়ে। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_05_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_05_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: পিক্সেলের লাইভ সিগন্যাল। ঢাকা টাওয়ার রিজ Pixel: আমি পুরো শহরে সত্য খবরটা লাইভ সম্প্রচার করছি—আমাকে কভার দাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_06_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "কাচের দেয়াল ভাঙো-এর মূল লড়াই শুরু! কাচের প্রতীকী ভার্চুয়াল স্কোর-শিল্ড। মূল ভবনের দরজা শান্তিপূর্ণভাবে খুলে যায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_06_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_06_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: কাচের দেয়াল ভাঙো। গ্লাস ক্রাউন প্লাজা Tamim: কাচের দেয়াল যতই উঁচু হোক, আজ ভেঙে ফেলব! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_07_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সদরঘাঁটি কনভয় ফাইনাল-এর মূল লড়াই শুরু! গ্র্যান্ড অ্যাভিনিউয়ের ভার্চুয়াল রুট-শিল্ড। বন্ধুরা একসাথে চূড়ান্ত মঞ্চে পৌঁছায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_07_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_07_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: সদরঘাঁটি কনভয় ফাইনাল। ঢাকা গ্র্যান্ড অ্যাভিনিউ Arnob: সবাই মিলে ফাইনাল অ্যারেনায় পৌঁছাতে হবে! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_08_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মোজাইক — মিড-বস শোডাউন-এর মূল লড়াই শুরু! Mosaic-এর আর্কেড স্কোর-শিল্ড বনাম Blue। Mosaic প্রতিযোগিতার ফল মেনে নেয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_08_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_08_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: মোজাইক — মিড-বস শোডাউন। গ্লাস ক্রাউন লবি Mosaic: দেখি তোমাদের ঐক্য এই শেষ পরীক্ষাটা পাস করতে পারে কি না! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_09_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রিজেন্টের এলিট গার্ড-এর মূল লড়াই শুরু! চারটি প্রতীকী স্কোর-রিং চ্যালেঞ্জ। Regent চূড়ান্ত প্রতিযোগিতার অপেক্ষায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_09_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_09_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: রিজেন্টের এলিট গার্ড। ঢাকা গ্র্যান্ড হল RAN: এবার আর কোনো বাধা নেই—এলিট গার্ড ভেঙে এগিয়ে চলো! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_10_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_10_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_10_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ছোট রাকিব ও অ্যাঙ্করের প্রতিদান-এর মূল লড়াই শুরু! Chota ও Anchor-এর ঐক্যের প্রতীকী স্কোর। Blue Team-এর বন্ধুত্ব অটুট। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_10_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_10_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_10_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: ছোট রাকিব ও অ্যাঙ্করের প্রতিদান। রিজেন্ট হল ডেক Chota: র‍্যান, এবার আমি তোমার পাশেই লড়ছি! Anchor: সব দিক সামলে নিচ্ছি—রিজেন্টকে আটকাও! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_11_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_11_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_11_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রিজেন্টের নকশা ভেঙে দাও-এর মূল লড়াই শুরু! কাচের মুকুটের ভার্চুয়াল স্কোর-রিং। Regent-এর জোট সরে দাঁড়ায়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_11_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_11_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_11_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: রিজেন্টের নকশা ভেঙে দাও। ক্রাউন স্কাই ডেক Regent: বন্ধুত্ব আবেগের ব্যাপার; আমি শহরটাকে নকশার মতো সাজাই! RAN: শহর কোনো দাবাঘর নয়—এটা মানুষের ঘর! ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb08_12_fight": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_12_fight.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_12_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "এক শহর, দুই পক্ষ — মহা-সমাপ্তি-এর মূল লড়াই শুরু! RAN ও Regent-এর চূড়ান্ত আর্কেড স্কোর। এক শহর, এক ভোর — শান্তির জয়। শেষ পর্যন্ত লড়ে জয় ছিনিয়ে নাও!"
+    },
+    "rvb08_12_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb08_12_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb08_12_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় কাচের মুকুট—মিশন শুরু: এক শহর, দুই পক্ষ — মহা-সমাপ্তি। ঢাকা গ্র্যান্ড ফাইনাল অ্যারেনা RAN: আজকের জয় শুধু Blue Team-এর নয়—এই শহরের প্রতিটা মানুষের! Regent: স্বীকার করছি... ভয়ের ওপর দাঁড়ানো প্রাসাদ বেশিদিন টিকে না। ব্লু টিম মাঠে নামছে!"
+    },
+    "rvb_ch01_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch01_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch01_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 1, ভাঙা বন্ধুত্বের দিন সফলভাবে সম্পন্ন হলো! একসময় সবাই ছিল একই বন্ধু মহলের সদস্য। বারোজন মূল সদস্য নিয়ে Blue Team গড়ে উঠল। Pixel হলো নতুন প্রযুক্তিগত সহযোগী। শহরের দুই প্রান্তে Blue ও Red-এর পথ আলাদা। পুরান ঢাকার খিলানের নিচে Arch-এর দল জড়ো হয়েছে। Red Arch-এর পরের পদক্ষেপ কী হবে? সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch02_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch02_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch02_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 2, ক্যাম্পাস প্রতিদ্বন্দ্বী সফলভাবে সম্পন্ন হলো! Onyx-এর ক্যাম্পাস অধ্যায় শেষ। শিক্ষার্থীরা আবার নির্ভয়ে ফিরছে। Pixel-এর সহায়তায় Blue Team আরও ঐক্যবদ্ধ। Onyx সরে গেলেও Red জোট থেমে নেই। পুরান ঢাকার Red Arch-এর প্রভাবেও ফাটল ধরেছে। Blue বুঝতে পারে—এই জোট ছড়িয়ে আছে আরও অনেক এলাকায়। নোয়াখালীর Delta Riders: Tide ও Bend। পরের অধ্যায় শুরু হতে যাচ্ছে। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch03_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch03_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch03_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 3, তামার সুতার ছায়া সফলভাবে সম্পন্ন হলো! মাধবদীর বাজারে আবার স্বস্তি। তাঁতপল্লীর কাজ ফিরে এসেছে। Blue Team সাধারণ মানুষের পাশে দাঁড়ানোর বার্তা ছড়িয়ে দিয়েছে। Loom-এর Copper Thread অধ্যায় শেষ। Delta Riders-এর আগের চ্যালেঞ্জের পরও শহরের উত্তেজনা পুরোপুরি শেষ হয়নি। গাজীপুর ও আশপাশে নতুন গল্পের সূচনা। Northline: Apex ও Grid। গাজীপুরে পরবর্তী অধ্যায় অপেক্ষা করছে। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch04_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch04_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch04_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 4, জোড়া লেনের ঝড় সফলভাবে সম্পন্ন হলো! গাজীপুরের শিল্পাঞ্চল ও গুরুত্বপূর্ণ করিডোরে স্বস্তি ফিরেছে। Jarif ও Hyper-এর দলীয় সমন্বয়ে Blue Team এগিয়ে গেল। Apex ও Grid ফল মেনে নিল। Northline শান্তিচুক্তি করল। Northline ও Copper Thread-এর চাপ কাটিয়ে Blue Team আরও ঐক্যবদ্ধ। বগুড়ার মাঠে Twin Field-এর নতুন প্রতিযোগিতা শুরু হচ্ছে। মিরপুরেও উত্তেজনার আভাস। পরের গন্তব্য নোয়াখালী — Delta Riders। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch05_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch05_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch05_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 5, ঢেউয়ের রাস্তায় সফলভাবে সম্পন্ন হলো! নোয়াখালীর উপকূলীয় রুটে শান্তি ফিরেছে। ত্রাণ ও নিত্যপণ্য পৌঁছেছে। গ্রামবাসীরা স্বস্তিতে। Tide ও Bend-এর Delta Riders অধ্যায় সম্পন্ন। Blue Team-এর ঐক্য আরও দৃঢ়। মাঠের নতুন প্রতিদ্বন্দ্বিতার আভাস। Anchor একটি রহস্যময় সিল করা ফোল্ডার পাঠায়। Glass Crown-এর ইঙ্গিত! Seven ও Chota-র গল্প ভিন্ন। পরের অধ্যায় Twin Field — বগুড়া ও মিরপুর। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch06_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch06_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch06_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 6, দুই মাঠের লড়াই সফলভাবে সম্পন্ন হলো! খেলার সম্মান ফিরে এসেছে। Twin Field Red জোট থেকে সরে দাঁড়ায়। Chota নিজের সিদ্ধান্ত নিয়ে ভাবছে। Seven-এর পথ আর তার পথ এক নয়। Anchor-এর বার্তায় Glass Crown-এর রহস্যের আভাস। Red জোটের মধ্যে সন্দেহ বাড়ছে। Blue Team আরও ঐক্যবদ্ধ। Regent ও Mosaic Red দলগুলোকে এক ছাদের নিচে ডাকছে। পরের অধ্যায় পুরান ঢাকায় — Red Arch: Arch ও Ink। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch07_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch07_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch07_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 7, ভাঙা খিলানের ছায়া সফলভাবে সম্পন্ন হলো! পুরান ঢাকায় আবার শান্তি। Red Arch-এর অধ্যায় শেষ। Blue Team সাধারণ মানুষের আস্থা ফিরে পেয়েছে। Anchor-এর বার্তায় Glass Crown-এর রহস্য আরও স্পষ্ট। Glass Crown-এর ছায়া শহরের ওপর। সামনে চূড়ান্ত অধ্যায়। ১২ জন Blue সদস্য ও Pixel আবার ঐক্যবদ্ধ। Chota লাল ব্যাজ ছেড়ে Blue-এর পাশে দাঁড়ায়। শহরের ফয়সালা এবার! সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_ch08_outro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_ch08_outro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_ch08_outro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অধ্যায় 8, কাচের মুকুট সফলভাবে সম্পন্ন হলো! Chota Blue Team-এ যোগ দিল। Anchor-এর অবদান প্রকাশ পেল। Glass Crown ও Red জোটের ক্ষমতার অপব্যবহারের অবসান। মিরপুরের পুরোনো চা-দোকানে আবার আড্ডা জমেছে। কলেজে ফিরেছে হাসি, আশা আর বন্ধুত্ব। ভোরের মাঠে নতুন যাত্রার স্বপ্ন। শহর এখন সবার। URBAN LEGACY — ONE CITY, TWO SIDES. গল্পের সমাপ্তি… নতুন ভোরের অপেক্ষা। সামনে অপেক্ষা করছে আরও বড় অভিযান।"
+    },
+    "rvb_mission1_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_mission1_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_mission1_intro.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "প্রথম অধ্যায়ের শুরু! পুরান ঢাকা ও মিরপুরের রাস্তায় প্রতিদ্বন্দ্বী গ্যাংয়ের চ্যালেঞ্জ নিতে প্রস্তুত ব্লু টিম।"
+    },
+    "rvb_opening_intro": {
+      "bucket": "rvb",
+      "video": "res://assets/cinematics/rvb/rvb_opening_intro.ogv",
+      "audio": "res://assets/lines/cinematics/rvb_opening_intro.ogg",
+      "speaker": "BOSS_VO",
+      "subtitle_bn": "ঢাকার আকাশে নতুন ঝড়ের আভাস! একসময়ের বন্ধুত্ব ভেঙে শুরু হয়েছে রেড বনাম ব্লু-এর লড়াই—র‍্যান আর তার দল কি পারবে শহরকে রক্ষা করতে?"
+    },
+    "side_w01_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্যাম্পাসের প্রথম সকাল-এর চূড়ান্ত ধাপ! নতুন ছাত্ররা এবার নিজেরাই ক্লাস খুঁজে পাবে। আমাদের প্রথম দিনের কাজ সার্থক। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ক্যাম্পাসের প্রথম সকাল। কলেজ গেট ভর্তির দিনের ব্যস্ততা সামলে নতুন ছাত্রদের পথে সাহায্য করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "লাইব্রেরির নতুন দল-এর চূড়ান্ত ধাপ! লাইব্রেরিতে নিয়মিত দেখা হবে। বইগুলো ঠিক সময়ে ফেরত দিই। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: লাইব্রেরির নতুন দল। কলেজ লাইব্রেরি লাইব্রেরির নতুন পড়ার দল চালু করার দায়িত্ব বৃষ্টির। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মাঠের সময়সূচি-এর চূড়ান্ত ধাপ! দুই দলই এখন নির্ধারিত সময়ে মাঠ পাবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: মাঠের সময়সূচি। কলেজ মাঠ দুটি ছাত্রদল একই মাঠ চায়। সবার অনুশীলনের সময় বের করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নোটিশ বোর্ডের দায়িত্ব-এর চূড়ান্ত ধাপ! নোটিশগুলো লাগানো হয়েছে, স্বেচ্ছাসেবকেরা এখন সঠিক তথ্য পাবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: নোটিশ বোর্ডের দায়িত্ব। কলেজ অফিস কলেজে স্বেচ্ছাসেবক নিবন্ধন শুরু হয়েছে। সঠিক তথ্য পৌঁছে দাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "হোস্টেলের নতুন বাসিন্দা-এর চূড়ান্ত ধাপ! হোস্টেলের নিয়ম বুঝেছে নতুন বাসিন্দা। এবার পড়াশোনায় মন দিতে পারবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: হোস্টেলের নতুন বাসিন্দা। হোস্টেল এক নতুন শিক্ষার্থীকে হোস্টেলের নিয়ম বুঝিয়ে দাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "থিয়েটারের প্রস্তুতি-এর চূড়ান্ত ধাপ! আলো জ্বলেছে, মঞ্চ প্রস্তুত। কাল সবাই নিজ দায়িত্বে থাকবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: থিয়েটারের প্রস্তুতি। অডিটোরিয়াম মঞ্চের আলো আর সাজসজ্জা সময়মতো প্রস্তুত করতে হবে। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্যাম্পাস সংবাদ-এর চূড়ান্ত ধাপ! নিজেদের কলেজের গল্প অন্যরা এবার আমাদের চোখ দিয়ে দেখবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ক্যাম্পাস সংবাদ। কলেজ মাঠ কলেজের খেলাধুলা ও সাংস্কৃতিক প্রস্তুতির সংবাদ প্রকাশ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "প্রথম ক্রিকেট বাছাই-এর চূড়ান্ত ধাপ! ব্যাটিং আর বোলিং—দুটোতেই অনুশীলন দরকার। পরের ম্যাচের জন্য প্রস্তুত হই। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: প্রথম ক্রিকেট বাছাই। ক্রিকেট মাঠ মাহিরের দল শক্তিশালী; নিয়ম মেনে নিজের যোগ্যতা দেখাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w01_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "কলেজ উৎসবের দিন-এর চূড়ান্ত ধাপ! পরিশ্রমের ফল সবাই দেখল। এই উৎসব পুরো কলেজের। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w01_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w01_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w01_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: কলেজ উৎসবের দিন। কলেজ অডিটোরিয়াম পরিকল্পিত সব আয়োজন ঠিকমতো চলছে কি না দেখো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ট্রাস্টের বিকেলের সাক্ষাৎ-এর চূড়ান্ত ধাপ! পুরোনো বন্ধুদের নতুন ক্লাব—আমরা এবার নিয়মিত দেখা করব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ট্রাস্টের বিকেলের সাক্ষাৎ। ট্রাস্ট আবাসন পুরোনো বন্ধুদের নিয়ে একটি এলাকার যুব ক্লাব চালু করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নতুন ক্লাবের অনুমতি-এর চূড়ান্ত ধাপ! অনুমতি মিলেছে। মাঠ আর সদস্যদের দায়িত্ব আমাদের সবার। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: নতুন ক্লাবের অনুমতি। কমিউনিটি অফিস ক্লাব গড়ার আগে স্থানীয় কমিটির অনুমতি দরকার। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সাইকেলের নতুন সকাল-এর চূড়ান্ত ধাপ! সাইকেলটা আবার চলেছে। এবার শান্ত পথে বন্ধুর সঙ্গে ঘুরব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: সাইকেলের নতুন সকাল। সাইকেল ওয়ার্কশপ দীর্ঘদিনের বন্ধ সাইকেলটি মেরামত করে স্বাভাবিক ভ্রমণে ফিরো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "প্রথম প্রশিক্ষণ-এর চূড়ান্ত ধাপ! প্রথম অনুশীলন ভালো হয়েছে। নতুনরাও আমাদের পাশে আছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: প্রথম প্রশিক্ষণ। যুব ক্লাব মাঠ ক্লাবের সদস্যদের খেলাধুলার নিয়ম শেখাতে সাহায্য করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পাড়ার হাঁটার পথ-এর চূড়ান্ত ধাপ! বাসিন্দারা কথা বলেছে, হাঁটার পথের প্রস্তাব এখন তাদের হাতে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: পাড়ার হাঁটার পথ। আবাসিক এলাকা বাসিন্দাদের জন্য হাঁটার উপযোগী পথের প্রস্তাব তৈরি করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বন্ধুর ভর্তি প্রস্তুতি-এর চূড়ান্ত ধাপ! শুধু পড়া নয়, সময় ভাগ করে নিলেও কাজ সহজ হয়। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: বন্ধুর ভর্তি প্রস্তুতি। লাইব্রেরি বন্ধুর পড়াশোনা ও সময় ব্যবস্থাপনায় পাশে থাকো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সহযোগী দোকান-এর চূড়ান্ত ধাপ! সব রসিদ ঠিক আছে। ক্লাবের সরঞ্জামও পৌঁছে গেছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: সহযোগী দোকান। ক্রীড়াসামগ্রীর দোকান নতুন ক্লাবের সরঞ্জাম বৈধভাবে কেনার বাজেট সামলাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "প্রথম বন্ধুত্বপূর্ণ ম্যাচ-এর চূড়ান্ত ধাপ! ম্যাচের ফল যাই হোক, আমরা নিয়ম মেনে খেলেছি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: প্রথম বন্ধুত্বপূর্ণ ম্যাচ। ফুটবল মাঠ নাবিলের দলের বিরুদ্ধে পূর্ণ ফুটবল ম্যাচ খেলো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w02_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ক্লাবের উদ্বোধন-এর চূড়ান্ত ধাপ! ক্লাব এখন এলাকার সবার। নতুন সদস্যদের স্বাগত। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w02_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w02_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w02_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ক্লাবের উদ্বোধন। কমিউনিটি মাঠ এলাকার নতুন ক্লাব সবার জন্য খুলে দাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "HPX-এর নতুন ঘর-এর চূড়ান্ত ধাপ! HPX-এর স্টেশনগুলো প্রস্তুত। প্রথম প্রতিযোগিতার সময় ঠিক করি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: HPX-এর নতুন ঘর। HPX স্টুডিও স্টুডিওর নতুন eSports স্থান প্রস্তুত করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "প্রথম অনলাইন সম্প্রচার-এর চূড়ান্ত ধাপ! অনুষ্ঠানের ভিডিও প্রকাশিত হয়েছে। দর্শকরাও এবার দলের খবর জানবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: প্রথম অনলাইন সম্প্রচার। HPX স্টুডিও স্টুডিওর উদ্বোধনী অনুষ্ঠান দর্শকদের দেখাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "অ্যারেনার প্রস্তুতি-এর চূড়ান্ত ধাপ! দর্শকের আসন আর খেলোয়াড়ের জায়গা ঠিক হলো। এবার খেলা শুরু হোক। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: অ্যারেনার প্রস্তুতি। HPX অ্যারেনা দর্শক এবং খেলোয়াড়দের জন্য আসন ও প্রবেশব্যবস্থা প্রস্তুত করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "রানার লিগ-এর চূড়ান্ত ধাপ! স্কোরবোর্ডে নিজের ফল দেখেছি। পরের রাউন্ডে আরও অনুশীলন করব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: রানার লিগ। HPX অ্যারেনা নিজস্ব runner mini-game-এ স্থানীয় প্রতিদ্বন্দ্বীর সঙ্গে পাল্লা দাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শহরের ছোট ব্যবসা-এর চূড়ান্ত ধাপ! দোকানদার খুশি, উৎসবের আগে নতুন করে সাজিয়ে ফেলেছেন। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: শহরের ছোট ব্যবসা। মাধবদী বাজার পুরোনো দোকানকে উৎসবের জন্য প্রস্তুত করতে সাহায্য করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নদীর পাড়ে তথ্যচিত্র-এর চূড়ান্ত ধাপ! মাধবদীর মানুষ নিজেদের গল্প নিজেরাই বলেছে। ভিডিওটাও তাদের সম্মান রেখেছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: নদীর পাড়ে তথ্যচিত্র। নদীতীর মাধবদীর মানুষ ও প্রকৃতি নিয়ে ছোট তথ্যচিত্র তৈরি করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মিনি গেমস সেমিফাইনাল-এর চূড়ান্ত ধাপ! দুই ম্যাচই শেষ। দল পরের রাউন্ডের জন্য অভিজ্ঞতা পেল। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: মিনি গেমস সেমিফাইনাল। HPX অ্যারেনা HPX-এর team event-এ দুটি ভিন্ন খেলা শেষ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মাঠ বাঁচানোর সভা-এর চূড়ান্ত ধাপ! মাঠের সিদ্ধান্তে এলাকার মানুষই অংশ নিল। এখন কাজের অগ্রগতি দেখব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: মাঠ বাঁচানোর সভা। মাধবদী মাঠ এলাকার খেলাধুলার মাঠ পরিষ্কার ও উন্নয়নে মতামত সংগ্রহ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w03_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "HPX চ্যাম্পিয়নশিপ-এর চূড়ান্ত ধাপ! ট্রফি শুধু ফল নয়—পুরো দলের অনুশীলনের স্মৃতি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w03_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w03_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w03_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: HPX চ্যাম্পিয়নশিপ। HPX অ্যারেনা রিফাতের দলসহ প্রতিদ্বন্দ্বীদের সঙ্গে নিয়মমাফিক চূড়ান্ত প্রতিযোগিতা। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বাজারের দিনের তালিকা-এর চূড়ান্ত ধাপ! পরিবারের প্রয়োজনীয় সব পণ্য পৌঁছেছে। হিসাবও ঠিক আছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: বাজারের দিনের তালিকা। স্থানীয় বাজার পরিবারের প্রয়োজন ও বাজারের দামের মধ্যে সমন্বয় করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পরিবারের আয়োজনের খবর-এর চূড়ান্ত ধাপ! সবাই সময় জানে, আয়োজনের দিন আর ভুল বোঝাবুঝি হবে না। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: পরিবারের আয়োজনের খবর। পরিবারের বাসা পরিবারের একটি সাংস্কৃতিক আয়োজনের খবর সবার কাছে পৌঁছাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "চা-দোকানের আয়োজন-এর চূড়ান্ত ধাপ! চায়ের দোকানে সুন্দর বিকেল কাটল। আয়োজককে ধন্যবাদ। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: চা-দোকানের আয়োজন। চায়ের দোকান এলাকার চায়ের দোকানে ছোট সাংস্কৃতিক বিকেল আয়োজন করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_04_fight.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বৃষ্টির আগের প্রস্তুতি-এর চূড়ান্ত ধাপ! পরিবারের প্রস্তুতি হয়েছে। এখন নির্ভরযোগ্য আবহাওয়ার খবর দেখি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: বৃষ্টির আগের প্রস্তুতি। আবাসিক এলাকা ঝড়ের পূর্বাভাসে পরিবারের সাধারণ প্রয়োজনের প্রস্তুতি নাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "জল কমার পরে-এর চূড়ান্ত ধাপ! সহায়তার পণ্য কেন্দ্রে পৌঁছেছে। বাকিটা দায়িত্বপ্রাপ্ত কর্মীরা দেখবেন। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: জল কমার পরে। কমিউনিটি কেন্দ্র কর্তৃপক্ষ নিরাপদ ঘোষণা করলে এলাকার স্বেচ্ছাসেবী সহায়তায় যোগ দাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "নতুন কমিউনিটি গ্রন্থাগার-এর চূড়ান্ত ধাপ! গ্রন্থাগারের বিষয়ে এলাকার মত শোনা গেছে। কমিটির সিদ্ধান্তের অপেক্ষা করি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: নতুন কমিউনিটি গ্রন্থাগার। কমিউনিটি গ্রন্থাগার সব বয়সের বাসিন্দাদের জন্য বই পড়ার জায়গার প্রস্তাব তৈরি করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "এলাকার গল্প-এর চূড়ান্ত ধাপ! স্থানীয় শিল্পীর গল্প সম্মান দিয়ে তুলে ধরেছি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: এলাকার গল্প। বাজার স্থানীয় সংস্কৃতি ও জীবনযাত্রার সম্মানজনক প্রতিবেদনের কাজ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পাড়ার ক্রীড়া উৎসব-এর চূড়ান্ত ধাপ! পরিবারের সবাই মাঠে আনন্দ করেছে। স্বেচ্ছাসেবকের দায়িত্বও শেষ। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: পাড়ার ক্রীড়া উৎসব। স্থানীয় পার্ক পরিবারের সঙ্গে উৎসব উপভোগ ও স্বেচ্ছাসেবী দায়িত্ব শেষ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w04_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সবার জন্য উন্নয়ন-এর চূড়ান্ত ধাপ! প্রকল্পের প্রকৃত হিসাব সবার সামনে আছে। কৃতিত্বও সবার। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w04_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w04_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w04_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: সবার জন্য উন্নয়ন। কমিউনিটি সভা সায়েমের আলাদা দাবি সত্ত্বেও প্রকল্পের স্বচ্ছ অগ্রগতি প্রকাশ করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পাহাড়ের পথে শুরু-এর চূড়ান্ত ধাপ! পাহাড় আর হ্রদের স্মৃতি নিয়ে ফিরছি। গাইডের দেখানো পথটাই ঠিক ছিল। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: পাহাড়ের পথে শুরু। রাঙামাটি রাঙামাটির গাইডের সঙ্গে প্রকৃতি ভ্রমণের প্রথম দিন। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "চায়ের দেশের শ্রমজীবন-এর চূড়ান্ত ধাপ! চা-বাগানের পেছনের মানুষের পরিশ্রম দেখলাম। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: চায়ের দেশের শ্রমজীবন। সিলেট সিলেটের চা-সংস্কৃতি সম্পর্কে স্থানীয় মানুষের কাছ থেকে জানো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "হাওরের নৌপথ-এর চূড়ান্ত ধাপ! হাওরের নৌযাত্রা শেষ। স্থানীয়দের নিয়ম মেনে ঘাটে ফিরে এসেছি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: হাওরের নৌপথ। সুনামগঞ্জ সুনামগঞ্জের হাওরকে পরিচ্ছন্ন পর্যটনের চোখে দেখো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ঐতিহ্যের দিন-এর চূড়ান্ত ধাপ! ঐতিহ্যকে দেখলাম, শিখলাম, অক্ষত রেখেই ফিরলাম। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ঐতিহ্যের দিন। বাগেরহাট বাগেরহাটের ঐতিহাসিক স্থাপত্য ও স্থানীয় শিল্প সম্পর্কে জানো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "বনের সীমানা-এর চূড়ান্ত ধাপ! বনের প্রাণীদের দূর থেকেই দেখেছি। তাদের স্বাভাবিক জীবন চলতে দিলাম। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: বনের সীমানা। খুলনা সুন্দরবনে গাইডের সঙ্গে অনুমোদিত পরিদর্শন। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "পদ্মার বিকেল-এর চূড়ান্ত ধাপ! আমবাগান আর পদ্মার দিনটা মনে থাকবে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: পদ্মার বিকেল। রাজশাহী রাজশাহীর আমবাগান ও পদ্মার পাশের বাজার দেখো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "তাঁতের গল্প-এর চূড়ান্ত ধাপ! তাঁতের কারিগরের পরিশ্রমের কথা সবাইকে জানাব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: তাঁতের গল্প। টাঙ্গাইল টাঙ্গাইলের তাঁতশিল্প সম্পর্কে কারিগরের কাছ থেকে জানো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ভ্রমণ প্রতিবেদন-এর চূড়ান্ত ধাপ! দায়িত্বশীল ভ্রমণের গল্প প্রকাশিত হলো। জনপ্রিয়তার চেয়ে সম্মান বড়। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ভ্রমণ প্রতিবেদন। পর্যটন অফিস তানভীরের তাড়াহুড়োর পরিকল্পনার বদলে দায়িত্বশীল ভ্রমণের তথ্য দেখাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w05_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "লক্ষ্য সমুদ্র-এর চূড়ান্ত ধাপ! দলের টিকিট ঠিক আছে। সমুদ্রের পথে এবার একসঙ্গে রওনা দেব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w05_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w05_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w05_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: লক্ষ্য সমুদ্র। ঢাকার প্রধান স্টেশন পরবর্তী সমুদ্র সফরের প্রস্তুতি ও দলীয় বাজেট নির্ধারণ। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_01_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_01_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_01_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "কক্সবাজারে পৌঁছানো-এর চূড়ান্ত ধাপ! ট্রেনযাত্রা শেষে কক্সবাজার পৌঁছেছি। জাহাজের সময় দেখে তারপর ঘাটে যাব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_01_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: কক্সবাজারে পৌঁছানো। কক্সবাজার সমুদ্রের শহরে ট্রেনযাত্রার শেষ স্টেশনে নিজের ইচ্ছায় নামো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_02_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_02_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_02_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "মূল ভূখণ্ডের ঘাট-এর চূড়ান্ত ধাপ! আলাদা জাহাজের টিকিট হাতে আছে। লাইনে থেকেই বোর্ডিংয়ের ডাক শুনব। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_02_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: মূল ভূখণ্ডের ঘাট। কক্সবাজার জাহাজ টার্মিনাল সেন্ট মার্টিনের জাহাজের জন্য নির্ধারিত টার্মিনালে পৌঁছাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_03_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_03_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_03_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "খোলা সমুদ্রের দিন-এর চূড়ান্ত ধাপ! সমুদ্র পেরিয়ে দ্বীপের ঘাটে পৌঁছেছি। ডেকের দৃশ্য ভোলার নয়। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_03_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: খোলা সমুদ্রের দিন। যাত্রীবাহী জাহাজ তিন বা চার ডেকের জাহাজে যাত্রী হিসেবে দ্বীপে যাত্রা। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_04_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_04_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_04_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "দ্বীপের সকাল-এর চূড়ান্ত ধাপ! স্থানীয় খাবার আর বাজারের মানুষ আমাদের দ্বীপের গল্প শুনিয়েছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_04_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: দ্বীপের সকাল। সেন্ট মার্টিন সেন্ট মার্টিনের স্থানীয় জীবন ও খাবারের পরিচয় নাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_05_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_05_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_05_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "সৈকতের সহযোগিতা-এর চূড়ান্ত ধাপ! সৈকতের দায়িত্বের অংশ শেষ। পরের দর্শকরাও পরিষ্কার জায়গা পাবেন। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_05_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: সৈকতের সহযোগিতা। সেন্ট মার্টিন সৈকত স্থানীয় অনুমোদিত পরিচ্ছন্নতা কর্মসূচিতে অংশ নাও। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_06_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_06_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_06_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "দ্বীপের ছবির গল্প-এর চূড়ান্ত ধাপ! দ্বীপের গল্পের ছবি আর সাক্ষাৎকার অনুমতি নিয়েই প্রকাশ করেছি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_06_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: দ্বীপের ছবির গল্প। সেন্ট মার্টিন দ্বীপের প্রকৃতি ও মানুষের অনুমোদিত ছবি দিয়ে ভ্রমণকাহিনি তৈরি করো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_07_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_07_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_07_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "উপকূলীয় বন্ধুত্বপূর্ণ খেলা-এর চূড়ান্ত ধাপ! খেলা শেষ, দুই দলই একসঙ্গে শুভেচ্ছা বিনিময় করল। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_07_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_07_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_07_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: উপকূলীয় বন্ধুত্বপূর্ণ খেলা। সেন্ট মার্টিন ক্রীড়াস্থল নীলের দলের বিরুদ্ধে ছোট বন্ধুত্বপূর্ণ সৈকত ক্রীড়া আয়োজন। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_08_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_08_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_08_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "ফেরার জাহাজ-এর চূড়ান্ত ধাপ! ফেরার জাহাজ থেকে মূল ভূখণ্ডে নেমেছি। সবাই সঙ্গে আছে। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_08_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_08_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_08_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: ফেরার জাহাজ। সেন্ট মার্টিন ঘাট সবার টিকিট ও ফেরার সময় নিশ্চিত করে মূল ভূখণ্ডে ফেরো। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "side_w06_09_fight": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_09_fight.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_09_fight.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শেষ আলো নতুন শুরু-এর চূড়ান্ত ধাপ! নতুন পথ, পুরোনো বন্ধু, নিজেদের শহর—এবার পরের স্বপ্নগুলো একসঙ্গে পূরণ করি। চমৎকার কাজ, এলাকার মানুষ খুশি হয়েছে!"
+    },
+    "side_w06_09_intro": {
+      "bucket": "side",
+      "video": "res://assets/cinematics/side/side_w06_09_intro.ogv",
+      "audio": "res://assets/lines/cinematics/side_w06_09_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সাইড মিশন: শেষ আলো নতুন শুরু। ঢাকার কমিউনিটি অ্যারেনা সব দলের অর্জন ও পরবর্তী স্বপ্ন নিয়ে ক্যাম্পেইনের সমাপনী। চলো দ্রুত ঘটনাস্থলে পৌঁছে সাহায্য করি।"
+    },
+    "task_case1_leg1_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case1_leg1_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case1_leg1_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "কলেজ গেটের চায়ের দোকানি হারানো ব্যাগের কথা জানালেন।"
+    },
+    "task_case1_leg2_chase": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case1_leg2_chase.ogv",
+      "audio": "res://assets/lines/cinematics/task_case1_leg2_chase.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "ভার্চুয়াল দৌড়ের স্কোর চ্যালেঞ্জ শুরু।"
+    },
+    "task_case1_leg3_find": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case1_leg3_find.ogv",
+      "audio": "res://assets/lines/cinematics/task_case1_leg3_find.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পার্কের বেঞ্চে খাম আর বাসের টিকিট।"
+    },
+    "task_case1_leg4_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case1_leg4_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case1_leg4_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বাস টার্মিনালের আর্কেড শিল্ড চ্যালেঞ্জ।"
+    },
+    "task_case1_leg5_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case1_leg5_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case1_leg5_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "থানায় ব্যাগ ফেরত দিলাম। টিকিটে একটি সূত্র আছে।"
+    },
+    "task_case2_leg1_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case2_leg1_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case2_leg1_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "হাইপারের ক্যামেরা খুঁজতে দোকানির সঙ্গে কথা বলি।"
+    },
+    "task_case2_leg2_find": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case2_leg2_find.ogv",
+      "audio": "res://assets/lines/cinematics/task_case2_leg2_find.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বাজারে ক্যামেরার খাপটি পাওয়া গেল।"
+    },
+    "task_case2_leg3_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case2_leg3_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case2_leg3_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "গ্যারেজের প্রতীকী স্কোর-ডুয়েল।"
+    },
+    "task_case2_leg4_sport": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case2_leg4_sport.ogv",
+      "audio": "res://assets/lines/cinematics/task_case2_leg4_sport.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠের ম্যাচটি শেষ করে সাক্ষীর সঙ্গে কথা বলি।"
+    },
+    "task_case2_leg5_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case2_leg5_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case2_leg5_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "হাইপার: লেকের ধারে শেষ ছবিটি তুলেছিলাম।"
+    },
+    "task_case3_leg1_find": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case3_leg1_find.ogv",
+      "audio": "res://assets/lines/cinematics/task_case3_leg1_find.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "লেকের ধারে মেমোরি কার্ড পাওয়া গেল।"
+    },
+    "task_case3_leg2_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case3_leg2_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case3_leg2_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পল্লবী স্টেশনের যাত্রী শেষ ট্রেনের কথা বললেন।"
+    },
+    "task_case3_leg3_chase": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case3_leg3_chase.ogv",
+      "audio": "res://assets/lines/cinematics/task_case3_leg3_chase.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "কাজীপাড়ার ভার্চুয়াল দৌড়ের চ্যালেঞ্জ।"
+    },
+    "task_case3_leg4_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case3_leg4_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case3_leg4_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আগারগাঁওয়ের প্রতীকী শিল্ড চ্যালেঞ্জ। সাক্ষী নিরাপদ।"
+    },
+    "task_case3_leg5_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case3_leg5_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case3_leg5_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "থানায় তথ্য দিলাম। একজন চালক এখনও নিখোঁজ।"
+    },
+    "task_case4_leg1_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case4_leg1_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case4_leg1_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "চালকের ভাই শেষ যাত্রার কথা জানালেন।"
+    },
+    "task_case4_leg2_find": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case4_leg2_find.ogv",
+      "audio": "res://assets/lines/cinematics/task_case4_leg2_find.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আবাসনের কাছে পরিচয়পত্র পাওয়া গেল।"
+    },
+    "task_case4_leg3_chase": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case4_leg3_chase.ogv",
+      "audio": "res://assets/lines/cinematics/task_case4_leg3_chase.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "গ্যারেজের ভার্চুয়াল স্কোর-রান।"
+    },
+    "task_case4_leg4_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case4_leg4_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case4_leg4_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "হাসপাতালের পাশে প্রতীকী শিল্ড প্রতিযোগিতা।"
+    },
+    "task_case4_leg5_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case4_leg5_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case4_leg5_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "চালককে পাওয়া গেছে। পরিবার আবার একসাথে।"
+    },
+    "task_case5_leg1_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case5_leg1_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case5_leg1_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মলের তথ্যকেন্দ্রে একটি নকল কার্ডের সূত্র।"
+    },
+    "task_case5_leg2_chase": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case5_leg2_chase.ogv",
+      "audio": "res://assets/lines/cinematics/task_case5_leg2_chase.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বাজারের ভার্চুয়াল স্কোর-রান।"
+    },
+    "task_case5_leg3_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case5_leg3_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case5_leg3_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পার্কের প্রতীকী শিল্ড প্রতিযোগিতা।"
+    },
+    "task_case5_leg4_bat": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case5_leg4_bat.ogv",
+      "audio": "res://assets/lines/cinematics/task_case5_leg4_bat.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "ক্রিকেট ম্যাচের শেষ বল। স্কোরারের কাছে সূত্র আছে।"
+    },
+    "task_case5_leg5_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case5_leg5_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case5_leg5_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আদালতের অফিসে ছবিটি জমা দিলাম।"
+    },
+    "task_case6_leg1_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg1_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg1_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "শেষ ট্রেনের যাত্রী পূর্ব স্টেশনের কথা বললেন।"
+    },
+    "task_case6_leg2_find": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg2_find.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg2_find.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পূর্ব স্টেশনের বাইরে আসল খামটি।"
+    },
+    "task_case6_leg3_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg3_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg3_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বাজারের ভার্চুয়াল স্কোর-ডুয়েল।"
+    },
+    "task_case6_leg4_chase": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg4_chase.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg4_chase.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "দোকানের সামনে প্রতীকী দৌড়ের চ্যালেঞ্জ।"
+    },
+    "task_case6_leg5_duel": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg5_duel.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg5_duel.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "এরিনার শেষ শিল্ড চ্যালেঞ্জ। সাক্ষী নিরাপদ।"
+    },
+    "task_case6_leg6_talk": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_case6_leg6_talk.ogv",
+      "audio": "res://assets/lines/cinematics/task_case6_leg6_talk.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আদালতে শেষ ফাইল জমা। রহস্যের অবসান।"
+    },
+    "task_errand_01_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_01_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_01_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আকিফ: ক্লাস শুরুর আগেই চা নিয়ে এসেছিস!"
+    },
+    "task_errand_02_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_02_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_02_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "হাসান: নতুন চাকা পৌঁছে গেছে। ধন্যবাদ!"
+    },
+    "task_errand_03_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_03_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_03_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "নীলা: বাজারে পৌঁছে গেছি। ব্যাগটাও সঙ্গে আছে।"
+    },
+    "task_errand_04_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_04_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_04_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "রাফি: যাত্রীদের নিয়ে নিরাপদে টার্মিনালে যাই।"
+    },
+    "task_errand_05_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_05_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_05_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মায়া: সরঞ্জামগুলো অক্ষত অবস্থায় পৌঁছেছে।"
+    },
+    "task_errand_06_intro": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_errand_06_intro.ogv",
+      "audio": "res://assets/lines/cinematics/task_errand_06_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "ইমরান: আমন্ত্রণপত্র পেলাম! সবাই অপেক্ষা করছে।"
+    },
+    "task_fight_ally_tag_team": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_fight_ally_tag_team.ogv",
+      "audio": "res://assets/lines/cinematics/task_fight_ally_tag_team.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বন্ধুদের সম্মিলিত ভার্চুয়াল স্কোর!"
+    },
+    "task_fight_shield_break": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_fight_shield_break.ogv",
+      "audio": "res://assets/lines/cinematics/task_fight_shield_break.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "আলোর শিল্ড ভেঙে স্কোর-রিং জ্বলছে।"
+    },
+    "task_fight_universal_combo": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_fight_universal_combo.ogv",
+      "audio": "res://assets/lines/cinematics/task_fight_universal_combo.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "নীল ও সোনালি আলোর স্কোর কম্বো।"
+    },
+    "task_job_delivery": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_job_delivery.ogv",
+      "audio": "res://assets/lines/cinematics/task_job_delivery.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পার্সেলটি ঠিকানায় পৌঁছে গেল।"
+    },
+    "task_job_gardening": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_job_gardening.ogv",
+      "audio": "res://assets/lines/cinematics/task_job_gardening.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "গাছের যত্নে সবুজ শহর। ঢাকার ব্যস্ত রাস্তায় নতুন অভিজ্ঞতা ও পুরস্কারের সুযোগ!"
+    },
+    "task_job_library": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_job_library.ogv",
+      "audio": "res://assets/lines/cinematics/task_job_library.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "বই সাজানো আর কিছুটা পড়াশোনা।"
+    },
+    "task_job_shop": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_job_shop.ogv",
+      "audio": "res://assets/lines/cinematics/task_job_shop.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাল সাজাই, ক্রেতাকে সাহায্য করি।"
+    },
+    "task_npc_scenic_car_ride": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_npc_scenic_car_ride.ogv",
+      "audio": "res://assets/lines/cinematics/task_npc_scenic_car_ride.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "সমুদ্রের পাশে সূর্যাস্তের শান্ত দৃশ্য।"
+    },
+    "task_police_arrest_escort": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_police_arrest_escort.ogv",
+      "audio": "res://assets/lines/cinematics/task_police_arrest_escort.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "গাড়ি নিরাপদে থেমেছে। স্টেশনে শান্তিপূর্ণ আলোচনা।"
+    },
+    "task_police_pursuit": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_police_pursuit.ogv",
+      "audio": "res://assets/lines/cinematics/task_police_pursuit.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "শহরের ট্রাফিক সিমুলেশনে সতর্ক সংকেত।"
+    },
+    "task_restricted_sector_alert": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_restricted_sector_alert.ogv",
+      "audio": "res://assets/lines/cinematics/task_restricted_sector_alert.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "ভার্চুয়াল সীমারেখা। সতর্ক সংকেত সক্রিয়।"
+    },
+    "task_storm_begin": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_storm_begin.ogv",
+      "audio": "res://assets/lines/cinematics/task_storm_begin.ogg",
+      "speaker": "BOSS_VO",
+      "subtitle_bn": "আকাশ কালো হয়ে এল। নিরাপদ আশ্রয়ে থাকি।"
+    },
+    "task_storm_recovery": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_storm_recovery.ogv",
+      "audio": "res://assets/lines/cinematics/task_storm_recovery.ogg",
+      "speaker": "NARRATOR_A",
+      "subtitle_bn": "আবহাওয়া শান্ত। স্বেচ্ছাসেবীরা রাস্তা পরিষ্কার করছেন।"
+    },
+    "task_supply_truck_dispatch": {
+      "bucket": "tasks",
+      "video": "res://assets/cinematics/tasks/task_supply_truck_dispatch.ogv",
+      "audio": "res://assets/lines/cinematics/task_supply_truck_dispatch.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "পণ্য প্রস্তুত। শহরের দিকে সরবরাহ যাত্রা।"
+    },
+    "club_cricket_join": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_cricket_join.ogv",
+      "audio": "res://assets/lines/cinematics/club_cricket_join.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! নতুন ক্লাব। নতুন জার্সি। নতুন লক্ষ্য। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "club_cricket_match": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_cricket_match.ogv",
+      "audio": "res://assets/lines/cinematics/club_cricket_match.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! প্রশিক্ষণের ফল মাঠে দেখা যাচ্ছে। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "club_cricket_train": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_cricket_train.ogv",
+      "audio": "res://assets/lines/cinematics/club_cricket_train.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! নেটে নিয়মিত অনুশীলন। দক্ষতা বাড়ছে। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "club_football_join": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_football_join.ogv",
+      "audio": "res://assets/lines/cinematics/club_football_join.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! কোচ: আজ থেকেই তোমার নতুন যাত্রা। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "club_football_match": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_football_match.ogv",
+      "audio": "res://assets/lines/cinematics/club_football_match.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! দলগত খেলা। সুযোগ তৈরি করো। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "club_football_train": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/club_football_train.ogv",
+      "audio": "res://assets/lines/cinematics/club_football_train.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! ড্রিবলিং, পাসিং ও দলগত অনুশীলন। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "cricket_boundary": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/cricket_boundary.ogv",
+      "audio": "res://assets/lines/cinematics/cricket_boundary.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! দারুণ শট! বল সীমানার দিকে ছুটছে। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "cricket_match_end": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/cricket_match_end.ogv",
+      "audio": "res://assets/lines/cinematics/cricket_match_end.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! অসাধারণ ম্যাচ। খেলোয়াড়দের অভিনন্দন। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "cricket_match_intro": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/cricket_match_intro.ogv",
+      "audio": "res://assets/lines/cinematics/cricket_match_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! গ্যালারি প্রস্তুত। শুরু হচ্ছে ক্রিকেট ম্যাচ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "cricket_national_intro": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/cricket_national_intro.ogv",
+      "audio": "res://assets/lines/cinematics/cricket_national_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! সবুজ-লাল জার্সিতে মাঠে প্রবেশ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "cricket_wicket": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/cricket_wicket.ogv",
+      "audio": "res://assets/lines/cinematics/cricket_wicket.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! উইকেট! গ্যালারিতে উচ্ছ্বাস। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "football_goal": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/football_goal.ogv",
+      "audio": "res://assets/lines/cinematics/football_goal.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! বল জালে! গ্যালারিতে আনন্দের ঢেউ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "football_match_end": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/football_match_end.ogv",
+      "audio": "res://assets/lines/cinematics/football_match_end.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! শেষ বাঁশি। খেলোয়াড়দের উদযাপন। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "football_match_intro": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/football_match_intro.ogv",
+      "audio": "res://assets/lines/cinematics/football_match_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! মাঠ প্রস্তুত। শুরু হচ্ছে ফুটবল ম্যাচ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "football_national_intro": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/football_national_intro.ogv",
+      "audio": "res://assets/lines/cinematics/football_national_intro.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! সবুজ-লাল জার্সিতে মাঠে প্রবেশ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "football_save": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/football_save.ogv",
+      "audio": "res://assets/lines/cinematics/football_save.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! গোলকিপারের অসাধারণ সেভ! দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "national_match_debut": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/national_match_debut.ogv",
+      "audio": "res://assets/lines/cinematics/national_match_debut.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! স্বপ্নের জার্সি। জীবনের নতুন অধ্যায়। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    },
+    "national_team_callup": {
+      "bucket": "sports",
+      "video": "res://assets/cinematics/sports/national_team_callup.ogv",
+      "audio": "res://assets/lines/cinematics/national_team_callup.ogg",
+      "speaker": "NARRATOR_B",
+      "subtitle_bn": "মাঠে উত্তেজনা তুঙ্গে! অভিনন্দন! জাতীয় দলের জন্য নির্বাচিত হয়েছ। দর্শকদের করতালিতে মুখরিত পুরো স্টেডিয়াম!"
+    }
+  }
+}

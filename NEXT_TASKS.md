@@ -40,6 +40,7 @@ Checkpoint: **M6 Code Integration + Red vs Blue (96 Main, 0 Puzzles, 54 Side) + 
 - [x] **M8:** Usable gameplay throwables (`arsenal_w.gd` + `mobile_hud.gd` + `world.gd`) — Grenade, Flashbang, Smoke with HUD throw/cycle buttons and non-graphic arcade effects (shockwave damage, 3s stun + flash fade, 6s smoke cover).
 - [x] **M9:** Guide book redesign (`game_guide_v.gd` + `story/game_guide_catalog.json`) — FF Journal Book stitched-leather two-page parchment encyclopedia with side bookmark tabs, tactical map plates, and all game systems documented.
 
-## Remaining (External / User Input)
-- [ ] **Mission/Side-Mission/Task Anime Video Drop-in:** Waiting for user's video ZIP/Drive link; run `bash tools/build_mission_cinematics.sh <zip>` once supplied.
+- [x] **379 Mission / Side-Mission / Task Anime Cinematics + Enriched Bengali Narration & Neural Voices:** Extracted all 3 Drive packs (`202` Main Story in `assets/cinematics/rvb/`, `108` Side Missions in `assets/cinematics/side/`, `51` Side Tasks in `assets/cinematics/tasks/`, `18` Sports/Club in `assets/cinematics/sports/`, preserving original `rvb_opening_intro.ogv` & `rvb_mission1_intro.ogv`), generated enriched Bengali story narrations in `story/cinematics_narration_bn.json` + 379 neural Bengali `.ogg` voiceovers in `assets/lines/cinematics/`, wired into `director.gd`, `sfx.gd`, and `world.gd`.
+
+## Remaining (External / Hardware Required)
 - [ ] **Phases Y & Z (Real Android Device Required):** Signed Android ARM64 APK export, Vivo Y17s hardware FPS/RAM/thermal/GPU verification.
