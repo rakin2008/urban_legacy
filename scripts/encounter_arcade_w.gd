@@ -397,6 +397,18 @@ func start_encounter(boss_or_ref_id: String, party_ids: Array = [], origin: Vect
 		manager.enter_encounter()
 
 	_sync_actor_combat("boss", "guard", 0.8)
+	banter_speaker = ""
+	banter_text = ""
+	banter_timer = 0.0
+	banter_cd = 8.5
+	banter_turn_enemy = true
+	banter_hp_fired.clear()
+	banter_hit_cd = 0.0
+	banter_history.clear()
+	_emit_banter(true, _BANTER_BOSS_START[absi(boss_id.hash()) % _BANTER_BOSS_START.size()])
+	banter_pending_reply = true
+	banter_pending_timer = 3.0
+	banter_pending_tag = "start"
 	encounter_started.emit(boss_id)
 	return true
 

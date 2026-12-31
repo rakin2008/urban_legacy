@@ -1,9 +1,9 @@
 # URBAN LEGACY — Development Progress & Handover Checkpoint
 
-Updated: 2026-12-31 (M2 Complete: Godot 4.8 Verified, RVB OGV Cinematics Converted, BUG-07 Exit Leak Fixed, GitHub Synced)
-Verified Baseline (Godot 4.8.stable headless): **E2E 7/7 suites `358 PASS / 0 FAIL / 0 SKIP / 0 SCRIPT_ERRORS` + `new_systems_test` `265 PASS / 0 FAIL / 0 ObjectDB leaks` + `campaign_w_test` `80 PASS / 0 FAIL` + `rail_crossing_3d` `22 PASS / 0 FAIL`**
-Current Status: **M2 COMPLETE (`assets/cinematics/rvb/rvb_opening_intro.ogv` & `rvb_mission1_intro.ogv` built & imported; `BUG-07` ObjectDB exit leak fixed in `scripts/sfx.gd`; `.gitignore` hardened; pushed to `rakin2008/urban_legacy`). Proceeding to M3–M9.**
-Honest Verification Note: **Godot 4.8 headless tests and `ffmpeg` MP4→OGV conversion ARE verified in this Linux VM; real Android ARM64 hardware tests (Vivo Y17s FPS/RAM/thermal/GPU/APK) remain pending real device hardware.**
+Updated: 2026-12-31 (M2–M9 Complete: RVB OGVs, BUG-07 Fix, Neural Bengali Voices, Boss Auto-Banter, Free-Roam Bounty, FF Lobby Icons & Locked/Unlocked Views, Usable Throwables, FF Journal Guide Book)
+Verified Baseline (Godot 4.8.stable headless): **E2E 7/7 suites `358 PASS / 0 FAIL / 0 SKIP / 0 SCRIPT_ERRORS` + `new_systems_test` `287 PASS / 0 FAIL / 0 ObjectDB leaks` + `campaign_w_test` `80 PASS / 0 FAIL` + `rail_crossing_3d` `22 PASS / 0 FAIL`**
+Current Status: **M2–M9 ALL COMPLETE and synced to GitHub (`rakin2008/urban_legacy`, branch `main`).**
+Honest Verification Note: **Godot 4.8 headless tests, `ffmpeg` MP4→OGV conversion, and `edge-tts` neural Bengali `.ogg` generation ARE verified in this Linux VM; real Android ARM64 hardware tests (Vivo Y17s FPS/RAM/thermal/GPU/APK) remain pending real device hardware.**
 
 ## Completed Today (M6 + Red vs Blue Origin Story)
 1. **All 7/7 M6 E2E SKIP Conditions Wired (Statically Verified):**

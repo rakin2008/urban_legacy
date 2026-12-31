@@ -598,6 +598,48 @@
       "title": "Dress Up & 6 Salon Hairstyles",
       "video_slot": "guide_dressup_salon",
       "desc_bn": "৩টি ফুল আউটফিট/কিট (Street Classic, Blue Vanguard, Night Ops) ও ৬টি হেয়ারস্টাইল!"
+    },
+    {
+      "id": "sys_controls",
+      "title": "Controls & HUD",
+      "desc_bn": "ভার্চুয়াল জয়স্টিক, দৌড়ানো, জাম্প, ক্রাউচ-কাউন্টার, ফায়ার/স্কোপ, থ্রোয়েবল (GREN/FLASH/SMOKE) ও ড্রাইভিং কন্ট্রোল। Rare+ গাড়ি/বাইক চালালে BOOST বাটন চালু হয়।",
+      "video_slot": "guide_sys_controls"
+    },
+    {
+      "id": "sys_transport",
+      "title": "Bus, Metro & Tour Train",
+      "desc_bn": "ফিজিক্যাল ট্রাভেল সিস্টেম — ম্যাপে মেট্রো রেল ও ট্যুর ট্রেন রুট লাইন এবং ক্রসিং (X) দেখা যায়। লোকাল/টাউন/সেক্টর/এরিয়া বাসে টিকেট কেটে ইচ্ছেমতো ওঠা-নামা (GET OFF) করা যায়; মোবাইলে অনলাইন টিকেট বুক ও সময়সূচী দেখা যায়।",
+      "video_slot": "guide_sys_transport"
+    },
+    {
+      "id": "sys_bounty",
+      "title": "Boss Auto-Banter & Free-Roam Bounty",
+      "desc_bn": "বস ফাইটে ক্যারেক্টার ও বস/গ্যাংয়ের মধ্যে স্বয়ংক্রিয় বাংলা কথা কাটাকাটি ও ভয়েস চলে। ফ্রি গেমপ্লেতে বস/ভিলেন গাড়িতে বের হলে মাথার ওপর 3D আইকন ও ম্যাপে লাল টার্গেট ওঠে — হারালে বড় TK ও LB বাউন্টি পাওয়া যায়।",
+      "video_slot": "guide_sys_bounty"
+    },
+    {
+      "id": "sys_throwables",
+      "title": "Throwables (Grenade, Flash, Smoke)",
+      "desc_bn": "HUD থেকে সরাসরি Pulse Grenade (শিল্ড ড্যামেজ), Flashbang (শত্রু ৩ সেকেন্ড স্তব্ধ) ও Aero Smoke (দৃষ্টি আড়াল) ছোঁড়া যায়। ↻ বাটনে আইটেম বদলানো ও দোকান/লবি থেকে রিফিল করা যায়।",
+      "video_slot": "guide_sys_throwables"
+    },
+    {
+      "id": "sys_underground",
+      "title": "28-Buyer Underground Market & Workshop",
+      "desc_bn": "ম্যাপে ২৮ জন কাল্পনিক বায়ার আছে (৭ গোল্ড/ডায়মন্ড, ৭ এন্টিক, ৭ বাইক, ৭ গাড়ি)। গাড়ি ওয়ার্কশপে টাকা দিয়ে বৈধ রেজিস্ট্রেশন বা রিপেয়ার/আপগ্রেড করা যায়।",
+      "video_slot": "guide_sys_underground"
+    },
+    {
+      "id": "sys_phone_radio",
+      "title": "Smartphone (27 Apps), Media & Car Radio",
+      "desc_bn": "২৭টি অ্যাপসহ স্মার্টফোন, নিজস্ব ফোনের ছবি/রিংটোন/গান সেট করার অপশন এবং গাড়িতে উঠলেই DESHI FM, BIDESHI FM, HINDI FM ও MY PHONE MUSIC রেডিও।",
+      "video_slot": "guide_sys_phone_radio"
+    },
+    {
+      "id": "sys_jobs_shops",
+      "title": "Real-Life Jobs, Shops & 210 Dresses",
+      "desc_bn": "রিয়েল-লাইফ দামের সাথে সামঞ্জস্যপূর্ণ চাকরি, দোকান, ৭ টিয়ারের ২১০টি পোশাক (৩০×৭) ও ৭ এরিয়ার ১২৬টি গাড়ি/বাইক।",
+      "video_slot": "guide_sys_jobs_shops"
     }
   ]
 }

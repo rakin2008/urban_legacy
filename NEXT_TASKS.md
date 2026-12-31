@@ -31,12 +31,15 @@ Checkpoint: **M6 Code Integration + Red vs Blue (96 Main, 0 Puzzles, 54 Side) + 
 - [x] **BUG-07 Exit Leak Fixed (`scripts/sfx.gd`):** `finish_audio()` clears all `AudioStreamPlayer.stream` refs and `clips`; `_exit_tree()` calls `finish_audio()`. Zero ObjectDB leaks at exit.
 - [x] **Git Hygiene & GitHub Auto-Sync:** Added `__pycache__/` & `*.pyc` to `.gitignore`, untracked `tools/__pycache__`, pushed to private GitHub repo `rakin2008/urban_legacy`.
 
-## Active Milestones (M3–M9)
-- [ ] **M3:** Voice narration for mission/side-mission/task videos (29-cast + dual narrators via `edge-tts` `.ogg` + generic `assets/cinematics/missions/<mission_id>.ogv` hook + `tools/build_mission_cinematics.sh`).
-- [ ] **M4:** Boss fight auto-banter (timed Bengali PG-13 back-and-forth dialogue + voice via `say_cast()`).
-- [ ] **M5:** Free-roam boss/gang/villain bounty system (3D marker + map/minimap icon + HUD toast + TK/LB reward, persisted `bounty_v1`).
-- [ ] **M6:** Lobby icon buttons (Free Fire style slanted dark/yellow buttons with icons + bottom bar).
-- [ ] **M7:** Locked/unlocked catalog display in Lobby WEAPONS, GARAGE, and INVENTORY.
-- [ ] **M8:** Usable gameplay throwables (Grenade, Flashbang, Smoke, Pulse Grenade) with HUD throw button, arc preview, shop purchase, non-graphic arcade effects.
-- [ ] **M9:** Guide book redesign (FF Journal Book two-page parchment leather UI + complete game encyclopedia).
+## Completed in M3–M9 (2026-12-31)
+- [x] **M3:** Voice narration for mission/side-mission/task videos — 29 cast + 2 dual narrators (`NARRATOR_A`/`NARRATOR_B`) + 8 NPC archetype neural Bengali `.ogg` files generated via `edge-tts`, plus generic `director.gd:play_mission_clip()` hook & `tools/build_mission_cinematics.sh`.
+- [x] **M4:** Boss fight auto-banter (`encounter_arcade_w.gd` + `mobile_hud.gd`) — timed Bengali PG-13 back-and-forth taunts on start, 75/50/25% HP, player hit, periodic, and victory/defeat, voiced via `say_cast()` with floating HUD banter bubble.
+- [x] **M5:** Free-roam boss/gang/villain bounty (`bounty_system_v.gd` + `map_overlay_h.gd` + `mobile_hud.gd` + `world.gd`) — 8 roaming targets with pulsing 3D overhead beacon, map/minimap marker, HUD alert + FIGHT trigger, duplicate-safe TK/LB rewards, persisted `bounty_v1`.
+- [x] **M6:** Lobby icon buttons (Free Fire style in `lobby_ui_v.gd`) — slanted dark/yellow rail panels with procedural vector icons + bottom quick bar (`VAULT / WEAPON / GARAGE / GUIDE`).
+- [x] **M7:** Locked/unlocked catalog display (`lobby_ui_v.gd`) — dimmed locked cards with padlock icon & `[LOCKED]`/`[UNLOCKED]` badges across WEAPONS, GARAGE, and INVENTORY.
+- [x] **M8:** Usable gameplay throwables (`arsenal_w.gd` + `mobile_hud.gd` + `world.gd`) — Grenade, Flashbang, Smoke with HUD throw/cycle buttons and non-graphic arcade effects (shockwave damage, 3s stun + flash fade, 6s smoke cover).
+- [x] **M9:** Guide book redesign (`game_guide_v.gd` + `story/game_guide_catalog.json`) — FF Journal Book stitched-leather two-page parchment encyclopedia with side bookmark tabs, tactical map plates, and all game systems documented.
+
+## Remaining (External / User Input)
+- [ ] **Mission/Side-Mission/Task Anime Video Drop-in:** Waiting for user's video ZIP/Drive link; run `bash tools/build_mission_cinematics.sh <zip>` once supplied.
 - [ ] **Phases Y & Z (Real Android Device Required):** Signed Android ARM64 APK export, Vivo Y17s hardware FPS/RAM/thermal/GPU verification.

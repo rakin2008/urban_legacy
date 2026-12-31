@@ -559,6 +559,56 @@ func _ready() -> void:
 	check(g.city.terrain11.surface_mat.shader == g.city.terrain11.water_mat.shader, "terrain11 surface_mat and water_mat share terrain_visual12.gdshader")
 	check(g.player.hero.rig.get_bone_count() == 17, "cast_rig preserves exact 17 bones with RiderIK wired")
 
+	# 8o. M2-M9 Features (RVB OGVs, Neural Voices, Auto-Banter, Bounty, FF Lobby, Throwables, Journal Guide)
+	check(FileAccess.file_exists("res://assets/cinematics/rvb/rvb_opening_intro.ogv"), "M2 rvb_opening_intro.ogv exists")
+	check(FileAccess.file_exists("res://assets/cinematics/rvb/rvb_mission1_intro.ogv"), "M2 rvb_mission1_intro.ogv exists")
+	check(FileAccess.file_exists("res://assets/lines/cast/CORE_RAN/intro.ogg") and FileAccess.file_exists("res://assets/lines/cast/ULC_09/intro.ogg"), "M3 neural cast voice OGGs exist")
+	check(FileAccess.file_exists("res://assets/lines/narrators/NARRATOR_A.ogg") and FileAccess.file_exists("res://assets/lines/narrators/NARRATOR_B.ogg"), "M3 dual narrator OGGs exist")
+	check(g.film.has_method("play_mission_clip") and not g.film.play_mission_clip("rvb_nonexistent_clip", "টেস্ট ন্যারেশন", "side"), "M3 play_mission_clip falls back gracefully when clip missing")
+	# M4 Boss Fight Auto-Banter
+	var enc_b = g.encounter_w
+	enc_b.start_encounter("boss_mahir", ["ALIF"], Vector3.ZERO, [["rival_striker"]])
+	check(enc_b.banter_history.size() >= 1 and enc_b.banter_is_enemy == true, "M4 Boss fight emits opening boss taunt")
+	enc_b.tick(3.2, Vector3.ZERO, false)
+	check(enc_b.banter_history.size() >= 2 and enc_b.banter_is_enemy == false, "M4 Hero/ally auto-replies to boss taunt")
+	enc_b.end_encounter(true)
+	check(enc_b.banter_history.size() >= 3, "M4 Victory closing banter emitted")
+	# M5 Free-Roam Boss Bounty
+	var bsys = g.bounty_system_v
+	check(bsys != null and bsys.TARGETS.size() >= 8, "M5 bounty_system_v bound with >= 8 roaming targets")
+	var b_spawn: Dictionary = bsys.spawn_bounty(0)
+	var b_pos0: Vector3 = b_spawn.get("pos", Vector3.ZERO)
+	bsys.tick(2.0)
+	var b_pos1: Vector3 = bsys.active_bounty.get("pos", Vector3.ZERO)
+	check(b_pos1.distance_to(b_pos0) > 1.0, "M5 roaming bounty moves along patrol route")
+	var b_tk0: int = int(g.coins)
+	var b_uid: String = str(b_spawn.get("uid", ""))
+	var b_cl1: Dictionary = bsys.claim_bounty(b_uid)
+	var b_cl2: Dictionary = bsys.claim_bounty(b_uid)
+	check(bool(b_cl1.get("ok", false)) and int(g.coins) > b_tk0 and not bool(b_cl2.get("ok", false)), "M5 bounty pays TK+LB once and blocks duplicate claim")
+	var b_ser: Dictionary = bsys.serialize()
+	check(int(b_ser.get("total_claimed", 0)) >= 1, "M5 bounty_v1 serializes claim totals")
+	# M6 & M7 Lobby Icon Bottom Bar & Locked/Unlocked Views
+	var lui2 = g.hud.lobby_ui_v
+	check(lui2.handle_command(g.hud, "lobby_weapons_bot") and lui2.drawer == "weapons", "M6 FF bottom bar WEAPON opens weapons drawer")
+	check(lui2.handle_command(g.hud, "lobby_vehicles_bot") and lui2.drawer == "vehicles", "M6 FF bottom bar GARAGE opens vehicles drawer")
+	check(lui2.handle_command(g.hud, "lobby_drawer_close") and lui2.drawer == "", "M6 lobby drawer closes cleanly")
+	# M8 Usable Throwables
+	var aw2 = g.arsenal_w
+	var t0: String = aw2.selected_throwable_id()
+	var t1: String = aw2.cycle_throwable()
+	check(t0 != t1, "M8 throwable selector cycles between grenade/flashbang/smoke")
+	var u_gr: Dictionary = aw2.use_throwable("grenade_arc")
+	var u_fl: Dictionary = aw2.use_throwable("flashbang_arc")
+	var u_sm: Dictionary = aw2.use_throwable("smoke_decoy")
+	check(bool(u_gr.get("ok", false)) and aw2.grenade_blast_timer > 0.0, "M8 Pulse Grenade triggers blast effect")
+	check(bool(u_fl.get("ok", false)) and aw2.flash_stun_timer > 0.0, "M8 Flashbang triggers flash stun timer")
+	check(bool(u_sm.get("ok", false)) and aw2.smoke_cloud_timer > 0.0, "M8 Smoke Decoy triggers smoke cloud timer")
+	aw2.tick(0.5)
+	check(aw2.smoke_cloud_timer < 6.0, "M8 arsenal_w.tick decays throwable timers")
+	# M9 FF Journal Book Guide
+	check(lui2.guide.TABS.size() == 10 and lui2.guide.count_for("empire", g) >= 13, "M9 Journal Guide Book preserves 10 tabs and expands SYSTEMS to >= 13 entries")
+
 	# 9. Preserved Baseline Contracts
 	check(g.assets_lm.HOMES.size() == 12 and g.assets_lm.BUSINESSES.size() == 4, "assets_lm preserves exact 12 homes & 4 businesses contract")
 
