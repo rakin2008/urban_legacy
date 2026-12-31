@@ -26,6 +26,9 @@ uniform bool close_detail = true;
 uniform float wet = 0.0;
 uniform float night = 0.0;
 uniform float sunset = 0.0;
+uniform bool hide_shirt = false;
+uniform bool hide_pants = false;
+uniform bool hide_shoes = false;
 
 varying float rest_y;
 varying float v_part;
@@ -74,6 +77,9 @@ void vertex() {
 
 void fragment() {
 	float part = UV2.x;
+	if (hide_shirt && part >= 2.5 && part < 4.5) { discard; }
+	if (hide_pants && part >= 4.5 && part < 5.5) { discard; }
+	if (hide_shoes && ((part >= 5.5 && part < 7.5) || (part >= 9.5 && part < 10.5))) { discard; }
 	float shade = clamp(UV2.y, 0.0, 1.25);
 	vec3 pigment = complexion.rgb;
 	float rough = 0.60;

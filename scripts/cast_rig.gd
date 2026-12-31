@@ -116,21 +116,26 @@ func set_modular_garment(slot_name:String, style_tag:String, col:Color)->void:
 	var target:MeshInstance3D=null
 	var m:Mesh=null
 	var is_leather:=false
+	var hide_param:=""
 	match slot_name:
 		"BODY":
 			target=garment_shirt
 			m=ModularMeshes.get_shirt_mesh(style_tag)
 			is_leather=(style_tag=="coat")
+			hide_param="hide_shirt"
 		"PANTS":
 			target=garment_pants
 			m=ModularMeshes.get_pants_mesh(style_tag)
+			hide_param="hide_pants"
 		"SHOES":
 			target=garment_shoes
 			m=ModularMeshes.get_shoes_mesh(style_tag)
 			is_leather=true
+			hide_param="hide_shoes"
 	if target==null or not is_instance_valid(target):return
 	if style_tag=="none" or col.a<=0.01 or m==null:
 		target.visible=false
+		if not hide_param.is_empty():mat.set_shader_parameter(hide_param,false)
 		return
 	target.mesh=m
 	var gm:=StandardMaterial3D.new()
@@ -144,6 +149,7 @@ func set_modular_garment(slot_name:String, style_tag:String, col:Color)->void:
 	gm.uv1_scale=Vector3(3.0,3.0,1.0)
 	target.material_override=gm
 	target.visible=true
+	if not hide_param.is_empty():mat.set_shader_parameter(hide_param,true)
 
 func set_modular_head_prop(slot_name:String, style_tag:String, col:Color)->void:
 	if profile>=12 or not is_instance_valid(head_attach):return
