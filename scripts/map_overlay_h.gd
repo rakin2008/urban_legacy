@@ -350,6 +350,26 @@ const RAIL_CROSSINGS := [
 	Vector2(-900, -2200), Vector2(450, 1300), Vector2(3100, 2600), Vector2(2100, 3900), Vector2(100, 6000)
 ]
 
+func draw_bounty_icons(h, world, focus: Vector2, center: Vector2, scale_factor: float, area: Rect2):
+	if world == null or world.get("bounty_system_v") == null:
+		return
+	var bs = world.bounty_system_v
+	if bs.active_bounty.is_empty():
+		return
+	var bp: Vector3 = bs.active_bounty.get("pos", Vector3.ZERO)
+	var pt := center + (Vector2(bp.x, bp.z) - focus) * scale_factor
+	if not area.grow(-6).has_point(pt):
+		return
+	# Glowing red/gold pulsing target marker for moving boss/gang/villain
+	h.draw_circle(pt, 13.0, Color("ef444455"))
+	h.draw_circle(pt, 8.5, Color("dc2626"))
+	h.draw_arc(pt, 10.5, 0.0, TAU, 20, Color("fbbf24"), 2.0, true)
+	h.txt("!", pt.x, pt.y + 5.0, 13, Color("fef08a"), h.FONT, 1)
+	if scale_factor >= 0.06:
+		var lbl := "🎯 " + str(bs.active_bounty.get("tier", "BOSS"))
+		h.panel(pt.x - 42.0, pt.y - 30.0, 84.0, 18.0, Color("1a0a0ae0"), 5, Color("ef4444"))
+		h.txt(lbl, pt.x, pt.y - 17.0, 10, Color("fde047"), h.FONT, 1, 78)
+
 func draw_transit_routes(h, focus: Vector2, center: Vector2, scale_factor: float, area: Rect2):
 	# 1. Urban Metro Rail Line (emerald/teal)
 	var mpts := PackedVector2Array()

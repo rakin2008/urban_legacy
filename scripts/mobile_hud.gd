@@ -706,6 +706,7 @@ func command(k:String):
 	if k=="radio_ch_h" and g.get("car_radio_v")!=null:g.car_radio_v.next_channel();return
 	if k=="radio_prev_h" and g.get("car_radio_v")!=null:g.car_radio_v.prev_track();return
 	if k=="radio_next_h" and g.get("car_radio_v")!=null:g.car_radio_v.next_track();return
+	if k=="bounty_engage_h" and g.get("bounty_system_v")!=null:g.bounty_system_v.engage_active_bounty();return
 	if k=="bus_off_h" and g.get("transport_bus_o")!=null:g.transport_bus_o.get_off_bus();return
 	if k=="edit_sz_dn" or k=="edit_sz_up":
 		var sizes:Dictionary=g.auto_hud.get("sizes",{})
@@ -1646,6 +1647,7 @@ func map_view():
 	map_overlay_h.draw_owned_properties(self,g,focus,center,scale_factor,area)
 	map_overlay_h.draw_side_mission_badges(self,g,DB.SPOTS,focus,center,scale_factor,area)
 	map_overlay_h.draw_stadium_badges(self,g,focus,center,scale_factor,area)
+	map_overlay_h.draw_bounty_icons(self,g,focus,center,scale_factor,area)
 	panel(area.position.x+10,area.position.y+44,116,24,Color("07131ecc"),6,Color("38bdf866"))
 	txt(map_overlay_h.zoom_tier_name(),area.position.x+68,area.position.y+56,11,SEA,FONT,1)
 	for id in g.city.shop_registry.anchors:

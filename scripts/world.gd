@@ -97,6 +97,7 @@ var transport_bus_o:=preload("res://scripts/transport_bus_o.gd").new()
 var underground_market_x:=preload("res://scripts/underground_market_x.gd").new()
 var device_media_v:=preload("res://scripts/device_media_v.gd").new()
 var car_radio_v:=preload("res://scripts/car_radio_v.gd").new()
+var bounty_system_v:=preload("res://scripts/bounty_system_v.gd").new()
 var graphics_env_v:=preload("res://scripts/graphics_env_v.gd").new()
 var last_sector_id:=""
 var sector_banner_text:=""
@@ -230,6 +231,7 @@ func _ready():
 	underground_market_x.bind(self,services11,economy_j,vehicle_rig_v)
 	device_media_v.bind(self,services11)
 	car_radio_v.bind(self,device_media_v)
+	bounty_system_v.bind(self)
 	plus.init(self)
 	save_enabled=not OS.get_cmdline_user_args().has("--test")
 	prefs=session11.restore(STORE if save_enabled else "")
@@ -1531,6 +1533,7 @@ func _physics_process(dt:float):
 	if vehicle_rig_v!=null:vehicle_rig_v.tick(dt)
 	if transport_bus_o!=null:transport_bus_o.tick(dt)
 	if car_radio_v!=null:car_radio_v.tick_vehicle(player.ride!=null)
+	if bounty_system_v!=null:bounty_system_v.tick(dt)
 	if sector_banner_timer>0.0:sector_banner_timer=maxf(0.0,sector_banner_timer-dt)
 	if mode=="play" and hud!=null and hud.get("map_overlay_h")!=null:
 		var zinfo:Dictionary=hud.map_overlay_h.zone_at(Vector2(player.position.x,player.position.z))
