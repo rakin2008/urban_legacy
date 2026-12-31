@@ -53,8 +53,29 @@ func sports_clip_path(slot:String, variant_seed:int=0, depth:int=0)->String:
 func _narrate_clip(key:String, subtitle:String=""):
 	if g==null or g.sound==null:return
 	var k:=key.to_lower()
-	var use_female:bool=(k.contains("travel_") or k.contains("clubcin:") or k.contains("fstar:") or k.contains("fsocial:") or k.contains("reel") or k.contains("exit_draw") or k.contains("exit_sad"))
+	var use_female:bool=(k.contains("travel_") or k.contains("clubcin:") or k.contains("fstar:") or k.contains("fsocial:") or k.contains("reel") or k.contains("exit_draw") or k.contains("exit_sad") or k.begins_with("side:") or k.begins_with("task:"))
 	g.sound.say_narrator(key,subtitle,use_female)
+
+func mission_clip_path(mission_id:String, kind:String="mission")->String:
+	var safe_id:=mission_id.strip_edges().replace("..","").replace("/","").replace("\\","")
+	if safe_id.is_empty():return ""
+	var subdirs:Array[String]=["missions","side_missions","tasks"]
+	if kind=="side":subdirs=["side_missions","missions","tasks"]
+	elif kind=="task":subdirs=["tasks","side_missions","missions"]
+	for sd in subdirs:
+		var p:="res://assets/cinematics/%s/%s.ogv"%[sd,safe_id]
+		if FileAccess.file_exists(p):return p
+	return ""
+
+func play_mission_clip(mission_id:String, subtitle:String="", kind:String="mission")->bool:
+	var prefix:String=("side:" if kind=="side" else ("task:" if kind=="task" else "mission:"))
+	var clip_key:String=prefix+mission_id
+	var path:String=mission_clip_path(mission_id,kind)
+	if path.is_empty():
+		if not subtitle.is_empty() and g!=null:g.toast(subtitle)
+		if not video_muted:_narrate_clip(clip_key,subtitle)
+		return false
+	return _play_verified_ogv(clip_key,path,subtitle,"MissionAnimeVideo")
 
 func play_sports_clip(slot:String, subtitle:String="", variant_seed:int=0)->bool:
 	last_sports_slot=slot
@@ -235,6 +256,12 @@ func video_path(key:String)->String:
 		return str(FootballSocialMedia.by_key(key.substr(8)).get("resource",""))
 	if key.begins_with("fb_world:"):
 		return world_fb_clip_path(key.substr(9))
+	if key.begins_with("mission:"):
+		return mission_clip_path(key.substr(8),"mission")
+	if key.begins_with("side:"):
+		return mission_clip_path(key.substr(5),"side")
+	if key.begins_with("task:"):
+		return mission_clip_path(key.substr(5),"task")
 	if key.begins_with("sports:"):
 		return sports_clip_path(key.substr(7),0)
 	if key.begins_with("chapter_") and key.substr(8).is_valid_int():

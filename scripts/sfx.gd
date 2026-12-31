@@ -358,6 +358,15 @@ func say_narrator(clip_key:String,words:String,alt_female:bool=false):
 				return
 	var txt_out:=words if not words.is_empty() else VoiceCast.auto_narration_bn(clip_key)
 	_speak_with_profile(profile,txt_out)
+	if not voice_over:
+		var base_narr:="res://assets/lines/narrators/"+nid+".ogg"
+		if ResourceLoader.exists(base_narr):
+			var st2 = load(base_narr)
+			if st2 is AudioStream:
+				speech.stream=st2
+				speech.volume_db=0 if voice_level==2 else -8
+				if DisplayServer.get_name()!="headless":
+					speech.play()
 
 func say_npc(role_hint:String,words:String,seed_int:int=0):
 	stop_talk()

@@ -1894,6 +1894,8 @@ func start_rvb_mission(mission_id:String)->Dictionary:
 	var party:Array=m.get("support",[]).slice(0,3)
 	var enc_ok:bool=encounter_w.start_encounter(boss_key,party,player.position,wave_defs)
 	var boss_ulc:String=["ULC_01","ULC_02","ULC_03","ULC_05","ULC_06","ULC_08","ULC_13","ULC_09"][clampi(ch-1,0,7)]
+	if film!=null:
+		film.play_mission_clip(mission_id,str(m.get("title_bn",mission_id)),"mission")
 	if sound!=null:
 		var vline:String=str(sound.VoiceCast.profile_for_id(boss_ulc).get("sample_bn",str(m.get("title_bn",""))))
 		sound.say_cast(boss_ulc,"intro",vline)
@@ -1907,6 +1909,8 @@ func start_side_mission(side_id:String)->Dictionary:
 			var ch:int=clampi(int(sm.get("original_chapter",1)),1,6)
 			var boss_key:String=str(_RVB_BOSS_MAP.get(ch,"boss_mahir"))
 			var enc_ok:bool=encounter_w.start_encounter(boss_key,sm.get("support",[]).slice(0,3),player.position,[["rival_striker","echo_support"]])
+			if film!=null:
+				film.play_mission_clip(side_id,str(sm.get("title_bn",side_id)),"side")
 			toast("সাইড মিশন: "+str(sm.get("title_bn",side_id)))
 			return {"ok":true,"side_id":side_id,"encounter_started":enc_ok}
 	return {"ok":false,"reason":"not_found"}
