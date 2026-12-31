@@ -67,54 +67,52 @@ void sky() {
 	float mie_sharp = pow(max(illumination, 0.0001), 260.0);
 	float disk = smoothstep(0.99986, 0.99993, illumination);
 
-	vec3 rayleigh_day = mix(vec3(0.80, 0.87, 0.95), vec3(0.35, 0.58, 0.92), pow(max(h, 0.0001), 0.52));
-	vec3 day = mix(photo * vec3(0.95, 1.0, 1.06), photo * (rayleigh_day * 1.18 + scatter_day * 0.28), 0.36);
+	// Keep the skyline and low photographic cloud bank. Fade the panorama
+	// before the zenith so its top edge cannot pinch around the pole.
+	float upper = smoothstep(0.035, 0.52, h);
+	float clear_air = 1.0 - smoothstep(0.035, 0.98, clouds);
+	vec3 gradient = mix(vec3(0.77, 0.89, 0.98), vec3(0.35, 0.71, 0.96), smoothstep(0.0, 0.42, h));
+	gradient = mix(gradient, vec3(0.145, 0.52, 0.90), smoothstep(0.40, 1.0, h));
+	gradient += scatter_day * 0.055;
+	float photo_white = smoothstep(0.66, 0.93, min(photo.r, photo.g));
+	float blue_mix = upper * (0.86 - 0.44 * photo_white) * clear_air;
+	vec3 day = mix(photo * vec3(0.98, 1.01, 1.045), gradient, blue_mix);
+	day = mix(day, gradient, smoothstep(0.80, 0.995, h) * clear_air);
 	vec3 evening = photo * mix(scatter_sunset * 1.28, vec3(1.25, 0.80, 0.44), clamp(mie_hg * 0.55 + pow(max(illumination, 0.0001), 4.0) * 0.65, 0.0, 1.0));
 
-	// 4-step raymarched Volumetric Clouds (Beer-Powder transmittance + Mie silver lining)
-	float cloud_vis = smoothstep(0.03, 0.24, h);
-	vec2 wind_off = vec2(TIME * 0.0042, TIME * 0.0020);
-	float coverage = mix(0.60, 0.26, clamp(clouds, 0.0, 1.0));
-	float transmittance = 1.0;
-	vec3 cloud_accum = vec3(0.0);
-	float cloud_alpha = 0.0;
-	vec2 sun_step = sdir.xz * 0.095;
-	if (cloud_vis > 0.005) {
-		for (int i = 0; i < 4; i++) {
-			float fi = float(i);
-			float layer_h = 0.14 + fi * 0.055;
-			vec2 cp = (dir.xz / (max(h, 0.09) + layer_h)) * 1.28 + wind_off * (1.0 + fi * 0.16);
-			float base_n = fbm2(cp * 1.45 + vec2(fi * 1.7, -fi * 1.1));
-			float dens = smoothstep(coverage, coverage + 0.34, base_n) * (0.58 - fi * 0.08);
-			if (dens > 0.01) {
-				float sun_n = fbm2((cp + sun_step) * 1.45 + vec2(fi * 1.7, -fi * 1.1));
-				float sun_dens = smoothstep(coverage, coverage + 0.34, sun_n);
-				float beer = exp(-sun_dens * 2.2);
-				float powder = 1.0 - exp(-dens * 3.1);
-				float lit = clamp(beer * (0.52 + 0.48 * powder) + 0.18 * (fi / 3.0), 0.0, 1.4);
-				vec3 c_day = mix(vec3(0.58, 0.66, 0.76), vec3(1.02, 0.98, 0.93), lit);
-				vec3 c_dusk = mix(vec3(0.36, 0.28, 0.38), vec3(1.18, 0.64, 0.32), lit);
-				vec3 silver_lining = mix(vec3(1.0, 0.95, 0.85), vec3(1.22, 0.72, 0.38), sunset) * (mie_hg * 0.38) * exp(-dens * 1.4);
-				vec3 c_step = mix(c_day, c_dusk, sunset) + silver_lining;
-				float step_a = dens * 0.52 * cloud_vis;
-				cloud_accum += transmittance * c_step * step_a;
-				cloud_alpha += transmittance * step_a;
-				transmittance *= (1.0 - clamp(step_a, 0.0, 0.92));
-			}
+	// One drifting cloud field with broad lobes and finer broken edges.
+	// Sample toward the sun for self-shading instead of marching four layers.
+	float cloud_vis = smoothstep(0.075, 0.32, h);
+	float c_blend = 0.0;
+	vec3 cloud_final = vec3(0.0);
+	if (cloud_vis > 0.005 && lightness > 0.028) {
+		vec2 wind_off = vec2(0.0028, 0.0013) * TIME;
+		vec2 cp = (dir.xz * (0.90 / (h + 0.14)) + wind_off) * 1.45 + vec2(4.27, 8.62);
+		float coverage = mix(0.49, 0.26, clamp(clouds, 0.0, 1.0));
+		float field = fbm2(cp);
+		float detail = fbm2(cp * 5.3 + vec2(1.7, 4.1)) - 0.5;
+		float density = smoothstep(coverage, coverage + 0.25, field + 0.24 * detail);
+		if (density > 0.001) {
+			float toward_sun = fbm2(cp + sdir.xz * 0.16);
+			float edge = clamp(0.5 + 3.4 * (field - toward_sun), 0.0, 1.0);
+			float lit = clamp(0.37 + 0.68 * edge - 0.16 * density + 0.17 * detail, 0.0, 1.0);
+			vec3 sunlit = mix(vec3(0.72, 0.79, 0.87), vec3(1.06, 1.05, 1.02), lit);
+			vec3 dusk = mix(vec3(0.36, 0.28, 0.38), vec3(1.18, 0.64, 0.32), lit);
+			cloud_final = mix(sunlit, dusk, sunset);
+			cloud_final += vec3(1.0, 0.90, 0.72) * (0.19 * mie_hg * (1.0 - density));
+			c_blend = clamp(cloud_vis * density * mix(0.88, 0.97, clouds), 0.0, 0.97);
 		}
 	}
 
 	float silver = dot(photo, vec3(0.21, 0.68, 0.11));
-	vec3 sun_glow = mix(vec3(1.0, 0.90, 0.72), vec3(1.0, 0.66, 0.34), sunset) * (0.14 * mie_hg + 0.42 * mie_core + 0.95 * mie_sharp + 1.45 * disk);
+	vec3 sun_glow = mix(vec3(1.0, 0.90, 0.72), vec3(1.0, 0.66, 0.34), sunset) * (0.10 * mie_hg + 0.32 * mie_core + 0.78 * mie_sharp + 1.45 * disk);
 	vec3 sky_color = mix(day, evening, sunset) + sun_glow * (1.0 - clouds * 0.72);
-	float c_blend = clamp(cloud_alpha * mix(0.62, 0.96, clouds), 0.0, 0.94);
-	vec3 cloud_final = cloud_alpha > 0.001 ? cloud_accum / cloud_alpha : vec3(0.8);
 	sky_color = mix(sky_color, cloud_final, c_blend);
 
 	// Crisp horizon haze + warm forward Mie band
 	float horizon = pow(max(1.0 - h, 0.0001), 5.2);
 	vec3 haze = mix(vec3(0.72, 0.82, 0.94), vec3(1.0, 0.48, 0.24), sunset);
-	sky_color = mix(sky_color, haze, horizon * (0.32 + 0.14 * optical_depth) * (1.0 - clouds * 0.60));
+	sky_color = mix(sky_color, haze, horizon * (0.32 + 0.14 * optical_depth - 0.19 * clear_air * (1.0 - sunset)) * (1.0 - clouds * 0.60));
 	sky_color += pow(max(illumination, 0.0001), 5.0) * sunset * vec3(0.46, 0.17, 0.05) * (1.0 - clouds);
 
 	// Overcast storm cloud deck
@@ -122,17 +120,19 @@ void sky() {
 	overcast = mix(overcast, overcast * 0.78, c_blend * 0.45);
 	sky_color = mix(sky_color, overcast, clouds * 0.90);
 
-	// Deep night indigo sky + horizon glow + subtle Milky Way + twinkling stars
-	vec3 night_sky = vec3(0.032, 0.068, 0.135) * (0.42 + 0.58 * silver) + vec3(0.065, 0.046, 0.040) * pow(max(1.0 - h, 0.0001), 8.5);
-	night_sky += vec3(0.12, 0.068, 0.045) * horizon;
-	float mw_d = (dir.y - 0.42) * 3.2;
-	float mw_band = exp(-mw_d * mw_d) * smoothstep(0.1, 0.5, vnoise(vec2(az * 2.2, h * 4.5))) * smoothstep(0.14, 0.5, h);
-	night_sky += vec3(0.045, 0.058, 0.095) * mw_band * (1.0 - clouds);
-	vec2 stars = vec2(az, asin(clamp(dir.y, -1.0, 1.0))) * 240.0;
-	float sparkle = fract(sin(dot(floor(stars), vec2(47.1, 17.3))) * 4137.1);
-	float twinkle = 0.78 + 0.22 * sin(TIME * 2.6 + sparkle * 90.0);
-	float star_dot = (1.0 - smoothstep(0.04, 0.30, length(fract(stars) - 0.5))) * smoothstep(0.05, 0.38, h) * (1.0 - clouds);
-	night_sky += mix(vec3(0.72, 0.80, 1.0), vec3(1.0, 0.88, 0.72), fract(sparkle * 17.0)) * step(0.995, sparkle) * star_dot * twinkle;
-
-	COLOR = mix(night_sky, sky_color, lightness);
+	if (lightness < 1.0) {
+		// Deep night indigo sky + horizon glow + subtle Milky Way + twinkling stars
+		vec3 night_sky = vec3(0.032, 0.068, 0.135) * (0.42 + 0.58 * silver) + vec3(0.065, 0.046, 0.040) * pow(max(1.0 - h, 0.0001), 8.5);
+		night_sky += vec3(0.12, 0.068, 0.045) * horizon;
+		float mw_d = (dir.y - 0.42) * 3.2;
+		float mw_band = exp(-mw_d * mw_d) * smoothstep(0.1, 0.5, vnoise(vec2(az * 2.2, h * 4.5))) * smoothstep(0.14, 0.5, h);
+		night_sky += vec3(0.045, 0.058, 0.095) * mw_band * (1.0 - clouds);
+		vec2 stars = vec2(az, asin(clamp(dir.y, -1.0, 1.0))) * 240.0;
+		float sparkle = fract(sin(dot(floor(stars), vec2(47.1, 17.3))) * 4137.1);
+		float twinkle = 0.78 + 0.22 * sin(TIME * 2.6 + sparkle * 90.0);
+		float star_dot = (1.0 - smoothstep(0.04, 0.30, length(fract(stars) - 0.5))) * smoothstep(0.05, 0.38, h) * (1.0 - clouds);
+		night_sky += mix(vec3(0.72, 0.80, 1.0), vec3(1.0, 0.88, 0.72), fract(sparkle * 17.0)) * step(0.995, sparkle) * star_dot * twinkle;
+		sky_color = mix(night_sky, sky_color, lightness);
+	}
+	COLOR = sky_color;
 }
