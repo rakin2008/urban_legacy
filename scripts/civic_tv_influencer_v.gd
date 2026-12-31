@@ -99,6 +99,7 @@ var _fan_arm_l: Node3D = null
 var _fan_arm_r: Node3D = null
 var _fan_head: Node3D = null
 var _fan_phone: Node3D = null
+var _fan_notebook: Node3D = null
 var incident_cooldown := 85.0
 var fan_cooldown := 55.0
 var sohan_vlog_cooldown := 75.0
@@ -515,6 +516,7 @@ func _clear_fan_node() -> void:
 	_fan_arm_r = null
 	_fan_head = null
 	_fan_phone = null
+	_fan_notebook = null
 
 func _spawn_fan_node(is_shy: bool) -> void:
 	_clear_fan_node()
@@ -531,9 +533,9 @@ func _spawn_fan_node(is_shy: bool) -> void:
 			fwd = Vector3.FORWARD
 		else:
 			fwd = fwd.normalized()
-	var dist := 4.4 if is_shy else 2.2
-	var spawn_pos := p + fwd * dist
-	var look_target := Vector3(p.x, spawn_pos.y, p.z)
+	var dist := 4.0 if is_shy else 2.2
+	var spawn_pos := Vector3(p.x + fwd.x * dist, 0.0, p.z + fwd.z * dist)
+	var look_target := Vector3(p.x, 0.0, p.z)
 	if spawn_pos.distance_squared_to(look_target) > 0.0001:
 		root.look_at_from_position(spawn_pos, look_target, Vector3.UP)
 	else:
@@ -570,7 +572,7 @@ func _spawn_fan_node(is_shy: bool) -> void:
 		var leg := MeshInstance3D.new()
 		leg.mesh = leg_m
 		leg.material_override = leg_mat
-		leg.position = Vector3(sx, 0.41, 0.0)
+		leg.position = Vector3(sx, 0.39, 0.0)
 		root.add_child(leg)
 
 	var arm_m := BoxMesh.new()
@@ -589,18 +591,34 @@ func _spawn_fan_node(is_shy: bool) -> void:
 		else:
 			_fan_arm_r = pivot
 
-	# Tiny phone prop in right hand (visible during selfie pose!)
+	# Glowing smartphone prop in right hand (visible during selfie pose!)
 	var ph := MeshInstance3D.new()
 	var pm := BoxMesh.new()
-	pm.size = Vector3(0.07, 0.14, 0.02)
+	pm.size = Vector3(0.09, 0.16, 0.025)
 	ph.mesh = pm
 	var ph_mat := StandardMaterial3D.new()
-	ph_mat.albedo_color = Color("0f172a")
+	ph_mat.albedo_color = Color("e0f2fe")
+	ph_mat.emission_enabled = true
+	ph_mat.emission = Color("38bdf8")
+	ph_mat.emission_energy_multiplier = 1.4
 	ph.material_override = ph_mat
-	ph.position = Vector3(0.0, -0.46, -0.06)
+	ph.position = Vector3(0.0, -0.48, -0.07)
 	ph.visible = false
 	_fan_arm_r.add_child(ph)
 	_fan_phone = ph
+
+	# Autograph notebook prop in left hand (visible during autograph_sign!)
+	var nb := MeshInstance3D.new()
+	var nm := BoxMesh.new()
+	nm.size = Vector3(0.20, 0.24, 0.03)
+	nb.mesh = nm
+	var nb_mat := StandardMaterial3D.new()
+	nb_mat.albedo_color = Color("fef9c3")
+	nb.material_override = nb_mat
+	nb.position = Vector3(0.04, -0.46, -0.10)
+	nb.visible = false
+	_fan_arm_l.add_child(nb)
+	_fan_notebook = nb
 
 	world.add_child(root)
 	_fan_node = root
@@ -610,7 +628,7 @@ func _update_fan_animation(dt: float) -> void:
 	selfie_flash = maxf(0.0, selfie_flash - dt * 3.8)
 	if fan_celebrate_timer > 0.0:
 		fan_celebrate_timer -= dt
-		if fan_celebrate_timer <= 1.8 and fan_anim_state in ["selfie_pose", "autograph_sign"]:
+		if fan_celebrate_timer <= 1.6 and fan_anim_state in ["selfie_pose", "autograph_sign"]:
 			fan_anim_state = "fan_celebrate"
 		if fan_celebrate_timer <= 0.0:
 			fan_anim_state = "IDLE"
@@ -619,58 +637,60 @@ func _update_fan_animation(dt: float) -> void:
 	if not is_instance_valid(_fan_node):
 		return
 	var base_y := 0.0
-	if world != null and world.player != null:
-		base_y = float(world.player.position.y)
 	match fan_anim_state:
 		"pleading_wave":
-			# Excited double-hand wave + tiny pleading hop!
-			_fan_node.position.y = base_y + absf(sin(fan_anim_t * 6.0)) * 0.08
+			# Excited double-hand wave + grounded tiny pleading hop!
+			_fan_node.position.y = base_y + absf(sin(fan_anim_t * 6.0)) * 0.06
 			if is_instance_valid(_fan_arm_l):
-				_fan_arm_l.rotation.z = -2.2 + sin(fan_anim_t * 10.0) * 0.35
+				_fan_arm_l.rotation = Vector3(0.0, 0.0, -2.2 + sin(fan_anim_t * 10.0) * 0.35)
 			if is_instance_valid(_fan_arm_r):
-				_fan_arm_r.rotation.z = 2.2 - sin(fan_anim_t * 10.0) * 0.35
+				_fan_arm_r.rotation = Vector3(0.0, 0.0, 2.2 - sin(fan_anim_t * 10.0) * 0.35)
 			if is_instance_valid(_fan_head):
 				_fan_head.rotation.y = sin(fan_anim_t * 3.5) * 0.14
-			if is_instance_valid(_fan_phone):
-				_fan_phone.visible = false
+			if is_instance_valid(_fan_phone): _fan_phone.visible = false
+			if is_instance_valid(_fan_notebook): _fan_notebook.visible = false
 		"shy_peek":
 			# Shy hesitant tiny wave & bashful side-glance (for RAN's shy fans!)
 			_fan_node.position.y = base_y
 			if is_instance_valid(_fan_arm_l):
-				_fan_arm_l.rotation.z = -0.25
+				_fan_arm_l.rotation = Vector3(0.0, 0.0, -0.25)
 			if is_instance_valid(_fan_arm_r):
-				_fan_arm_r.rotation.z = 1.15 + sin(fan_anim_t * 4.0) * 0.18
+				_fan_arm_r.rotation = Vector3(0.0, 0.0, 1.15 + sin(fan_anim_t * 4.0) * 0.18)
 			if is_instance_valid(_fan_head):
 				_fan_head.rotation.y = sin(fan_anim_t * 1.8) * 0.38
-			if is_instance_valid(_fan_phone):
-				_fan_phone.visible = false
+			if is_instance_valid(_fan_phone): _fan_phone.visible = false
+			if is_instance_valid(_fan_notebook): _fan_notebook.visible = false
 		"selfie_pose":
-			# Holding phone out for selfie V-pose!
-			_fan_node.position.y = base_y + 0.03
+			# Grounded selfie pose: right arm holds glowing phone up, left arm waves V-pose!
+			_fan_node.position.y = base_y
 			if is_instance_valid(_fan_arm_r):
-				_fan_arm_r.rotation = Vector3(-1.45, 0.0, 0.35)
+				_fan_arm_r.rotation = Vector3(-1.85 + sin(fan_anim_t * 3.0) * 0.08, -0.25, 0.35)
 			if is_instance_valid(_fan_arm_l):
-				_fan_arm_l.rotation = Vector3(-0.3, 0.0, -2.5)
-			if is_instance_valid(_fan_phone):
-				_fan_phone.visible = true
+				_fan_arm_l.rotation = Vector3(-0.35, 0.0, -2.55 + sin(fan_anim_t * 6.0) * 0.18)
+			if is_instance_valid(_fan_head):
+				_fan_head.rotation = Vector3(-0.12, 0.15, 0.12)
+			if is_instance_valid(_fan_phone): _fan_phone.visible = true
+			if is_instance_valid(_fan_notebook): _fan_notebook.visible = false
 		"autograph_sign":
-			# Holding notebook forward while idol signs
+			# Grounded autograph pose: left hand holds notebook steady, right hand signs smoothly!
 			_fan_node.position.y = base_y
 			if is_instance_valid(_fan_arm_l):
-				_fan_arm_l.rotation = Vector3(-1.1, 0.0, -0.2)
+				_fan_arm_l.rotation = Vector3(-1.15, 0.25, -0.18)
 			if is_instance_valid(_fan_arm_r):
-				_fan_arm_r.rotation = Vector3(-1.0 + sin(fan_anim_t * 12.0) * 0.12, 0.0, 0.25)
-			if is_instance_valid(_fan_phone):
-				_fan_phone.visible = false
+				_fan_arm_r.rotation = Vector3(-1.10 + sin(fan_anim_t * 11.0) * 0.18, -0.22 + cos(fan_anim_t * 8.0) * 0.14, 0.22)
+			if is_instance_valid(_fan_head):
+				_fan_head.rotation = Vector3(0.22, 0.0, 0.0)
+			if is_instance_valid(_fan_phone): _fan_phone.visible = false
+			if is_instance_valid(_fan_notebook): _fan_notebook.visible = true
 		"fan_celebrate":
 			# Joyful jump & cheer after getting photo/autograph!
-			_fan_node.position.y = base_y + absf(sin(fan_anim_t * 9.5)) * 0.24
+			_fan_node.position.y = base_y + absf(sin(fan_anim_t * 9.5)) * 0.22
 			if is_instance_valid(_fan_arm_l):
-				_fan_arm_l.rotation.z = -2.6 + sin(fan_anim_t * 14.0) * 0.25
+				_fan_arm_l.rotation = Vector3(0.0, 0.0, -2.6 + sin(fan_anim_t * 14.0) * 0.25)
 			if is_instance_valid(_fan_arm_r):
-				_fan_arm_r.rotation.z = 2.6 - sin(fan_anim_t * 14.0) * 0.25
-			if is_instance_valid(_fan_phone):
-				_fan_phone.visible = false
+				_fan_arm_r.rotation = Vector3(0.0, 0.0, 2.6 - sin(fan_anim_t * 14.0) * 0.25)
+			if is_instance_valid(_fan_phone): _fan_phone.visible = false
+			if is_instance_valid(_fan_notebook): _fan_notebook.visible = false
 
 func spawn_fan_request(char_idx: int = -1, force_kind: String = "") -> Dictionary:
 	var ci := char_idx

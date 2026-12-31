@@ -619,6 +619,8 @@ func switch(value:String):
 	mode=value
 	if mode!="play":
 		sound.stop_motors()
+	if sound!=null and sound.has_method("set_lobby_bgm"):
+		sound.set_lobby_bgm(mode in ["splash","loading","title"])
 	if mode not in ["phone","profiles","call","camera","gallery","dialogue","finish"]:sound.stop_talk()
 	marker.visible=mode=="play" and (story or indoor>=0 or jobs.active() or tracking() or cases.active())
 	refresh_marker()
@@ -630,6 +632,7 @@ func begin(with_story:bool):
 	jobs.cancel()
 	friend=-1
 	set_player_identity(0)
+	if arsenal_w!=null:arsenal_w.sync_hand_weapon()
 	story=with_story
 	film.pending=story and phase==0
 	if not story:film.last=-1
@@ -2267,4 +2270,6 @@ func _exit_tree():
 		civic_tv_v._clear_fan_node()
 	if film!=null:
 		film.cleanup()
+	if car_radio_v!=null:
+		car_radio_v.cleanup()
 

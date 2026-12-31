@@ -249,11 +249,20 @@ func draw(kind:String):
 		h.rect(h.C.x-130,h.H-123,260,10,h.NIGHT)
 		h.rect(h.C.x-130+260*(.77 if phase==0 else .66),h.H-123,42,10,h.SEA)
 		h.draw_circle(Vector2(h.C.x-130+260*delivery,h.H-118),8,h.PAPER)
+		# Glowing Batting Sweet-Spot Timing Ring / Bowling Aim Cue
+		var sweet_target:=0.85 if phase==0 else 0.76
+		var err:=absf(delivery-sweet_target)
+		var ring_col:Color=Color("22c55e") if err<0.11 else (Color("facc15") if err<0.22 else Color("38bdf8"))
+		var ring_r:float=clampf(14.0+err*58.0,14.0,46.0)
+		var ring_pos:=Vector2(h.C.x,h.H-174.0)
+		h.draw_arc(ring_pos,18.0,0,TAU,32,Color("facc15aa"),2.5,true)
+		h.draw_arc(ring_pos,ring_r,0,TAU,32,ring_col,3.5,true)
+		h.txt("PERFECT!" if err<0.11 else ("ঠিক সময়ে শট!" if phase==0 else "টার্গেটে বল করো!"),ring_pos.x,ring_pos.y-28.0,13,ring_col,h.bn,1)
 		h.txt("CRICKET   %d RUNS   |   %d/6   |   %d WICKETS"%[runs,balls,wickets],h.C.x,48,32,h.SUN,h.ITALIC,1)
 		h.txt("BATTING • 8 RUNS TO QUALIFY" if phase==0 else "BOWLING • %d/2 WICKETS"%opponent,h.C.x,82,21,h.PAPER,h.FONT,1)
 		if phase==1:
 			var lane:float=[.5,.4,.61,.46,.53,.38][balls%6]
-			h.draw_arc(Vector2(x+w*(.08+.84*lane),y+ht*.83+4),18,0,TAU,24,h.SEA,3)
+			h.draw_arc(Vector2(x+w*(.08+.84*lane),y+ht*.83+4),18,0,TAU,24,Color("facc15"),3.5)
 		h.orb("bat_hit",Vector2(h.W-110,h.H-133),52,"BAT" if phase==0 else "BOWL",false,h.SUN)
 		var base:Vector2=h.place("stick",Vector2(100,h.H-105),66)
 		h.draw_circle(base,66,h.SHADE)
@@ -266,6 +275,8 @@ var pitch97:Node3D
 var players97:=[]
 var orb97:MeshInstance3D
 var bat97:Node3D
+var bowl_ring97:MeshInstance3D
+var bowl_line97:MeshInstance3D
 var flight97:=0
 var football97:=false
 var previous_fov97:=61.
@@ -275,6 +286,8 @@ func clear97():
 	if pitch97:
 		pitch97.queue_free()
 		pitch97=null
+		bowl_ring97=null
+		bowl_line97=null
 		players97.clear()
 		fans98.clear()
 		fielders.clear()
@@ -352,6 +365,33 @@ func build97(football:bool):
 			g.label97(human,Vector3.UP*2.18,"YOU" if football else "BAT").billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	if not football:
 		bat97=g.life.block(players97[0],Vector3(.44,.71,-.22),Vector3(.17,1.15,.09),"f1ce89")
+		# Glowing 3D pitch bounce target ring & bowling trajectory strip
+		var rmesh:=TorusMesh.new()
+		rmesh.inner_radius=0.38
+		rmesh.outer_radius=0.52
+		bowl_ring97=MeshInstance3D.new()
+		bowl_ring97.mesh=rmesh
+		var rmat:=StandardMaterial3D.new()
+		rmat.albedo_color=Color("facc15")
+		rmat.emission_enabled=true
+		rmat.emission=Color("facc15")
+		rmat.emission_energy_multiplier=1.8
+		bowl_ring97.material_override=rmat
+		bowl_ring97.position=Vector3(0.0,0.06,2.2)
+		pitch97.add_child(bowl_ring97)
+		var lmesh:=BoxMesh.new()
+		lmesh.size=Vector3(0.10,0.03,12.5)
+		bowl_line97=MeshInstance3D.new()
+		bowl_line97.mesh=lmesh
+		var lmat:=StandardMaterial3D.new()
+		lmat.albedo_color=Color(0.98,0.82,0.18,0.65)
+		lmat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		lmat.emission_enabled=true
+		lmat.emission=Color("fde047")
+		lmat.emission_energy_multiplier=1.2
+		bowl_line97.material_override=lmat
+		bowl_line97.position=Vector3(0.0,0.04,0.0)
+		pitch97.add_child(bowl_line97)
 	var mesh:=SphereMesh.new()
 	mesh.radius=.236 if football else .166
 	mesh.height=mesh.radius*2
@@ -432,6 +472,19 @@ func render97(dt:float):
 			runner.pose(dt,4.3 if runner.position.distance_to(target)>.15 else 0.)
 		var f:=delivery/.85
 		orb97.position=Vector3((aim-.5)*.5,.21+absf(f-.67)*2.18,-6.2+12.28*f)
+		if is_instance_valid(bowl_ring97):
+			var tx:float=(aim-.5)*2.0
+			bowl_ring97.position=Vector3(tx,0.06,2.2 if phase==1 else 4.2)
+			var sweet:bool=absf(delivery-(0.85 if phase==0 else 0.76))<0.12
+			var sc:float=1.0+0.25*sin(chance*12.0) if sweet else 1.0
+			bowl_ring97.scale=Vector3(sc,1.0,sc)
+			var rm:=bowl_ring97.material_override as StandardMaterial3D
+			if rm!=null:
+				rm.emission=Color("22c55e") if sweet else Color("facc15")
+				rm.albedo_color=rm.emission
+		if is_instance_valid(bowl_line97):
+			bowl_line97.position=Vector3((aim-.5)*1.0,0.04,0.1)
+			bowl_line97.visible=(cooldown<=0.0)
 		if cooldown>0:
 			orb97.position=Vector3((aim-.5)*t*26,.76+sin(PI*t)*flight97,6.-t*float(flight97)*3.1) if flight97>0 else Vector3(0,.3,7.12)
 

@@ -61,6 +61,7 @@ const THROWABLE_ORDER := ["grenade_arc", "flashbang_arc", "smoke_decoy"]
 var world = null
 var services = null
 var scope_active := false
+var ads_active := false
 var scope_zoom_level := 1.0
 var scope_preview_only := false
 var flash_stun_timer := 0.0
@@ -163,6 +164,10 @@ func select_category(cat: String) -> void:
 	if cat not in ["SNIPER", "MARKSMAN"] and scope_active:
 		scope_active = false
 		scope_zoom_level = 1.0
+	if cat not in ["PISTOL", "SMG", "AR", "SHOTGUN"] and ads_active:
+		ads_active = false
+	_apply_camera_fov()
+	sync_hand_weapon()
 
 func equipped_id(cat: String = "") -> String:
 	var c := active_category() if cat.is_empty() else cat
@@ -192,7 +197,9 @@ func set_unarmed() -> void:
 	var st := _state()
 	st["active_cat"] = "UNARMED"
 	if ready(): services.set_flag(SAVE_KEY, st)
+	ads_active = false
 	if scope_active: toggle_scope(false)
+	else: _apply_camera_fov()
 	sync_hand_weapon()
 
 func sync_hand_weapon() -> void:
@@ -248,6 +255,8 @@ func _apply_camera_fov() -> void:
 	var cam: Camera3D = world.player.camera
 	if scope_active:
 		cam.fov = clampf(60.0 / maxf(1.0, scope_zoom_level), 8.0, 42.0)
+	elif ads_active:
+		cam.fov = 40.0
 	else:
 		cam.fov = 60.0
 
@@ -259,9 +268,15 @@ func toggle_scope(preview_mode: bool = false) -> bool:
 		_apply_camera_fov()
 		return false
 	if not preview_mode and not has_scope():
+		var c := active_category()
+		if c in ["PISTOL", "SMG", "AR", "SHOTGUN"]:
+			ads_active = not ads_active
+			_apply_camera_fov()
+			return ads_active
 		if world != null and world.has_method("toast"):
-			world.toast("স্কোপ চালাতে Sniper বা Marksman রাইফেল সিলেক্ট করো!")
+			world.toast("এইম করতে পিস্তল, রাইফেল বা স্নাইপার সিলেক্ট করো!")
 		return false
+	ads_active = false
 	var wp := equipped_spec()
 	if not has_scope() or wp.is_empty() or float(wp.get("scope_zoom", 1.0)) < 4.0:
 		wp = equipped_spec("SNIPER")

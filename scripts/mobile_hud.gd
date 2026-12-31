@@ -624,8 +624,10 @@ func controls(driving:bool,edit:bool):
 		orb("jump",Vector2(W-91,H-207),44,"JUMP")
 		orb("low",Vector2(W-95,H-87),36,"DUCK",g.player.crouch)
 		orb("sprint",Vector2(W-302,H-75),39,"RUN",g.player.sprint)
-		# On-foot quick buttons: SCOPE, SKILL, and THROWABLES (Grenade / Flashbang / Smoke)
-		orb("scope_toggle_h",Vector2(W-302,H-296),33,"SCOPE",g.arsenal_w!=null and g.arsenal_w.scope_active,SEA)
+		# On-foot quick buttons: AIM/SCOPE, GUN WHEEL, SKILL, and THROWABLES (Grenade / Flashbang / Smoke)
+		var scope_lbl:String="SCOPE" if (g.arsenal_w!=null and g.arsenal_w.has_scope()) else "AIM"
+		var scope_on:bool=g.arsenal_w!=null and (g.arsenal_w.scope_active or g.arsenal_w.ads_active)
+		orb("scope_toggle_h",Vector2(W-302,H-296),33,scope_lbl,scope_on,SEA)
 		orb("weapon_wheel_h",Vector2(W-402,H-102),33,"GUN",weapon_wheel_open,SUN)
 		orb("skill_quick_h",Vector2(W-402,H-188),33,"SKILL",false,SUN)
 		if g.get("arsenal_w")!=null:
@@ -634,6 +636,18 @@ func controls(driving:bool,edit:bool):
 			var tlbl:String=("GREN" if tid=="grenade_arc" else ("FLASH" if tid=="flashbang_arc" else "SMOKE"))+"×"+str(tcnt)
 			orb("throw_use_h",Vector2(W-402,H-276),34,tlbl,tcnt>0,Color("f97316"))
 			orb("throw_cyc_h",Vector2(W-468,H-276),22,"↻",false,SEA)
+			# GTA-5 Style Center Aim Crosshair when holding a firearm on foot (not in full sniper scope)
+			var acat:String=g.arsenal_w.active_category()
+			if acat in ["PISTOL","SMG","AR","SHOTGUN","SNIPER","MARKSMAN"] and not g.arsenal_w.scope_active and not weapon_wheel_open:
+				var aim_col:Color=Color("38bdf8") if g.arsenal_w.ads_active else Color("ffffff")
+				draw_circle(C,4.2,Color(0.0,0.0,0.0,0.75))
+				draw_circle(C,2.4,aim_col)
+				if g.arsenal_w.ads_active:
+					# Over-the-shoulder ADS tactical crosshair ticks
+					var gap:=8.0; var tlen:=9.0
+					for d in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
+						draw_line(C+d*gap,C+d*(gap+tlen),Color(0,0,0,0.70),3.4,true)
+						draw_line(C+d*gap,C+d*(gap+tlen),aim_col,1.8,true)
 	if g.get("arsenal_w")!=null:
 		if float(g.arsenal_w.flash_stun_timer)>0.0:
 			var fa:float=clampf(float(g.arsenal_w.flash_stun_timer)/1.6,0.0,0.85)
