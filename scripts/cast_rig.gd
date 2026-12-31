@@ -45,6 +45,8 @@ var wrist:=BoneAttachment3D.new()
 var head_attach:=BoneAttachment3D.new()
 var _cap_node:Node3D=null
 var _glasses_node:Node3D=null
+var _hand_weapon_node:Node3D=null
+var _hand_weapon_cat:=""
 static var meshes:Dictionary={}
 static var near_cache:Array[String]=[]
 const NEAR_CACHE_LIMIT:=4
@@ -167,6 +169,80 @@ func set_modular_head_prop(slot_name:String, style_tag:String, col:Color)->void:
 		if style_tag=="none" or col.a<=0.01:return
 		_glasses_node=ModularMeshes.build_glasses_node(style_tag,col)
 		head_attach.add_child(_glasses_node)
+
+func set_equipped_weapon(cat:String, weapon_id:String="")->void:
+	if profile>=12 or not is_instance_valid(wrist):return
+	var norm:=cat.to_upper()
+	if _hand_weapon_cat==norm and is_instance_valid(_hand_weapon_node):return
+	_hand_weapon_cat=norm
+	if is_instance_valid(_hand_weapon_node):
+		_hand_weapon_node.queue_free()
+		_hand_weapon_node=null
+	if norm.is_empty() or norm=="UNARMED" or norm=="TACTICAL":return
+	var root:=Node3D.new()
+	root.name="EquippedWeapon3D"
+	var metal:=StandardMaterial3D.new()
+	metal.albedo_color=Color("222831")
+	metal.metallic=0.78
+	metal.roughness=0.32
+	var grip_m:=StandardMaterial3D.new()
+	grip_m.albedo_color=Color("3b2f24") if norm in ["AR","SNIPER","SHOTGUN"] else Color("181c22")
+	grip_m.roughness=0.78
+	var barrel_len:=0.22
+	var body_len:=0.18
+	match norm:
+		"PISTOL": barrel_len=0.18; body_len=0.14
+		"SMG": barrel_len=0.28; body_len=0.24
+		"SHOTGUN": barrel_len=0.52; body_len=0.34
+		"AR": barrel_len=0.46; body_len=0.34
+		"MARKSMAN": barrel_len=0.56; body_len=0.38
+		"SNIPER": barrel_len=0.68; body_len=0.42
+	# Receiver body
+	var rec:=MeshInstance3D.new()
+	var rb:=BoxMesh.new(); rb.size=Vector3(0.042,0.068,body_len)
+	rec.mesh=rb; rec.material_override=metal
+	rec.position=Vector3(0.0,0.03,-body_len*0.35)
+	root.add_child(rec)
+	# Cylindrical barrel
+	var bar:=MeshInstance3D.new()
+	var bc:=CylinderMesh.new(); bc.top_radius=0.011; bc.bottom_radius=0.013; bc.height=barrel_len; bc.radial_segments=10
+	bar.mesh=bc; bar.material_override=metal
+	bar.rotation_degrees=Vector3(90,0,0)
+	bar.position=Vector3(0.0,0.044,-body_len*0.5-barrel_len*0.38)
+	root.add_child(bar)
+	# Grip
+	var grp:=MeshInstance3D.new()
+	var gb:=BoxMesh.new(); gb.size=Vector3(0.032,0.095,0.044)
+	grp.mesh=gb; grp.material_override=grip_m
+	grp.rotation_degrees=Vector3(16,0,0)
+	grp.position=Vector3(0.0,-0.028,-0.01)
+	root.add_child(grp)
+	# Magazine for SMG/AR/MARKSMAN/SNIPER
+	if norm in ["SMG","AR","MARKSMAN","SNIPER"]:
+		var mag:=MeshInstance3D.new()
+		var mb:=BoxMesh.new(); mb.size=Vector3(0.026,0.12 if norm!="SNIPER" else 0.08,0.042)
+		mag.mesh=mb; mag.material_override=metal
+		mag.rotation_degrees=Vector3(-12,0,0)
+		mag.position=Vector3(0.0,-0.042,-body_len*0.42)
+		root.add_child(mag)
+	# Buttstock for long guns
+	if norm in ["AR","SHOTGUN","MARKSMAN","SNIPER"]:
+		var stk:=MeshInstance3D.new()
+		var sb:=BoxMesh.new(); sb.size=Vector3(0.036,0.078,0.22)
+		stk.mesh=sb; stk.material_override=grip_m
+		stk.position=Vector3(0.0,0.018,0.12)
+		root.add_child(stk)
+	# Optical Scope tube for MARKSMAN / SNIPER
+	if norm in ["MARKSMAN","SNIPER"]:
+		var scp:=MeshInstance3D.new()
+		var sc:=CylinderMesh.new(); sc.top_radius=0.018; sc.bottom_radius=0.016; sc.height=0.22; sc.radial_segments=10
+		scp.mesh=sc; scp.material_override=metal
+		scp.rotation_degrees=Vector3(90,0,0)
+		scp.position=Vector3(0.0,0.092,-body_len*0.35)
+		root.add_child(scp)
+	root.position=Vector3(0.01,-0.02,-0.04)
+	_hand_weapon_node=root
+	wrist.add_child(root)
 
 func set_detail(k:int):
 	if detail==k:return

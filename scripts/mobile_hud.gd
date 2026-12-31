@@ -62,6 +62,8 @@ var moving:=""
 var edit_selected_btn:="use"
 var edit_slider_rect:=Rect2()
 var nav_refresh_t:=0.0
+var weapon_wheel_open:=false
+var heal_tray_open:=false
 var old_layout:={}
 var drag_start:=Vector2.ZERO
 var background:=GradientTexture2D.new()
@@ -624,6 +626,7 @@ func controls(driving:bool,edit:bool):
 		orb("sprint",Vector2(W-302,H-75),39,"RUN",g.player.sprint)
 		# On-foot quick buttons: SCOPE, SKILL, and THROWABLES (Grenade / Flashbang / Smoke)
 		orb("scope_toggle_h",Vector2(W-302,H-296),33,"SCOPE",g.arsenal_w!=null and g.arsenal_w.scope_active,SEA)
+		orb("weapon_wheel_h",Vector2(W-402,H-102),33,"GUN",weapon_wheel_open,SUN)
 		orb("skill_quick_h",Vector2(W-402,H-188),33,"SKILL",false,SUN)
 		if g.get("arsenal_w")!=null:
 			var tid:String=g.arsenal_w.selected_throwable_id()
@@ -770,10 +773,38 @@ func command(k:String):
 		var sdelta:float=0.10 if k=="edit_sens_up" else -0.10
 		g.sensitivity=clampf(float(g.sensitivity)+sdelta,0.50,2.20)
 		return
-	if k=="heal_med_h" and g.events_login_v!=null:g.events_login_v.use_item("medicine",g.player);return
-	if k=="heal_vac_h" and g.events_login_v!=null:g.events_login_v.use_item("vaccine",g.player);return
+	if k=="weapon_wheel_h":
+		weapon_wheel_open=not weapon_wheel_open
+		return
+	if k.begins_with("wheel_eq_") and g.get("arsenal_w")!=null:
+		var slot_cat:=k.substr(9)
+		if slot_cat=="UNARMED":
+			g.arsenal_w.set_unarmed()
+			g.toast("খালি হাত (Unarmed)")
+		elif slot_cat=="TACTICAL":
+			g.arsenal_w.cycle_throwable()
+		else:
+			var eid:String=g.arsenal_w.equipped_id(slot_cat)
+			if not eid.is_empty():
+				g.arsenal_w.equip(eid)
+		weapon_wheel_open=false
+		return
+	if k=="heal_tray_h":
+		heal_tray_open=not heal_tray_open
+		return
+	if k=="heal_med_h" and g.events_login_v!=null:
+		g.events_login_v.use_item("medicine",g.player); heal_tray_open=false; return
+	if k=="heal_vac_h" and g.events_login_v!=null:
+		g.events_login_v.use_item("vaccine",g.player); heal_tray_open=false; return
+	if k=="heal_inj_h" and g.events_login_v!=null:
+		g.events_login_v.use_item("injection",g.player); heal_tray_open=false; return
 	if k=="events_quick_h":g.plus.open("events");return
-	if k=="fan_accept_h" and g.civic_tv_v!=null:g.civic_tv_v.fulfill_fan_request();return
+	if k=="fan_accept_h" and g.civic_tv_v!=null:
+		if g.player!=null and g.player.ride!=null:
+			g.player.ride.speed=0.0
+		g.civic_tv_v.fulfill_fan_request(); return
+	if k=="fan_decline_h" and g.civic_tv_v!=null:
+		g.civic_tv_v.decline_fan_request(); return
 	if k=="civic_open_h":g.plus.open("services");return
 	if k=="cancel_study_i" and g.mode=="play":g.campus.activity_ai.clear_plan();g.toast("Study meetup cancelled.");return
 	if k=="cancel_meetup_i" and g.mode=="play":g.traffic.residents.cancel_meetup();g.toast("Neighbourhood walk cancelled.");return
@@ -1223,6 +1254,44 @@ func _draw_video_overlay():
 		rect(0,H-78,W,78,Color(0.02,0.04,0.07,0.82))
 		txt(sub,C.x,H-39,20,PAPER,bn,1,W-80)
 
+func _draw_weapon_wheel():
+	if g.get("arsenal_w")==null:return
+	var aw=g.arsenal_w
+	var active_cat:String=aw.active_category()
+	rect(0,0,W,H,Color(0.02,0.05,0.09,0.58))
+	var R_OUT:=196.0
+	var R_IN:=90.0
+	var slots:=[
+		["PISTOL","PISTOL","🔫"],
+		["UNARMED","UNARMED","✊"],
+		["TACTICAL","GRENADE","💣"],
+		["SHOTGUN","SHOTGUN","💥"],
+		["SNIPER","SNIPER","◎"],
+		["MARKSMAN","DMR","🎯"],
+		["AR","RIFLE","⚡"],
+		["SMG","SMG","🔥"],
+	]
+	draw_circle(C,R_OUT+8.0,Color(0.04,0.08,0.14,0.78),true,-1,true)
+	draw_arc(C,R_OUT+8.0,0,TAU,64,Color("38bdf888"),2.0,true)
+	draw_circle(C,R_IN,Color(0.03,0.06,0.10,0.92),true,-1,true)
+	draw_arc(C,R_IN,0,TAU,48,SUN,2.2,true)
+	for i in slots.size():
+		var sl:Array=slots[i]
+		var cat:String=str(sl[0])
+		var ang:float=-PI*0.5+float(i)*(TAU/8.0)
+		var pt:Vector2=C+Vector2(cos(ang),sin(ang))*((R_IN+R_OUT)*0.5)
+		var sel:bool=(active_cat==cat)
+		draw_circle(pt,40.0,Color("f59e0be6") if sel else Color("0f1d2ce6"),true,-1,true)
+		draw_arc(pt,40.0,0,TAU,32,Color("fef08a") if sel else Color("ffffff44"),2.2 if sel else 1.4,true)
+		txt(str(sl[2]),pt.x,pt.y-9.0,19,NIGHT if sel else PAPER,FONT,1)
+		txt(str(sl[1]),pt.x,pt.y+15.0,11,NIGHT if sel else SKY,FONT,1)
+		pieces["wheel_eq_"+cat]=Rect2(pt-Vector2(40,40),Vector2(80,80))
+	var cur_wp:Dictionary=aw.equipped_spec() if active_cat!="UNARMED" else {}
+	var cname:String="UNARMED" if active_cat=="UNARMED" else str(cur_wp.get("name",active_cat))
+	txt(cname,C.x,C.y-10.0,15,SUN,FONT,1,160)
+	txt(active_cat,C.x,C.y+14.0,12,SEA,FONT,1)
+	btn("weapon_wheel_h","CLOSE",C.x-54,C.y+R_OUT+20.0,108,36,true,13)
+
 func art_frame(pic:Texture2D)->Rect2:
 	rect(0,0,W,H,Color("07121e"))
 	var size:=pic.get_size()*minf(W/pic.get_width(),H/pic.get_height())
@@ -1252,23 +1321,23 @@ func draw_rvb_and_boss_hud():
 		var binfo:Dictionary=bsys.active_bounty
 		var bpos:Vector3=binfo.get("pos",Vector3.ZERO)
 		var bdist:int=roundi(g.player.position.distance_to(bpos)) if g.get("player")!=null else 0
-		var bw0:float=minf(430.0,W*0.40)
+		var bw0:float=minf(520.0,W*0.46)
 		var bx0:float=C.x-bw0*0.5
-		panel(bx0,22,bw0,48,Color("1c0a0ae6"),8,Color("f59e0b"))
-		txt("🎯 %s (%s) • %dm"%[str(binfo.get("name_bn","বস")),str(binfo.get("vehicle","")),bdist],bx0+12,41,13,Color("fef08a"),bn,0,bw0-112)
-		txt("+%d TK  +%d LB"%[int(binfo.get("tk",0)),int(binfo.get("lb",0))],bx0+12,59,11,Color("fbbf24"),FONT,0,bw0-112)
+		panel(bx0,18,bw0,58,Color("1c0a0af0"),9,Color("f59e0b"))
+		txt("🎯 %s (%s) • %dm"%[str(binfo.get("name_bn","বস")),str(binfo.get("vehicle","")),bdist],bx0+14,38,16,Color("fef08a"),bn,0,bw0-116)
+		txt("৳ +%d TK   •   ♛ +%d LB"%[int(binfo.get("tk",0)),int(binfo.get("lb",0))],bx0+14,61,13,Color("fbbf24"),FONT,0,bw0-116)
 		if bdist<=45:
-			btn("bounty_engage_h","FIGHT",bx0+bw0-96,28,88,36,true,13)
+			btn("bounty_engage_h","FIGHT",bx0+bw0-100,26,92,42,true,15)
 	if not enc_active and g.get("ambient_dialogue_v")!=null:
 		var amb:Dictionary=g.ambient_dialogue_v.get_hud_state()
 		if bool(amb.get("active",false)):
-			var aw0:float=minf(450.0,W*0.42)
+			var aw0:float=minf(540.0,W*0.48)
 			var ax0:float=C.x-aw0*0.5
-			var ay0:float=78.0 if (bsys!=null and not bsys.active_bounty.is_empty()) else 24.0
+			var ay0:float=84.0 if (bsys!=null and not bsys.active_bounty.is_empty()) else 20.0
 			var aenemy:bool=bool(amb.get("is_enemy",false))
 			var acol:Color=Color("ef4444") if aenemy else Color("38bdf8")
-			panel(ax0,ay0,aw0,44,Color("09111ce6"),8,acol)
-			txt("%s: %s"%[str(amb.get("speaker","")),str(amb.get("text",""))],ax0+12,ay0+25,13,Color("f8fafc"),bn,0,aw0-24)
+			panel(ax0,ay0,aw0,52,Color("09111cf0"),9,acol)
+			txt("%s: %s"%[str(amb.get("speaker","")),str(amb.get("text",""))],ax0+14,ay0+28,16,Color("f8fafc"),bn,0,aw0-28)
 	if enc_active:
 		var snap:Dictionary=enc.get_hud_state() if enc.has_method("get_hud_state") else {}
 		if not snap.is_empty():
@@ -1400,19 +1469,34 @@ func play():
 	if g.events_login_v!=null:
 		var med_n:int=g.events_login_v.item_count("medicine")
 		var vac_n:int=g.events_login_v.item_count("vaccine")
+		var inj_n:int=g.events_login_v.item_count("injection")
 		var hy:float=256.0 if (g.indoor<0 and g.police_ai.wanted_stars>0) else (204.0 if g.indoor>=0 else 240.0)
-		btn("heal_med_h","MED ×%d"%med_n,32,hy,78,36,med_n>0 and p.health<99.0,14)
-		btn("heal_vac_h","VAC ×%d"%vac_n,116,hy,78,36,vac_n>0 and p.health<60.0,14)
+		var arm_v:int=roundi(float(g.services11.read_flag("player_armor",0.0))) if g.get("services11")!=null else 0
+		# Medkit Icon Button (expands Medicine / Vaccine / Injection 3-icon tray) + Armor Shield Icon
+		panel(32,hy,56,42,Color("166534") if heal_tray_open else Color("0f1e2de6"),9,Color("4ade80") if heal_tray_open else Color("ef4444"))
+		txt("✚",60,hy+17,19,Color("f87171"),FONT,1)
+		txt("%d"%(med_n+vac_n+inj_n),60,hy+33,11,PAPER,FONT,1)
+		pieces["heal_tray_h"]=Rect2(32,hy,56,42)
+		panel(96,hy,68,42,Color("0f1e2de6"),9,Color("38bdf8"))
+		txt("🛡",114,hy+22,16,SEA,FONT,1)
+		txt("%d%%"%arm_v,144,hy+22,12,PAPER,FONT,1)
+		if heal_tray_open:
+			panel(32,hy+48,296,54,Color("081421f2"),10,Color("38bdf888"))
+			btn("heal_med_h","💊 MED ×%d (50%%)"%med_n,38,hy+54,90,42,med_n>0,10)
+			btn("heal_vac_h","🧪 VAC ×%d (75%%)"%vac_n,134,hy+54,92,42,vac_n>0,10)
+			btn("heal_inj_h","💉 INJ ×%d (100%%)"%inj_n,232,hy+54,90,42,inj_n>0,10)
 	if g.civic_tv_v!=null:
 		if not g.civic_tv_v.pending_fan_req.is_empty():
 			var fr:Dictionary=g.civic_tv_v.pending_fan_req
-			var f_lbl:String=("SHY FAN: "+str(fr.fan_name)+" (WAVE)") if bool(fr.get("is_shy",false)) else ("FAN "+str(fr.kind).to_upper()+": "+str(fr.fan_name))
-			btn("fan_accept_h",f_lbl,C.x-195,H-168,280,40,true,13)
-			btn("fan_decline_h","NO THANKS",C.x+92,H-168,104,40,false,12)
+			var f_lbl:String=("★ SHY FAN: "+str(fr.fan_name)+" (ACCEPT)") if bool(fr.get("is_shy",false)) else ("★ FAN "+str(fr.kind).to_upper()+": "+str(fr.fan_name))
+			btn("fan_accept_h",f_lbl,C.x-235,H-186,336,52,true,16)
+			btn("fan_decline_h","NO THANKS",C.x+108,H-186,128,52,false,15)
 		elif not g.civic_tv_v.active_incident.is_empty():
 			var ai:Dictionary=g.civic_tv_v.active_incident
-			btn("civic_open_h",str(ai.kind).to_upper()+" • "+str(ai.location),208,145,204,34,false,12)
+			btn("civic_open_h",str(ai.kind).to_upper()+" • "+str(ai.location),208,145,220,38,false,13)
 	controls(car!=null,false)
+	if weapon_wheel_open and car==null:
+		_draw_weapon_wheel()
 	if not g.story and g.indoor<0 and not g.jobs.active() and not g.tracking() and not car and g.caller<0:
 		g.cases.overlay(self)
 		if g.local98.danger():
@@ -1697,10 +1781,20 @@ func map_view():
 	pieces["map_canvas_h"]=area
 	panel(x,y,map_w,460,Color("0b151e"),12)
 	if verbose_map:
-		var ext_w:float=minf(map_w*0.5,7500.0*scale_factor)
-		var ext_h:float=minf(230.0,7500.0*scale_factor)
-		var map_rect:=Rect2(center-Vector2(ext_w,ext_h),Vector2(ext_w*2.0,ext_h*2.0))
-		draw_texture_rect(OVERVIEW_H,map_rect,false)
+		var ts:Vector2=OVERVIEW_H.get_size()
+		var half_world_x:float=(map_w*0.5)/maxf(0.0001,scale_factor)
+		var half_world_y:float=230.0/maxf(0.0001,scale_factor)
+		var u0:float=clampf((focus.x-half_world_x+7500.0)/15000.0,0.0,1.0)
+		var u1:float=clampf((focus.x+half_world_x+7500.0)/15000.0,0.0,1.0)
+		var v0:float=clampf((focus.y-half_world_y+7500.0)/15000.0,0.0,1.0)
+		var v1:float=clampf((focus.y+half_world_y+7500.0)/15000.0,0.0,1.0)
+		var dst_x0:float=center.x+((u0*15000.0-7500.0)-focus.x)*scale_factor
+		var dst_x1:float=center.x+((u1*15000.0-7500.0)-focus.x)*scale_factor
+		var dst_y0:float=center.y+((v0*15000.0-7500.0)-focus.y)*scale_factor
+		var dst_y1:float=center.y+((v1*15000.0-7500.0)-focus.y)*scale_factor
+		var dst_r:=Rect2(Vector2(dst_x0,dst_y0),Vector2(maxf(2.0,dst_x1-dst_x0),maxf(2.0,dst_y1-dst_y0)))
+		var src_r:=Rect2(Vector2(u0*ts.x,v0*ts.y),Vector2(maxf(1.0,(u1-u0)*ts.x),maxf(1.0,(v1-v0)*ts.y)))
+		draw_texture_rect_region(OVERVIEW_H,dst_r,src_r)
 	else:
 		draw_local_map(focus,center,scale_factor,area)
 	map_overlay_h.draw_territories(self,focus,center,scale_factor,area)

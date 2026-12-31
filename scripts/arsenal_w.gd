@@ -183,9 +183,26 @@ func equip(weapon_id: String) -> bool:
 	st["equipped"] = eq
 	st["active_cat"] = str(wp.cat)
 	if ready(): services.set_flag(SAVE_KEY, st)
+	sync_hand_weapon()
 	if world != null and world.has_method("toast"):
 		world.toast("Equipped: " + str(wp.name))
 	return true
+
+func set_unarmed() -> void:
+	var st := _state()
+	st["active_cat"] = "UNARMED"
+	if ready(): services.set_flag(SAVE_KEY, st)
+	if scope_active: toggle_scope(false)
+	sync_hand_weapon()
+
+func sync_hand_weapon() -> void:
+	if world == null or world.get("player") == null: return
+	var p = world.player
+	if p == null or p.get("hero") == null or p.hero == null or p.hero.get("rig") == null: return
+	var cat := active_category()
+	var wid := equipped_id(cat) if cat != "UNARMED" else ""
+	if p.hero.rig.has_method("set_equipped_weapon"):
+		p.hero.rig.set_equipped_weapon(cat, wid)
 
 func buy(weapon_id: String) -> Dictionary:
 	var wp := spec(weapon_id)
@@ -214,6 +231,7 @@ func buy(weapon_id: String) -> Dictionary:
 	st["equipped"] = eq
 	st["active_cat"] = str(wp.cat)
 	if ready(): services.set_flag(SAVE_KEY, st)
+	sync_hand_weapon()
 	if world != null and world.has_method("toast"):
 		world.toast("Unlocked & Equipped: " + str(wp.name))
 	return {"ok": true, "weapon_id": weapon_id}
@@ -225,11 +243,24 @@ func has_scope() -> bool:
 func is_sniper_equipped() -> bool:
 	return has_scope()
 
+func _apply_camera_fov() -> void:
+	if world == null or world.get("player") == null or world.player.get("camera") == null: return
+	var cam: Camera3D = world.player.camera
+	if scope_active:
+		cam.fov = clampf(60.0 / maxf(1.0, scope_zoom_level), 8.0, 42.0)
+	else:
+		cam.fov = 60.0
+
 func toggle_scope(preview_mode: bool = false) -> bool:
 	if scope_active:
 		scope_active = false
 		scope_zoom_level = 1.0
 		scope_preview_only = false
+		_apply_camera_fov()
+		return false
+	if not preview_mode and not has_scope():
+		if world != null and world.has_method("toast"):
+			world.toast("স্কোপ চালাতে Sniper বা Marksman রাইফেল সিলেক্ট করো!")
 		return false
 	var wp := equipped_spec()
 	if not has_scope() or wp.is_empty() or float(wp.get("scope_zoom", 1.0)) < 4.0:
@@ -239,6 +270,7 @@ func toggle_scope(preview_mode: bool = false) -> bool:
 	scope_active = true
 	scope_zoom_level = float(wp.get("scope_zoom", 6.0))
 	scope_preview_only = preview_mode
+	_apply_camera_fov()
 	return true
 
 func cycle_scope_zoom() -> float:
@@ -253,7 +285,26 @@ func cycle_scope_zoom() -> float:
 		scope_zoom_level = minf(max_z, scope_zoom_level + 2.0)
 	else:
 		scope_zoom_level = 2.0
+	_apply_camera_fov()
 	return scope_zoom_level
+
+var _thrown_projs: Array = []
+
+func _spawn_thrown_3d(item_id: String) -> void:
+	if world == null or not world.is_inside_tree() or world.get("player") == null: return
+	var p = world.player
+	var mi := MeshInstance3D.new()
+	var sph := SphereMesh.new(); sph.radius = 0.14; sph.height = 0.28
+	mi.mesh = sph
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color("f97316") if item_id == "grenade_arc" else (Color("fef08a") if item_id == "flashbang_arc" else Color("94a3b8"))
+	m.emission_enabled = true; m.emission = m.albedo_color; m.emission_energy_multiplier = 1.6
+	mi.material_override = m
+	var yaw := float(p.yaw)
+	var fwd := Vector3(-sin(yaw), 0.0, -cos(yaw)).normalized()
+	mi.position = p.position + Vector3(0.0, 1.45, 0.0) + fwd * 0.65
+	world.add_child(mi)
+	_thrown_projs.append({"node": mi, "vel": fwd * 14.5 + Vector3(0.0, 5.8, 0.0), "id": item_id, "life": 0.0, "exploded": false})
 
 func use_throwable(item_id: String) -> Dictionary:
 	var wp := spec(item_id)
@@ -265,6 +316,7 @@ func use_throwable(item_id: String) -> Dictionary:
 	ammo[item_id] = cnt - 1
 	st["ammo"] = ammo
 	if ready(): services.set_flag(SAVE_KEY, st)
+	_spawn_thrown_3d(item_id)
 	if item_id == "flashbang_arc":
 		flash_stun_timer = 1.6
 	elif item_id == "smoke_decoy":
@@ -286,7 +338,7 @@ func use_throwable(item_id: String) -> Dictionary:
 			elif item_id == "smoke_decoy":
 				enc.attack_tokens_held.clear()
 		if world.has_method("toast"):
-			var msg := "💥 Pulse Grenade! শকওয়েভ শিল্ড ড্যামেজ!" if item_id == "grenade_arc" else ("⚡ Flashbang! শত্রুরা ৩ সেকেন্ডের জন্য স্তব্ধ!" if item_id == "flashbang_arc" else "💨 Smoke Cover! শত্রুদের দৃষ্টি আড়াল হয়েছে!")
+			var msg := "💥 Pulse Grenade থ্রো করা হয়েছে! এরিয়া ড্যামেজ!" if item_id == "grenade_arc" else ("⚡ Flashbang থ্রো! শত্রুরা স্তব্ধ!" if item_id == "flashbang_arc" else "💨 Smoke Cover থ্রো হয়েছে!")
 			world.toast(msg)
 	return {"ok": true, "remaining": cnt - 1, "id": item_id}
 
@@ -299,3 +351,27 @@ func tick(dt: float) -> void:
 		smoke_cloud_timer = maxf(0.0, smoke_cloud_timer - dt)
 	if grenade_blast_timer > 0.0:
 		grenade_blast_timer = maxf(0.0, grenade_blast_timer - dt)
+	# Update real 3D thrown projectiles
+	var keep: Array = []
+	for pr in _thrown_projs:
+		var nd: MeshInstance3D = pr.node
+		if not is_instance_valid(nd): continue
+		pr.life = float(pr.life) + dt
+		if not bool(pr.exploded):
+			pr.vel = Vector3(pr.vel) + Vector3(0.0, -17.5 * dt, 0.0)
+			nd.position += Vector3(pr.vel) * dt
+			if nd.position.y <= 0.16 or float(pr.life) >= 1.1:
+				nd.position.y = maxf(0.16, nd.position.y)
+				pr.exploded = true
+				pr.life = 0.0
+				nd.scale = Vector3.ONE * (14.0 if str(pr.id) == "smoke_decoy" else 9.0)
+				if world != null and world.get("bounty_system_v") != null:
+					var bs = world.bounty_system_v
+					if not bs.active_bounty.is_empty() and nd.position.distance_to(bs.bounty_pos) < 18.0:
+						bs.engage_active_bounty()
+		else:
+			if float(pr.life) >= (4.5 if str(pr.id) == "smoke_decoy" else 0.45):
+				nd.queue_free()
+				continue
+		keep.append(pr)
+	_thrown_projs = keep

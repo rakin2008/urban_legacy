@@ -233,6 +233,7 @@ const CIVIC_CLIP_ALLOWLIST:=[
 ]
 func play_civic_clip(slot:String, subtitle:String="")->bool:
 	if not (slot in CIVIC_CLIP_ALLOWLIST):return false
+	if is_video_playing() and not video_key.begins_with("civic:"):return false
 	var path:="res://assets/cinematics/civic/"+slot+".ogv"
 	if ResourceLoader.exists(path,"VideoStream") or FileAccess.file_exists(path):
 		return _play_verified_ogv("civic:"+slot,path,subtitle,"CivicAnimeVideo")

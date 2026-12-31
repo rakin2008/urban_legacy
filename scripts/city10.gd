@@ -338,13 +338,25 @@ func command(k:String):
 					note=""
 		"rvb_start":
 			var chs:Array=g.red_vs_blue_w.chapters()
+			var started:=false
 			if not chs.is_empty():
 				var ms:Array=chs[rvb_ch_idx % chs.size()].get("missions",[])
 				if not ms.is_empty():
 					var m:Dictionary=ms[rvb_m_idx % ms.size()]
 					var sr:Dictionary=g.start_rvb_mission(str(m.id))
-					note=("Started "+str(m.title_bn)) if bool(sr.get("ok",false)) else "Cannot start mission"
-					if bool(sr.get("ok",false)):leave();return
+					if bool(sr.get("ok",false)):
+						note="Started "+str(m.title_bn)
+						started=true
+			if not started:
+				var cur_m:Dictionary=g.red_vs_blue_w.current_main_mission() if g.red_vs_blue_w.has_method("current_main_mission") else {}
+				if not cur_m.is_empty():
+					var sr2:Dictionary=g.start_rvb_mission(str(cur_m.id))
+					if bool(sr2.get("ok",false)):
+						note="Started "+str(cur_m.get("title_bn",cur_m.id))
+						started=true
+			if started:
+				leave();return
+			note="আগে বর্তমান অধ্যায়ের মিশন শেষ করো!"
 		"rvb_complete":
 			var cr:Dictionary=g.complete_active_rvb_mission()
 			note=("Completed! +%d TK / +%d LB"%[int(cr.get("tk_awarded",0)),int(cr.get("lb_awarded",0))]) if bool(cr.get("ok",false)) else "No active mission"
