@@ -134,7 +134,7 @@ func view(dt:float,instant:bool=false):
 	if scoped:
 		camera.position=aim+Vector3(0,0.3,0)-direction*0.45
 		camera.look_at(camera.position-direction,Vector3.UP)
-		fov=clampf(60.0/maxf(1.0,float(ars.scope_zoom_level)),8.0,42.0)
+		fov=clampf(rad_to_deg(2.0*atan(tan(deg_to_rad(30.0))/maxf(1.0,float(ars.scope_zoom_level)))),4.0,60.0)
 	elif armed and bool(ars.ads_active):
 		fov=40.0
 	camera.fov=lerpf(camera.fov,fov,minf(1,dt*5)) if not instant else fov

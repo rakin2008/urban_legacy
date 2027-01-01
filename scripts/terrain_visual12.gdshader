@@ -165,7 +165,7 @@ void fragment() {
 		if (!water_surface && (kind == 0.0 || kind == 4.0 || kind == 5.0)) {
 			float slope = 1.0 - clamp(n.y, 0.0, 1.0);
 			float w_rock = smoothstep(0.20, 0.48, slope);
-			float w_sand = smoothstep(0.65, -0.35, world_pos.y) * (1.0 - w_rock);
+			float w_sand = (1.0 - smoothstep(-0.35, 0.65, world_pos.y)) * (1.0 - w_rock);
 			float w_mud = smoothstep(0.35, 0.68, wear.r) * (1.0 - w_rock) * (0.35 + wet * 0.65);
 			vec3 rock_xy = texture(weathering, world_pos.xy * 0.16).rrr;
 			vec3 rock_zy = texture(weathering, world_pos.zy * 0.16).rrr;

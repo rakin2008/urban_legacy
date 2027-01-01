@@ -1638,7 +1638,7 @@ func _physics_process(dt:float):
 	if bounty_system_v!=null:bounty_system_v.tick(dt)
 	if ambient_dialogue_v!=null:ambient_dialogue_v.tick(dt)
 	if sports_pack!=null and not sports_pack.active_sport.is_empty():
-		sports_pack.tick(dt,hud.move if hud!=null else Vector2.ZERO,player.sprint if player!=null else false)
+		sports_pack.tick(dt,hud.axis() if hud!=null else Vector2.ZERO,player.sprint if player!=null else false)
 	if sector_banner_timer>0.0:sector_banner_timer=maxf(0.0,sector_banner_timer-dt)
 	if jobs.active():jobs.tick(dt)
 	if story and phase==2:race_time+=dt
@@ -2391,10 +2391,19 @@ func action97(fire:bool):
 		local98.defend()
 	var origin:Vector3=player.position+Vector3.UP*1.34
 	var dir:Vector3=-player.camera.global_basis.z
-	dir.y=0
+	var reach:=23. if fire else 1.85
+	if fire:
+		# Shoot toward whatever is under the crosshair (screen centre).
+		var eye:Vector3=player.camera.global_position
+		var far:Vector3=eye+dir*60.0
+		var sight:=PhysicsRayQueryParameters3D.create(eye+dir*maxf(0.0,(origin-eye).dot(dir)),far,1,[player.get_rid()])
+		var seen:=get_world_3d().direct_space_state.intersect_ray(sight)
+		var aim_point:Vector3=seen.position if seen else far
+		dir=aim_point-origin
+	else:
+		dir.y=0
 	dir=dir.normalized() if dir.length_squared()>0.0001 else Vector3.FORWARD
 	player.hero.rotation.y=atan2(-dir.x,-dir.z)
-	var reach:=23. if fire else 1.85
 	var step97:=int(inventory.get("signal97",0))
 	var hit:=false
 	if indoor<0 and step97 in [1,2,3]:

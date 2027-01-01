@@ -628,18 +628,20 @@ func _draw_inventory_drawer(h, dx: float, dy: float, dw: float, _dh: float):
 	h.txt("UNLOCKED COLLECTION & EQUIPPED GEAR", dx + 18, dy + 184, 13, h.SEA, h.FONT)
 	var w_own := 0; var w_tot := 34
 	if g.get("arsenal_w") != null:
-		w_tot = g.arsenal_w.CATALOG.size()
-		for wp in g.arsenal_w.CATALOG:
+		w_tot = g.arsenal_w.WEAPONS.size()
+		for wp in g.arsenal_w.WEAPONS:
 			if g.arsenal_w.is_owned(str(wp.id)): w_own += 1
 	var v_own := 0; var v_tot := 126
 	if g.get("vehicle_rig_v") != null:
+		g.vehicle_rig_v._build_catalog()
 		v_tot = g.vehicle_rig_v.CATALOG.size()
 		for vh in g.vehicle_rig_v.CATALOG:
 			if g.vehicle_rig_v.is_owned(str(vh.id)): v_own += 1
 	var d_own := 0; var d_tot := 210
 	if g.get("modular_rig_v") != null:
-		d_tot = g.modular_rig_v.CATALOG.size()
-		for dr in g.modular_rig_v.CATALOG:
+		var dress_items: Array = g.modular_rig_v.all_items()
+		d_tot = dress_items.size()
+		for dr in dress_items:
 			if g.modular_rig_v.is_owned(str(dr.id)): d_own += 1
 	var sum_w := (dw - 48.0) / 3.0
 	var sums := [

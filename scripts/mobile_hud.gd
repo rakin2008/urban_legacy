@@ -530,9 +530,9 @@ func draw_minimap():
 	pieces["map"]=Rect2(28,20,172,190)
 	if g.police_ai.wanted_stars>0:
 		var stars:String="★".repeat(g.police_ai.wanted_stars)+"☆".repeat(maxi(0,5-g.police_ai.wanted_stars))
-		panel(32,213,162,36,Color("3b1218"),8,Color("ff6a55aa"))
-		txt(stars,113,225,16,SUN,FONT,1,152)
-		txt(g.police_ai.state_name(),113,241,11,PAPER,FONT,1,152)
+		panel(32,306,162,36,Color("3b1218"),8,Color("ff6a55aa"))
+		txt(stars,113,318,16,SUN,FONT,1,152)
+		txt(g.police_ai.state_name(),113,334,11,PAPER,FONT,1,152)
 
 func point_to_waypoint_h():
 	if not nav_h.has_waypoint() or g.indoor>=0:return
@@ -1305,6 +1305,7 @@ func _draw():
 	if not g:return
 	# Close the scope when another menu or screen opens.
 	if g.get("arsenal_w")!=null and g.arsenal_w.scope_active and g.mode!=g.arsenal_w.scope_mode:g.arsenal_w.toggle_scope(false)
+	if g.get("arsenal_w")!=null and g.mode!="play" and g.mode!=g.arsenal_w.scope_mode:g.arsenal_w.ads_active=false
 	W=size.x
 	H=size.y
 	C=size*.5
@@ -1486,8 +1487,9 @@ func draw_rvb_and_boss_hud():
 		var mt:int=int(prog.get("main_total",96))
 		var sc:int=int(prog.get("side_cleared",0))
 		var st:int=int(prog.get("side_total",54))
-		panel(W-254,122,226,34,Color("0a1826cc"),7,Color("38bdf866"))
-		txt("MAIN %d/%d  •  SIDE %d/%d"%[mc,mt,sc,st],W-141,139,12,Color("e8f4ff"),FONT,1,214)
+		if not g.player.ride:
+			panel(W-254,152,226,34,Color("0a1826cc"),7,Color("38bdf866"))
+			txt("MAIN %d/%d  •  SIDE %d/%d"%[mc,mt,sc,st],W-141,169,12,Color("e8f4ff"),FONT,1,214)
 	var bsys=g.get("bounty_system_v")
 	var enc=g.get("encounter_w")
 	var enc_active:bool=(enc!=null and bool(enc.get("active")))
