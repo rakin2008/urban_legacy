@@ -366,14 +366,14 @@ func wood_segment(a:Vector3,b:Vector3,r1:float,r2:float,sides:int):
 
 func curved_leaf_cluster(c:Vector3,r:Vector3,angle:float,near:bool,ao_base:float=0.68):
 	# Dense crossed curved alpha-cutout foliage clusters (bent 2-segment cards) using foliage.png
-	var count:=5 if near and detail_quality!=1 else 3
+	var count:=5 if near and detail_quality>=2 else (4 if near and detail_quality==0 else 3)
 	for i in count:
 		var a:=angle+float(i)*TAU/float(count)
 		var axis:=Vector3(cos(a),0,sin(a))
 		var normal:=Vector3(-sin(a),0,cos(a))
 		var tilt:=.30*sin(a*2.1+float(i))
 		var center:=c+normal*r.x*.18+Vector3.UP*r.y*.06*sin(a*2.7)
-		var x:=axis*r.x*1.16
+		var x:=axis*lerpf(r.x,r.z,absf(axis.z))*(1.15+.14*sin(a*3.1))
 		var y:=Vector3.UP*r.y*.98+normal*r.y*tilt
 		var bend:=normal*r.x*.24
 		var top_col:=Color(minf(1.,ao_base+.18+.06*sin(a)),minf(1.,ao_base+.20),minf(1.,ao_base+.14))
@@ -478,7 +478,9 @@ func tree(p:Vector2,scale:float,near:bool):
 		# Small inner twig-leaf accent triangles (UV2.x = 5 keeps slot 5 present in Vegetation mesh!)
 		var leaf_col:=Color("3b5c33").lightened(.05*sin(a))
 		triangle(flora,tip-dir*.22*scale,tip+Vector3.UP*.32*scale,tip+dir*.28*scale,leaf_col,5.,0.,true)
-		var crown_size:=Vector3(1.52*wide,1.22*(1.16 if region==2 else 1.),1.42*wide)*scale
+		# Uneven growth around the sunward side, without extra leaf cards or RNG calls.
+		var spread:=1.0+.14*sin(a*2.15+seed)
+		var crown_size:=Vector3(1.52*wide*spread,1.22*(1.16 if region==2 else 1.)*(1.0+.12*cos(a)),1.42*wide)*scale
 		curved_leaf_cluster(tip,crown_size,a,near,0.62+0.12*(float(i)/maxf(1.,float(count))))
 	# Upper crown apex cluster for full volumetric canopy silhouette
 	curved_leaf_cluster(origin+Vector3.UP*(tall+scale*1.55)+lean,Vector3(1.65*wide,1.22,1.58*wide)*scale,seed+.7,near,0.84)
@@ -809,6 +811,7 @@ func make(root:StaticBody3D,k:Vector2i,near:bool):
 	var water:=SurfaceTool.new()
 	water.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count:=0
+	var water_points:Dictionary={}
 	for i in (range(0,100,5) if (o.y>=-3000 and o.y<=-2400) or (o.y>=6900 and o.x<1500) else []):
 		for j in range(0,100,5):
 			var a:=o+Vector2(i,j)
@@ -817,7 +820,15 @@ func make(root:StaticBody3D,k:Vector2i,near:bool):
 			if maxf(layout.river(m),layout.coast_water(m))<.5:continue
 			var c:=Vector2(b.x,a.y)
 			var d:=Vector2(a.x,b.y)
-			quad(water,layout.world(a,layout.water_level(a)),layout.world(c,layout.water_level(c)),layout.world(b,layout.water_level(b)),layout.world(d,layout.water_level(d)),Color("387f8b"),6.,0.,true)
+			# Bake normalized depth once for each grid point. Geometry and winding stay intact.
+			water.set_smooth_group(0)
+			water.set_color(Color("387f8b"))
+			for point in [a,c,b,a,b,d]:
+				if not water_points.has(point):
+					water_points[point]=[layout.world(point,layout.water_level(point)),Vector2(6.,layout.water_depth(point))]
+				var sample_data:Array=water_points[point]
+				water.set_uv2(sample_data[1])
+				water.add_vertex(sample_data[0])
 			count+=1
 	if count>0:commit(root,water,"Water",false)
 	if k==Vector2i(8,10):

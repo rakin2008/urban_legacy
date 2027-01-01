@@ -208,9 +208,13 @@ void fragment() {
 			n = safe_norm(n + (t * bump.x + b * bump.y) * amount * 0.46);
 			NORMAL = safe_norm((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 		} else if (water) {
-			rough = 0.12;
-			spec_amt = 0.62;
-			vec3 n = safe_norm(vec3(sin(wp.x * 2.7 + TIME * 1.1) * 0.055, 1.0, cos(wp.z * 2.2 - TIME * 1.1) * 0.055));
+			rough = 0.13 + wet * 0.11;
+			spec_amt = 0.55;
+			vec2 waves = vec2(sin(dot(wp.xz,vec2(2.1,0.73)) + TIME * 1.1), cos(dot(wp.xz,vec2(-0.6,1.9)) - TIME * 1.32));
+			vec2 tilt = (waves + bump * 0.38) * (0.043 + 0.033 * wet);
+			vec3 n = safe_norm(vec3(tilt.x, 1.0, tilt.y));
+			float sparkle = pow(max(dot(n, safe_norm(eye + sdir)),0.0001),100.0);
+			glow += ambient * sparkle * (1.0 - night) * (1.0 - wet) * 0.58;
 			NORMAL = safe_norm((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 		} else {
 			rough = 0.18;
