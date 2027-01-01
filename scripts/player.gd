@@ -36,6 +36,7 @@ func setup(game):
 	add_child(col)
 	add_child(hero)
 	hero.setup(world.city,0)
+	hero.rig.enable_ran_art()
 	world.add_child(camera)
 	camera.current=true
 	camera.near=0.06
@@ -50,6 +51,7 @@ func change_character(id:int):
 	hero=Human.new()
 	add_child(hero)
 	hero.setup(world.city,id)
+	if id==0:hero.rig.enable_ran_art()
 	hero.rotation=angle
 	old.queue_free()
 	identity=id

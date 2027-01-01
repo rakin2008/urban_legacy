@@ -298,7 +298,9 @@ static func _make_std_mat(col: Color, rough: float, metal: float, alpha: float =
 # Proper multi-part 3D Cap / Hat / Helmet node mounted at Head BoneAttachment3D origin!
 static func build_cap_node(style_tag: String, col: Color) -> Node3D:
 	var st_key := style_tag if style_tag in ["cap", "hat", "helmet"] else "cap"
-	var glb_n := _try_load_glb_scene("cap", st_key)
+	var glb_n := _try_load_glb_scene("cap", "baseball" if st_key == "cap" else st_key)
+	if glb_n == null and st_key == "cap":
+		glb_n = _try_load_glb_scene("cap", "cap") # legacy filename
 	if glb_n != null:
 		return glb_n
 

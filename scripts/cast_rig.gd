@@ -52,6 +52,41 @@ static var near_cache:Array[String]=[]
 const NEAR_CACHE_LIMIT:=4
 static var binding:Skin
 
+const RanArt := preload("res://scripts/ran_art.gd")
+var _ran_parts: Array[MeshInstance3D] = []
+var _ran_cap: MeshInstance3D
+var _ran_kit := 0
+var _ran_cap_selected := false
+
+# Called only on the playable RAN, never on crowd or sports doubles.
+func enable_ran_art() -> void:
+	if profile != 0 or not _ran_parts.is_empty():return
+	var art := RanArt.get_set(self)
+	if art.is_empty():return
+	for part in RanArt.PARTS:
+		var mi := MeshInstance3D.new()
+		mi.name = "Art_" + part
+		mi.mesh = art[part]
+		mi.skeleton = NodePath("..")
+		mi.skin = binding
+		mi.custom_aabb = body.custom_aabb
+		add_child(mi)
+		_ran_parts.append(mi)
+	if art.has(RanArt.CAP):
+		_ran_cap = MeshInstance3D.new()
+		_ran_cap.name = "Art_cap"
+		_ran_cap.mesh = art[RanArt.CAP]
+		head_attach.add_child(_ran_cap)
+	_refresh_ran_art()
+
+func _refresh_ran_art() -> void:
+	if _ran_parts.is_empty():return
+	# Never stack two outfits. Keep the original shader for custom kits and distance LODs.
+	var active := detail == 0 and _ran_kit == 0 and not (garment_shirt.visible or garment_pants.visible or garment_shoes.visible)
+	body.visible = not active
+	for mi in _ran_parts:mi.visible = active
+	if _ran_cap != null:_ran_cap.visible = active and not _ran_cap_selected
+
 func configure(id:int,environment):
 	profile=clampi(id,0,FACES.size()-1)
 	city=environment
@@ -138,6 +173,7 @@ func set_modular_garment(slot_name:String, style_tag:String, col:Color)->void:
 	if style_tag=="none" or col.a<=0.01 or m==null:
 		target.visible=false
 		if not hide_param.is_empty():mat.set_shader_parameter(hide_param,false)
+		_refresh_ran_art()
 		return
 	target.mesh=m
 	var gm:=StandardMaterial3D.new()
@@ -152,10 +188,13 @@ func set_modular_garment(slot_name:String, style_tag:String, col:Color)->void:
 	target.material_override=gm
 	target.visible=true
 	if not hide_param.is_empty():mat.set_shader_parameter(hide_param,true)
+	_refresh_ran_art()
 
 func set_modular_head_prop(slot_name:String, style_tag:String, col:Color)->void:
 	if profile>=12 or not is_instance_valid(head_attach):return
 	if slot_name=="CAP":
+		_ran_cap_selected=true
+		_refresh_ran_art()
 		if is_instance_valid(_cap_node):
 			_cap_node.queue_free()
 			_cap_node=null
@@ -250,6 +289,7 @@ func set_detail(k:int):
 	var key:="res://assets/cast/personas/persona%d_%d.res"%[family,k]
 	if not meshes.has(key):meshes[key]=load(key)
 	body.mesh=meshes[key]
+	_refresh_ran_art()
 	if k==0:
 		near_cache.erase(key)
 		near_cache.append(key)
@@ -284,6 +324,8 @@ func _process(dt:float):
 	set_detail(0 if dist<near_limit else (1 if dist<middle else 2))
 
 func outfit(k:int):
+	_ran_kit=k
+	_refresh_ran_art()
 	var top:=Color(SHIRTS[profile])
 	var bottom:=Color(PANTS[profile%12])
 	if k==1:
