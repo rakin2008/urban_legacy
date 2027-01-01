@@ -87,7 +87,7 @@ func _refresh_ran_art() -> void:
 	for mi in _ran_parts:mi.visible = active
 	if _ran_cap != null:_ran_cap.visible = active and not _ran_cap_selected
 
-func configure(id:int,environment):
+func configure(id:int,environment,mid_detail:bool=false):
 	profile=clampi(id,0,FACES.size()-1)
 	city=environment
 	# Playable identities have their own three-LOD mesh assets. Civilians reuse
@@ -124,7 +124,7 @@ func configure(id:int,environment):
 	mat.set_shader_parameter("warmth",.98 if face in [1,9,10,11] else 1.)
 	body.material_override=mat
 	outfit(0)
-	set_detail(1 if id>=12 else 0)
+	set_detail(1 if mid_detail or id>=12 else 0)
 	if id<12:
 		add_child(wrist)
 		wrist.bone_idx=13

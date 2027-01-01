@@ -2079,12 +2079,19 @@ func start_rvb_mission(mission_id:String)->Dictionary:
 	for wi in waves_n:
 		wave_defs.append(["rival_striker","shield_captain"] if wi%2==0 else ["rival_striker","mist_flanker","echo_support"])
 	var boss_key:String=str(_RVB_BOSS_MAP.get(ch,"boss_mahir"))
-	var party:Array=m.get("support",[]).slice(0,3)
-	var enc_ok:bool=encounter_w.start_encounter(boss_key,party,player.position,wave_defs)
+	var rivals:Array=[]
+	var contacts:Array=[]
+	for key in m.get("rival_ids",[]):
+		var profile:Dictionary=red_vs_blue_w.get_profile(str(key))
+		if profile.is_empty():continue
+		var team:String=str(profile.get("final_team" if ch==8 else "team","red"))
+		if team=="blue" or key=="ULC_16":contacts.append(key)
+		else:rivals.append(key)
+	var enc_ok:bool=encounter_w.start_encounter(boss_key,m.get("support",[]),player.position,wave_defs,rivals,contacts)
 	if not enc_ok:return {"ok":false,"reason":"encounter_failed"}
 	red_vs_blue_w.start_mission(mission_id)
 	encounter_owner={"id":mission_id,"side":false}
-	var boss_ulc:String=["ULC_01","ULC_02","ULC_03","ULC_05","ULC_06","ULC_08","ULC_13","ULC_09"][clampi(ch-1,0,7)]
+	var boss_ulc:String=encounter_w._boss_ulc_id()
 	if film!=null:
 		film.play_mission_clip(mission_id,str(m.get("title_bn",mission_id)),"mission")
 	if sound!=null:
@@ -2208,7 +2215,7 @@ func update_civic(dt:float):
 		arcade_runner.advance(dt)
 	if football_match!=null and football_match.phase=="playing":
 		football_match.tick(dt)
-	if rvb_cast_view!=null:rvb_cast_view.sync()
+	if rvb_cast_view!=null:rvb_cast_view.sync(dt)
 	if empire_venues_view!=null:empire_venues_view.sync()
 	if stadium_view_t!=null:stadium_view_t.sync()
 	if not teacher or not officer:return
@@ -2426,6 +2433,12 @@ func action97(fire:bool):
 			flash97=null
 		flash97=life.block(self,origin+dir*reach*.5,Vector3(.028,.028,maxf(reach,.01)),local98.beams[inventory.get("light98",0)])
 		if reach>.01:flash97.look_at(origin+dir*reach)
+	if not hit and encounter_w.active:
+		if not fire:
+			var block:=PhysicsRayQueryParameters3D.create(origin,origin+dir*reach,1,[player.get_rid()])
+			var obstacle:=get_world_3d().direct_space_state.intersect_ray(block)
+			if obstacle:reach=origin.distance_to(obstacle.position)
+		hit=bool(encounter_w.player_attack(fire,dir,player.position,reach).get("hit",false))
 	if not hit and indoor<0:
 		for unit in patrols:
 			if unit.visible and unit.position.distance_to(player.position)<12:
@@ -2464,4 +2477,3 @@ func _exit_tree():
 		film.cleanup()
 	if car_radio_v!=null:
 		car_radio_v.cleanup()
-

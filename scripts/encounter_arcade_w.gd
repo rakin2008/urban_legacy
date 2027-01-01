@@ -148,7 +148,17 @@ var banter_hp_fired: Dictionary = {}
 var banter_hit_cd := 0.0
 var banter_history: Array = []
 
+# Gameplay templates control stats. Cast IDs independently control voice, name and actor.
+const CAST_NAMES := ["Fuad","Jihad","Mahfuj","Mahmud","Talha","Rakib","Maruf","Akash","Muntasir","Abid","Tanvir","Abdulla A H","Irfan","Tanjil","Elfan","Rahat","Chota Rakib"]
+var cast_leader := ""
+var cast_guards: Array = []
+
+static func cast_name(key: String) -> String:
+	var index := key.trim_prefix("ULC_").to_int()
+	return CAST_NAMES[index-1] if index >= 1 and index <= CAST_NAMES.size() and key == "ULC_%02d" % index else ""
+
 func _boss_ulc_id() -> String:
+	if not cast_leader.is_empty(): return cast_leader
 	return str(_BOSS_TO_ULC.get(boss_id, "ULC_01"))
 
 func _hero_cast_id() -> String:
@@ -177,7 +187,7 @@ func _emit_banter(is_enemy: bool, text_bn: String, prefer_ally: bool = false) ->
 				var pick: Dictionary = alive_allies[banter_history.size() % alive_allies.size()]
 				var cid := clampi(int(pick.get("char_id", 0)), 0, 11)
 				var codes := ["CORE_RAN", "CORE_ALIF", "CORE_TAMIM", "CORE_FARABI", "CORE_HYPER", "CORE_ARNOB", "CORE_JARIF", "CORE_HANIF", "CORE_SINHA", "CORE_BRISHTY", "CORE_RASHMILA", "CORE_UMMAMMA"]
-				sp_id = codes[cid]
+				sp_id = str(pick.cast_id) if pick.get("cast_id", "") != "" else codes[cid]
 				sp_name = str(pick.get("name", _hero_display_name()))
 			else:
 				sp_id = _hero_cast_id()
@@ -258,14 +268,14 @@ func _get_perk(char_id: int) -> Dictionary:
 
 func _resolve_char_id(entry) -> int:
 	if entry is int:
-		return clampi(entry, 0, 11)
+		return entry if entry >= 0 and entry < CharacterProfiles.NAMES.size() else -1
 	if entry is String:
-		var idx := CharacterProfiles.CODES.find(entry)
-		if idx >= 0:
-			return idx
-		var ni := CharacterProfiles.NAMES.find(entry)
-		if ni >= 0:
-			return ni
+		var key: String = entry.strip_edges().to_upper().trim_prefix("CORE_")
+		if key.length() == 1: return CharacterProfiles.CODES.find(key)
+		if key == "SOHAN": key = "HYPER"
+		if key == "MUMIN": key = "ALIF"
+		for i in CharacterProfiles.NAMES.size():
+			if CharacterProfiles.NAMES[i].to_upper() == key: return i
 	return -1
 
 func _spawn_wave(idx: int) -> void:
@@ -283,10 +293,12 @@ func _spawn_wave(idx: int) -> void:
 		}
 		var angle := (TAU * float(i)) / float(total) + 0.5
 		var pos := origin_pos + Vector3(cos(angle) * 6.5, 0.0, sin(angle) * 6.5)
+		var guard: String = cast_guards[i] if idx == 0 and i < cast_guards.size() else ""
 		enemies.append({
+			"cast_id": guard,
 			"id": "e_%d_%d" % [idx, i],
 			"template_id": tid,
-			"name_bn": str(tpl.get("name_bn", "প্রতিদ্বন্দ্বী")),
+			"name_bn": cast_name(guard) if guard != "" else str(tpl.get("name_bn", "প্রতিদ্বন্দ্বী")),
 			"behavior": str(tpl.get("behavior", "rusher")),
 			"hp": float(tpl.get("max_hp", 45)),
 			"max_hp": float(tpl.get("max_hp", 45)),
@@ -302,8 +314,8 @@ func _spawn_wave(idx: int) -> void:
 			"stun_s": 0.0,
 		})
 
-func start_encounter(boss_or_ref_id: String, party_ids: Array = [], origin: Vector3 = Vector3.ZERO, waves_override: Array = []) -> bool:
-	if manager == null or not manager.loaded:
+func start_encounter(boss_or_ref_id: String, party_ids: Array = [], origin: Vector3 = Vector3.ZERO, waves_override: Array = [], rivals: Array = [], contacts: Array = []) -> bool:
+	if active or manager == null or not manager.loaded:
 		return false
 	boss_def = manager.get_boss(boss_or_ref_id)
 	if boss_def.is_empty():
@@ -329,7 +341,15 @@ func start_encounter(boss_or_ref_id: String, party_ids: Array = [], origin: Vect
 	perk_pulse_timer = 3.5
 
 	boss_id = str(boss_def.get("id", boss_or_ref_id))
-	boss_name_bn = str(boss_def.get("name_bn", boss_id))
+	cast_leader = ""
+	cast_guards.clear()
+	for key in rivals:
+		if cast_name(str(key)).is_empty() or key == cast_leader or key in cast_guards: continue
+		if cast_leader.is_empty(): cast_leader = key
+		else: cast_guards.append(key)
+	cast_leader = _boss_ulc_id()
+	boss_name_bn = cast_name(cast_leader)
+	if boss_name_bn.is_empty(): boss_name_bn = str(boss_def.get("name_bn", boss_id))
 	boss_max_hp = maxf(60.0, float(boss_def.get("max_hp", 200)))
 	boss_hp = boss_max_hp
 	boss_max_shield = maxf(0.0, float(boss_def.get("max_shield", 60)))
@@ -360,18 +380,25 @@ func start_encounter(boss_or_ref_id: String, party_ids: Array = [], origin: Vect
 	ally_command = "assist"
 	var p_id := _player_identity()
 	var added := 0
-	for entry in party_ids:
+	var seen := {}
+	for entry in contacts + party_ids:
 		if added >= 3:
 			break
 		var cid := _resolve_char_id(entry)
-		if cid < 0 or cid == p_id:
-			continue
-		var perk := _get_perk(cid)
+		var contact: String = str(entry) if entry in contacts else ""
+		if contact != "":
+			if cast_name(contact).is_empty() or contact == cast_leader or contact in cast_guards: continue
+		elif cid < 0 or cid == p_id: continue
+		var unique := contact if contact != "" else str(cid)
+		if seen.has(unique): continue
+		seen[unique] = true
+		var perk: Dictionary = {} if contact != "" else _get_perk(cid)
 		var angle := -PI * 0.5 + (float(added) - 1.0) * 0.65
 		allies.append({
 			"char_id": cid,
-			"name": CharacterProfiles.NAMES[cid],
-			"code": CharacterProfiles.CODES[cid],
+			"cast_id": contact,
+			"name": cast_name(contact) if contact != "" else CharacterProfiles.NAMES[cid],
+			"code": contact if contact != "" else CharacterProfiles.CODES[cid],
 			"hp": 100.0,
 			"max_hp": 100.0,
 			"ko": false,
@@ -551,7 +578,7 @@ func _check_wave_or_victory() -> void:
 		elif boss_hp <= 0.0:
 			end_encounter(true)
 
-func player_attack(is_beam: bool, dir: Vector3 = Vector3.FORWARD, origin: Vector3 = Vector3.INF) -> Dictionary:
+func player_attack(is_beam: bool, dir: Vector3 = Vector3.FORWARD, origin: Vector3 = Vector3.INF, clear_range: float = INF) -> Dictionary:
 	if not active:
 		return {"hit": false, "reason": "inactive"}
 	if is_beam and beam_cooldown > 0.0:
@@ -568,7 +595,7 @@ func player_attack(is_beam: bool, dir: Vector3 = Vector3.FORWARD, origin: Vector
 	elif origin == Vector3.ZERO and world == null:
 		attack_origin = origin_pos
 	var forward := dir.normalized() if dir.length_squared() > 0.001 else Vector3.FORWARD
-	var max_range := BEAM_RANGE if is_beam else MELEE_RANGE
+	var max_range := minf(clear_range, BEAM_RANGE if is_beam else MELEE_RANGE)
 	var base_dmg := 18.0 if is_beam else 14.0
 	var is_counter := counter_window_s > 0.0
 	if is_beam:
@@ -586,7 +613,7 @@ func player_attack(is_beam: bool, dir: Vector3 = Vector3.FORWARD, origin: Vector
 	var boss_d := boss_vec.length()
 	if boss_hp > 0.0 and boss_d <= max_range:
 		var dot := forward.dot(boss_vec.normalized()) if boss_d > 0.2 else 1.0
-		if dot >= (0.35 if is_beam else -0.25):
+		if dot >= (0.96 if is_beam else 0.2):
 			best_type = "boss"
 			best_dist = boss_d
 
@@ -599,7 +626,7 @@ func player_attack(is_beam: bool, dir: Vector3 = Vector3.FORWARD, origin: Vector
 		var ed := ev.length()
 		if ed <= max_range and ed < best_dist:
 			var edot := forward.dot(ev.normalized()) if ed > 0.2 else 1.0
-			if edot >= (0.35 if is_beam else -0.25):
+			if edot >= (0.96 if is_beam else 0.2):
 				best_type = "enemy"
 				best_idx = i
 				best_dist = ed
@@ -658,30 +685,40 @@ func _tick_allies(dt: float, player_pos: Vector3) -> void:
 		a["attack_cd"] = maxf(0.0, float(a.attack_cd) - dt)
 		var slot_angle := float(i) * 2.1 + elapsed_s * 0.4
 		var desired := player_pos + Vector3(cos(slot_angle) * 2.6, 0.0, sin(slot_angle) * 2.6)
-		if ally_command == "focus" and boss_hp > 0.0:
-			desired = boss_pos + Vector3(cos(slot_angle) * 2.4, 0.0, sin(slot_angle) * 2.4)
+		# Choose one live target for movement, facing and the actual hit.
+		var target_index := -1
+		var target := boss_pos
+		var attacking := ally_command in ["assist", "focus"]
+		if attacking and (ally_command == "assist" or boss_hp <= 0.0):
+			var best := INF
+			for j in enemies.size():
+				if enemies[j].ko: continue
+				var distance: float = a.pos.distance_squared_to(enemies[j].pos)
+				if distance < best:
+					best = distance
+					target_index = j
+					target = enemies[j].pos
+		if attacking:
+			desired = target + Vector3(cos(slot_angle),0.0,sin(slot_angle))*1.15
 		elif ally_command == "guard":
-			desired = player_pos + Vector3(cos(slot_angle) * 1.7, 0.0, sin(slot_angle) * 1.7)
+			desired = player_pos + Vector3(cos(slot_angle)*1.7,0.0,sin(slot_angle)*1.7)
 		elif ally_command == "revive":
 			desired = player_pos + Vector3(1.5, 0.0, 1.5)
+		a["look_target"] = target
 		a["pos"] = Vector3(a.pos).move_toward(desired, dt * 5.2)
-
-		if float(a.attack_cd) <= 0.0 and ally_command in ["assist", "focus"]:
+		if attacking and float(a.attack_cd) <= 0.0 and a.pos.distance_to(target) <= 1.8:
 			var dmg := (9.5 if ally_command == "focus" else 6.5) * morale_mult
-			if ally_command == "focus" or _enemies_alive() == 0:
-				if boss_hp > 0.0:
-					_damage_boss(dmg, false, false)
-					a["anim_move"] = "cross"
-					_sync_actor_combat("ally_%d" % i, "guard", 0.7, "cross")
-					a["attack_cd"] = 2.0 if ally_command == "focus" else 2.6
+			if target_index >= 0:
+				_damage_enemy(target_index, dmg, false)
+				a["anim_move"] = "jab"
+				a["attack_cd"] = 2.3
+			elif boss_hp > 0.0:
+				_damage_boss(dmg, false, false)
+				a["anim_move"] = "cross"
+				a["attack_cd"] = 2.0 if ally_command == "focus" else 2.6
 			else:
-				for ei in enemies.size():
-					if not bool(enemies[ei].ko):
-						_damage_enemy(ei, dmg, false)
-						a["anim_move"] = "jab"
-						_sync_actor_combat("ally_%d" % i, "guard", 0.7, "jab")
-						a["attack_cd"] = 2.3
-						break
+				continue
+			_sync_actor_combat("ally_%d" % i, "guard", 0.7, a.anim_move)
 		elif ally_command == "guard":
 			a["anim_move"] = "guard"
 			_sync_actor_combat("ally_%d" % i, "guard", 0.9)

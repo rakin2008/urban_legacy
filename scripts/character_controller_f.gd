@@ -19,7 +19,7 @@ func seconds()->int:return int(elapsed)
 func eligible()->bool:
 	return not world.story and not world.plus.locked() and world.phase!=2 and not world.campus.travelling and not world.cases.active() and not world.tracking() and world.caller<0
 func can_switch()->bool:
-	return eligible() and world.indoor<0 and not world.jobs.active() and world.player.ride==null and not world.player.hero.seated and not world.player.hero.lying
+	return eligible() and not world.encounter_w.active and world.indoor<0 and not world.jobs.active() and world.player.ride==null and not world.player.hero.seated and not world.player.hero.lying
 func tick(dt:float):
 	if not is_instance_valid(world):return
 	if eligible() and world.mode in ["play","scene94","task","recreation16","street_chat19","city10","camera"]:

@@ -90,7 +90,7 @@ var pace:=0.0
 var crouch:=0.0
 var shade:Node3D
 
-func setup(city,kind:int):
+func setup(city,kind:int,mid_detail:bool=false):
 	style=kind
 	link=city
 	if kind in [9,10,11,20,21]:scale=Vector3(.91,.92,.91)
@@ -100,7 +100,7 @@ func setup(city,kind:int):
 	idle=kind*.563
 	rig.name="Anatomy"
 	add_child(rig)
-	rig.configure(kind,city)
+	rig.configure(kind,city,mid_detail)
 	torso=Node3D.new()
 	add_child(torso)
 	shade=city.shadow(self,1.1,0.75)

@@ -176,12 +176,14 @@ func engage_active_bounty() -> Dictionary:
 		return {"ok": false, "reason": "no_active_bounty"}
 	if bool(active_bounty.get("engaged", false)):
 		return {"ok": false, "reason": "already_engaged"}
-	active_bounty["engaged"] = true
 	var enc_ok := false
 	if world != null and "encounter_w" in world and world.encounter_w != null:
 		var bkey := str(active_bounty.get("boss_key", "boss_mahir"))
 		var origin: Vector3 = active_bounty.get("pos", Vector3.ZERO)
-		enc_ok = world.encounter_w.start_encounter(bkey, [], origin, [["rival_striker", "shield_captain"]])
+		if world.encounter_w.active: return {"ok": false, "reason": "busy"}
+		enc_ok = world.encounter_w.start_encounter(bkey, [], origin, [["rival_striker", "shield_captain"]], [active_bounty.id])
+	if not enc_ok: return {"ok": false, "reason": "encounter_failed"}
+	active_bounty["engaged"] = true
 	if world != null and world.has_method("toast"):
 		world.toast("⚔️ বাউন্টি ফাইট শুরু: %s!" % str(active_bounty.get("name_bn", "")))
 	return {"ok": true, "uid": str(active_bounty.uid), "encounter_started": enc_ok}
