@@ -34,13 +34,13 @@ def export(path,pieces,names,parents,rest):
     for ob,im,color,alpha in pieces:
         mesh=ob.data
         mesh.calc_loop_triangles()
-        pbr=dict(baseColorFactor=color,metallicFactor=0.0,roughnessFactor=.76)
+        pbr=dict(baseColorFactor=color,metallicFactor=0.0,roughnessFactor={'eyes':.36, 'skin':.55, 'hair':.64}.get(ob.name,.76))
         if im:
             images.append(dict(bufferView=view(Path(im.filepath_raw).read_bytes()),mimeType='image/png'))
             textures.append(dict(source=len(images)-1))
             pbr['baseColorTexture']=dict(index=len(textures)-1)
         mat=dict(name=ob.name,pbrMetallicRoughness=pbr,doubleSided=True)
-        if alpha:mat.update(alphaMode='MASK',alphaCutoff=.42)
+        if alpha:mat.update(alphaMode='MASK',alphaCutoff=.40 if ob.name=='brows' else .32)
         materials.append(mat)
         ids,xyz,normals,uvs,joints,weights,indices={},[],[],[],[],[],[]
         layer=mesh.uv_layers.active.data
@@ -100,7 +100,10 @@ def verify(path,names,parents,rest):
     for p in d['meshes'][0]['primitives']:
         a=p['attributes']
         assert np.allclose(array(a['WEIGHTS_0']).sum(1),1)
-        assert array(a['JOINTS_0']).max()<17
+        joints=array(a['JOINTS_0'])
+        assert joints.max()<17
+        if d['materials'][p['material']]['name'] in ('hair','cap'):
+            assert (joints[array(a['WEIGHTS_0'])>0]==names.index('Head')).all()
         idx=array(p['indices'])
         assert len(idx)%3==0 and idx.max()<len(array(a['POSITION']))
         count+=len(idx)//3

@@ -1,7 +1,9 @@
 """Run at repo root with Blender -b --factory-startup --python-exit-code 1 -P tools/character/build.py"""
-import bpy, json, re, struct, zipfile, math, os, sys
+import bpy, json, re, zipfile, os, sys
 from pathlib import Path
 import numpy as np
+sys.path.insert(0,str(Path(__file__).parent))
+from sources import MORPHS
 from mathutils import Vector
 
 OUT=Path("out").resolve()
@@ -32,8 +34,8 @@ def obj(data,base=False):
     return np.array(verts,float),np.array(uv,float),faces,groups
 
 v,bodyuv,bodyfaces,groups=obj(Path('raw/base.obj').read_text(),True)
-for ethnicity,ratio in [('asian',.65),('caucasian',.35)]:
-    t=np.loadtxt('raw/'+ethnicity+'-male-young.target.gz')
+for key,ratio in MORPHS.items():
+    t=np.loadtxt('raw/'+key.split('/')[-1]+'.target.gz')
     v[t[:,0].astype(int)]+=ratio*t[:,1:]
 def joint(n): return v[list(groups['joint-'+n])].mean(axis=0)
 
@@ -77,6 +79,9 @@ def fit(points,weights):
     result=np.zeros_like(points)
     for i,(src,dst,rot) in enumerate(transforms):
         result+=((points-src)@rot.T+dst)*weights[:,i,None]
+    # Widen the shoulder line and upper arms together, preserving all joint pivots.
+    shoulder=np.clip((result[:,1]-1.06)/.28,0,1)*np.clip((1.51-result[:,1])/.08,0,1)
+    result[:,0]*=1+.073*shoulder
     return result,weights
 
 packs={p.stem:zipfile.ZipFile(p) for p in Path('raw').glob('*.zip')}
@@ -109,7 +114,7 @@ def garment(pack,folder,mask=False):
         weights.append(mix@w[ids])
     assert len(positions)==len(original),(folder,len(positions),len(original))
     weights=np.array(weights)
-    if folder in ('low-poly','eyebrow001','toigo_maga_hat','short01'):
+    if folder in ('low-poly','eyebrow002','toigo_maga_hat','short04'):
         weights[:]=0
         weights[:,4]=1
     pos,weights=fit(positions,weights)
@@ -167,46 +172,81 @@ def piece(slot,label,data,limit,im=None,color=(1,1,1,1),alpha=False):
     print(label,len(mesh.loop_triangles),p[ids].min(0),p[ids].max(0),flush=True)
 
 for slot,pack,folder,tex,limit in [
- ('tee','shirts01','elvs_crude_t-shirt_male','crude_male_tex.png',1970),
- ('jeans','pants02','punkduck_male_classic_jeans','male-classic-jeans.png',2650),
- ('sneakers','shoes02','punkduck_comfortable_sneakers','sneakers.png',1530)]:
+ ('tee','shirts01','toigo_basic_tucked_t-shirt','T-shirt_basic.png',1980),
+ ('jeans','pants02','punkduck_male_classic_jeans','male-classic-jeans.png',2340),
+ ('sneakers','shoes02','punkduck_comfortable_sneakers','sneakers.png',1360)]:
     data=garment(pack,folder,True)
+    xyz=data[0]
+    x,y,z=xyz.T
     if slot=="tee":
-        hem=np.clip((1.21-data[0][:,1])/.22,0,1)
-        data[0][:,1]-=.045*hem
-        data[0][:,2]*=1-.09*hem
-    if slot=="sneakers":data[0][:,1]-=data[0][:,1].min()*np.clip((.106-data[0][:,1])/.075,0,1)
-    piece(slot,slot,data,limit,texture(packs[pack],f'clothes/{folder}/{tex}',1024))
+        # Keep the tucked jersey inside the waistband, extending the rear hem.
+        tuck=np.clip((1.18-y)/.16,0,1)
+        y-=.076*tuck
+        z*=1-.11*tuck
+        x*=1-.045*tuck
+        # Give the shoulders ease over the deltoids.
+        y+=.004*np.clip((y-1.32)/.10,0,1)*np.clip((abs(x)-.078)/.07,0,1)
+    if slot=="jeans":
+        # Lengthen the cuffs around the shoe collars. Leave knee positions intact.
+        cuff=np.clip((.29-y)/.19,0,1)
+        y-=.023*cuff
+        x+=(x-np.sign(x)*.106)*.055*cuff
+        z+=(z+.012)*.11*cuff
+    if slot=="sneakers":
+        y-=y.min()*np.clip((.106-y)/.075,0,1)
+    tint=(.83,.90,1.,1.) if slot=="tee" else (1.,1.,1.,1.)
+    piece(slot,slot,data,limit,texture(packs[pack],f'clothes/{folder}/{tex}',1024),tint)
+
+hair=garment("makehuman_system_assets","short04")
+# A shorter taper above the nape with a little more room under the cap.
+hx,hy,hz=hair[0].T
+nape=np.clip((1.666-hy)/.075,0,1)*np.clip((hz+.024)/.045,0,1)
+hy+=.012*nape
+hx*=1+.085*nape
+hz+=.007*nape
+piece("body","hair",hair,1050,texture(system,"hair/short04/short04_diffuse.png",1024),(.135,.123,.119,1),True)
 cap=garment("hats01","toigo_maga_hat")
 c=cap[0]
-c[:,1]+=.014-.15*c[:,2]
-c[:,0]*=1.06
-piece("cap","cap",cap,1050,color=(.016,.032,.065,1))
-piece('body','eyes',garment('makehuman_system_assets','low-poly'),180,texture(system,'eyes/materials/brown_eye.png',512))
-piece('body','brows',garment('makehuman_system_assets','eyebrow001'),200,texture(system,'eyebrows/eyebrow001/eyebrow001.png',512),alpha=True)
+c[:,1]+=.006-.13*c[:,2]
+c[:,0]*=1.065
+c[:,2]*=1.035
+piece("cap","cap",cap,850,color=(.016,.032,.065,1))
+eyes=garment('makehuman_system_assets','low-poly')
+# Re-center the irises inside the new eyelid shape.
+eyes[0][:,1]-=.0006
+piece('body','eyes',eyes,180,texture(system,'eyes/materials/brown_eye.png',512),(.71,.68,.65,1))
+piece('body','brows',garment('makehuman_system_assets','eyebrow002'),200,texture(system,'eyebrows/eyebrow002/eyebrow002.png',512),alpha=True)
 p,weights=fit(v,w)
 p[:,0]+=np.sign(p[:,0])*.023*(weights[:,7]+weights[:,13])*np.clip((.85-p[:,1])/.15,0,1)
+# Trim covered shoulder and upper arm faces under this crew-neck cut.
+def exposed(i):
+    x,y,z=p[i]
+    if y>=1.48 or (abs(x)<.105 and y>1.38): return True
+    arm=weights[i,[5,6,7,11,12,13]].sum()
+    return .49<y<1.275 and abs(x)>.145 and arm>.35
 # Permanently omit covered body regions in this dressed character export.
 bodyfaces=[f for f in bodyfaces if not all(i in hidden for i,t in f) and
-           all(p[i,1]>1.22 or (abs(p[i,0])>.16 and p[i,1]>.49 and weights[i,[5,6,7,11,12,13]].sum()>.35) for i,t in f)]
-piece('body','skin',(p,weights,bodyuv,bodyfaces),6900,texture(system,'skins/young_asian_male/young_lightskinned_male_diffuse3.png',2048))
+           all(exposed(i) for i,t in f)]
+piece('body','skin',(p,weights,bodyuv,bodyfaces),6900,texture(system,'skins/young_asian_male/young_lightskinned_male_diffuse3.png',2048),(.385,.236,.15,1))
 
 def render():
     scene.render.engine='CYCLES'
-    scene.cycles.samples=int(os.getenv("SAMPLES","48"))
+    scene.cycles.samples=int(os.getenv("SAMPLES","96"))
     scene.cycles.max_bounces=3
     scene.cycles.use_denoising=False
+    scene.cycles.use_adaptive_sampling=True
+    scene.cycles.adaptive_threshold=.024
     scene.render.resolution_x=720
     scene.render.resolution_y=1080
     scene.render.resolution_percentage=int(os.getenv('PERCENT','100'))
     scene.render.image_settings.file_format='PNG'
     scene.world=bpy.data.worlds.new('Studio')
-    scene.world.color=(.16,.19,.24)
+    scene.world.color=(.125,.154,.205)
     center=Vector((0,0,.91))
     def aim(o,loc):
         o.location=loc
         o.rotation_euler=(center-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-    for loc,power,size in [((2,3,3.7),245,2.5),((-2,2,1.5),95,3),((-1,-2,3),330,2)]:
+    for loc,power,size in [((2,2.3,3.3),195,2.1),((-2,2,1.65),68,2.8),((-1,-2,3),155,2.5),((.35,2.7,1.92),16,1.8)]:
         bpy.ops.object.light_add(type='AREA')
         light=bpy.context.object
         light.data.energy=power
@@ -215,13 +255,23 @@ def render():
     bpy.ops.object.camera_add()
     cam=scene.camera=bpy.context.object
     cam.data.type='ORTHO'
-    cam.data.ortho_scale=2.05
-    for side,loc in [('front',(0,5,.91)),('side',(5,0,.91))]:
+    cam.data.ortho_scale=1.96
+    def frame(name,loc):
         aim(cam,loc)
-        scene.render.filepath=str(OUT/(side+'.png'))
-        bpy.ops.render.render(write_still=True)
+        scene.render.filepath=str(OUT/(name+'.png'))
+        assert 'FINISHED' in bpy.ops.render.render(write_still=True)
+        assert Path(scene.render.filepath).stat().st_size > 0
+    for side,loc in [('back',(0,-5,.91)),('side',(5,0,.91)),('front',(0,5,.91))]:
+        frame(side,loc)
+    center=Vector((0,.025,1.607))
+    scene.render.resolution_y=scene.render.resolution_x=900
+    cam.data.ortho_scale=.40
+    frame("face-cap",(1.45,5,1.62))
+    for ob in cap_objects:
+        ob.hide_render=True
+    frame("face",(0,5,1.60))
+    frame("hair-side",(4,2.5,1.65))
 
-sys.path.insert(0,str(Path(__file__).parent))
 from export17 import export,verify
 counts={}
 for slot,parts in pieces.items():
@@ -238,6 +288,10 @@ print(report,flush=True)
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete()
 for slot in counts:
+    old=set(scene.objects)
     assert 'FINISHED' in bpy.ops.import_scene.gltf(filepath=str(OUT/(slot+'.glb')))
+    if slot=='cap':
+        cap_objects=[o for o in scene.objects if o not in old and o.type=='MESH']
+        assert cap_objects
 assert len([o for o in scene.objects if o.type=='ARMATURE' and len(o.data.bones)==17])==5
 render()
