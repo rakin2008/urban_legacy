@@ -671,14 +671,12 @@ func controls(driving:bool,edit:bool):
 			var acat:String=g.arsenal_w.active_category()
 			if acat in ["PISTOL","SMG","AR","SHOTGUN","SNIPER","MARKSMAN"] and not g.arsenal_w.scope_active and not weapon_wheel_open:
 				var aim_col:Color=Color("38bdf8") if g.arsenal_w.ads_active else Color("ffffff")
-				draw_circle(C,4.2,Color(0.0,0.0,0.0,0.75))
-				draw_circle(C,2.4,aim_col)
-				if g.arsenal_w.ads_active:
-					# Over-the-shoulder ADS tactical crosshair ticks
-					var gap:=8.0; var tlen:=9.0
-					for d in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
-						draw_line(C+d*gap,C+d*(gap+tlen),Color(0,0,0,0.70),3.4,true)
-						draw_line(C+d*gap,C+d*(gap+tlen),aim_col,1.8,true)
+				var gap:float=5.0 if g.arsenal_w.ads_active else 9.0
+				for d in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
+					draw_line(C+d*gap,C+d*(gap+8.0),Color(0,0,0,0.70),3.4,true)
+					draw_line(C+d*gap,C+d*(gap+8.0),aim_col,1.6,true)
+				draw_circle(C,2.6,Color(0.0,0.0,0.0,0.75))
+				draw_circle(C,1.5,aim_col)
 	if g.get("arsenal_w")!=null:
 		if float(g.arsenal_w.flash_stun_timer)>0.0:
 			var fa:float=clampf(float(g.arsenal_w.flash_stun_timer)/1.6,0.0,0.85)
@@ -1305,6 +1303,8 @@ func portrait(i:int,area:Rect2):
 
 func _draw():
 	if not g:return
+	# Close the scope when another menu or screen opens.
+	if g.get("arsenal_w")!=null and g.arsenal_w.scope_active and g.mode!=g.arsenal_w.scope_mode:g.arsenal_w.toggle_scope(false)
 	W=size.x
 	H=size.y
 	C=size*.5
