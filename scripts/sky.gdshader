@@ -47,7 +47,15 @@ void sky() {
 	vec3 sdir = safe_norm(sun_dir);
 	float az = atan(dir.x, abs(dir.x) + abs(dir.z) < 1e-5 ? 1.0 : -dir.z);
 	vec2 uv = vec2(az / 6.2831853 + 0.146, clamp(0.57 - asin(clamp(dir.y, -1.0, 1.0)) * 0.367, 0.019, 0.973));
-	vec3 photo = texture(panorama, uv).rgb;
+	// Explicit LOD avoids a coarse mip stripe at atan's +/-PI discontinuity.
+	// Crossfade overlapping ends of the non-tileable photograph in sky only.
+	float u = fract(uv.x);
+	float overlap = 0.045;
+	vec3 photo = textureLod(panorama, vec2(u * (1.0 - overlap), uv.y), 0.0).rgb;
+	if (u < overlap) {
+		vec3 tail = textureLod(panorama, vec2(1.0 - overlap + u * (1.0 - overlap), uv.y), 0.0).rgb;
+		photo = mix(tail, photo, smoothstep(0.0, overlap, u));
+	}
 
 	// Beyond urban hubs, blend city skyline smoothly into open Rayleigh horizon haze.
 	float band = 1.0 - smoothstep(0.055, 0.245, h);
@@ -125,9 +133,9 @@ void sky() {
 		vec3 night_sky = vec3(0.032, 0.068, 0.135) * (0.42 + 0.58 * silver) + vec3(0.065, 0.046, 0.040) * pow(max(1.0 - h, 0.0001), 8.5);
 		night_sky += vec3(0.12, 0.068, 0.045) * horizon;
 		float mw_d = (dir.y - 0.42) * 3.2;
-		float mw_band = exp(-mw_d * mw_d) * smoothstep(0.1, 0.5, vnoise(vec2(az * 2.2, h * 4.5))) * smoothstep(0.14, 0.5, h);
+		float mw_band = exp(-mw_d * mw_d) * smoothstep(0.1, 0.5, vnoise(dir.xz * 2.2 + vec2(0.0, h * 4.5))) * smoothstep(0.14, 0.5, h);
 		night_sky += vec3(0.045, 0.058, 0.095) * mw_band * (1.0 - clouds);
-		vec2 stars = vec2(az, asin(clamp(dir.y, -1.0, 1.0))) * 240.0;
+		vec2 stars = dir.xz * (305.0 / (1.0 + h));
 		float sparkle = fract(sin(dot(floor(stars), vec2(47.1, 17.3))) * 4137.1);
 		float twinkle = 0.78 + 0.22 * sin(TIME * 2.6 + sparkle * 90.0);
 		float star_dot = (1.0 - smoothstep(0.04, 0.30, length(fract(stars) - 0.5))) * smoothstep(0.05, 0.38, h) * (1.0 - clouds);
