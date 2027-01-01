@@ -79,9 +79,11 @@ def fit(points,weights):
     result=np.zeros_like(points)
     for i,(src,dst,rot) in enumerate(transforms):
         result+=((points-src)@rot.T+dst)*weights[:,i,None]
-    # Widen the shoulder line and upper arms together, preserving all joint pivots.
-    shoulder=np.clip((result[:,1]-1.06)/.28,0,1)*np.clip((1.51-result[:,1])/.08,0,1)
-    result[:,0]*=1+.073*shoulder
+    # Narrow the torso and neck while keeping arm and leg pivots fixed.
+    taper=np.clip((result[:,1]-.86)/.18,0,1)*np.clip((1.57-result[:,1])/.09,0,1)
+    torso=weights[:,:4].sum(1)
+    result[:,0]*=1-.085*taper*torso
+    result[:,2]*=1-.065*taper*torso
     return result,weights
 
 packs={p.stem:zipfile.ZipFile(p) for p in Path('raw').glob('*.zip')}
@@ -114,7 +116,7 @@ def garment(pack,folder,mask=False):
         weights.append(mix@w[ids])
     assert len(positions)==len(original),(folder,len(positions),len(original))
     weights=np.array(weights)
-    if folder in ('low-poly','eyebrow002','toigo_maga_hat','short04'):
+    if folder in ('low-poly','eyebrow009','short01'):
         weights[:]=0
         weights[:,4]=1
     pos,weights=fit(positions,weights)
@@ -172,21 +174,32 @@ def piece(slot,label,data,limit,im=None,color=(1,1,1,1),alpha=False):
     print(label,len(mesh.loop_triangles),p[ids].min(0),p[ids].max(0),flush=True)
 
 for slot,pack,folder,tex,limit in [
- ('tee','shirts01','toigo_basic_tucked_t-shirt','T-shirt_basic.png',1980),
- ('jeans','pants02','punkduck_male_classic_jeans','male-classic-jeans.png',2340),
- ('sneakers','shoes02','punkduck_comfortable_sneakers','sneakers.png',1360)]:
+ ('tee','shirts01','toigo_basic_tucked_t-shirt','T-shirt_basic.png',1270),
+ ('jeans','pants02','punkduck_male_classic_jeans','male-classic-jeans.png',1950),
+ ('sneakers','shoes02','punkduck_comfortable_sneakers','sneakers.png',1200)]:
     data=garment(pack,folder,True)
     xyz=data[0]
     x,y,z=xyz.T
     if slot=="tee":
-        # Keep the tucked jersey inside the waistband, extending the rear hem.
+        # Extend the tee over the belt and rear waist.
         tuck=np.clip((1.18-y)/.16,0,1)
-        y-=.076*tuck
-        z*=1-.11*tuck
-        x*=1-.045*tuck
+        y-=.119*tuck
+        z+=(z+.045)*.062*tuck
+        z+=.035*tuck*np.clip((z+.045)/.066,0,1)
+        x*=1+.106*tuck
+        # Ease the tee under the jacket sleeves.
+        sleeves=np.clip((abs(x)-.137)/.045,0,1)*np.clip((y-1.05)/.18,0,1)
+        z-=.34*sleeves*(z+.021)
+        x-=(x-np.sign(x)*.197)*.28*sleeves
+        # Contain the underarm gussets within the wider outer sleeves.
+        z+=(.036*np.clip((-z-.044)/.063,0,1)*np.clip((abs(x)-.098)/.038,0,1)
+            *np.clip((y-1.10)/.10,0,1))
         # Give the shoulders ease over the deltoids.
         y+=.004*np.clip((y-1.32)/.10,0,1)*np.clip((abs(x)-.078)/.07,0,1)
     if slot=="jeans":
+        belt=np.clip((y-.876)/.104,0,1)
+        z-=(z+.032)*.146*belt
+        x*=1-.078*belt
         # Lengthen the cuffs around the shoe collars. Leave knee positions intact.
         cuff=np.clip((.29-y)/.19,0,1)
         y-=.023*cuff
@@ -194,29 +207,111 @@ for slot,pack,folder,tex,limit in [
         z+=(z+.012)*.11*cuff
     if slot=="sneakers":
         y-=y.min()*np.clip((.106-y)/.075,0,1)
-    tint=(.83,.90,1.,1.) if slot=="tee" else (1.,1.,1.,1.)
+    tint={"tee":(1.,.99,1.,1.),"jeans":(.095,.079,.070,1.)}.get(slot,(1.,1.,1.,1.))
     piece(slot,slot,data,limit,texture(packs[pack],f'clothes/{folder}/{tex}',1024),tint)
 
-hair=garment("makehuman_system_assets","short04")
-# A shorter taper above the nape with a little more room under the cap.
+def bomber():
+    # Re-cut the CC0 knit along its centre front. Keep the cuffs, edge loops,
+    # neckline, sleeve folds and original interpolated skin weights.
+    p,w,uv,faces=garment('shirts01','toigo_fisherman_sweater')
+    x,y,z=p.T
+    seam=(abs(x)<.002)&(z<-.07)
+    side=np.where(x>0,1.,-1.)
+    sleeve=np.clip(w[:,[5,6,7,11,12,13]].sum(1)*1.7,0,1)
+    cuff=np.clip((.92-y)/.062,0,1)
+    # Ease around the forearms, add depth over the tee, extend the ribbed cuffs.
+    x+=(x-side*.218)*sleeve*(.22-.18*cuff)
+    y-=sleeve*cuff*.034
+    z+=(z+.018)*sleeve*(.24-.16*cuff)
+    body=1-sleeve
+    y+=.012*np.clip((y-1.31)/.11,0,1)
+    hem=np.clip((1.15-y)/.18,0,1)*body
+    y-=.05*hem
+    x*=1+.075*body
+    z+=(z+.045)*body*(.16+.12*hem)
+    # Smooth the back panel over the waistband, keep hem clear of the seat.
+    waist=body*np.exp(-((y-1.012)/.093)**2)
+    z+=.036*waist*np.clip((z+.044)/.086,0,1)
+    x*=1+.059*waist
+    z-=.012*body*np.clip((z-.035)/.05,0,1)*np.clip((y-1.14)/.12,0,1)
+    z-=.011*hem*np.clip((z-.035)/.055,0,1)
+    front=np.clip((-z-.032)/.058,0,1)*body
+    gap=.053+.044*np.clip((1.4-y)/.49,0,1)
+    x+=side*front*gap*np.clip(1-abs(x)/.155,0,1)
+    # Stand collar around the back and sides of the neck.
+    collar=np.clip((y-1.456)/.035,0,1)*np.clip((.13-abs(x))/.05,0,1)
+    y+=.005*collar
+    z+=.009*collar
+    x[seam]=gap[seam]
+    ids=np.where(seam)[0]
+    other={int(i):len(p)+j for j,i in enumerate(ids)}
+    mirror=p[ids].copy()
+    mirror[:,0]*=-1
+    p=np.vstack([p,mirror])
+    w=np.vstack([w,w[ids]])
+    panels=[]
+    trim=[]
+    for f in faces:
+        left=sum(x[i] for i,t in f if not seam[i])<0
+        panel=[(other[i] if left and seam[i] else i,t) for i,t in f]
+        panels.append(panel)
+        for k,(i,t) in enumerate(f):
+            if seam[i] and seam[f[k-1][0]]:
+                trim.append((panel[k-1],panel[k]))
+    piece('jacket','bomber',(p,w,uv,panels),2530,color=(.010,.010,.014,1))
+    # Extrude the two cut edges into narrow zip tapes, retaining seam weights.
+    edge=sorted({i for pair in trim for i,t in pair})
+    offset={i:len(p)+j for j,i in enumerate(edge)}
+    rail=p[edge].copy()
+    rail[:,0]-=.003*np.sign(rail[:,0])
+    rail[:,2]-=.0015
+    strips=[[(i,t),(j,u),(offset[j],u),(offset[i],t)] for (i,t),(j,u) in trim]
+    piece('jacket','zip',(np.vstack([p,rail]),np.vstack([w,w[edge]]),uv,strips),200,
+          color=(.19,.185,.18,1))
+
+bomber()
+hair=garment("makehuman_system_assets","short01")
+# Sweep the existing fringe across the forehead and taper at the nape.
 hx,hy,hz=hair[0].T
-nape=np.clip((1.666-hy)/.075,0,1)*np.clip((hz+.024)/.045,0,1)
-hy+=.012*nape
-hx*=1+.085*nape
-hz+=.007*nape
-piece("body","hair",hair,1050,texture(system,"hair/short04/short04_diffuse.png",1024),(.135,.123,.119,1),True)
-cap=garment("hats01","toigo_maga_hat")
-c=cap[0]
-c[:,1]+=.006-.13*c[:,2]
-c[:,0]*=1.065
-c[:,2]*=1.035
-piece("cap","cap",cap,850,color=(.016,.032,.065,1))
+top=np.clip((hy-1.653)/.066,0,1)
+fringe=np.clip((-hz-.059)/.05,0,1)*np.clip((hy-1.655)/.026,0,1)
+hy+=.001*top-fringe*(.028+.017*np.clip(hx/.048,-1,1))
+hy+=.014*np.clip((1.61-hy)/.062,0,1)*np.clip((hz+.025)/.032,0,1)
+hx+=.014*fringe+.002*top
+hz-=.015*fringe
+hx*=1.075
+# Retain the textured hairline cards and the connected scalp. Trim isolated
+# flyaway cards on the crown and behind the ears to avoid shimmer on mobile.
+edges={}
+for face in hair[3]:
+    for i,t in face:edges.setdefault(i,set()).update(j for j,t in face)
+seen=set()
+keep=set()
+for seed in edges:
+    if seed in seen:continue
+    group=set()
+    stack=[seed]
+    while stack:
+        i=stack.pop()
+        if i in group:continue
+        group.add(i)
+        stack.extend(edges[i]-group)
+    seen.update(group)
+    if len(group)>100 or hz[list(group)].mean()<-.103:
+        keep.update(group)
+hair=(*hair[:3],[f for f in hair[3] if f[0][0] in keep])
+piece("body","hair",hair,1700,texture(system,"hair/short01/short01_diffuse.png",1024),(.022,.019,.028,1),True)
 eyes=garment('makehuman_system_assets','low-poly')
 # Re-center the irises inside the new eyelid shape.
-eyes[0][:,1]-=.0006
-piece('body','eyes',eyes,180,texture(system,'eyes/materials/brown_eye.png',512),(.71,.68,.65,1))
-piece('body','brows',garment('makehuman_system_assets','eyebrow002'),200,texture(system,'eyebrows/eyebrow002/eyebrow002.png',512),alpha=True)
+eyes[0][:,1]-=.0004
+eyes[0][:,2]-=.0002
+piece('body','eyes',eyes,180,texture(system,'eyes/materials/brown_eye.png',512),(.63,.56,.51,1))
+piece('body','brows',garment('makehuman_system_assets','eyebrow009'),200,texture(system,'eyebrows/eyebrow009/eyebrow009.png',512),alpha=True)
 p,weights=fit(v,w)
+# Leave clearance underneath the integrated hairline, above the brow.
+scalp=np.clip((p[:,1]-1.656)/.054,0,1)
+p[:,1]-=.014*scalp
+p[:,2]+=.010*scalp*np.clip((-p[:,2]-.034)/.045,0,1)
 p[:,0]+=np.sign(p[:,0])*.023*(weights[:,7]+weights[:,13])*np.clip((.85-p[:,1])/.15,0,1)
 # Trim covered shoulder and upper arm faces under this crew-neck cut.
 def exposed(i):
@@ -227,11 +322,11 @@ def exposed(i):
 # Permanently omit covered body regions in this dressed character export.
 bodyfaces=[f for f in bodyfaces if not all(i in hidden for i,t in f) and
            all(exposed(i) for i,t in f)]
-piece('body','skin',(p,weights,bodyuv,bodyfaces),6900,texture(system,'skins/young_asian_male/young_lightskinned_male_diffuse3.png',2048),(.385,.236,.15,1))
+piece('body','skin',(p,weights,bodyuv,bodyfaces),5750,texture(system,'skins/young_asian_male/young_lightskinned_male_diffuse3.png',2048),(.352,.192,.114,1))
 
 def render():
     scene.render.engine='CYCLES'
-    scene.cycles.samples=int(os.getenv("SAMPLES","96"))
+    scene.cycles.samples=int(os.getenv("SAMPLES","64"))
     scene.cycles.max_bounces=3
     scene.cycles.use_denoising=False
     scene.cycles.use_adaptive_sampling=True
@@ -261,24 +356,20 @@ def render():
         scene.render.filepath=str(OUT/(name+'.png'))
         assert 'FINISHED' in bpy.ops.render.render(write_still=True)
         assert Path(scene.render.filepath).stat().st_size > 0
-    for side,loc in [('back',(0,-5,.91)),('side',(5,0,.91)),('front',(0,5,.91))]:
+    for side,loc in [('back',(0,-5,.91)),('side',(-5,0,.91)),('front',(0,5,.91))]:
         frame(side,loc)
     center=Vector((0,.025,1.607))
     scene.render.resolution_y=scene.render.resolution_x=900
     cam.data.ortho_scale=.40
-    frame("face-cap",(1.45,5,1.62))
-    for ob in cap_objects:
-        ob.hide_render=True
     frame("face",(0,5,1.60))
-    frame("hair-side",(4,2.5,1.65))
-
+    frame("profile",(-4,1.9,1.65))
 from export17 import export,verify
 counts={}
 for slot,parts in pieces.items():
     path=OUT/(slot+'.glb')
     export(path,parts,names,parents,rest)
     counts[slot]=verify(path,names,parents,rest)
-assert set(counts)=={'body','tee','jeans','cap','sneakers'}
+assert set(counts)=={'body','tee','jeans','jacket','sneakers'}
 assert 0<sum(counts.values())<15000
 report=dict(triangles=counts,total=sum(counts.values()),joints=names,parents=parents,rest=rest.tolist())
 print(report,flush=True)
@@ -288,10 +379,6 @@ print(report,flush=True)
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete()
 for slot in counts:
-    old=set(scene.objects)
     assert 'FINISHED' in bpy.ops.import_scene.gltf(filepath=str(OUT/(slot+'.glb')))
-    if slot=='cap':
-        cap_objects=[o for o in scene.objects if o not in old and o.type=='MESH']
-        assert cap_objects
 assert len([o for o in scene.objects if o.type=='ARMATURE' and len(o.data.bones)==17])==5
 render()

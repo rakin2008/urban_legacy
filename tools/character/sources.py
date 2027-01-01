@@ -6,23 +6,25 @@ import subprocess
 
 MPFB = 'https://raw.githubusercontent.com/makehumancommunity/mpfb2/113dd36d0fc07068651ce4a9b12e9afd437e0f8e/src/mpfb/data/'
 MORPHS = {
-    'macrodetails/asian-male-young': .35,
-    'macrodetails/caucasian-male-young': .65,
-    'macrodetails/universal-male-young-maxmuscle-averageweight': .56,
-    'arms/l-upperarm-shoulder-muscle-incr': .20,
-    'arms/r-upperarm-shoulder-muscle-incr': .20,
-    'chin/chin-width-incr': .24,
-    'nose/nose-scale-depth-incr': .24,
-    'nose/nose-scale-horiz-incr': .11,
-    'eyes/l-eye-height2-incr': .23,
-    'eyes/r-eye-height2-incr': .23,
-    'mouth/mouth-lowerlip-height-incr': .14,
-    'head/head-oval': .17,
+    'macrodetails/asian-male-young': .48,
+    'macrodetails/caucasian-male-young': .52,
+    'macrodetails/universal-male-young-averagemuscle-minweight': .32,
+    'chin/chin-width-decr': .13,
+    'chin/chin-height-decr': .12,
+    'nose/nose-scale-depth-incr': .13,
+    'nose/nose-flaring-incr': .27,
+    'eyes/l-eye-height2-incr': .37,
+    'eyes/r-eye-height2-incr': .37,
+    'mouth/mouth-lowerlip-height-incr': .32,
+    'mouth/mouth-upperlip-height-incr': .26,
+    'mouth/mouth-angles-up': .28,
+    'mouth/mouth-scale-horiz-incr': .09,
+    'head/head-oval': .29,
 }
 urls = [MPFB + p for p in ('3dobjs/base.obj', 'rigs/standard/weights.game_engine.json')]
 urls += [MPFB+'targets/'+k+'.target.gz' for k in MORPHS]
 files = {url.split('/')[-1]: url for url in urls}
-for pack in ['makehuman_system_assets','shirts01','pants02','shoes02','hats01']:
+for pack in ['makehuman_system_assets','shirts01','pants02','shoes02']:
     tag = 'ccby' if pack in ('pants02','shoes02') else 'cc0'
     files[pack+'.zip'] = f'https://files.makehumancommunity.org/asset_packs/{pack}/{pack}_{tag}.zip'
 

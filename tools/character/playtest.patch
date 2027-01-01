@@ -1,0 +1,66 @@
+--- a/scripts/ran_art.gd
++++ b/scripts/ran_art.gd
+@@ -1,7 +1,7 @@
+ extends RefCounted
+ ## Optional authored starter set. Never attach an imported skeleton or run imported scripts.
+ const DIR := "res://assets/cast/modular/ran/"
+-const PARTS := ["ran_body", "shirt_tee", "pants_jeans", "shoes_sneaker"]
++const PARTS := ["ran_body", "shirt_tee", "pants_jeans", "shoes_sneaker", "jacket_bomber"]
+ const CAP := "cap_baseball"
+ static var _checked := false
+ static var _meshes := {}
+--- a/scripts/cast_rig.gd
++++ b/scripts/cast_rig.gd
+@@ -56,6 +56,13 @@
+ var _ran_parts: Array[MeshInstance3D] = []
+ var _ran_cap: MeshInstance3D
+ var _ran_kit := 0
++static var ran_test_enabled := true
++
++func toggle_ran_test() -> void:
++	if profile != 0 or _ran_parts.is_empty():return
++	ran_test_enabled = not ran_test_enabled
++	_refresh_ran_art()
++
+ var _ran_cap_selected := false
+ 
+ # Called only on the playable RAN, never on crowd or sports doubles.
+@@ -82,7 +89,7 @@
+ func _refresh_ran_art() -> void:
+ 	if _ran_parts.is_empty():return
+ 	# Never stack two outfits. Keep the original shader for custom kits and distance LODs.
+-	var active := detail == 0 and _ran_kit == 0 and not (garment_shirt.visible or garment_pants.visible or garment_shoes.visible)
++	var active := ran_test_enabled and detail < 2 and _ran_kit == 0 and not (garment_shirt.visible or garment_pants.visible or garment_shoes.visible)
+ 	body.visible = not active
+ 	for mi in _ran_parts:mi.visible = active
+ 	if _ran_cap != null:_ran_cap.visible = active and not _ran_cap_selected
+--- a/scripts/mobile_hud.gd
++++ b/scripts/mobile_hud.gd
+@@ -796,6 +796,10 @@
+ 		_:g.switch("play")
+ 
+ func command(k:String):
++	if k == "ran_ab" and g.mode == "pause" and g.player.identity == 0:
++		g.player.hero.rig.toggle_ran_test()
++		queue_redraw()
++		return
+ 	if k=="friend_job" and g.mode=="meet_friend":
+ 		g.switch("play")
+ 		if contact!=g.player.identity and g.local98.can_meet():
+@@ -1720,7 +1724,15 @@
+ 	match g.mode:
+ 		"pause":
+ 			header("PAUSED","URBAN LEGACY    /    %d TK    •    BOND  %d"%[g.coins,g.loved])
+-			btn("resume","RESUME",x,y,740,59,true,27)
++			var rig = g.player.hero.rig
++			if g.player.identity == 0 and not rig._ran_parts.is_empty():
++				btn("resume","RESUME",x,y,361,59,true,27)
++				var label := "RAN  /  NEW" if rig.ran_test_enabled else "RAN  /  CLASSIC"
++				if rig._ran_kit != 0 or rig.garment_shirt.visible or rig.garment_pants.visible or rig.garment_shoes.visible:
++					label = "RAN  /  USE DEFAULT KIT"
++				btn("ran_ab",label,x+379,y,361,59,false,22)
++			else:
++				btn("resume","RESUME",x,y,740,59,true,27)
+ 			btn("map","CITY MAP",x,y+71,361,54)
+ 			btn("settings","SETTINGS",x+379,y+71,361,54)
+ 			btn("book","MISSIONS",x,y+137,361,54)
