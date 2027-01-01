@@ -1,0 +1,42 @@
+name: Character test
+on:
+  push:
+    branches: [character-test]
+    paths:
+      - 'tools/character/**'
+      - '.github/workflows/character-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  make-character:
+    if: github.ref == 'refs/heads/character-test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: debian:trixie-slim
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Install Blender and headless dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates curl blender python3-numpy
+          blender --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/character/
+            /scripts/cast_rig.gd
+      - name: Fetch and verify MPFB and MakeHuman data
+        run: python3 tools/character/sources.py
+      - name: Fit, skin, export, validate and render
+        run: blender -b --factory-startup --python-exit-code 1 -P tools/character/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: male-17-bones
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

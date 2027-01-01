@@ -1,0 +1,19 @@
+Urban Legacy male character study
+Derived from MPFB2 / MakeHuman Community base, Asian and Caucasian young male morphs, game-engine weights and system skin, eyes and brows (CC0).
+https://github.com/makehumancommunity/mpfb2/tree/113dd36d0fc07068651ce4a9b12e9afd437e0f8e/src/mpfb/data
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+Crude male T-shirt by MakeHuman edited by Elvaerwyn (CC0)
+https://static.makehumancommunity.org/assets/assetpacks/shirts01.html
+Cap mesh by MRT / Toigo (CC0), replacement plain navy material.
+https://static.makehumancommunity.org/assets/assetpacks/hats01.html
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Male Classic Jeans by punkduck, CC BY 4.0
+http://www.makehumancommunity.org/node/1655
+https://creativecommons.org/licenses/by/4.0/
+Comfortable Sneakers by punkduck, CC BY 3.0
+http://www.makehumancommunity.org/node/438
+https://creativecommons.org/licenses/by/3.0/
+
+Changes include fitting, reposing, reduced topology, resizing textures, consolidating weights and conversion to the Urban Legacy 17-joint rig.
+Keep attribution and license links for the jeans and sneakers in game credits and redistributed copies.
