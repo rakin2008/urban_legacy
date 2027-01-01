@@ -191,8 +191,8 @@ func _ensure_lamp_pool():
 		light.name = "RoadLamp"
 		light.light_color = Color("ffe2bd")
 		light.light_energy = 0.0
-		light.omni_range = 16.0
-		light.omni_attenuation = 1.05
+		light.omni_range = 19.0
+		light.omni_attenuation = 0.9
 		light.shadow_enabled = false
 		light.visible = false
 		_lamp_pool.append(light)
@@ -234,7 +234,7 @@ func sync_road_lamps(day: float):
 				var d2 := Vector2(wp.x, wp.z).distance_squared_to(last)
 				candidates.append([d2, root, lp])
 	candidates.sort_custom(func(a, b): return a[0] < b[0])
-	var energy := 2.65 * (1.0 - smoothstep(0.06, 0.82, day))
+	var energy := 4.2 * (1.0 - smoothstep(0.06, 0.82, day))
 	var count := mini(MAX_ROAD_LAMPS, candidates.size())
 	for i in MAX_ROAD_LAMPS:
 		var lamp := _lamp_pool[i]

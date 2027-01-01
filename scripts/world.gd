@@ -413,10 +413,10 @@ func lighting():
 	var elevation:=clampf(sin(PI*(clock-6.)/12.)*55.,4.,55.)
 	sun.rotation_degrees=Vector3(-snappedf(elevation,.5),-144.+snappedf((clock-15)*6.6,.5),0)
 	var sun_dir:Vector3=sun.basis.z.normalized()
-	sun.light_energy=(.105+day*(.94+.06*sunset))*(1.-cloud*.83)
+	sun.light_energy=(.19+day*(.855+.06*sunset))*(1.-cloud*.83)
 	sun.light_color=Color("b2c6e4").lerp(Color("ffeacb").lerp(Color("ffbc84"),sunset).lerp(Color("eef3f8"),cloud),day)
-	env.ambient_light_color=Color("99adcb").lerp(Color("c1d1e5").lerp(Color("cad3dc"),cloud),day)
-	env.ambient_light_energy=lerpf(.46,.47+cloud*.15+.025*sunset,day)
+	env.ambient_light_color=Color("b6c8e1").lerp(Color("c1d1e5").lerp(Color("cad3dc"),cloud),day)
+	env.ambient_light_energy=lerpf(.72,.47+cloud*.15+.025*sunset,day)
 	env.fog_sun_scatter=[.12,.04,.25,.36][quality]
 	env.fog_light_color=Color("131e33").lerp(Color("cfdce8").lerp(Color("f4b87c"),sunset).lerp(Color("8297ac"),cloud),day)
 	env.fog_density=[.00235,.00405,.00148,.00135][quality]+cloud*.0034

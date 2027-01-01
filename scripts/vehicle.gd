@@ -136,11 +136,13 @@ func setup(game,id:int,start:Vector3,robot:bool=false):
 	add_child(col)
 	beam=SpotLight3D.new()
 	beam.position=Vector3(0,0.92 if not bike else 1.04,-spec[3]*.49)
-	beam.rotation.x=-0.20
-	beam.spot_range=24.0
-	beam.spot_angle=39.0
+	beam.rotation.x=-0.105
+	beam.spot_range=38.0
+	beam.light_attenuation=0.48
+	beam.spot_angle_attenuation=1.35
+	beam.spot_angle=29.0
 	beam.light_color=Color("ffeed0")
-	beam.light_energy=3.8
+	beam.light_energy=8.0
 	beam.shadow_enabled=false
 	add_child(beam)
 	lamps_node=Node3D.new()
@@ -276,7 +278,17 @@ func update_lamps(dt:float,stopping:bool):
 	lamps_node.visible=lamps and hp>25
 	for i in 2: signals[i].visible=(indicator==i*2-1 and fmod(blink,0.74)<0.38)
 
+# Only change the driver's LIGHT setting on entry or a dusk/dawn transition.
+var _dark_drive:=false
+func _sync_driving_lights():
+	var dark:bool=world.clock>=18.0 or world.clock<6.3
+	if dark!=_dark_drive:
+		lamps=dark
+		_dark_drive=dark
+
 func park():
+	_dark_drive=false
+	if not ai:lamps=false
 	speed=0.0
 	turn=0.0
 	finish.set_shader_parameter("steer",0.)
@@ -395,6 +407,7 @@ func step(dt:float,axis:float,gas:bool,brake:bool,back:bool,hand:bool):
 	if not is_finite(speed):speed=0.0
 	if not is_finite(turn):turn=0.0
 	if not is_finite(rotation.y):rotation.y=0.0
+	_sync_driving_lights()
 	var grip:=.71 if world.weather==2 else 1.
 	if tuned:grip*=1.08
 	var power:=clampf(.36+hp*.008,.36,1.) if hp>0 else 0.
