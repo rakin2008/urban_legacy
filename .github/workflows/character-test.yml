@@ -68,6 +68,7 @@ jobs:
           mv Godot_v4.8-stable_linux.x86_64 godot
           chmod +x godot
           echo "$PWD" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
           unzip -jq Godot_v4.8-stable_export_templates.tpz templates/android_debug.apk -d "$HOME/.local/share/godot/export_templates/4.8.stable"
       - name: Stage RAN only in this test checkout, exercise the live rig and sign the ARM64 APK
         run: |
