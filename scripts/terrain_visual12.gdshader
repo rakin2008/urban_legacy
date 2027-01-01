@@ -100,9 +100,13 @@ void fragment() {
 
 	float road_mask = (kind == 1.0 || kind == 9.0) ? 1.0 : 0.0;
 	float puddle = wet * road_mask * detail * smoothstep(0.35, 0.72, wear.b);
+	if (kind == 1.0 && !water_surface) {
+		float basin = wear.b + (wear.g - 0.45) * 0.18;
+		puddle = smoothstep(0.45, 0.95, wet) * smoothstep(0.27, 0.57, basin) * min(1.0, detail * 1.48);
+	}
 	float crack = wear.r * detail * (kind == 1.0 ? 1.0 : 0.25) * mix(1.0, 1.14, step(1.1, detail_level));
 	float dust = wear.g * detail * (1.0 - wet * 0.86);
-	float dampness = wet * (kind == 6.0 ? 0.08 : 0.62) + puddle * 0.46;
+	float dampness = min(1.0, wet * (kind == 6.0 ? 0.08 : 0.62) + puddle * 0.46);
 
 	// Roughness variation: matte plaster (0.86-0.95), satin railings (0.30-0.42), worn tar
 	float rough = kind == 6.0 ? 0.20 : (kind == 10.0 ? 0.50 : (kind == 2.0 ? 0.90 : (kind == 7.0 ? 0.35 : 0.87)));
@@ -131,6 +135,10 @@ void fragment() {
 	if (kind == 1.0) {
 		float tar_wear = smoothstep(0.32, 0.72, wear.g);
 		rough = mix(0.88, 0.48, tar_wear * detail);
+		if (!water_surface) {
+			crack = smoothstep(0.04, 0.48, wear.r) * detail;
+			ALBEDO *= 1.0 + (pixel.g - 0.32) * 0.38 * detail;
+		}
 	}
 
 	// Faded plaster patches & cracks
@@ -184,12 +192,14 @@ void fragment() {
 
 	if (detail > 0.03) {
 		vec2 bump = textureGrad(world_normal_map, uv, dx, dy).xy * 2.0 - 1.0 + proc_bump;
-		vec2 cell = fract(p * 1.1) - 0.5;
-		float rlen = length(cell);
-		float dt = fract(TIME * 0.9 + fract(sin(dot(floor(p * 1.1), vec2(12.9, 78.2))) * 4375.5));
-		float ring = sin((rlen - dt * 0.44) * 40.0) * exp(-abs(rlen - dt * 0.44) * 14.0) * (1.0 - dt) * step(0.45, wet);
-		vec2 ripple = vec2(sin(p.x * 3.7 + TIME * 1.7), cos(p.y * 4.2 - TIME * 1.3)) * 0.022 + safe_norm(vec3(cell, 0.0)).xy * ring * 0.075;
-		bump = mix(bump, ripple, puddle);
+		if (puddle > 0.0) {
+			vec2 cell = fract(p * 1.1) - 0.5;
+			float rlen = length(cell);
+			float dt = fract(TIME * 0.9 + fract(sin(dot(floor(p * 1.1), vec2(12.9, 78.2))) * 4375.5));
+			float ring = sin((rlen - dt * 0.44) * 40.0) * exp(-abs(rlen - dt * 0.44) * 14.0) * (1.0 - dt);
+			vec2 ripple = vec2(sin(p.x * 3.7 + TIME * 1.7), cos(p.y * 4.2 - TIME * 1.3)) * 0.022 + safe_norm(vec3(cell, 0.0)).xy * ring * 0.075;
+			bump = mix(bump, ripple, puddle);
+		}
 		n = safe_norm(n + (tangent * bump.x + bitangent * bump.y) * detail * 0.44);
 		NORMAL = safe_norm((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	}
