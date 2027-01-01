@@ -454,6 +454,31 @@ func lighting():
 	if graphics_env_v.is_inside_tree():
 		graphics_env_v.update_environment(day,sunset,cloud,weather,indoor>=0,sun_dir)
 
+# Avoid switching render targets on single streaming spikes.
+var _aa_elapsed:=0.0
+var _aa_frames:=0
+var _aa_reduced:=false
+
+func _android_edges(reduced:bool):
+	_aa_elapsed=0.0
+	_aa_frames=0
+	_aa_reduced=reduced
+	var vp:=get_viewport()
+	vp.msaa_3d=Viewport.MSAA_DISABLED if reduced or quality==1 else Viewport.MSAA_2X
+	vp.scaling_3d_scale=[0.72,0.62,0.85,0.95][quality] if reduced else [0.76,0.62,0.88,0.95][quality]
+
+func _watch_android_edges(dt:float):
+	if quality==1 or _aa_reduced or mode!="play":return
+	_aa_elapsed+=minf(dt,0.1)
+	_aa_frames+=1
+	if _aa_elapsed>=4.0:
+		if _aa_frames<31.0*_aa_elapsed:
+			# Stay at the baseline until the next quality selection.
+			_android_edges(true)
+		else:
+			_aa_elapsed=0.0
+			_aa_frames=0
+
 func quality_mode(value:int):
 	quality=clampi(value,0,3)
 	get_viewport().use_occlusion_culling=value!=1
@@ -475,7 +500,10 @@ func quality_mode(value:int):
 	sun.shadow_blur=[1.55,.85,1.7,1.85][quality]
 	graphics_env_v.apply_quality(quality)
 	blur_rect.visible=false
-	get_viewport().scaling_3d_scale=[0.72,0.62,0.85,0.95][quality] if on_android else [0.84,0.68,1.0,1.0][quality]
+	if on_android:
+		_android_edges(false)
+	else:
+		get_viewport().scaling_3d_scale=[0.84,0.68,1.0,1.0][quality]
 	Engine.max_fps=60 if (quality!=1) else 45
 	lighting()
 	if indoor<0:city.stream(player.position if player.is_inside_tree() else SPAWN,true)
@@ -500,6 +528,7 @@ func set_motion_blur(level:int):
 	save()
 
 func _process(dt:float):
+	if OS.get_name()=="Android":_watch_android_edges(dt)
 	var cam:=player.camera
 	if not cam.is_inside_tree():return
 	var current_pos:=cam.global_position
