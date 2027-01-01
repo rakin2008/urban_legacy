@@ -1397,7 +1397,12 @@ func _draw():
 		if float(g.arsenal_w.flash_stun_timer)>0.02:
 			draw_rect(Rect2(0,0,W,H),Color(1.0,1.0,0.95,clampf(float(g.arsenal_w.flash_stun_timer)*1.1,0.0,0.78)))
 		if bool(g.arsenal_w.scope_active):
+			# Only the scope controls stay touchable; FIRE is drawn on top of the dark mask.
+			pieces.clear()
+			button_places.clear()
 			lobby_ui_v.draw_sniper_scope(self)
+			if g.mode=="play":
+				orb("pulse97",Vector2(W-170,H-170),56,"FIRE",false,RED)
 
 func _draw_video_overlay():
 	if str(g.film.video_key).begins_with("fsocial:"):
