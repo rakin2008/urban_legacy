@@ -57,7 +57,7 @@ func _build_luts() -> void:
 	)
 	luts["golden_sunset"] = _make_lut(
 		PackedFloat32Array([0.0, 0.25, 0.55, 0.85, 1.0]),
-		PackedColorArray([Color(0.025, 0.01, 0.035), Color(0.29, 0.22, 0.22), Color(0.62, 0.52, 0.42), Color(0.95, 0.82, 0.66), Color(1.0, 0.94, 0.82)])
+		PackedColorArray([Color(0.025, 0.01, 0.035), Color(0.27, 0.245, 0.23), Color(0.585, 0.55, 0.51), Color(0.90, 0.85, 0.79), Color(1.0, 0.98, 0.94)])
 	)
 	luts["monsoon_rain"] = _make_lut(
 		PackedFloat32Array([0.0, 0.28, 0.58, 0.86, 1.0]),
@@ -65,7 +65,7 @@ func _build_luts() -> void:
 	)
 	luts["neon_night"] = _make_lut(
 		PackedFloat32Array([0.0, 0.24, 0.55, 0.84, 1.0]),
-		PackedColorArray([Color(0.0, 0.01, 0.035), Color(0.18, 0.23, 0.34), Color(0.48, 0.53, 0.64), Color(0.84, 0.85, 0.92), Color(1.0, 0.97, 0.92)])
+		PackedColorArray([Color(0.0, 0.01, 0.035), Color(0.235, 0.25, 0.28), Color(0.53, 0.55, 0.59), Color(0.84, 0.85, 0.92), Color(1.0, 0.97, 0.92)])
 	)
 
 func _build_shaft_rig() -> void:
@@ -172,21 +172,21 @@ func update_environment(day: float, sunset: float, cloud: float, weather: int, i
 			env.adjustment_color_correction = luts[color_grade_name]
 		match color_grade_name:
 			"monsoon_rain":
-				env.adjustment_brightness = 0.95
-				env.adjustment_contrast = 1.09
-				env.adjustment_saturation = 0.86
+				env.adjustment_brightness = 1.0
+				env.adjustment_contrast = 1.02
+				env.adjustment_saturation = 0.94
 			"golden_sunset":
 				env.adjustment_brightness = 1.0
-				env.adjustment_contrast = 1.08
-				env.adjustment_saturation = 1.08
+				env.adjustment_contrast = 1.025
+				env.adjustment_saturation = 1.0
 			"neon_night":
-				env.adjustment_brightness = 0.97
-				env.adjustment_contrast = 1.12
-				env.adjustment_saturation = 1.10
+				env.adjustment_brightness = 1.03
+				env.adjustment_contrast = 0.99
+				env.adjustment_saturation = 0.98
 			_:
 				env.adjustment_brightness = 1.0
-				env.adjustment_contrast = 1.06
-				env.adjustment_saturation = 1.04
+				env.adjustment_contrast = 1.03
+				env.adjustment_saturation = 1.0
 
 	var safe_dir := sun_dir.normalized() if sun_dir.length_squared() > 0.0001 else Vector3(-0.44, 0.41, -0.8)
 	for mtl in [shaft_mat, mist_mat]:

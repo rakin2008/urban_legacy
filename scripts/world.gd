@@ -401,8 +401,8 @@ func environment_setup():
 	sun.directional_shadow_max_distance=88
 	sun.shadow_normal_bias=.42
 	sun.shadow_bias=.045
-	sun.light_angular_distance=.72
-	sun.shadow_blur=1.25
+	sun.light_angular_distance=0.0
+	sun.shadow_blur=1.55
 	sun.light_color=Color("ffdfad")
 	lighting()
 
@@ -413,10 +413,10 @@ func lighting():
 	var elevation:=clampf(sin(PI*(clock-6.)/12.)*55.,4.,55.)
 	sun.rotation_degrees=Vector3(-snappedf(elevation,.5),-144.+snappedf((clock-15)*6.6,.5),0)
 	var sun_dir:Vector3=sun.basis.z.normalized()
-	sun.light_energy=(.09+day*(.88+.16*sunset))*(1.-cloud*.80)
-	sun.light_color=Color("9db4d8").lerp(Color("fff0d4").lerp(Color("ff9e52"),sunset),day)
-	env.ambient_light_color=Color("7e94b8").lerp(Color("b8cde8").lerp(Color("becad6"),cloud),day)
-	env.ambient_light_energy=.36+day*(.08+cloud*.16+.03*sunset)
+	sun.light_energy=(.105+day*(.94+.06*sunset))*(1.-cloud*.83)
+	sun.light_color=Color("b2c6e4").lerp(Color("ffeacb").lerp(Color("ffbc84"),sunset).lerp(Color("eef3f8"),cloud),day)
+	env.ambient_light_color=Color("99adcb").lerp(Color("c1d1e5").lerp(Color("cad3dc"),cloud),day)
+	env.ambient_light_energy=lerpf(.46,.47+cloud*.15+.025*sunset,day)
 	env.fog_sun_scatter=[.12,.04,.25,.36][quality]
 	env.fog_light_color=Color("131e33").lerp(Color("cfdce8").lerp(Color("f4b87c"),sunset).lerp(Color("8297ac"),cloud),day)
 	env.fog_density=[.00235,.00405,.00148,.00135][quality]+cloud*.0034
@@ -466,13 +466,13 @@ func quality_mode(value:int):
 	env.glow_intensity=[.18,.0,.24,.28][quality]
 	env.ssr_max_steps=48 if quality==3 else 32
 	env.volumetric_fog_length=105. if quality==3 else 90.
-	env.volumetric_fog_enabled=quality>=2 and forward_effects
-	env.ssr_enabled=quality>=2 and forward_effects
+	env.volumetric_fog_enabled=false
+	env.ssr_enabled=false
 	env.fog_sun_scatter=.38 if quality!=1 else .08
 	probe.visible=quality>=2
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if quality==3 else (DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if quality==2 else DirectionalLight3D.SHADOW_ORTHOGONAL)
 	sun.directional_shadow_max_distance=([72.,42.,115.,138.][quality] if on_android else [88.,45.,132.,150.][quality])
-	sun.shadow_blur=[1.25,.85,1.45,1.65][quality]
+	sun.shadow_blur=[1.55,.85,1.7,1.85][quality]
 	graphics_env_v.apply_quality(quality)
 	blur_rect.visible=false
 	get_viewport().scaling_3d_scale=[0.72,0.62,0.85,0.95][quality] if on_android else [0.84,0.68,1.0,1.0][quality]

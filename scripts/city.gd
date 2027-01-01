@@ -189,10 +189,10 @@ func _ensure_lamp_pool():
 	for i in range(_lamp_pool.size(), MAX_ROAD_LAMPS):
 		var light := OmniLight3D.new()
 		light.name = "RoadLamp"
-		light.light_color = Color("ffe0ac")
+		light.light_color = Color("ffe2bd")
 		light.light_energy = 0.0
-		light.omni_range = 18.0
-		light.omni_attenuation = 1.35
+		light.omni_range = 16.0
+		light.omni_attenuation = 1.05
 		light.shadow_enabled = false
 		light.visible = false
 		_lamp_pool.append(light)
@@ -215,35 +215,39 @@ func _exit_tree():
 
 func sync_road_lamps(day: float):
 	_ensure_lamp_pool()
-	# Detach all pooled lamps first so no more than MAX_ROAD_LAMPS exist in chunks,
-	# and lite mode has strictly zero RoadLamp children.
-	for lamp in _lamp_pool:
-		var p := lamp.get_parent()
-		if p != null:
-			p.remove_child(lamp)
-		lamp.visible = false
-		lamp.light_energy = 0.0
-	if lite:
-		return
-	var ref_pos := last
+	# Keep assigned nodes attached between lighting ticks.
 	var candidates: Array = []
-	for root in chunks.values():
-		if root is Node3D and root.has_meta("lamp_pos"):
-			var lp: Vector3 = root.get_meta("lamp_pos")
-			var d2 := Vector2(lp.x, lp.z).distance_squared_to(ref_pos)
-			candidates.append([d2, root, lp])
+	if not lite and day < 0.82:
+		for root in chunks.values():
+			if root is Node3D and root.has_meta("lamp_pos"):
+				var lp: Vector3 = root.get_meta("lamp_pos")
+				if root.has_meta("avenue_lamp"):
+					# Pick the nearest of nearby light pools in this 100 m block.
+					var x := 5.92 if last.x < root.position.x + 50.0 else 94.08
+					var z := 5.92 if last.y < root.position.z + 50.0 else 94.08
+					var a := Vector2(x,36.0 if z < 50.0 else 64.0)
+					var b := Vector2(36.0 if x < 50.0 else 64.0,z)
+					var local := last - Vector2(root.position.x,root.position.z)
+					var nearest := a if a.distance_squared_to(local) < b.distance_squared_to(local) else b
+					lp = Vector3(nearest.x,lp.y,nearest.y)
+				var wp: Vector3 = root.position + lp
+				var d2 := Vector2(wp.x, wp.z).distance_squared_to(last)
+				candidates.append([d2, root, lp])
 	candidates.sort_custom(func(a, b): return a[0] < b[0])
-	var energy := (1.0 - day) * 1.92
-	var lit := day < 0.8
+	var energy := 2.65 * (1.0 - smoothstep(0.06, 0.82, day))
 	var count := mini(MAX_ROAD_LAMPS, candidates.size())
+	for i in MAX_ROAD_LAMPS:
+		var lamp := _lamp_pool[i]
+		var parent := lamp.get_parent()
+		if parent != null and (i >= count or parent != candidates[i][1]):
+			parent.remove_child(lamp)
+		lamp.visible = i < count
+		lamp.light_energy = energy if i < count else 0.0
 	for i in count:
 		var lamp := _lamp_pool[i]
-		var root: Node3D = candidates[i][1]
-		var lp: Vector3 = candidates[i][2]
-		lamp.position = lp
-		lamp.light_energy = energy if lit else 0.0
-		lamp.visible = lit
-		root.add_child(lamp)
+		lamp.position = candidates[i][2]
+		if lamp.get_parent() == null:
+			candidates[i][1].add_child(lamp)
 
 var _street_plane:PlaneMesh=null
 
@@ -301,6 +305,10 @@ func stream(pos:Vector3,force:bool=false):
 			parcel_map[k]=terrain11.parcels.duplicate(true)
 			chunks[k]=root
 			continue
+		# Legacy blocks have baked poles but no lamp metadata. Match the avenue light pools.
+		if near and not lite and k!=Vector2i(4,-2):
+			root.set_meta("avenue_lamp",true)
+			root.set_meta("lamp_pos",Vector3(5.92,5.1,36.0))
 		var street:=MeshInstance3D.new()
 		street.mesh=_street_plane
 		street.position=Vector3(50,-.02,50)
