@@ -99,6 +99,54 @@ func _build_facade(venue: Dictionary, pos: Vector3) -> Node3D:
 
 	return root
 
+# Venue coordinates also drive ambience. Reposition the decorative shell
+# when its footprint crosses a street. Check the warped grid once at setup.
+func _overlaps_street(pos: Vector3, spec: Dictionary) -> bool:
+	var size: Vector3 = spec.size
+	var half := Vector2(size.x, size.z) * 0.5 + Vector2(0.4, 0.4)
+	if spec.roof == "awning":
+		half.y += 1.8
+	var center := Vector2(pos.x, pos.z)
+	var layout = world.city.layout
+	var corners := [Vector2(-half.x, -half.y), Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]
+	for edge in 4:
+		var a: Vector2 = corners[edge]
+		var b: Vector2 = corners[(edge + 1) % 4]
+		var steps := ceili(a.distance_to(b) / 4.0)
+		for i in range(steps + 1):
+			var p: Vector2 = layout.logical(center + a.lerp(b, float(i) / steps))
+			var offset := (p - (p / 100.0).round() * 100.0).abs()
+			if minf(offset.x, offset.y) <= layout.ROAD + 1.5:
+				return true
+	return false
+
+func _bounds(pos: Vector3, spec: Dictionary) -> Rect2:
+	var span := Vector2(spec.size.x, spec.size.z) + Vector2(1.0, 4.5)
+	return Rect2(Vector2(pos.x, pos.z) - span * 0.5, span)
+
+func _place_shell(pos: Vector3, spec: Dictionary, used: Array[Rect2]) -> Vector3:
+	# Check adjacent plots without moving the gameplay or audio anchor.
+	for radius in [12.0, 22.0, 32.0, 42.0, 52.0, 62.0]:
+		for step in 8:
+			var offset: Vector2 = Vector2.RIGHT.rotated(step * PI / 4.0) * radius
+			var candidate := pos + Vector3(offset.x, 0, offset.y)
+			var rect := _bounds(candidate, spec)
+			var busy := false
+			for other in used:
+				if rect.intersects(other):
+					busy = true
+					break
+			if busy or _overlaps_street(candidate, spec):
+				continue
+			var layout = world.city.layout
+			var p: Vector2 = layout.logical(Vector2(candidate.x, candidate.z))
+			if layout.water_depth(p) > 0.1:
+				continue
+			candidate.y = layout.ground(p)
+			used.append(rect)
+			return candidate
+	return Vector3.INF
+
 func setup(game) -> void:
 	world = game
 	for ch in get_children():
@@ -109,6 +157,8 @@ func setup(game) -> void:
 		return
 	var emp = world.commerce_empire_m
 	var region_idx := {"Dhaka": 0, "Madhabdi": 0, "Village": 0, "Hill": 0, "Coast": 0}
+	var used: Array[Rect2] = []
+	var pending := []
 	for v in emp.VENUES:
 		var reg := str(v.get("region", "Dhaka"))
 		var idx: int = int(region_idx.get(reg, 0))
@@ -117,7 +167,22 @@ func setup(game) -> void:
 		var col := idx % 6
 		var row := idx / 6
 		var pos := Vector3(orig.x + float(col) * 44.0, 0.0, orig.y + float(row) * 38.0)
-		var node := _build_facade(v, pos)
+		var spec: Dictionary = ARCHETYPES.get(str(v.get("type", "")), ARCHETYPES["shop_hub"])
+		var blocked := _overlaps_street(pos, spec)
+		pending.append([v, pos, spec, blocked])
+		if not blocked:
+			used.append(_bounds(pos, spec))
+	for item in pending:
+		var v: Dictionary = item[0]
+		var pos: Vector3 = item[1]
+		var visual: Vector3 = _place_shell(pos, item[2], used) if item[3] else pos
+		var node: Node3D
+		if not visual.is_finite():
+			node = Node3D.new()
+			node.name = "Venue_" + str(v.id)
+			node.position = pos
+		else:
+			node = _build_facade(v, visual)
 		add_child(node)
 		entries.append({"id": str(v.id), "type": str(v.get("type", "")), "node": node, "pos": pos})
 
