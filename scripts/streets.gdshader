@@ -220,12 +220,27 @@ void fragment() {
 
 	if (vertical && !indoor && kind < 2.7) {
 		float sill = fract((wp.y - 4.36) / 3.08);
-		float streak = texture(pbr_detail, co * vec2(0.28, 0.048)).r;
+		vec3 weather_map = texture(pbr_detail, co * vec2(0.28, 0.048)).rgb;
+		float streak = weather_map.r;
 		float grime = (1.0 - smoothstep(0.06, 1.42, wp.y)) * (0.16 + 0.49 * streak);
 		float drip = (1.0 - smoothstep(0.0, 0.24, sill)) * smoothstep(0.44, 0.8, streak);
 		float height_shadow = mix(0.68, 1.0, smoothstep(0.0, 6.8, wp.y));
 		c *= height_shadow * (1.0 - grime - drip * 0.34 * amount);
-		float fade = smoothstep(0.62, 0.90, texture(pbr_detail, co * 0.09).g);
+		vec3 patina = texture(pbr_detail, co * 0.09).rgb;
+		float fade = smoothstep(0.62, 0.90, patina.g);
+		// Flaked limewash with exposed courses on the opaque bands between windows.
+		if (kind > 0.6 && kind < 1.5 && dist < 32.0) {
+			float band = smoothstep(0.29, 0.39, abs(sill - 0.5));
+			float chip = smoothstep(0.61, 0.80, patina.g * 0.65 + weather_map.g * 0.35);
+			float close_up = 1.0 - smoothstep(12.0, 32.0, dist);
+			vec2 course = co * vec2(3.7, 10.5);
+			course.x += 0.5 * mod(floor(course.y), 2.0);
+			vec2 gap = abs(fract(course) - 0.5);
+			float joint = smoothstep(0.415,0.50,max(gap.x,gap.y));
+			vec3 clay = vec3(0.51,0.27,0.18) * (0.78 + 0.38 * rand2(floor(course)));
+			c = mix(c, mix(clay,vec3(0.55,0.50,0.43),joint), chip * band * close_up * amount);
+			c *= 1.0 - 0.25 * patina.b * band * amount;
+		}
 		c = mix(c, c * vec3(1.09, 1.04, 0.94), fade * amount * 0.20);
 		c = mix(c, vec3(0.62, 0.70, 0.80) * c, wet * 0.26);
 		// Bevel sunlight edge rim catch

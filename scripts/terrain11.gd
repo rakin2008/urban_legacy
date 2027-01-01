@@ -231,15 +231,18 @@ func building(p:Vector2,typ:int,angle:float,w:float,d:float,h:float,near:bool):
 				# Chamfered cornice rim catches directional sunlight along the roofline
 				bevel_box(origin+Vector3(0,h+.48,0),Vector3(w+.72,.22,d+.72),angle,wall.lightened(.08),0.06,2.)
 				# Ribbed cylindrical rooftop water tank on 4 steel legs + outlet pipe
-				var tk_c:=origin+b*Vector3(-w*.24,h+.52,-d*.20)
+				# Keep the cistern clear of the rear stair room and the front condenser.
+				var tk_c:=origin+b*Vector3(-w*.27,h+.52,d*.24)
+				var tank_color:=Color("28383e") if typ%2==0 else Color("424944")
+				box(tk_c+Vector3.UP*.56,Vector3(1.32,.09,1.32),angle,Color("596163"),false,7.)
 				for lx in [-.42,.42]:
 					for lz in [-.42,.42]:
 						var lp:=tk_c+b*Vector3(lx,0,lz)
 						cyl(structures,lp,lp+Vector3.UP*.58,.045,.045,Color("3c4448"),5,7.,0.,false)
-				lathe(structures,tk_c+Vector3.UP*.58,[Vector2(.05,0.),Vector2(.58,.06),Vector2(.62,.38),Vector2(.58,.42),Vector2(.62,.46),Vector2(.62,.86),Vector2(.58,.90),Vector2(.62,.94),Vector2(.56,1.24),Vector2(.14,1.32),Vector2(.14,1.42)],Color("2b3035"),8,7.,0.,true)
+				lathe(structures,tk_c+Vector3.UP*.58,[Vector2(.05,0.),Vector2(.58,.06),Vector2(.62,.38),Vector2(.58,.42),Vector2(.62,.46),Vector2(.62,.86),Vector2(.58,.90),Vector2(.62,.94),Vector2(.56,1.24),Vector2(.24,1.32),Vector2(.24,1.42)],tank_color,8,7.,0.,true)
 				pipe(structures,PackedVector3Array([tk_c+b*Vector3(.58,.72,0),tk_c+b*Vector3(.92,.72,0),tk_c+b*Vector3(.92,.14,0),tk_c+b*Vector3(1.18,.08,0)]),.04,.04,Color("5a6368"),5,7.,0.)
 				# Compact rooftop AC condenser box with dark louver face
-				var ac_c:=origin+b*Vector3(w*.28,h+.82,-d*.24)
+				var ac_c:=origin+b*Vector3(w*.33,h+.82,-d*.24)
 				box(ac_c,Vector3(.92,.62,.48),angle,Color("bfc4c2"),false,7.)
 				panel(ac_c+b.z*.25,b.x,b.z,.44,.44,Color("252c30"),7.)
 				facade_details+=1
@@ -279,7 +282,7 @@ func building(p:Vector2,typ:int,angle:float,w:float,d:float,h:float,near:bool):
 				var ledge_y:=level-1.05
 				var loc:=origin+n*(depth*.5+.11)+Vector3.UP*ledge_y
 				panel(loc,t,n,breadth-.5,.18,wall.darkened(.19),2.)
-				if face==0 and typ==3:
+				if face==0 and typ==3 and f>=6:
 					var center:=origin+n*(depth*.5+.37)+Vector3.UP*ledge_y
 					box(center,Vector3(breadth-.7,.19,.76),angle,wall.lightened(.08),false,2.)
 					panel(center+n*.36+Vector3.UP*.46,t,n,breadth-.75,.63,Color("838e8c"),7.)
@@ -290,29 +293,41 @@ func building(p:Vector2,typ:int,angle:float,w:float,d:float,h:float,near:bool):
 			for floor_idx in range(1,mini(floors,6)):
 				if typ in [0,3]:
 					var yy:=minf(h-.9,1.75+floor_idx*3.15)-.92
-					var balcony:=origin+n*(depth*.5+.38)+Vector3.UP*yy
-					box(balcony,Vector3(breadth*.65,.15,.84),outward_angle,wall.lightened(.1),false,2.)
-					# Satin balcony handrail & balusters
-					box(balcony+n*.37+Vector3.UP*.69,Vector3(breadth*.65,.07,.07),outward_angle,roof_tint,false,7.)
-					for j in 7:
-						var along:float=(float(j)/6.-.5)*breadth*.64
-						box(balcony+t*along+n*.37+Vector3.UP*.35,Vector3(.045,.67,.045),outward_angle,roof_tint,false,7.)
+					var balcony:=origin+n*(depth*.5+.49)+Vector3.UP*yy
+					var rail:=Color("454c4c") if typ==0 else Color("4c595c")
+					box(balcony,Vector3(breadth*.65,.16,1.04),outward_angle,wall.lightened(.1),false,2.)
+					# Half-height plaster parapet, returned ends and a continuous handrail.
+					var front_rail:=balcony+n*.46
+					box(front_rail+Vector3.UP*.34,Vector3(breadth*.65,.54,.09),outward_angle,roof_tint,false,2.)
+					box(front_rail+Vector3.UP*.96,Vector3(breadth*.65,.055,.06),outward_angle,rail,false,7.)
+					for end in [-1.,1.]:
+						var edge:Vector3=balcony+t*end*(breadth*.325-.045)
+						box(edge+Vector3.UP*.51,Vector3(.09,.91,.95),outward_angle,roof_tint,false,2.)
+					for j in 4:
+						var along:float=(float(j)/5.-.3)*breadth*.65
+						box(front_rail+t*along+Vector3.UP*.77,Vector3(.04,.36,.04),outward_angle,rail,false,7.)
 					# Underside contact-shadow AO strip against wall
 					var bw:=breadth*.325
 					var ao_wall:=origin+n*(depth*.5+.022)+Vector3.UP*(yy-.08)
 					ao_quad(structures,ao_wall-t*bw-Vector3.UP*.32,ao_wall+t*bw-Vector3.UP*.32,ao_wall+t*bw,ao_wall-t*bw,wall,wall.darkened(.52),2.)
 					facade_details+=1
-				elif typ in [1,4]:
+				elif typ in [1,2,4]:
 					var yy:=minf(h-.9,1.75+floor_idx*3.15)-.78
 					for col_idx in columns:
 						var along:float=(float(col_idx)+.5-float(columns)*.5)*breadth/columns
 						var sill:=origin+n*(depth*.5+.13)+t*along+Vector3.UP*yy
-						box(sill,Vector3(1.98,.12,.34),outward_angle,wall.lightened(.15),false,2.)
+						# The wall already covers the rear of the sill. Keep only its lip and top.
+						var lip:Vector3=sill+n*.17
+						panel(lip,t,n,1.98,.12,wall.lightened(.15),2.)
+						var rim:Vector3=lip+Vector3.UP*.06
+						outward_quad(structures,rim-t*.99,rim+t*.99,rim+t*.99-n*.30,rim-t*.99-n*.30,Vector3.UP,wall.lightened(.19),2.)
 						# Compact sloped window awning on alternating floors
 						if floor_idx%2==1:
 							var awn_top:=origin+n*(depth*.5+.03)+t*along+Vector3.UP*(yy+1.64)
-							var awn_bot:=origin+n*(depth*.5+.48)+t*along+Vector3.UP*(yy+1.42)
-							outward_quad(structures,awn_bot-t*.92,awn_bot+t*.92,awn_top+t*.92,awn_top-t*.92,n+Vector3.UP*.8,Color("265c6b") if typ==1 else Color("8a3e30"),2.)
+							var awn_bot:=origin+n*(depth*.5+.72)+t*along+Vector3.UP*(yy+1.36)
+							var canvas:=Color("326469") if typ==1 else (Color("b18a56") if typ==2 else Color("904a39"))
+							panel(awn_bot-Vector3.UP*.075,t,n,2.06,.15,canvas.darkened(.18),2.)
+							outward_quad(structures,awn_bot-t*1.03,awn_bot+t*1.03,awn_top+t*1.03,awn_top-t*1.03,n+Vector3.UP*.8,canvas,2.)
 						facade_details+=1
 			# Entry canopy and concrete step are kept tight to the facade.
 			var entrance:=origin+n*(depth*.5+.42)

@@ -157,7 +157,15 @@ void fragment() {
 		contact = mix(0.64, 1.0, smoothstep(0.0, 1.45, world_pos.y - (window_id - 10000.0)));
 	}
 	if ((kind == 2.0 || kind == 8.0) && detail > 0.04 && abs(n.y) < 0.4) {
-		float drip = texture(weathering, p * vec2(0.15, 0.026)).g;
+		vec3 wall_wear = texture(weathering, p * vec2(0.15, 0.026)).rgb;
+		float drip = wall_wear.g;
+		if (window_id > 9000.0) {
+			float height_above_base = world_pos.y - (window_id - 10000.0);
+			float damp = 1.0 - smoothstep(0.1, 0.85 + wear.g, height_above_base);
+			float flakes = smoothstep(0.55, 0.78, wall_wear.b * 0.65 + wear.g * 0.35);
+			ALBEDO *= mix(vec3(1.0), vec3(0.68,0.72,0.60), damp * detail);
+			ALBEDO = mix(ALBEDO, vec3(0.32,0.29,0.245), flakes * detail * 0.38);
+		}
 		ALBEDO *= 1.0 - smoothstep(0.46, 0.84, drip) * detail * (0.14 + wet * 0.10);
 	}
 	ALBEDO *= contact;
@@ -171,8 +179,11 @@ void fragment() {
 		float gx = smoothstep(0.02, 0.09, bf.x) - smoothstep(0.91, 0.98, bf.x);
 		float gy = smoothstep(0.04, 0.13, bf.y) - smoothstep(0.87, 0.96, bf.y);
 		float mortar = 1.0 - min(gx, gy);
-		ALBEDO *= mix(1.0, 0.72, mortar * detail * 0.65);
-		proc_bump = vec2((step(0.5, bf.x) * 2.0 - 1.0) * (1.0 - gx), (step(0.5, bf.y) * 2.0 - 1.0) * (1.0 - gy)) * 0.42;
+		float close_up = 1.0 - smoothstep(9.0, 28.0, distance_to_camera);
+		float kiln = fract(dot(floor(b_uv), vec2(0.38197, 0.61847)));
+		ALBEDO *= 1.0 + (kiln - 0.5) * 0.24 * close_up * detail;
+		ALBEDO = mix(ALBEDO, vec3(0.40,0.36,0.30), mortar * detail * 0.52 * close_up);
+		proc_bump = vec2((step(0.5, bf.x) * 2.0 - 1.0) * (1.0 - gx), (step(0.5, bf.y) * 2.0 - 1.0) * (1.0 - gy)) * 0.42 * close_up;
 	} else if (kind == 9.0 && detail > 0.04) {
 		vec2 c_uv = p * 2.2;
 		c_uv.x += 0.5 * mod(floor(c_uv.y), 2.0);
